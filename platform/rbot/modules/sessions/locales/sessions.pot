@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: sessions 1.0.0\n"
+"Project-Id-Version: sessions 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -12,6 +12,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(going)s / %(slots)s places"
+msgstr ""
 
 #, python-format
 msgid "%(going)s/%(slots)s · %(left)s place libre"
@@ -175,6 +179,9 @@ msgid "Créer un salon vocal au début de la session"
 msgstr ""
 
 msgid "Créer un événement Discord pour chaque session"
+msgstr ""
+
+msgid "Créer une session"
 msgstr ""
 
 msgid "Dans le fil ou le salon, avec mention"
@@ -631,6 +638,13 @@ msgid "Session #%(id)s · durée estimée %(duration)s"
 msgstr ""
 
 msgid "Session conservée."
+msgstr ""
+
+#, python-format
+msgid "Session de %(name)s"
+msgstr ""
+
+msgid "Session de jeu"
 msgstr ""
 
 #, python-format

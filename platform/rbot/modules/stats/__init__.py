@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import logging
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 import discord
 
+from rbot import i18n
 from rbot.i18n import _, lazy_gettext
 from rbot.instance import instance_ids
+from rbot.home import HomePanel
 from rbot.modules.base import Module
 
 from . import logic
@@ -30,6 +32,7 @@ class StatsModule(Module):
     title = lazy_gettext("Statistiques du serveur")
     description = lazy_gettext("Messages, vocal, arrivées et départs : tableau de bord graphique, export CSV et salons compteurs.")
     icon = "📈"
+    glyph = "chart"
     enabled_by_default = False
     default_config = {
         "retention_days": 365,
@@ -66,6 +69,35 @@ class StatsModule(Module):
         from .cog import StatsCog
 
         return StatsCog(self)
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_panel(self) -> HomePanel | None:
+        """Les sept derniers jours complets, comparés aux sept précédents."""
+        end = self.today() - timedelta(days=1)
+        start = end - timedelta(days=13)
+        s, e, repo = start.isoformat(), end.isoformat(), self.repo
+        messages = [int(n or 0) for _day, n in logic.series_by_day(await repo.messages_by_day(s, e), start, end)]
+        voice = [int(n or 0) for _day, n in logic.series_by_day(await repo.voice_by_day(s, e), start, end)]
+        week = (end - timedelta(days=6)).isoformat()
+        moves = [r for r in await repo.members_daily(s, e) if r["date"] >= week]
+        joins, leaves = (sum(int(r[k] or 0) for r in moves) for k in ("joins", "leaves"))
+        if not (any(messages) or any(voice) or joins or leaves):
+            return None
+        top = max(messages) or 1
+        days = [{"label": logic.weekday_short((start + timedelta(days=7 + i)).weekday()), "count": messages[7 + i],
+                 "h": round(100 * messages[7 + i] / top), "before_h": round(100 * messages[i] / top)} for i in range(7)]
+        m_trend, m_way = logic.week_trend(sum(messages[7:]), sum(messages[:7]))
+        v_trend, v_way = logic.week_trend(sum(voice[7:]), sum(voice[:7]))
+        return HomePanel(_("Messages des sept derniers jours"), "stats/home.html", {
+            "days": days, "messages": sum(messages[7:]), "messages_trend": m_trend, "messages_way": m_way,
+            "voice": logic.format_minutes(sum(voice[7:])), "voice_trend": v_trend, "voice_way": v_way,
+            "joins": joins, "leaves": leaves}, "/modules/stats", _("Voir les statistiques"))
+
+    async def home_facts(self) -> list[str]:
+        snap = await self.repo.latest_snapshot()
+        if not self.core.connected or not snap or snap["date"] != self.today().isoformat() or snap["online"] is None:
+            return []
+        return [_("%(n)s en ligne", n=i18n.format_number(snap["online"]))]
 
     def router(self):
         from .web import build_router

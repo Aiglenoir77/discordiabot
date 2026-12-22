@@ -547,6 +547,10 @@ msgstr "Opened on"
 msgid "Ouvert le %(opened)s UTC · fermé le %(closed)s UTC"
 msgstr "Opened %(opened)s UTC · closed %(closed)s UTC"
 
+#, python-format
+msgid "Ouvert par %(author)s %(ago)s. Personne ne l'a pris en charge."
+msgstr "Opened by %(author)s %(ago)s. Nobody has claimed it."
+
 msgid "Ouverts"
 msgstr "Open"
 
@@ -555,6 +559,9 @@ msgstr "Opening"
 
 msgid "Ouvrir la transcription"
 msgstr "Open the transcript"
+
+msgid "Ouvrir le ticket"
+msgstr "Open the ticket"
 
 msgid "Panneau"
 msgstr "Panel"
@@ -796,6 +803,14 @@ msgid "Ticket #%(n)s — %(label)s"
 msgstr "Ticket #%(n)s — %(label)s"
 
 #, python-format
+msgid "Ticket %(number)s"
+msgstr "Ticket %(number)s"
+
+#, python-format
+msgid "Ticket %(number)s, %(category)s"
+msgstr "Ticket %(number)s, %(category)s"
+
+#, python-format
 msgid "Ticket : %(label)s"
 msgstr "Ticket: %(label)s"
 
@@ -958,6 +973,9 @@ msgstr "transcript not saved (disk error)"
 #, python-format
 msgid "transcription-ticket-%(n)s.html"
 msgstr "ticket-transcript-%(n)s.html"
+
+msgid "un membre"
+msgstr "a member"
 
 msgid "voir"
 msgstr "view"

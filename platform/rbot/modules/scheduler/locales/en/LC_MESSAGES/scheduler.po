@@ -114,6 +114,9 @@ msgstr "Content"
 msgid "Copie créée (désactivée). Relisez-la puis activez-la."
 msgstr "Copy created (disabled). Review it, then enable it."
 
+msgid "Corriger l'envoi"
+msgstr "Fix the message"
+
 msgid "Couleur"
 msgstr "Color"
 
@@ -330,6 +333,9 @@ msgstr "Message active"
 msgid "Message introuvable."
 msgstr "Message not found."
 
+msgid "Message programmé"
+msgstr "Scheduled message"
+
 msgid "Messages"
 msgstr "Messages"
 
@@ -357,6 +363,9 @@ msgstr "First send (optional, Paris time)"
 
 msgid "Prochain envoi"
 msgstr "Next send"
+
+msgid "Programmer un message"
+msgstr "Schedule a message"
 
 msgid "Proposé pour chaque nouveau message."
 msgstr "Suggested for each new message."
@@ -390,6 +399,9 @@ msgstr "Default channel for new messages"
 
 msgid "Samedi"
 msgstr "Saturday"
+
+msgid "Sans titre"
+msgstr "Untitled"
 
 msgid ""
 "Si le bot était hors ligne à l'heure prévue, le message est envoyé à son retour seulement si le retard "
@@ -442,6 +454,12 @@ msgstr "Unknown schedule type."
 msgid "URL de l'image"
 msgstr "Image URL"
 
+msgid "Un message programmé a manqué son heure"
+msgstr "A scheduled message missed its time"
+
+msgid "Un message programmé n'est pas parti"
+msgstr "A scheduled message was not sent"
+
 msgid "Un rôle…"
 msgstr "A role…"
 
@@ -478,6 +496,10 @@ msgstr "missing permissions in the channel"
 
 msgid "salon introuvable"
 msgstr "channel not found"
+
+#, python-format
+msgid "« %(name)s » : %(error)s"
+msgstr "“%(name)s”: %(error)s"
 
 #, python-format
 msgid "« %(title)s » activé."

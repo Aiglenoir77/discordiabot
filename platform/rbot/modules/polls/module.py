@@ -39,6 +39,7 @@ class PollsModule(Module):
     description = lazy_gettext(
         "Sondages à boutons : choix unique ou multiple, anonymes ou non, résultats en direct ou à la fin.")
     icon = "📊"
+    glyph = "poll"
     enabled_by_default = False
     default_config: dict[str, Any] = {"allow_everyone": False, "default_channel_id": ""}
     schema = SCHEMA

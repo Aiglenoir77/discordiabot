@@ -20,8 +20,10 @@ import os
 import random
 import tempfile
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 DEMO_PASSWORD = "demo-discordia"
 DEMO_KEY = "RGAPI-demo-offline-0000"
@@ -273,6 +275,78 @@ async def seed(core, now: float | None = None) -> dict[str, int]:
     return {"membres": len(MEMBERS), "parties": len(matches), "ligue": ligue}
 
 
+#: modules actifs dans la démo, en plus de lol : de quoi montrer un tableau de bord vivant
+HOME_MODULES = ("moderation", "automod", "levels", "birthdays", "giveaways", "scheduler", "alerts", "sessions",
+                "tickets", "stats")
+
+
+async def seed_dashboard(core: Any, now: datetime | None = None) -> None:
+    """Données fictives des autres modules : de quoi remplir l'accueil (à traiter, à venir, activité, changements)."""
+    now = (now or datetime.now(timezone.utc)).replace(second=0, microsecond=0)
+    db, rng, day = core.db, random.Random(7), timedelta(days=1)
+    active = {n for n in HOME_MODULES if n in core.modules}
+    for name in active:
+        await db.set_module_enabled(name, True)
+    sql = lambda dt: dt.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")  # noqa: E731
+    evening = (now.astimezone(ZoneInfo(core.settings.timezone))
+               .replace(hour=21, minute=0) + day)
+    ids = [m[0] for m in MEMBERS]
+    if "tickets" in active:
+        for number, label, author, age in ((42, "signalement", 1, 192), (43, "support", 2, 40)):
+            await db.execute("INSERT INTO tickets(number, category_label, author_id, author_name, opened_at) "
+                             "VALUES (?, ?, ?, ?, ?)", (number, label, str(ids[author]), MEMBERS[author][1],
+                                                        sql(now - timedelta(minutes=age))))
+    if "scheduler" in active:
+        for title, kind, status, nxt in (("Soirée du vendredi", "weekly", "erreur : salon introuvable", 3 * day),  # i18n: ok
+                                         ("Rappel du tournoi", "once", "", day)):
+            await db.execute("INSERT INTO scheduler_messages(title, content, schedule_type, time_of_day, weekdays, enabled, "
+                             "next_run_utc, last_status) VALUES (?, ?, ?, '20:00', '4', 1, ?, ?)",
+                             (title, title, kind, (evening - timedelta(hours=2) + nxt - day).astimezone(timezone.utc)
+                              .isoformat(), status))
+    if "alerts" in active:
+        await db.execute("INSERT INTO alerts_feeds(type, source, name, last_check, last_error, error_count) "
+                         "VALUES ('rss', 'https://example.org/flux.xml', 'Chaîne de Dorian', ?, 'HTTP 404', 5)",
+                         ((now - timedelta(minutes=10)).isoformat(),))
+    if "automod" in active:
+        for i in range(6):
+            await db.execute("INSERT INTO automod_hits(ts, user_id, user_name, filter, actions) VALUES (?, ?, ?, 'links', ?)",
+                             (sql(now - timedelta(hours=1 + 3 * i)), str(ids[i % 3]), MEMBERS[i % 3][1], "supprimé"))  # i18n: ok
+    if "sessions" in active:
+        for game, slots, going, when in (("Valorant", 5, 4, evening - day), ("League of Legends", 10, 6, evening + 3 * day)):
+            sid = await db.execute("INSERT INTO sessions(game, starts_at_utc, slots, organizer_id, created_at) "
+                                   "VALUES (?, ?, ?, ?, ?)", (game, when.astimezone(timezone.utc).isoformat(), slots,
+                                                              str(ids[2]), sql(now)))
+            for uid in ids[:going]:
+                await db.execute("INSERT INTO sessions_participants(session_id, user_id, ts) VALUES (?, ?, ?)",
+                                 (sid, str(uid), sql(now)))
+    if "giveaways" in active:
+        gid = await db.execute("INSERT INTO giveaways(prize, ends_at_utc) VALUES (?, ?)",
+                               ("Une clé de jeu au choix", (evening + timedelta(hours=1)).astimezone(timezone.utc).isoformat()))
+        for uid in ids:
+            await db.execute("INSERT INTO giveaways_entries(giveaway_id, user_id) VALUES (?, ?)", (gid, str(uid)))
+    if "birthdays" in active:
+        await core.modules["birthdays"].update_config(channel_id=str(GUILD_ID + 1))
+        for i, after in ((3, 1), (4, 5)):
+            d = (evening + (after - 1) * day).date()
+            await db.execute("INSERT INTO birthdays(user_id, username, day, month) VALUES (?, ?, ?, ?)",
+                             (ids[i], MEMBERS[i][1], d.day, d.month))
+    if "stats" in active:
+        today = core.modules["stats"].today()
+        for back in range(1, 31):
+            date, weekend = today - back * day, (today - back * day).weekday() >= 4
+            for uid in ids:
+                await db.execute("INSERT INTO stats_messages_daily VALUES (?, '1', ?, ?)",
+                                 (date.isoformat(), str(uid), rng.randint(24, 44) * (2 if weekend else 1) - back // 2))
+                await db.execute("INSERT INTO stats_voice_daily VALUES (?, '2', ?, ?)",
+                                 (date.isoformat(), str(uid), rng.randint(40, 110) * (2 if weekend else 1)))
+            await db.execute("INSERT INTO stats_members_daily VALUES (?, ?, ?, ?)",
+                             (date.isoformat(), rng.randint(0, 3), rng.randint(0, 1), 248 - back))
+    for action, details, who, ago in (("scheduler_create", "", 3, 50), ("access_rule_save", "", 0, 28),
+                                      ("automod_filters", "", 1, 20), ("module_toggle", "giveaways -> on", 0, 2)):
+        await db.execute("INSERT INTO dashboard_audit(ts, action, details, actor, actor_id) VALUES (?, ?, ?, ?, ?)",
+                         (sql(now - timedelta(hours=ago)), action, details, MEMBERS[who][1], str(ids[who])))
+
+
 def make_settings(directory: Path, host: str, port: int):
     from rbot.config import Settings
 
@@ -281,8 +355,10 @@ def make_settings(directory: Path, host: str, port: int):
                     public_url=f"http://{host}:{port}", brand_name=os.getenv("BRAND_NAME") or "DiscordiaBot (démo)")
 
 
-async def build_core(directory: Path, host: str = "127.0.0.1", port: int = 8790):
-    """Core de démo prêt à servir : base neuve, module lol branché sur la fausse API, données semées."""
+async def build_core(directory: Path, host: str = "127.0.0.1", port: int = 8790, dashboard: bool = True):
+    """Core de démo prêt à servir : base neuve, module lol branché sur la fausse API, données semées.
+
+    ``dashboard=False`` : seul lol est actif et rempli, l'appelant sème les autres modules."""
     from rbot.core import Core, discover_modules
     from rbot.db import Database
 
@@ -297,6 +373,8 @@ async def build_core(directory: Path, host: str = "127.0.0.1", port: int = 8790)
     from rbot.web import auth, setup
     await auth.ensure_schema(core.db)
     await auth.set_meta(core.db, setup.DONE_KEY, "1")  # rien à configurer dans une démo : pas de rappel à l'accueil
+    if dashboard:
+        await seed_dashboard(core)
     lol = core.modules.get("lol")
     if lol is not None:
         counts = await seed(core)

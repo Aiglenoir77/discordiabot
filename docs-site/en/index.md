@@ -16,7 +16,7 @@ hide:
     <a class="dx-btn" href="getting-started/">Install DiscordiaBot</a>
   </p>
   <figure class="dx-window">
-    <a href="assets/screens/home.webp"><img src="assets/screens/home.webp" width="2040" height="1275" alt="Dashboard home: member count, active modules and one card per module with its switch"></a>
+    <a href="assets/screens/home.webp"><img src="assets/screens/home.webp" width="2040" height="1275" alt="Dashboard home: items to handle, the next seven days and server activity"></a>
   </figure>
   <p class="dx-note">Every screenshot on this site shows the real interface, filled with fictional members and figures.</p>
 </section>

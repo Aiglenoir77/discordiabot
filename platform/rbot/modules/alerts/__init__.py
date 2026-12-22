@@ -8,7 +8,9 @@ from typing import Any
 
 import discord
 
-from rbot.i18n import _, lazy_gettext
+from rbot import i18n
+from rbot.i18n import _, lazy_gettext, ngettext
+from rbot.home import HomeTask
 from rbot.modules.base import Module
 
 from . import logic
@@ -32,6 +34,7 @@ class AlertsModule(Module):
     title = lazy_gettext("Alertes Twitch / YouTube / RSS")
     description = lazy_gettext("Annonce automatiquement les nouvelles vidéos YouTube, les lives Twitch et les articles de flux RSS.")
     icon = "📡"
+    glyph = "bell"
     enabled_by_default = False
     default_config = {
         "interval_minutes": logic.DEFAULT_INTERVAL,
@@ -66,6 +69,23 @@ class AlertsModule(Module):
         from .cog import AlertsCog
 
         return AlertsCog(self)
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_tasks(self) -> list[HomeTask]:
+        out = []
+        for feed in await self.repo.list_enabled():
+            errors, name = int(feed["error_count"] or 0), feed["name"] or feed["source"]
+            if errors >= ERROR_THRESHOLD:
+                title = _("Le flux « %(name)s » ne répond plus", name=name)
+                detail = ngettext("%(n)s échec de suite.", "%(n)s échecs de suite.", errors)
+                if feed["last_check"]:
+                    detail += " " + _("Dernier essai %(ago)s.", ago=i18n.format_ago(feed["last_check"]))
+            elif feed["last_error"] and not errors:  # réglage manquant, sans essai réseau
+                title, detail = _("Le flux « %(name)s » n'est pas suivi", name=name), feed["last_error"]
+            else:
+                continue
+            out.append(HomeTask(title, detail, f"/modules/alerts/{feed['id']}/edit", _("Vérifier le flux"), "warn"))
+        return out
 
     def router(self):
         from .web import build_router

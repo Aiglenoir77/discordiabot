@@ -80,6 +80,12 @@ msgstr[0] "%(n)s attachment"
 msgstr[1] "%(n)s attachments"
 
 #, python-format
+msgid "%(n)s sanction appliquée."
+msgid_plural "%(n)s sanctions appliquées."
+msgstr[0] "%(n)s sanction applied."
+msgstr[1] "%(n)s sanctions applied."
+
+#, python-format
 msgid "%(n)s spoiler"
 msgid_plural "%(n)s spoilers"
 msgstr[0] "%(n)s spoiler"
@@ -267,6 +273,9 @@ msgstr "No detection for these criteria."
 msgid "Aucune règle native trouvée sur Discord : synchronisez d'abord."
 msgstr "No native rule found on Discord: sync first."
 
+msgid "Aucune sanction appliquée."
+msgstr "No sanction applied."
+
 msgid ""
 "Auto-modération : dictionnaires d'insultes, de haine et d'arnaques, liens, invitations, majuscules, "
 "mentions de masse, spam, emojis et pièces jointes."
@@ -276,6 +285,18 @@ msgstr ""
 
 msgid "AutoMod"
 msgstr "AutoMod"
+
+#, python-format
+msgid "AutoMod a relevé %(n)s message en 24 heures"
+msgid_plural "AutoMod a relevé %(n)s messages en 24 heures"
+msgstr[0] "AutoMod flagged %(n)s message in 24 hours"
+msgstr[1] "AutoMod flagged %(n)s messages in 24 hours"
+
+#, python-format
+msgid "AutoMod a supprimé %(n)s message en 24 heures"
+msgid_plural "AutoMod a supprimé %(n)s messages en 24 heures"
+msgstr[0] "AutoMod deleted %(n)s message in 24 hours"
+msgstr[1] "AutoMod deleted %(n)s messages in 24 hours"
 
 msgid "AutoMod natif de Discord"
 msgstr "Native Discord AutoMod"
@@ -728,6 +749,9 @@ msgstr "Link not allowed: %(host)s"
 
 msgid "Liens"
 msgstr "Links"
+
+msgid "Lire le journal"
+msgstr "Read the log"
 
 msgid "Listes intégrées et versionnées. Les arnaques ont leur propre filtre (onglet Filtres)."
 msgstr "Built-in, versioned lists. Scams have their own filter (Filters tab)."

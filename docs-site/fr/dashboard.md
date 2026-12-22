@@ -3,9 +3,18 @@
 Tous les réglages passent par une interface web, sur ordinateur comme sur téléphone. Il n'y a pas de fichier de configuration à éditer pour la vie courante du bot.
 
 <figure class="dx-window" markdown="span">
-[![L'accueil : état du bot, chiffres du serveur et extensions actives.](assets/screens/home.webp){ loading=lazy width=2040 height=1187 }](assets/screens/home.webp)
-<figcaption>L'accueil : état du bot, chiffres du serveur et extensions actives.</figcaption>
+[![L'accueil : points à traiter, agenda des sept prochains jours et activité du serveur.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
+<figcaption>L'accueil : points à traiter, agenda des sept prochains jours et activité du serveur.</figcaption>
 </figure>
+
+## Lire l'accueil
+
+- **À traiter** : tickets sans réponse, message programmé qui n'est pas parti, flux en panne, pic de messages relevés par AutoMod. Chaque ligne mène à la page qui règle le problème, et le menu affiche le nombre de points à côté du module.
+- **À venir** : sessions, fins de giveaway, anniversaires et messages programmés des sept prochains jours.
+- **Messages des sept derniers jours** : comparaison avec la semaine d'avant, si le module Statistiques est actif.
+- **Derniers changements de l'équipe** : visible par le propriétaire et les administrateurs.
+
+Chaque personne ne voit que les modules auxquels elle a accès.
 
 ## Choisir ses extensions
 

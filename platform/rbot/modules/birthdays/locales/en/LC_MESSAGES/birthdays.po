@@ -68,6 +68,10 @@ msgid "Anniversaire"
 msgstr "Birthday"
 
 #, python-format
+msgid "Anniversaire : %(name)s"
+msgstr "Birthday: %(name)s"
+
+#, python-format
 msgid "Anniversaire de %(name)s enregistré."
 msgstr "%(name)s's birthday saved."
 
@@ -86,6 +90,9 @@ msgstr "Member birthdays"
 
 msgid "Annonce"
 msgstr "Announcement"
+
+msgid "Annonce automatique"
+msgstr "Automatic announcement"
 
 msgid "Annonce du jour"
 msgstr "Today's announcement"
@@ -119,6 +126,9 @@ msgstr "No birthday saved yet: use `/birthday set` to add yours!"
 
 msgid "Aucun anniversaire à annoncer aujourd'hui (ou déjà annoncé)."
 msgstr "No birthday to announce today (or already announced)."
+
+msgid "Aucun salon d'annonce choisi"
+msgstr "No announcement channel chosen"
 
 msgid "Aucune annonce pour l'instant"
 msgstr "No announcement yet"
@@ -479,6 +489,9 @@ msgstr "September"
 
 msgid "supprimer"
 msgstr "delete"
+
+msgid "un membre"
+msgstr "a member"
 
 msgid "voir"
 msgstr "view"

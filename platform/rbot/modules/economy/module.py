@@ -61,6 +61,7 @@ class EconomyModule(Module):
     title = lazy_gettext("Économie & mini-jeux")
     description = lazy_gettext("Monnaie du serveur, récompenses quotidiennes, boutique de rôles et mini-jeux.")
     icon = "🪙"
+    glyph = "coin"
     enabled_by_default = False
     default_config: dict[str, Any] = logic.DEFAULT_CONFIG
     schema = SCHEMA

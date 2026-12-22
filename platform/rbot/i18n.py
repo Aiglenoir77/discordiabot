@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from babel import Locale, UnknownLocaleError
-from babel.dates import format_datetime as _babel_datetime
+from babel.dates import format_date as _babel_date, format_datetime as _babel_datetime, format_time, format_timedelta
 from babel.messages.mofile import write_mo
 from babel.messages.pofile import read_po
 from babel.numbers import format_decimal as _babel_decimal
@@ -401,6 +401,37 @@ def format_datetime(value: datetime, tz: Any, locale: str | None = None) -> str:
         return value.strftime("%Y-%m-%d %H:%M")
 
 
+def _aware(value: datetime | str) -> datetime:
+    """``datetime`` avec fuseau ; une valeur naïve ou une chaîne SQLite est en UTC."""
+    if isinstance(value, str):
+        value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+
+
+def _babel_locale(locale: str | None = None) -> str:
+    return (locale or current_locale()).replace("-", "_")
+
+
+def format_ago(value: datetime | str, now: datetime | None = None) -> str:
+    """Temps écoulé dans la langue courante : « il y a 3 heures »."""
+    seconds = min(0, int((_aware(value) - (now or datetime.now(timezone.utc))).total_seconds()))
+    return format_timedelta(seconds or -1, granularity="minute", add_direction=True, locale=_babel_locale())
+
+
+def format_day(value: datetime) -> str:
+    """Jour en toutes lettres, avec majuscule : « Samedi 26 décembre »."""
+    locale = Locale.parse(_babel_locale())
+    # le motif « jour abrégé, date » de la langue, avec le nom du jour en entier
+    pattern = locale.datetime_skeletons["MMMMEd"].pattern.replace("E", "EEEE")
+    text = _babel_date(value, pattern, locale=locale)
+    return text[:1].upper() + text[1:]
+
+
+def format_clock(value: datetime | str, tz: Any) -> str:
+    """Heure seule : « 21:00 » en français, « 9:00 PM » en anglais."""
+    return format_time(_aware(value).astimezone(tz), "short", locale=_babel_locale())
+
+
 # --- Jinja ---------------------------------------------------------------------------------------
 def install_jinja(env: Any) -> None:
     """Active ``{{ _() }}`` / ``{% trans %}`` dans un environnement Jinja, avec la langue courante."""
@@ -414,6 +445,7 @@ def install_jinja(env: Any) -> None:
     env.filters["number"] = format_number
     env.filters["localnum"] = localize_number
     env.filters["ordinal"] = ordinal
+    env.filters["ago"] = format_ago
 
 
 # --- commandes slash ----------------------------------------------------------------------------

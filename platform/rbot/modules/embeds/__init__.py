@@ -26,6 +26,7 @@ class EmbedsModule(Module):
     title = lazy_gettext("Constructeur d'embeds")
     description = lazy_gettext("Composez des messages riches (embeds, champs, boutons-liens) avec aperçu en direct, puis publiez-les ou mettez-les à jour.")
     icon = "🎨"
+    glyph = "layout"
     enabled_by_default = False
     default_config: dict[str, Any] = {}
     schema = SCHEMA

@@ -111,6 +111,8 @@ class Core:
         self.db = db or Database(settings.db_path)
         self.modules: dict[str, Module] = {}
         self.bot: RBot | None = None
+        #: repères du menu : (instant du calcul, {module: points à traiter}) ; voir ``rbot.home.counts``
+        self.home_counts: tuple[float, dict[str, int]] | None = None
         #: démarrage du bot refusé par Discord : « token » ou « intents » (expliqué sur la page Configuration)
         self.bot_error: str = ""
         #: langue du serveur (tableau de bord, site public, bot) : réglage enregistré, sinon DEFAULT_LOCALE

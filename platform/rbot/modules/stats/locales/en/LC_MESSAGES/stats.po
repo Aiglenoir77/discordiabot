@@ -20,12 +20,26 @@ msgid "%(joins)s arrivée(s) · %(leaves)s départ(s)"
 msgstr "%(joins)s join(s) · %(leaves)s leave(s)"
 
 #, python-format
+msgid "%(n)s en ligne"
+msgstr "%(n)s online"
+
+#, python-format
 msgid "%(n)s membres sur le serveur"
 msgstr "%(n)s members on the server"
 
 #, python-format
 msgid "%(n)s message(s) récent(s) en attente d'écriture (toutes les 60 s)."
 msgstr "%(n)s recent message(s) waiting to be written (every 60 s)."
+
+#, python-format
+msgid "%(num)s départ"
+msgid_plural "%(num)s départs"
+msgstr[0] "%(num)s left"
+msgstr[1] "%(num)s left"
+
+#, python-format
+msgid "%(trend)s sur une semaine"
+msgstr "%(trend)s over a week"
 
 msgid "1 an"
 msgstr "1 year"
@@ -206,6 +220,9 @@ msgstr "Wed"
 msgid "Messages"
 msgstr "Messages"
 
+msgid "Messages des sept derniers jours"
+msgstr "Messages over the last seven days"
+
 msgid "Messages par jour"
 msgstr "Messages per day"
 
@@ -241,6 +258,9 @@ msgstr "Name template"
 
 msgid "Modèle enregistré."
 msgstr "Template saved."
+
+msgid "Nouveaux membres"
+msgstr "New members"
 
 msgid "Pas encore de données"
 msgstr "No data yet"
@@ -302,6 +322,12 @@ msgctxt "jour de la semaine"
 msgid "Sam"
 msgstr "Sat"
 
+msgid "Semaine précédente"
+msgstr "Previous week"
+
+msgid "Sept derniers jours"
+msgstr "Last seven days"
+
 msgid "Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des messages."
 msgstr "Only aggregated counters are stored (day, channel, member, count): never message content."
 
@@ -317,6 +343,9 @@ msgstr "Delete the channel"
 
 msgid "Temps cumulé des membres connectés"
 msgstr "Combined time of connected members"
+
+msgid "Temps en vocal"
+msgstr "Voice time"
 
 msgid "Top 10 des membres"
 msgstr "Top 10 members"
@@ -355,6 +384,9 @@ msgstr "Fri"
 
 msgid "Vocal"
 msgstr "Voice"
+
+msgid "Voir les statistiques"
+msgstr "View statistics"
 
 msgid "au moins un message ou une minute de vocal"
 msgstr "at least one message or one voice minute"

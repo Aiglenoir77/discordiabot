@@ -41,6 +41,7 @@ class LevelsModule(Module):
     title = lazy_gettext("Niveaux & XP")
     description = lazy_gettext("XP par message et en vocal, niveaux, cartes de rang, classement et rôles récompenses.")
     icon = "🏆"
+    glyph = "star"
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "xp_min": 15,

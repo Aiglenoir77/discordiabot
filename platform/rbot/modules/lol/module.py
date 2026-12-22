@@ -174,6 +174,7 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
     title = "League of Legends"
     description = (lazy_gettext("Comptes Riot liés, profils et parties, récaps automatiques, rangs, classement du serveur et équilibreur d'équipes 5v5."))
     icon = "⚔️"
+    glyph = "pad"
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "platform": logic.DEFAULT_PLATFORM,

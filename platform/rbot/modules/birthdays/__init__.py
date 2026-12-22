@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 
 import discord
 
 from rbot.i18n import _, lazy_gettext, ngettext
+from rbot.home import HomeEvent
 from rbot.modules.base import Module
 
 from . import logic
@@ -32,6 +33,7 @@ class BirthdaysModule(Module):
     description = lazy_gettext(
         "Les membres enregistrent leur date d'anniversaire ; le bot la fête chaque année dans le salon choisi.")
     icon = "🎂"
+    glyph = "cake"
     enabled_by_default = False
     default_config = {
         "channel_id": instance_id("BIRTHDAYS_CHANNEL"),
@@ -98,6 +100,23 @@ class BirthdaysModule(Module):
         from .cog import BirthdaysCog
 
         return BirthdaysCog(self)
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_events(self) -> list[HomeEvent]:
+        cfg = await self.get_config()
+        at = logic.parse_hhmm(cfg.get("announce_time")) or time(9)
+        detail = _("Annonce automatique") if cfg.get("channel_id") else _("Aucun salon d'annonce choisi")
+        guild, out = self.core.guild(), []
+        for b in logic.upcoming(await self.repo.list(), self.today(), None):
+            if b["days_until"] > 7:
+                break
+            member = self.member(b["user_id"])
+            if guild is not None and member is None:  # parti du serveur
+                continue
+            name = getattr(member, "display_name", None) or b["username"] or _("un membre")
+            out.append(HomeEvent(datetime.combine(b["next_date"], at, self.tz), _("Anniversaire : %(name)s", name=name),
+                                 detail, href="/modules/birthdays"))
+        return out
 
     def router(self):
         from .web import build_router

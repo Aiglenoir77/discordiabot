@@ -62,6 +62,28 @@ A game module reuses the five shared tabs through the `game_tabs` macro, and pro
 
 An address such as `/modules/mygame#ligue` opens the tab holding the `id="ligue"` block, then scrolls to it. The `toggle_row`, `channel_row`, `status_row` and `link_row` macros draw setting and status rows.
 
+### Dashboard home page
+
+A module can feed the home page. Everything is optional, with `from rbot.api import HomeEvent, HomePanel, HomeTask`:
+
+| Method | What it shows |
+| --- | --- |
+| `home_tasks()` | `HomeTask` objects: an item to handle, with its button. Their number becomes the menu marker |
+| `home_events()` | `HomeEvent` objects: what happens in the next seven days |
+| `home_panel()` | One `HomePanel`: a card drawn by a template of the module |
+| `home_facts()` | Short texts under the community name |
+
+`glyph` picks a menu icon from `rbot/web/icons.py`; without it, the `icon` emoji is shown. `home_action = (text, address)` adds a button at the top of the home page.
+
+```python
+async def home_tasks(self):
+    late = await self.repo.late()
+    return [HomeTask(_("Défi « %(name)s » sans vainqueur", name=c["name"]), level="warn",
+                     href=f"/modules/mygame#c{c['id']}", action=_("Choisir le vainqueur")) for c in late]
+```
+
+These methods are called only when the module is on and open to the signed-in person. Keep them to a few SQL queries: after three seconds, or on an error, the home page is shown without them.
+
 ## 4. Translations (fr/en)
 
 The French text in the code is the message identifier; the English catalogue is complete.

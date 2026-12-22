@@ -9,6 +9,7 @@ from typing import Any
 import discord
 
 from rbot.i18n import _, lazy_gettext
+from rbot.home import HomeEvent, HomeTask
 from rbot.modules.base import Module
 
 from . import logic
@@ -35,6 +36,8 @@ class SchedulerModule(Module):
     description = lazy_gettext(
         "Annonces texte ou embed envoyées à date fixe ou en récurrence, rédigées depuis le web.")
     icon = "⏰"
+    glyph = "clock"
+    home_action = (lazy_gettext("Programmer un message"), "/modules/scheduler/new")
     enabled_by_default = False
     default_config = {"catch_up_minutes": 60, "default_channel_id": instance_id("SCHEDULER_CHANNEL")}
     schema = SCHEMA
@@ -72,6 +75,37 @@ class SchedulerModule(Module):
         from .cog import SchedulerCog
 
         return SchedulerCog(self)
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_tasks(self) -> list[HomeTask]:
+        runs = {r["message_id"]: r["ts"] for r in await self.core.db.fetchall(
+            "SELECT message_id, MAX(ts) AS ts FROM scheduler_runs GROUP BY message_id")}
+        out = []
+        for m in await self.repo.list():
+            status, _sep, error = str(m["last_status"] or "").partition(" : ")
+            if status not in (STATUS_ERROR, STATUS_MISSED):
+                continue
+            ran = logic.parse_utc(runs.get(m["id"]))
+            # Un envoi unique est coupé après son échec : il reste signalé une semaine. Un envoi récurrent coupé est voulu.
+            if not m["enabled"] and (m["schedule_type"] != "once" or ran is None or self.now() - ran > timedelta(days=7)):
+                continue
+            title = (_("Un message programmé n'est pas parti") if status == STATUS_ERROR
+                     else _("Un message programmé a manqué son heure"))
+            out.append(HomeTask(title, _("« %(name)s » : %(error)s", name=m["title"] or _("Sans titre"),
+                                         error=error or status_label(status)),
+                                href=f"/modules/scheduler/{m['id']}/edit", action=_("Corriger l'envoi"), level="bad"))
+        return out
+
+    async def home_events(self) -> list[HomeEvent]:
+        out = []
+        for m in await self.repo.list():
+            when = logic.parse_utc(m["next_run_utc"])
+            if m["enabled"] and when is not None:
+                channel = self.core.channel(m["channel_id"])
+                out.append(HomeEvent(when, m["title"] or _("Sans titre"), _("Message programmé"),
+                                     f"#{channel.name}" if channel is not None else "",
+                                     f"/modules/scheduler/{m['id']}/edit"))
+        return out
 
     def router(self):
         from .web import build_router

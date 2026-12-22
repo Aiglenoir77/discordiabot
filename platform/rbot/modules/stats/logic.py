@@ -8,6 +8,9 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable
 from zoneinfo import ZoneInfo
 
+from babel.numbers import format_percent
+
+from rbot import i18n
 from rbot.i18n import _, lazy_gettext, localize_number, pgettext
 
 UTC = timezone.utc
@@ -147,6 +150,15 @@ def format_minutes(minutes: Any) -> str:
     if m < 60:
         return f"{m} min"
     return f"{format_int(m // 60)} h {m % 60:02d}"
+
+
+def week_trend(now: int, before: int) -> tuple[str, str]:
+    """Évolution en pourcentage et son sens (``up``, ``down`` ou vide) ; vide sans semaine de comparaison."""
+    if not before:
+        return "", ""
+    pct = round((now / before - 1) * 100)
+    text = format_percent(abs(pct) / 100, locale=i18n.current_locale().replace("-", "_"))
+    return (("+" if pct > 0 else "-" if pct < 0 else "") + text, "up" if pct > 0 else "down" if pct < 0 else "")
 
 
 def format_delta(n: Any) -> str:

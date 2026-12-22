@@ -66,6 +66,7 @@ class RulesModule(Module):
     title = lazy_gettext("Règlement & validation")
     description = lazy_gettext("Publie le règlement avec un bouton « J'accepte » qui donne le rôle Membre.")
     icon = "⛔"
+    glyph = "book"
     default_config = {
         "channel_id": instance_id("RULES_CHANNEL"),
         "role_id": instance_id("MEMBER_ROLE_ID"),

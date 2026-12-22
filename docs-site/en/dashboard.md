@@ -3,9 +3,18 @@
 Every setting goes through a web interface, on a computer or a phone. There is no configuration file to edit in daily use.
 
 <figure class="dx-window" markdown="span">
-[![The home page: bot status, server figures and active extensions.](assets/screens/home.webp){ loading=lazy width=2040 height=1187 }](assets/screens/home.webp)
-<figcaption>The home page: bot status, server figures and active extensions.</figcaption>
+[![The home page: items to handle, the next seven days and server activity.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
+<figcaption>The home page: items to handle, the next seven days and server activity.</figcaption>
 </figure>
+
+## Reading the home page
+
+- **To handle**: unanswered tickets, a scheduled message that was not sent, a broken feed, a surge of messages flagged by AutoMod. Each line leads to the page that fixes it, and the menu shows the number of items next to the module.
+- **Coming up**: sessions, giveaway endings, birthdays and scheduled messages of the next seven days.
+- **Messages over the last seven days**: compared with the week before, if the Statistics module is on.
+- **Latest team changes**: visible to the owner and administrators.
+
+People only see the modules they have access to.
 
 ## Choosing your extensions
 

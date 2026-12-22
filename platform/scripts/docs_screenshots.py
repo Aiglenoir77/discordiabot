@@ -309,7 +309,11 @@ async def fill(core, t: dict, now: float) -> None:
         await add("rolemenus_options", menu_id=1, role_id=str(BASE_ID + 500 + k), label=o, emoji="🎮🎬🎵📷"[k], position=k)
     for k, (kind, name) in enumerate(t["feeds"]):
         await add("alerts_feeds", type=kind, source=["UC" + "x" * 22, "https://example.org/feed.xml"][k], name=name, channel_id=text[0],
-                  initialized=1, last_check=today.isoformat())
+                  initialized=1, last_check=today.isoformat(), error_count=5 * k, last_error="HTTP 404" if k else "")
+    await db.execute("DELETE FROM dashboard_audit")
+    for hours, action, detail, i in ((52, "scheduler_create", "", 3), (27, "access_rule_save", "", 0), (20, "automod_filters", "", 1),
+                                     (2, "module_toggle", "giveaways -> on", 0)):
+        await add("dashboard_audit", ts=iso(today - timedelta(hours=hours)), action=action, details=detail, actor=NAMES[i], actor_id=str(uid(i)))
     title, desc = t["embed"]
     await add("embeds_templates", name=title, payload={"content": "", "embeds": [{
         "title": title, "description": desc, "color": 0x2DD4BF, "footer": {"text": t["guild"]},
@@ -414,7 +418,7 @@ async def main() -> None:
     from rbot.web.app import create_app
 
     with tempfile.TemporaryDirectory(prefix="discordiabot-shots-") as tmp:
-        core = await demo.build_core(Path(tmp), port=args.port)
+        core = await demo.build_core(Path(tmp), port=args.port, dashboard=False)
         await core.set_locale(args.lang)
         await fill(core, TEXT[args.lang], time.time())
         core.bot = fake_bot(TEXT[args.lang], core.settings.guild_id)

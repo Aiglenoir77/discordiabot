@@ -8,8 +8,8 @@
   /* Entrée du héros : une fois par visite (taste-skill) */
   try{if(!sessionStorage.getItem("rbot-entered")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-enter");sessionStorage.setItem("rbot-entered","1")}}catch(e){}</script>
   <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/style.css?v=8">
-  <script src="/static/fluid.js?v=7" defer></script>
+  <link rel="stylesheet" href="/static/style.css?v=9">
+  <script src="/static/fluid.js?v=8" defer></script>
 </head>
 <body>
 {% macro lang_switch() %}
@@ -19,24 +19,25 @@
 {% endmacro %}
 {% if request.session.get('auth') and not bare %}
 {% macro legal() %}<div class="legal">{% if source_url %}<a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ _("Code source (AGPL-3.0)") }}</a>{% endif %}<span>{{ _("Projet communautaire indépendant, non affilié à Discord, Riot Games ou à tout autre éditeur cité.") }}</span></div>{% endmacro %}
-{% macro nav_link(href, icon, title, act) %}<a href="{{ href }}" class="{{ 'active' if act }}" {% if act %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">{{ icon }}</span><span class="lbl ghost-text"><span>{{ title }}</span><span aria-hidden="true">{{ title }}</span></span></a>{% endmacro %}
+{% macro nav_link(href, glyph, title, act, n=0) %}<a href="{{ href }}" class="{{ 'active' if act }}" {% if act %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">{{ glyph }}</span><span class="lbl ghost-text"><span>{{ title }}</span><span aria-hidden="true">{{ title }}</span></span>{% if n %}<span class="n" role="img" aria-label="{{ ngettext('%(num)s point à traiter', '%(num)s points à traiter', n) }}">{{ n }}</span>{% endif %}</a>{% endmacro %}
 <div class="layout">
   <aside class="sidebar">
-    <a class="brand" href="/"><span class="brand-mark">⚡</span><span>{{ brand_name }}</span></a>
-    <div class="status {{ 'on' if core.connected else 'off' }}">{{ _('Bot connecté') if core.connected else _('Bot hors ligne') }}</div>
-    <nav data-fluid-hover aria-label="{{ _('Navigation') }}">
-      {{ nav_link('/', '🏠', _("Accueil"), path == '/') }}
+    <a class="brand" href="/"><span class="brand-mark">{{ icon('bolt') }}</span><span>{{ brand_name }}</span></a>
+    <button type="button" class="burger" data-menu aria-label="{{ _('Menu') }}" aria-expanded="false" aria-controls="menu">{{ icon('menu') }}</button>
+    {% if not core.connected and path != '/' %}<div class="status">{{ _('Bot hors ligne') }}</div>{% endif %}
+    <nav id="menu" data-fluid-hover aria-label="{{ _('Navigation') }}">
+      {{ nav_link('/', icon('home'), _("Accueil"), path == '/') }}
       {% for s in nav_sections %}
         <div class="nav-label">{{ s.label }}</div>
-        {% for m in s.modules %}{{ nav_link('/modules/' ~ m.name, m.icon, m.title, m.name == current_module) }}
+        {% for m in s.modules %}{{ nav_link('/modules/' ~ m.name, module_icon(m), m.title, m.name == current_module, nav_badges.get(m.name, 0)) }}
         {% endfor %}
-        {% if s.slug == games_slug and is_manager %}<a href="/extensions?groupe={{ s.slug }}" class="add"><span class="ico" aria-hidden="true">＋</span><span class="lbl">{{ _("Ajouter un jeu") }}</span></a>{% endif %}
+        {% if s.slug == games_slug and is_manager %}<a href="/extensions?groupe={{ s.slug }}" class="add"><span class="ico" aria-hidden="true">{{ icon('plus') }}</span><span class="lbl">{{ _("Ajouter un jeu") }}</span></a>{% endif %}
       {% endfor %}
       <div class="nav-label">{{ _("Administration") }}</div>
-      {% if is_manager %}{{ nav_link('/setup', '🧭', _("Configuration"), path.startswith('/setup')) }}{% endif %}
-      {{ nav_link('/extensions', '🧩', _("Extensions"), path == '/extensions') }}
-      {% if is_manager %}{{ nav_link('/access', '🔐', _("Accès au tableau de bord"), path.startswith('/access')) }}
-      {{ nav_link('/logins', '👣', _("Connexions"), path == '/logins') }}{% endif %}
+      {% if is_manager %}{{ nav_link('/setup', icon('sliders'), _("Configuration"), path.startswith('/setup')) }}{% endif %}
+      {{ nav_link('/extensions', icon('puzzle'), _("Extensions"), path == '/extensions') }}
+      {% if is_manager %}{{ nav_link('/access', icon('lock'), _("Accès au tableau de bord"), path.startswith('/access')) }}
+      {{ nav_link('/logins', icon('door'), _("Connexions"), path == '/logins') }}{% endif %}
     </nav>
     <div class="account">
       {% if user %}

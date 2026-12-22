@@ -31,6 +31,7 @@ def get_core(request: Request) -> "Core":
 async def require_login(request: Request) -> None:
     """Dépendance FastAPI : redirige vers /login si non connecté ; 403 si le module de l'URL
     (/modules/<nom>/…) n'est pas dans les droits de l'utilisateur."""
+    from rbot import home
     from rbot.web import auth
 
     user = await auth.current_user(request)
@@ -45,6 +46,12 @@ async def require_login(request: Request) -> None:
     module = auth.module_of_path(request.url.path)
     if module is not None and module not in allowed:
         raise AccessDenied(module)
+    core = get_core(request)
+    if request.method != "GET":
+        core.home_counts = None  # l'action peut avoir traité un point
+    elif request.url.path != "/":  # l'accueil fait son propre relevé, complet
+        request.state.nav_badges = await home.counts(core, [m for m in core.modules.values()
+                                                        if m.name in request.state.enabled])
 
 
 async def require_manager(request: Request) -> None:
@@ -86,6 +93,7 @@ def render(request: Request, template: str, **context: Any) -> HTMLResponse:
         modules=modules,
         enabled_modules=enabled or set(),
         current_module=current,
+        nav_badges=getattr(request.state, "nav_badges", {}),
         nav_sections=nav.sections(shown, keep=nav.GAMES if is_manager else None),
         games_slug=nav.GAMES_SLUG,
         user=user,

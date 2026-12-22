@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: birthdays 1.0.0\n"
+"Project-Id-Version: birthdays 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -66,6 +66,10 @@ msgid "Anniversaire"
 msgstr ""
 
 #, python-format
+msgid "Anniversaire : %(name)s"
+msgstr ""
+
+#, python-format
 msgid "Anniversaire de %(name)s enregistré."
 msgstr ""
 
@@ -83,6 +87,9 @@ msgid "Anniversaires des membres"
 msgstr ""
 
 msgid "Annonce"
+msgstr ""
+
+msgid "Annonce automatique"
 msgstr ""
 
 msgid "Annonce du jour"
@@ -116,6 +123,9 @@ msgid "Aucun anniversaire enregistré pour l'instant : `/anniversaire définir` 
 msgstr ""
 
 msgid "Aucun anniversaire à annoncer aujourd'hui (ou déjà annoncé)."
+msgstr ""
+
+msgid "Aucun salon d'annonce choisi"
 msgstr ""
 
 msgid "Aucune annonce pour l'instant"
@@ -473,6 +483,9 @@ msgid "septembre"
 msgstr ""
 
 msgid "supprimer"
+msgstr ""
+
+msgid "un membre"
 msgstr ""
 
 msgid "voir"
