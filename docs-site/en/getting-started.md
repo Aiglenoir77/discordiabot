@@ -6,7 +6,7 @@
 - Docker, or Python 3.14;
 - a Discord server where you have the **Manage Server** permission.
 
-One installation manages one Discord server.
+One installation manages one Discord server. Allow half an hour to set everything up. This page gives the short path; each step links to its detailed guide.
 
 ## 1. Create the Discord application
 
@@ -17,6 +17,8 @@ One installation manages one Discord server.
 
 !!! danger "The token is a password"
     Whoever holds it controls your bot. Never paste it in a channel, a screenshot or a GitHub issue.
+
+Step-by-step guide, with each module's permissions: [Create the Discord application](discord-app.md).
 
 ## 2. Get the files and fill in the configuration
 
@@ -60,7 +62,7 @@ To get the ID, turn on developer mode in Discord, then right-click your server a
     curl -s http://127.0.0.1:8790/health
     ```
 
-    The database, secret key and caches live in the `discordiabot-data` volume. The container runs without privileges, on a read-only file system. Ports, reverse proxy and moving an existing installation to Docker: [Docker guide](https://github.com/Aiglenoir77/discordiabot/blob/main/docs/docker.md) (in French).
+    The database, secret key and caches live in the `discordiabot-data` volume. The container runs without privileges, on a read-only file system. Ports, versions and moving a Python installation to Docker: [Install with Docker](docker.md).
 
 === "Python"
 
@@ -70,7 +72,7 @@ To get the ID, turn on developer mode in Discord, then right-click your server a
     python -m rbot.main
     ```
 
-    A sample systemd unit is included in `deploy/systemd`.
+    To start automatically, install the [systemd service](maintenance.md#systemd).
 
 ## 4. First settings
 
@@ -84,7 +86,9 @@ Every point is checked live. For example, the page reports a missing permission,
 
 If Discord rejects the token or the intents, the dashboard stays open with the backup password and the page explains what to fix.
 
-To open the dashboard outside your network, put an HTTPS reverse proxy in front of it and set `PUBLIC_URL` and `TRUSTED_PROXY`.
+To open the dashboard outside your network, follow [HTTPS and public site](reverse-proxy.md).
+
+Something stuck? See [Troubleshooting](troubleshooting.md).
 
 ## Try the demo { #try-the-demo }
 
@@ -126,3 +130,5 @@ The password is `demo-discordia`. The `--host`, `--port` and `--dir` options cha
     ```
 
 Restoring keeps the old database. Back up before every update.
+
+Automatic backup, restoring, going back and monitoring: [Back up, update, monitor](maintenance.md).

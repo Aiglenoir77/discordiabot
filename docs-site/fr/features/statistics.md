@@ -23,6 +23,23 @@ Toutes les données de la période s'exportent en CSV. Dans Discord, `/stats` r�
 
 Un salon vocal peut afficher une valeur du serveur dans son nom, par exemple « Membres : 248 ». Variables : `{members}`, `{humans}`, `{bots}`, `{online}`, `{boosts}` et `{voice}`. La mise à jour a lieu au plus toutes les 10 minutes, car Discord limite les renommages.
 
+### Créer un compteur
+
+1. Donnez au bot **Gérer les salons**.
+2. Dans **Salons compteurs**, choisissez une catégorie et un modèle, par exemple `👥 Membres : {members}`, ou prenez un salon vocal existant.
+3. Le nom change au prochain passage.
+
+| Variable | Valeur |
+|---|---|
+| `{members}`, `{humans}`, `{bots}` | Tous les membres, sans les bots, bots seuls |
+| `{online}` | Membres en ligne |
+| `{boosts}` | Boosts du serveur |
+| `{voice}` | Personnes en vocal |
+
+Pour éviter que des membres y entrent, retirez la permission **Se connecter** à @everyone dans ce salon.
+
 ## Ce qui est enregistré
 
 Uniquement des compteurs : un jour, un salon, un membre, un nombre. Le contenu des messages n'est jamais lu par ce module. Les bots et le salon AFK sont exclus. Vous choisissez la durée de conservation, de 7 jours à 10 ans.
+
+La durée de conservation est de 365 jours au départ. Les chiffres commencent à l'activation du module : Discord ne fournit pas l'activité passée.

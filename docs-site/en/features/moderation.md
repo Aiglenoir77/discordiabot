@@ -35,6 +35,49 @@ Each term has a severity from 1 to 3, and each severity has its actions: delete,
 
 The dictionaries deliberately tolerate mild exclamations and gaming vocabulary. Detections are kept for 90 days.
 
+### Getting started
+
+1. In **Extensions**, turn on **AutoMod** and **Moderation**. The "Warning" action needs the second one.
+2. Give the bot the **Manage Messages** and **Timeout Members** permissions and, depending on your sanctions, **Kick** or **Ban Members**.
+3. In the **Overview**, choose **Standard**. The **See the changes** button shows what the preset modifies before applying it.
+4. Open **Tester** and try a few sentences typical of your server.
+5. Watch the **Log** tab for a few days, then relax the filters that are too sensitive.
+
+### Filters and their starting values
+
+| Filter | Triggers when | At start | Actions |
+|---|---|---|---|
+| Scams & phishing | Known scam link or wording | On | Delete, one-day timeout |
+| Discord invites | Invite to another server | On | Delete, warn in the channel, warning |
+| Capitals | 70% capitals, from 12 letters | On | Delete, warn in the channel |
+| Mass mentions | 6 mentions, or @everyone and @here | On | Delete, warning |
+| Spam / flood | 5 messages in 5 s, or 3 identical messages in 30 s | On | Delete, 5-minute timeout |
+| Mass emojis / zalgo | 12 emojis, or distorted text | On | Delete, warn in the channel |
+| Links | Any link that is not allowed | Off | Delete, warn in the channel |
+| Mass attachments / spoilers | 5 files | Off | Delete |
+
+The notice shown in the channel disappears after 5 seconds. Its text accepts `{user}` and `{rule}`.
+
+### Severity of banned words
+
+| Severity | Starting actions |
+|---|---|
+| 1 | Delete, warn in the channel |
+| 2 | Delete, warning |
+| 3 | Delete, warning, one-hour timeout |
+
+For a word of your own, choose its severity and how to look for it: **whole word**, **start of a word** or **anywhere**. Prefer the whole word: "anywhere" also triggers on longer words that contain it. The **Add the gaming preset** button allows common player vocabulary in one go.
+
+### Who is not filtered
+
+- bots and webhooks, always;
+- members with the **Manage Messages** permission, by default;
+- the roles and channels under **General exemptions**, and those exempted filter by filter. A thread follows its parent channel.
+
+### Discord's native rule
+
+**Create the native rule** copies the severity 3 terms into Discord's built-in AutoMod, which blocks the message before it is shown. It accepts 1,000 words at most. This rule complements the module and stays active if the bot is stopped.
+
 ## Sanctions and history
 
 <figure class="dx-window" markdown="span">
@@ -49,6 +92,26 @@ The dictionaries deliberately tolerate mild exclamations and gaming vocabulary. 
 
 Commands: `/warn`, `/timeout`, `/untimeout`, `/kick`, `/ban`, `/unban`, `/clear`, `/slowmode`, `/infractions`. Each one requires the matching Discord permission.
 
+### Settings
+
+| Setting | What it does | Default |
+|---|---|---|
+| Direct message to the member | Tells the sanctioned person. Variables: `{server}`, `{action}`, `{reason}`, `{duration}` | On |
+| Automatic sanctions | Action when the member reaches exactly this number of active warnings, four steps at most | 3: one-hour timeout; 5: kick |
+| Exempt roles | Never get an automatic sanction | None |
+
+### Day to day
+
+- **Warn**: `/warn member:@Name reason:Insults`. The reason is required.
+- **Time out**: `/timeout member:@Name duration:1h`. Discord limits timeouts to 28 days.
+- **Clean a channel**: `/clear`, with the number of messages. Discord refuses bulk deletion beyond 14 days.
+- **Review a record**: `/infractions member:@Name`, or the **History** tab.
+
+The **Add an entry** tab records a warning or an **internal note**, visible to the team only. It does nothing on Discord: to time out or ban, use the command.
+
+!!! note "Role hierarchy"
+    The bot cannot sanction the server owner, nor a member whose role is above its own.
+
 ## Server log
 
 <figure class="dx-window" markdown="span">
@@ -58,6 +121,23 @@ Commands: `/warn`, `/timeout`, `/untimeout`, `/kick`, `/ban`, `/unban`, `/clear`
 
 The log posts to the channel you choose: joins and leaves, edited or deleted messages, roles and nicknames, voice activity, channels, invites, bans. It also receives events from the other modules. Each category can be switched separately and channels can be ignored. History is kept for 30 days by default.
 
+### Getting started
+
+1. Create a private channel, visible to the team and the bot.
+2. In **Settings**, choose it as the **log channel**.
+3. Click **Send a test log**.
+4. Give the bot the **View Audit Log** permission, so that it can say who made a change.
+
+### Settings
+
+| Setting | What it does | Default |
+|---|---|---|
+| Server events | 10 categories, turned on one by one | All on |
+| Module events | Actions from the other extensions: tickets, giveaways, AutoMod… | All on |
+| Keep history | Number of days in the dashboard | 30 days |
+| Ignore bots | Leaves out the activity of other bots | On |
+| Ignored channels | One channel ID per line | The log channel, always |
+
 ## Rules and acceptance
 
 <figure class="dx-window" markdown="span">
@@ -66,6 +146,19 @@ The log posts to the channel you choose: joins and leaves, edited or deleted mes
 </figure>
 
 Write the rules, choose the role, publish. The member clicks the button, gets the role and enters the server. An edit updates the message already posted. The **Acceptances** tab lists who accepted.
+
+### Getting started
+
+1. Create a **Member** role and place it below the bot's role.
+2. In the server permissions, remove **@everyone**'s access to the channels you want to protect, and give it to the **Member** role. Keep the rules channel visible to everyone.
+3. Write the text, 4,096 characters at most, and check the **Preview** tab.
+4. Choose the channel, the role and the button label, 80 characters at most.
+5. Click **Publish the rules**, then test with an ordinary account.
+
+One option removes the role if the member clicks a second time. To publish a new message instead of editing the old one, clear the **published message ID** field.
+
+!!! warning "Members already there"
+    Give the role to current members before closing the channels, otherwise they lose access until they accept.
 
 ## Welcome and departures
 
@@ -77,3 +170,16 @@ Write the rules, choose the role, publish. The member clicks the button, gets th
 The join message can be plain text or a box with the member's avatar. You can add a direct message, a leave message and roles given on arrival. A button sends a test message.
 
 Available variables: `{user}` (mention), `{username}` (name), `{server}` (server) and `{count}` (number of members).
+
+### Settings
+
+| Setting | What it does | Default |
+|---|---|---|
+| Welcome message | Channel, text and format: box or plain text | On |
+| Departure message | Announces that a member left | Off |
+| Direct message | Sent to the new member, if they accept direct messages | Off |
+| Roles given on arrival | Given at once, without acceptance | None |
+| Ignore bots | No message when a bot joins | On |
+
+!!! tip "With the Rules module"
+    If a role opens the server after the rules are accepted, do not add it to the arrival roles: it would be given too early.

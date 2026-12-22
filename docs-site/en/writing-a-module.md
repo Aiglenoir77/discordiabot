@@ -76,7 +76,7 @@ The French text in the code is the message identifier; the English catalogue is 
 ## 5. Personal data
 
 Declare in `member_data` every table that holds a member identifier (`{table: (column, ...)}`). They are then included in
-`/donnees exporter` and `/donnees effacer`. Keep a table on erasure only for a valid reason (`member_keep`, to be documented in your
+`/data export` and `/data erase`. Keep a table on erasure only for a valid reason (`member_keep`, to be documented in your
 policy). For special logic, override `export_member` / `erase_member`.
 
 ## 6. Testing

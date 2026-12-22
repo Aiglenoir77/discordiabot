@@ -2,16 +2,20 @@
 
 DiscordiaBot propose 96 commandes slash. Une commande n'agit que si son module est actif. Les options suivies de `?` sont facultatives.
 
+Les noms ci-dessous sont ceux d'un Discord en français, ou dans toute autre langue que l'anglais. Un membre dont Discord est en anglais voit les noms anglais, par exemple `/birthday set` pour `/anniversaire définir` : la page anglaise de cette liste les donne tous.
+
+La colonne **Permission Discord** indique la permission demandée au départ. Vous pouvez la changer, ou limiter une commande à un rôle ou à un salon, dans **Paramètres du serveur > Intégrations**.
+
 ## Modération
 
 | Commande | Effet | Options | Permission Discord |
 |---|---|---|---|
 | `/warn` | Avertir un membre | `membre` `raison` | Exclure temporairement des membres |
-| `/timeout` | Exclure temporairement un membre (28 jours max) | `membre` `duree` `raison?` | Exclure temporairement des membres |
+| `/timeout` | Exclure temporairement un membre (28 jours max) | `membre` `durée` `raison?` | Exclure temporairement des membres |
 | `/untimeout` | Lever l'exclusion temporaire d'un membre | `membre` `raison?` | Exclure temporairement des membres |
 | `/kick` | Expulser un membre du serveur | `membre` `raison?` | Expulser des membres |
-| `/ban` | Bannir un utilisateur du serveur | `membre` `raison?` `jours?` | Bannir des membres |
-| `/unban` | Révoquer le bannissement d'un utilisateur | `user_id` `raison?` | Bannir des membres |
+| `/ban` | Bannir un utilisateur du serveur | `membre` `raison?` `supprimer_messages?` | Bannir des membres |
+| `/unban` | Révoquer le bannissement d'un utilisateur | `identifiant` `raison?` | Bannir des membres |
 | `/clear` | Supprimer des messages récents (moins de 14 jours) | `nombre` `membre?` | Gérer les messages |
 | `/infractions` | Afficher l'historique de modération d'un membre | `membre` | Exclure temporairement des membres |
 | `/slowmode` | Régler le mode lent du salon (0 pour le désactiver) | `secondes` | Gérer les salons |
@@ -22,7 +26,7 @@ DiscordiaBot propose 96 commandes slash. Une commande n'agit que si son module e
 |---|---|---|---|
 | `/rank` | Affiche la carte de rang d'un membre. | `membre?` |  |
 | `/leaderboard` | Affiche le top 10 des membres les plus actifs. |  |  |
-| `/xp` | Ajoute, retire ou définit l'XP d'un membre. | `action` `membre` `quantite` | Gérer le serveur |
+| `/xp` | Ajoute, retire ou définit l'XP d'un membre. | `action` `membre` `quantité` | Gérer le serveur |
 
 ## Économie et mini-jeux
 
@@ -47,14 +51,14 @@ DiscordiaBot propose 96 commandes slash. Une commande n'agit que si son module e
 
 | Commande | Effet | Options |
 |---|---|---|
-| `/sondage créer` | Créer un sondage à boutons dans ce salon | `question` `options` `duree?` `multiple?` `anonyme?` `resultats_direct?` `role_requis?` |
+| `/sondage créer` | Créer un sondage à boutons dans ce salon | `question` `options` `durée?` `multiple?` `anonyme?` `résultats_en_direct?` `rôle_requis?` |
 | `/sondage terminer` | Clôturer un sondage maintenant | `id` |
 
 ## Giveaways
 
 | Commande | Effet | Options | Permission Discord |
 |---|---|---|---|
-| `/giveaway start` | Lancer un giveaway | `prix` `duree` `gagnants?` `salon?` `role_requis?` | Gérer le serveur |
+| `/giveaway start` | Lancer un giveaway | `prix` `durée` `gagnants?` `salon?` `rôle_requis?` | Gérer le serveur |
 | `/giveaway end` | Terminer un giveaway maintenant et tirer les gagnants | `id` | Gérer le serveur |
 | `/giveaway reroll` | Tirer de nouveaux gagnants pour un giveaway terminé | `id` `nombre?` | Gérer le serveur |
 | `/giveaway cancel` | Annuler un giveaway en cours (sans tirage) | `id` | Gérer le serveur |
@@ -64,20 +68,20 @@ DiscordiaBot propose 96 commandes slash. Une commande n'agit que si son module e
 
 | Commande | Effet | Options |
 |---|---|---|
-| `/anniversaire définir` | Enregistrer ta date d'anniversaire | `jour` `mois` `annee?` |
+| `/anniversaire définir` | Enregistrer ta date d'anniversaire | `jour` `mois` `année?` |
 | `/anniversaire supprimer` | Effacer ta date d'anniversaire |  |
 | `/anniversaire voir` | Voir la date d'anniversaire d'un membre | `membre?` |
 | `/anniversaire prochains` | Les 10 prochains anniversaires du serveur |  |
-| `/anniversaire admin-définir` | (Modération) Enregistrer l'anniversaire d'un membre | `membre` `jour` `mois` `annee?` |
+| `/anniversaire admin-définir` | (Modération) Enregistrer l'anniversaire d'un membre | `membre` `jour` `mois` `année?` |
 
 ## Sessions de jeu
 
 | Commande | Effet | Options |
 |---|---|---|
-| `/session créer` | Planifier une session de jeu | `jeu` `quand` `places?` `description?` `role?` `duree?` |
+| `/session créer` | Planifier une session de jeu | `jeu` `quand` `places?` `description?` `rôle?` `durée?` |
 | `/session liste` | Les prochaines sessions de jeu |  |
 | `/session moi` | Mes prochaines sessions |  |
-| `/session annuler` | Annuler une session (organisateur ou modérateur) | `session` `serie?` |
+| `/session annuler` | Annuler une session (organisateur ou modérateur) | `session` `série?` |
 
 ## Vocaux temporaires
 

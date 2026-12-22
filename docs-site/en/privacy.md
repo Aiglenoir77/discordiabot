@@ -14,15 +14,15 @@
 | AutoMod | ID, username, message excerpt | 90 days |
 | Log | ID, content of edited or deleted messages, voice, roles | 30 days by default |
 | Tickets | ID, username, conversation transcript | kept, as a support record |
-| Birthdays | ID, username, day and month, optional year | until `/anniversaire supprimer` |
-| Polls, giveaways, sessions, rules | ID, votes, entries, sign-ups, acceptance of the rules | while the module is in use, or until `/donnees effacer` |
+| Birthdays | ID, username, day and month, optional year | until `/birthday delete` |
+| Polls, giveaways, sessions, rules | ID, votes, entries, sign-ups, acceptance of the rules | while the module is in use, or until `/data erase` |
 | Dashboard | action log, access by role or member | 365 days by default |
 | Dashboard sign-ins | IP address, date, result; ID and username with Discord | 30 days |
 
 ## Members' rights
 
-- `/donnees exporter` sends a JSON file with the member's data across all modules. Technical identifiers of Riot accounts are not included.
-- `/donnees effacer` erases it after confirmation. Sanctions, tickets, dashboard sign-ins (30 days at most), internal bet stakes and other players' games are kept.
+- `/data export` sends a JSON file with the member's data across all modules. Technical identifiers of Riot accounts are not included.
+- `/data erase` erases it after confirmation. Sanctions, tickets, dashboard sign-ins (30 days at most), internal bet stakes and other players' games are kept.
 - With `PURGE_ON_LEAVE=1`, data is erased automatically when a member leaves the server.
 
 ## If you run the bot

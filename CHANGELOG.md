@@ -10,6 +10,7 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - Durées de conservation : `AUDIT_RETENTION_DAYS` (journal d'audit) et historique des transactions de l'économie (réglable).
 - `scripts/restore.py` : restauration vérifiée d'une sauvegarde (l'ancienne base est conservée).
 - Docker : image publiée `ghcr.io/aiglenoir77/discordiabot` (amd64, arm64), `compose.yaml` utilisable seul, `compose.build.yaml` pour la construire (voir `docs/docker.md`).
+- Documentation du site détaillée en français et en anglais : application Discord, Docker, HTTPS, sauvegardes, dépannage, réglages de chaque module ; noms anglais des commandes corrigés.
 - Mode démo hors-ligne : `python -m rbot.demo` (données fictives, fausse API Riot, aucun jeton ni clé nécessaire).
 - Documentation Zensical bilingue (`docs-site/`, `zensical.toml`, `zensical.en.toml`), contrôle CI informatif, README en anglais et en français.
 - Module lol entièrement traduit (français/anglais).

@@ -11,6 +11,8 @@ Tous les réglages passent par une interface web, sur ordinateur comme sur tél�
 
 La page **Extensions** présente tous les modules, rangés par rubrique : jeux, serveur, communauté, contenu, vocal et support, analyse. Un interrupteur active ou coupe chacun d'eux, et ses réglages restent enregistrés. Le menu ne montre que les extensions actives.
 
+Pour débuter, activez trois ou quatre modules, réglez-les, puis ajoutez les suivants. Une suite qui fonctionne bien : Bienvenue, Règlement, Modération, AutoMod et Journal, puis l'animation. Le [tableau des permissions](discord-app.md#permissions) indique ce que chaque module demande.
+
 ## Régler une extension de jeu
 
 La page d'un jeu est toujours rangée en cinq onglets, pour retrouver les mêmes réglages au même endroit :
@@ -33,6 +35,17 @@ La page d'un jeu est toujours rangée en cinq onglets, pour retrouver les mêmes
 - **Avec Discord** : le bot vérifie que la personne est membre du serveur et relit ses rôles toutes les 10 minutes.
 - **Avec un mot de passe** : un accès de secours, de 12 caractères au moins, qui donne tous les droits. Il peut être désactivé.
 
+La session dure 14 jours sur le même navigateur. Cinq mots de passe faux en 10 minutes bloquent l'adresse pendant 15 minutes.
+
+| Personne | Avec Discord | Avec le mot de passe |
+|---|---|---|
+| Propriétaire, administrateurs | Tous les modules | Tous les modules |
+| Équipe déclarée dans **Accès** | Ses modules | Tous les modules, si elle connaît le mot de passe |
+| Simple membre | Refusé | Tous les modules, s'il connaît le mot de passe |
+| Personne hors du serveur | Refusé | Tous les modules, si elle connaît le mot de passe |
+
+Gardez donc le mot de passe pour le secours, et donnez à l'équipe un accès par Discord. Voir [comment l'activer](discord-app.md#connexion-discord).
+
 ## Donner accès à l'équipe
 
 <figure class="dx-window" markdown="span">
@@ -43,6 +56,12 @@ La page d'un jeu est toujours rangée en cinq onglets, pour retrouver les mêmes
 Le propriétaire du serveur et les administrateurs ouvrent tous les modules. Pour les autres, vous associez un rôle ou un membre à une liste de modules. Un préréglage Modérateur ouvre la modération, l'AutoMod, le journal, les tickets, les giveaways, les sondages et les sessions.
 
 L'onglet **Journal** garde la trace des actions faites depuis le tableau de bord, pendant 365 jours par défaut.
+
+1. Ouvrez **Accès** et choisissez un rôle, ou l'identifiant d'un membre.
+2. Cochez ses modules, ou **tous les modules**, y compris ceux ajoutés plus tard.
+3. Enregistrez. La personne se connecte avec Discord et ne voit que ses modules.
+
+Les droits de plusieurs rôles s'additionnent. Enregistrer de nouveau un rôle remplace sa liste. Un rôle retiré sur Discord cesse d'ouvrir le tableau de bord en 10 minutes au plus.
 
 ## Suivre les connexions
 
@@ -55,9 +74,13 @@ La page **Connexions**, réservée au propriétaire et aux administrateurs, mont
 
 Derrière un reverse proxy, renseignez `TRUSTED_PROXY` : sans lui, toutes les visites semblent venir du proxy.
 
+Que faire d'une tentative inconnue ? Un refus isolé n'est pas grave : la porte est restée fermée. Si une connexion **réussie** vous surprend, changez `DASHBOARD_PASSWORD`, donnez une nouvelle valeur à `SECRET_KEY` pour fermer toutes les sessions, puis relancez le bot. La commande `openssl rand -hex 32` en produit une.
+
 ## Langue
 
 Vous choisissez la langue du serveur, français ou anglais. Chaque visiteur peut changer celle de son interface, et les réponses privées du bot suivent la langue Discord du membre.
+
+Les commandes suivent la même règle : un membre dont Discord est en anglais voit `/birthday set`, les autres `/anniversaire définir`. Voir la [liste des commandes](commands.md).
 
 ## Pages publiques
 
