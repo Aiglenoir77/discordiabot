@@ -5,13 +5,16 @@ import asyncio
 import functools
 import io
 import logging
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
 import discord
 from discord.ext import commands
 
+from rbot import i18n
 from rbot.i18n import _, lazy_gettext
+from rbot.home import HomeTask
 from rbot.modules.base import Module
 
 from .logic import (
@@ -92,6 +95,7 @@ class TicketsModule(Module):
     description = lazy_gettext(
         "Panneaux d'ouverture de tickets : salon privé avec le staff, transcription HTML à la fermeture.")
     icon = "🎫"
+    glyph = "ticket"
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "max_open_per_category": 1,       # tickets ouverts par membre et par catégorie (0 = illimité)
@@ -150,6 +154,24 @@ class TicketsModule(Module):
 
     async def on_ready(self) -> None:
         self.register_dynamic_items()
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_tasks(self) -> list[HomeTask]:
+        waiting = [t for t in await self.repo.list_tickets(status="open", limit=200) if not t["claimed_by"]]
+        guild, out = self.core.settings.guild_id, []
+        for t in reversed(waiting):  # le plus ancien d'abord
+            opened = parse_db_time(t["opened_at"]) or now_utc()
+            number = format_number(t["number"])
+            title = (_("Ticket %(number)s, %(category)s", number=number, category=t["category_label"])
+                     if t["category_label"] else _("Ticket %(number)s", number=number))
+            detail = _("Ouvert par %(author)s %(ago)s. Personne ne l'a pris en charge.",
+                       author=t["author_name"] or _("un membre"), ago=i18n.format_ago(opened))
+            direct = guild and t["channel_id"]
+            out.append(HomeTask(title, detail, action=_("Ouvrir le ticket"),
+                                href=f"https://discord.com/channels/{guild}/{t['channel_id']}" if direct
+                                else "/modules/tickets/tickets",
+                                level="warn" if now_utc() - opened > timedelta(hours=1) else "info"))
+        return out
 
     def router(self):
         from .web import build_router

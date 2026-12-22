@@ -58,3 +58,8 @@ votre politique). Pour une logique particulière, surchargez `export_member` / `
 ## 6. Tester
 `rbot.testing.make_core(tmp_path, [MonModule])` crée un `Core` sans connexion Discord, avec une base temporaire (voir
 `platform/tests/test_example_hello.py`). Aucun appel réseau réel dans les tests.
+
+## Accueil du tableau de bord
+
+Facultatif (cœur 1.1.0) : `glyph` (icône de `rbot/web/icons.py`), `home_action`, `home_tasks()`, `home_events()`, `home_panel()`, `home_facts()`.
+Exemple et limites : `docs-site/fr/writing-a-module.md`.

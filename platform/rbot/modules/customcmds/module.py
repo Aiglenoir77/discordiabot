@@ -27,6 +27,7 @@ class CustomCommandsModule(Module):
     title = lazy_gettext("Commandes personnalisées")
     description = lazy_gettext("Commandes à préfixe ou slash créées depuis le web : réponses texte/embed, variables, actions de rôles.")
     icon = "✨"
+    glyph = "terminal"
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "prefix": "!",

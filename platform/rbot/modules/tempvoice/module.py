@@ -54,6 +54,7 @@ class TempVoiceModule(Module):
     title = lazy_gettext("Vocaux temporaires")
     description = lazy_gettext("Salons « ➕ Créer une Squad » : un vocal temporaire par membre, supprimé quand il est vide.")
     icon = "🔊"
+    glyph = "speaker"
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "delete_delay": 0,        # secondes avant suppression d'un salon vide

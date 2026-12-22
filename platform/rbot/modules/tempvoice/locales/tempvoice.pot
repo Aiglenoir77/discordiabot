@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: tempvoice 1.0.0\n"
+"Project-Id-Version: tempvoice 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"

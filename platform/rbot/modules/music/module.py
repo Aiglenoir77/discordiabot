@@ -112,6 +112,7 @@ class MusicModule(Module):
     description = lazy_gettext(
         "Radios, liens de flux et bibliothèque musicale dans un salon vocal, avec file d'attente et mode 24/7.")
     icon = "🎵"
+    glyph = "music"
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "dj_role_id": "",            # rôle DJ (optionnel) : peut toujours arrêter/changer

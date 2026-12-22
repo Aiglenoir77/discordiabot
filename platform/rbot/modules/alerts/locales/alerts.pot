@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: alerts 1.0.0\n"
+"Project-Id-Version: alerts 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -16,6 +16,12 @@ msgstr ""
 #, python-format
 msgid "%(n)s contrôles consécutifs ont échoué."
 msgstr ""
+
+#, python-format
+msgid "%(n)s échec de suite."
+msgid_plural "%(n)s échecs de suite."
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%(num)s dernier élément trouvé."
@@ -111,6 +117,10 @@ msgid "Date"
 msgstr ""
 
 msgid "Dernier contrôle"
+msgstr ""
+
+#, python-format
+msgid "Dernier essai %(ago)s."
 msgstr ""
 
 msgid "Désactiver"
@@ -210,6 +220,14 @@ msgid "Le bot est hors ligne : publication impossible."
 msgstr ""
 
 msgid "Le flux ne contient aucun élément."
+msgstr ""
+
+#, python-format
+msgid "Le flux « %(name)s » n'est pas suivi"
+msgstr ""
+
+#, python-format
+msgid "Le flux « %(name)s » ne répond plus"
 msgstr ""
 
 msgid "Le live est terminé"
@@ -350,6 +368,9 @@ msgid "Un rôle…"
 msgstr ""
 
 msgid "Variables :"
+msgstr ""
+
+msgid "Vérifier le flux"
 msgstr ""
 
 #, python-format

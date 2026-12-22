@@ -9,6 +9,7 @@ from typing import Any, Callable
 import discord
 
 from rbot.i18n import _, lazy_gettext
+from rbot.home import HomeEvent
 from rbot.modules.base import Module
 
 from . import dates, logic
@@ -56,6 +57,8 @@ class SessionsModule(Module):
     description = lazy_gettext(
         "Planifier des parties : annonce à inscription, liste d'attente, rappels, vocal et événement automatiques.")
     icon = "📅"
+    glyph = "calendar"
+    home_action = (lazy_gettext("Créer une session"), "/modules/sessions#nouvelle")
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "channel_id": DEFAULT_CHANNEL,
@@ -103,6 +106,19 @@ class SessionsModule(Module):
         from .cog import SessionsCog
 
         return SessionsCog(self)
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_events(self) -> list[HomeEvent]:
+        known, out = self.core.guild() is not None, []
+        for s in await self.repo.upcoming():
+            when = logic.parse_utc(s["starts_at_utc"])
+            if when is None:
+                continue
+            host = self.member_name(s["organizer_id"]) if known and s["organizer_id"] else ""
+            out.append(HomeEvent(when, s["game"], _("Session de %(name)s", name=host) if host else _("Session de jeu"),
+                                 _("%(going)s / %(slots)s places", going=s["going"], slots=s["slots"]),
+                                 f"/modules/sessions/{s['id']}", live=s["status"] == "live"))
+        return out
 
     def router(self):
         from .web import build_router

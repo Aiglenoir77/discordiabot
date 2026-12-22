@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: stats 1.0.0\n"
+"Project-Id-Version: stats 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -18,11 +18,25 @@ msgid "%(joins)s arrivée(s) · %(leaves)s départ(s)"
 msgstr ""
 
 #, python-format
+msgid "%(n)s en ligne"
+msgstr ""
+
+#, python-format
 msgid "%(n)s membres sur le serveur"
 msgstr ""
 
 #, python-format
 msgid "%(n)s message(s) récent(s) en attente d'écriture (toutes les 60 s)."
+msgstr ""
+
+#, python-format
+msgid "%(num)s départ"
+msgid_plural "%(num)s départs"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(trend)s sur une semaine"
 msgstr ""
 
 msgid "1 an"
@@ -204,6 +218,9 @@ msgstr ""
 msgid "Messages"
 msgstr ""
 
+msgid "Messages des sept derniers jours"
+msgstr ""
+
 msgid "Messages par jour"
 msgstr ""
 
@@ -238,6 +255,9 @@ msgid "Modèle de nom"
 msgstr ""
 
 msgid "Modèle enregistré."
+msgstr ""
+
+msgid "Nouveaux membres"
 msgstr ""
 
 msgid "Pas encore de données"
@@ -300,6 +320,12 @@ msgctxt "jour de la semaine"
 msgid "Sam"
 msgstr ""
 
+msgid "Semaine précédente"
+msgstr ""
+
+msgid "Sept derniers jours"
+msgstr ""
+
 msgid "Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des messages."
 msgstr ""
 
@@ -314,6 +340,9 @@ msgid "Supprimer le salon"
 msgstr ""
 
 msgid "Temps cumulé des membres connectés"
+msgstr ""
+
+msgid "Temps en vocal"
 msgstr ""
 
 msgid "Top 10 des membres"
@@ -352,6 +381,9 @@ msgid "Ven"
 msgstr ""
 
 msgid "Vocal"
+msgstr ""
+
+msgid "Voir les statistiques"
 msgstr ""
 
 msgid "au moins un message ou une minute de vocal"

@@ -308,7 +308,7 @@ def test_selecteur_de_langue_present(client_factory):
 def test_accueil_et_acces_en_anglais(client):
     client.cookies.set("rbot_lang", "en")
     home = client.get("/").text
-    assert "Active extensions" in home and "Slash commands" in home and 'aria-label="Navigation"' in home
+    assert "Coming up" in home and "Create a session" not in home and 'aria-label="Navigation"' in home
     access = client.get("/access").text
     assert "Dashboard access" in access and "Server language" in access and "Full access" in access
     assert "Accès complet" not in access

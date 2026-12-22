@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: automod 1.0.0\n"
+"Project-Id-Version: automod 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -74,6 +74,12 @@ msgstr[1] ""
 #, python-format
 msgid "%(n)s pièce jointe"
 msgid_plural "%(n)s pièces jointes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(n)s sanction appliquée."
+msgid_plural "%(n)s sanctions appliquées."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -265,6 +271,9 @@ msgstr ""
 msgid "Aucune règle native trouvée sur Discord : synchronisez d'abord."
 msgstr ""
 
+msgid "Aucune sanction appliquée."
+msgstr ""
+
 msgid ""
 "Auto-modération : dictionnaires d'insultes, de haine et d'arnaques, liens, invitations, majuscules, "
 "mentions de masse, spam, emojis et pièces jointes."
@@ -272,6 +281,18 @@ msgstr ""
 
 msgid "AutoMod"
 msgstr ""
+
+#, python-format
+msgid "AutoMod a relevé %(n)s message en 24 heures"
+msgid_plural "AutoMod a relevé %(n)s messages en 24 heures"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "AutoMod a supprimé %(n)s message en 24 heures"
+msgid_plural "AutoMod a supprimé %(n)s messages en 24 heures"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "AutoMod natif de Discord"
 msgstr ""
@@ -717,6 +738,9 @@ msgid "Lien non autorisé : %(host)s"
 msgstr ""
 
 msgid "Liens"
+msgstr ""
+
+msgid "Lire le journal"
 msgstr ""
 
 msgid "Listes intégrées et versionnées. Les arnaques ont leur propre filtre (onglet Filtres)."

@@ -16,6 +16,10 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #, python-format
+msgid "%(going)s / %(slots)s places"
+msgstr "%(going)s / %(slots)s spots"
+
+#, python-format
 msgid "%(going)s/%(slots)s · %(left)s place libre"
 msgid_plural "%(going)s/%(slots)s · %(left)s places libres"
 msgstr[0] "%(going)s/%(slots)s · %(left)s spot left"
@@ -178,6 +182,9 @@ msgstr "Create a voice channel when the session starts"
 
 msgid "Créer un événement Discord pour chaque session"
 msgstr "Create a Discord event for each session"
+
+msgid "Créer une session"
+msgstr "Create a session"
 
 msgid "Dans le fil ou le salon, avec mention"
 msgstr "In the thread or channel, with a mention"
@@ -636,6 +643,13 @@ msgstr "Session #%(id)s · estimated duration %(duration)s"
 
 msgid "Session conservée."
 msgstr "Session kept."
+
+#, python-format
+msgid "Session de %(name)s"
+msgstr "Hosted by %(name)s"
+
+msgid "Session de jeu"
+msgstr "Game session"
 
 #, python-format
 msgid "Session de jeu #%(id)s"

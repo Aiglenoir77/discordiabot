@@ -16,6 +16,7 @@ from packaging.version import InvalidVersion, Version
 
 import rbot
 from rbot import i18n
+from rbot.home import HomeEvent, HomePanel, HomeTask
 
 if TYPE_CHECKING:
     from rbot.core import Core
@@ -57,6 +58,10 @@ class Module:
     description: str = ""
     #: emoji affiché dans le menu
     icon: str = "🧩"
+    #: icône au trait du menu et de l'accueil (nom de ``rbot.web.icons.ICONS``) ; vide : l'emoji ``icon``
+    glyph: str = ""
+    #: bouton proposé en haut de l'accueil : ``(texte, adresse)``
+    home_action: tuple[Any, str] | None = None
     #: activé à la première installation ?
     enabled_by_default: bool = False
     #: configuration par défaut (fusionnée avec la config stockée : les nouvelles clés apparaissent)
@@ -112,6 +117,23 @@ class Module:
     async def robots_txt(self) -> str | None:
         """Contenu de /robots.txt du site public si ce module le fournit (le premier qui répond l'emporte)."""
         return None
+
+    # Accueil du tableau de bord : appelé seulement si le module est actif et ouvert à la personne connectée.
+    async def home_tasks(self) -> list[HomeTask]:
+        """Ce qui attend l'équipe (« À traiter », et repère du menu). Rapide : au plus quelques requêtes SQL."""
+        return []
+
+    async def home_events(self) -> list[HomeEvent]:
+        """Ce qui arrive dans les sept jours (« À venir »)."""
+        return []
+
+    async def home_panel(self) -> HomePanel | None:
+        """Une carte pleine largeur dessinée par un gabarit du module."""
+        return None
+
+    async def home_facts(self) -> list[str]:
+        """Faits courts affichés sous le nom de la communauté (ex. « 63 en ligne »)."""
+        return []
 
     async def setup(self) -> None:
         """Appelé après la création des tables, avant la connexion du bot."""

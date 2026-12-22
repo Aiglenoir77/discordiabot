@@ -27,6 +27,7 @@ class ModerationModule(Module):
     title = lazy_gettext("Modération")
     description = lazy_gettext("Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques.")
     icon = "🛡️"
+    glyph = "shield"
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "dm_enabled": True,

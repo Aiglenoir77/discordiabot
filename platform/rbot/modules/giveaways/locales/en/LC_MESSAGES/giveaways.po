@@ -24,6 +24,12 @@ msgid "%(label)s : nombre invalide."
 msgstr "%(label)s: invalid number."
 
 #, python-format
+msgid "%(n)s inscrit"
+msgid_plural "%(n)s inscrits"
+msgstr[0] "%(n)s entry"
+msgstr[1] "%(n)s entries"
+
+#, python-format
 msgid "%(n)s jour"
 msgid_plural "%(n)s jours"
 msgstr[0] "%(n)s day"
@@ -180,6 +186,9 @@ msgstr "Optional: who can join, and who gets extra entries."
 
 msgid "Fin"
 msgstr "End"
+
+msgid "Fin du giveaway"
+msgstr "Giveaway ends"
 
 msgid "Fin prévue"
 msgstr "Scheduled end"

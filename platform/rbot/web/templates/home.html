@@ -1,38 +1,74 @@
 {% extends "base.html" %}
+{% macro event_row(m, e) %}
+<li class="ev"><time datetime="{{ e.when.isoformat() }}">{{ e.when | clock }}</time><div>{% if e.href %}<a href="{{ e.href }}"><b>{{ e.title }}</b></a>{% else %}<b>{{ e.title }}</b>{% endif %}{% if e.detail %}<small>{{ e.detail }}</small>{% endif %}</div>{% if e.right %}<span class="r">{{ e.right }}</span>{% endif %}</li>
+{% endmacro %}
+{% macro task_row(m, t, first) %}
+<li class="task {{ t.level }}"><span class="ic">{{ module_icon(m, t.glyph) }}</span><div><b>{{ t.title }}</b>{% if t.detail %}<small>{{ t.detail }}</small>{% endif %}</div>
+  {% if t.href and t.action %}<a class="btn small{{ ' primary' if first }}" href="{{ t.href }}"{% if t.href.startswith('https://') %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="{{ t.action }} : {{ t.title }}">{{ t.action }}</a>{% endif %}</li>
+{% endmacro %}
 {% block content %}
-{% set active = modules | selectattr("name", "in", enabled_modules) | list %}{% set enabled_count = active | length %}
-<header class="hero" data-enter>
-  <span class="badge {{ 'ok' if core.connected else 'error' }} enter-item" style="--i:0">{{ _('Bot en ligne') if core.connected else _('Bot hors ligne') }}</span>
-  <h1 style="margin-top:12px"><span>{{ core.community_name }}</span></h1>
-  <p class="muted enter-item" style="--i:1">
-    {% if guild %}{% set members_html %}<strong data-ticker="{{ guild.member_count or 0 }}">{{ guild.member_count or 0 }}</strong>{% endset %}{% trans members=members_html, enabled=enabled_count, total=modules|length %}Tableau de bord du serveur : {{ members }} membres, {{ enabled }} modules actifs sur {{ total }}.{% endtrans %}
-    {% else %}{{ _("Le bot est hors ligne : les réglages restent modifiables et s'appliquent à son retour.") }}{% endif %}
-  </p>
-  <div class="hero-meta">
-    {% if active | selectattr('name', 'equalto', 'stats') | list %}<a class="btn primary enter-item" style="--i:2" href="/modules/stats">{{ _("Voir les statistiques") }}</a>{% endif %}
-    {% if 'levels' in enabled_modules %}<a class="btn ghost enter-item" style="--i:3" href="/public/levels" target="_blank" rel="noopener">{{ _("Ouvrir le classement public") }}</a>{% endif %}
+<header class="top">
+  <div>
+    <h1>{{ core.community_name }}</h1>
+    <p><span class="live"><span class="state {{ 'ok' if core.connected else 'error' }}"></span>{{ _('Bot connecté') if core.connected else _('Bot hors ligne') }}</span>
+    {% if guild %}<span>{{ ngettext("%(num)s membre", "%(num)s membres", guild.member_count or 0) }}</span>{% else %}<span>{{ _("Les réglages restent modifiables et s'appliquent à son retour.") }}</span>{% endif %}
+    {% for fact in home.facts %}<span>{{ fact }}</span>{% endfor %}</p>
   </div>
+  {% if home.actions %}<div class="actions">{% for label, href in home.actions %}<a class="btn {{ 'primary' if loop.last else 'ghost' }}" href="{{ href }}">{{ label }}</a>{% endfor %}</div>{% endif %}
 </header>
 
-{% if setup_progress %}
-<section class="card" style="margin-bottom:16px" aria-labelledby="t-setup"><div class="card-head" style="margin:0"><div>
-  <h2 id="t-setup">{{ _("Première configuration") }}</h2>
-  <p>{{ _("%(ready)s étapes prêtes sur %(total)s", ready=setup_progress[0], total=setup_progress[1]) }}. {{ _("La page vous guide et vérifie chaque point.") }}</p>
-</div><a class="btn primary" href="/setup">{{ _("Continuer") }}</a></div></section>
-{% endif %}
-<div class="tiles">
-  <div class="tile"><div class="k">{{ _("Membres") }}</div><div class="v">{{ guild.member_count if guild else '–' }}</div></div>
-  <div class="tile"><div class="k">{{ _("Modules actifs") }}</div><div class="v">{{ enabled_count }}<span class="muted" style="font-size:16px"> / {{ modules|length }}</span></div></div>
-  <div class="tile"><div class="k">{{ _("Salons") }}</div><div class="v">{{ guild.channels|length if guild else '–' }}</div></div>
-  <div class="tile"><div class="k">{{ _("Commandes slash") }}</div><div class="v">{{ slash_count }}</div></div>
-</div>
+<div class="home" style="--rows: {{ 'auto ' * (home.panels | length + (1 if changes else 0)) }}1fr">
+  <div class="home-main">
+  {% if setup_steps %}
+  <section class="card" aria-labelledby="t-setup">
+    <div class="head"><h2 id="t-setup">{{ _("Première configuration") }}</h2><span class="c">{{ _("%(ready)s étapes prêtes sur %(total)s", ready=setup_steps | selectattr('ready') | list | length, total=setup_steps | length) }}</span></div>
+    {% set next = setup_steps | rejectattr('ready') | first %}
+    <ul class="list">
+      {% for s in setup_steps %}
+      <li class="task {{ 'done' if s.ready else ('warn' if s.key == next.key else 'info') }}"><span class="ic">{{ icon('check' if s.ready else 'sliders') }}</span><div><b>{{ s.title }}</b><small>{{ _("Prêt.") if s.ready else s.hint }}</small></div>
+        <a class="btn small{{ ' primary' if not s.ready and s.key == next.key }}" href="/setup#{{ s.key }}" aria-label="{{ _('Revoir') if s.ready else _('Régler') }} : {{ s.title }}">{{ _('Revoir') if s.ready else _('Régler') }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if home.tasks or not setup_steps %}
+  <section class="card" aria-labelledby="t-tasks">
+    <div class="head"><h2 id="t-tasks">{{ _("À traiter") }}</h2>{% if home.tasks %}<span class="c">{{ ngettext("%(num)s point", "%(num)s points", home.tasks | length) }}</span>{% endif %}</div>
+    {% if home.tasks %}
+    <ul class="list">{% for m, t in home.tasks[:max_tasks] %}{{ task_row(m, t, loop.first and not setup_steps) }}{% endfor %}</ul>
+    {% if home.tasks | length > max_tasks %}
+    <details class="more"><summary>{{ ngettext("Afficher %(num)s autre point", "Afficher les %(num)s autres points", home.tasks | length - max_tasks) }}</summary>
+      <ul class="list">{% for m, t in home.tasks[max_tasks:] %}{{ task_row(m, t, false) }}{% endfor %}</ul></details>
+    {% endif %}
+    {% else %}
+    <div class="calm"><span class="ic">{{ icon('check') }}</span><div><b>{{ _("Rien ne vous attend") }}</b><p>{{ _("Un ticket sans réponse, un envoi en échec ou un flux en panne s'affichera ici.") }}</p></div></div>
+    {% endif %}
+  </section>
+  {% endif %}
+  </div>
+  <section class="card next" aria-labelledby="t-next">
+    <div class="head"><h2 id="t-next">{{ _("À venir") }}</h2></div>
+    {% for label, events in home.days %}
+    <h3 class="day">{{ label }}</h3>
+    <ul class="list">{% for m, e in events %}{{ event_row(m, e) }}{% endfor %}</ul>
+    {% else %}
+    <p class="none">{{ _("Rien de prévu dans les sept prochains jours. Les sessions, anniversaires et messages programmés s'afficheront ici.") }}</p>
+    {% endfor %}
+    {% if home.more_events %}<p class="none">{{ ngettext("Et %(num)s autre dans la semaine.", "Et %(num)s autres dans la semaine.", home.more_events) }}</p>{% endif %}
+  </section>
 
-<div class="page-head" style="margin:24px 0 12px"><div><h2>{{ _("Extensions actives") }}</h2></div><a class="btn ghost small" href="/extensions">{{ _("Gérer les extensions") }}</a></div>
-{% if active %}
-<div class="shortcuts">
-  {% for s in nav_sections %}{% for m in s.modules %}<a href="/modules/{{ m.name }}"><span class="module-icon" aria-hidden="true">{{ m.icon }}</span><span>{{ m.title }}</span></a>{% endfor %}{% endfor %}
+  {% for panel in home.panels %}
+  <section class="card"{% if panel.title %} aria-label="{{ panel.title }}"{% endif %}>
+    <div class="head"><h2>{{ panel.title }}</h2>{% if panel.href and panel.action %}<a href="{{ panel.href }}">{{ panel.action }}</a>{% endif %}</div>
+    {% with p = panel.context %}{% include panel.template %}{% endwith %}
+  </section>
+  {% endfor %}
+
+  {% if changes %}
+  <section class="card" aria-labelledby="t-changes">
+    <div class="head"><h2 id="t-changes">{{ _("Derniers changements de l'équipe") }}</h2><a href="/access">{{ _("Voir le journal") }}</a></div>
+    <ul class="list log">{% for text, ts in changes %}<li><span>{{ text }}</span><time title="{{ ts | localtime }}">{{ ts | ago }}</time></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
 </div>
-{% else %}
-<div class="empty"><div class="empty-icon">🧩</div><h3>{{ _("Aucune extension active") }}</h3><p>{{ _("Choisissez celles dont votre serveur a besoin : le menu se remplit au fur et à mesure.") }}</p></div>
-{% endif %}
 {% endblock %}

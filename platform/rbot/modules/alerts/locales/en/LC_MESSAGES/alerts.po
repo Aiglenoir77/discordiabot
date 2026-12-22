@@ -20,6 +20,12 @@ msgid "%(n)s contrôles consécutifs ont échoué."
 msgstr "%(n)s consecutive checks failed."
 
 #, python-format
+msgid "%(n)s échec de suite."
+msgid_plural "%(n)s échecs de suite."
+msgstr[0] "%(n)s failure in a row."
+msgstr[1] "%(n)s failures in a row."
+
+#, python-format
 msgid "%(num)s dernier élément trouvé."
 msgid_plural "%(num)s derniers éléments trouvés."
 msgstr[0] "%(num)s latest item found."
@@ -114,6 +120,10 @@ msgstr "Date"
 
 msgid "Dernier contrôle"
 msgstr "Last check"
+
+#, python-format
+msgid "Dernier essai %(ago)s."
+msgstr "Last try %(ago)s."
 
 msgid "Désactiver"
 msgstr "Disable"
@@ -217,6 +227,14 @@ msgstr "The bot is offline: cannot post."
 
 msgid "Le flux ne contient aucun élément."
 msgstr "The feed contains no items."
+
+#, python-format
+msgid "Le flux « %(name)s » n'est pas suivi"
+msgstr "The “%(name)s” feed is not being followed"
+
+#, python-format
+msgid "Le flux « %(name)s » ne répond plus"
+msgstr "The “%(name)s” feed stopped responding"
 
 msgid "Le live est terminé"
 msgstr "The stream has ended"
@@ -357,6 +375,9 @@ msgstr "A role…"
 
 msgid "Variables :"
 msgstr "Variables:"
+
+msgid "Vérifier le flux"
+msgstr "Check the feed"
 
 #, python-format
 msgid "XML illisible : %(err)s"

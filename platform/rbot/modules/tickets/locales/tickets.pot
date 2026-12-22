@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: tickets 1.0.0\n"
+"Project-Id-Version: tickets 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -541,6 +541,10 @@ msgstr ""
 msgid "Ouvert le %(opened)s UTC · fermé le %(closed)s UTC"
 msgstr ""
 
+#, python-format
+msgid "Ouvert par %(author)s %(ago)s. Personne ne l'a pris en charge."
+msgstr ""
+
 msgid "Ouverts"
 msgstr ""
 
@@ -548,6 +552,9 @@ msgid "Ouverture"
 msgstr ""
 
 msgid "Ouvrir la transcription"
+msgstr ""
+
+msgid "Ouvrir le ticket"
 msgstr ""
 
 msgid "Panneau"
@@ -790,6 +797,14 @@ msgid "Ticket #%(n)s — %(label)s"
 msgstr ""
 
 #, python-format
+msgid "Ticket %(number)s"
+msgstr ""
+
+#, python-format
+msgid "Ticket %(number)s, %(category)s"
+msgstr ""
+
+#, python-format
 msgid "Ticket : %(label)s"
 msgstr ""
 
@@ -951,6 +966,9 @@ msgstr ""
 
 #, python-format
 msgid "transcription-ticket-%(n)s.html"
+msgstr ""
+
+msgid "un membre"
 msgstr ""
 
 msgid "voir"

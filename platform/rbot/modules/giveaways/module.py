@@ -10,6 +10,7 @@ from typing import Any
 import discord
 
 from rbot.i18n import _, lazy_gettext, ngettext
+from rbot.home import HomeEvent
 from rbot.modules.base import Module
 
 from . import logic
@@ -40,6 +41,7 @@ class GiveawaysModule(Module):
     description = lazy_gettext(
         "Concours avec bouton « Participer », conditions (rôle, niveau, âge du compte), tirage au sort et fin automatique.")
     icon = "🎁"
+    glyph = "gift"
     enabled_by_default = False
     default_config: dict[str, Any] = {"default_channel_id": ""}
     schema = SCHEMA
@@ -88,6 +90,17 @@ class GiveawaysModule(Module):
         from .cog import GiveawaysCog
 
         return GiveawaysCog(self)
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_events(self) -> list[HomeEvent]:
+        out = []
+        for g in await self.repo.list("running"):
+            when = logic.parse_utc(g["ends_at_utc"])
+            if when is not None:
+                out.append(HomeEvent(when, _("Fin du giveaway"), g["prize"],
+                                     ngettext("%(n)s inscrit", "%(n)s inscrits", int(g["entries"] or 0)),
+                                     f"/modules/giveaways/{g['id']}"))
+        return out
 
     def router(self):
         from .web import build_router

@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: DiscordiaBot 1.0.0\n"
+"Project-Id-Version: DiscordiaBot 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -42,7 +42,69 @@ msgid "%(name)s (non installé)"
 msgstr ""
 
 #, python-format
+msgid "%(num)s membre"
+msgid_plural "%(num)s membres"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s point"
+msgid_plural "%(num)s points"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s point à traiter"
+msgid_plural "%(num)s points à traiter"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(ready)s étapes prêtes sur %(total)s"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a activé %(module)s"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a changé la langue du serveur"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a coupé %(module)s"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a fait un ajout dans %(module)s"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a fait une modification dans %(module)s"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a fait une suppression dans %(module)s"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a modifié la configuration"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a modifié les accès de l'équipe"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a publié depuis %(module)s"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a retiré un accès"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a terminé la première configuration"
 msgstr ""
 
 msgid "(non installé)"
@@ -145,6 +207,12 @@ msgstr ""
 msgid "Adresses IP différentes"
 msgstr ""
 
+#, python-format
+msgid "Afficher %(num)s autre point"
+msgid_plural "Afficher les %(num)s autres points"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid ""
 "Affiché sur l'accueil et les pages publiques (League of Legends, niveaux, économie). Vide : le nom du "
 "serveur Discord."
@@ -186,9 +254,6 @@ msgstr ""
 msgid "Aucune connexion réussie"
 msgstr ""
 
-msgid "Aucune extension active"
-msgstr ""
-
 msgid ""
 "Aucune méthode de connexion n'est disponible : configurer Discord (DISCORD_CLIENT_ID / "
 "DISCORD_CLIENT_SECRET) ou activer le mot de passe."
@@ -198,6 +263,9 @@ msgid "Aucune pour le moment."
 msgstr ""
 
 msgid "Aucune tentative refusée"
+msgstr ""
+
+msgid "Aujourd'hui"
 msgstr ""
 
 msgid "Avec Discord"
@@ -210,9 +278,6 @@ msgid "Bannir des membres"
 msgstr ""
 
 msgid "Bot connecté"
-msgstr ""
-
-msgid "Bot en ligne"
 msgstr ""
 
 msgid "Bot hors ligne"
@@ -240,9 +305,6 @@ msgstr ""
 msgid "Choisir"
 msgstr ""
 
-msgid "Choisissez celles dont votre serveur a besoin : le menu se remplit au fur et à mesure."
-msgstr ""
-
 msgid "Choisissez un rôle ou saisissez l'identifiant numérique d'un membre."
 msgstr ""
 
@@ -262,9 +324,6 @@ msgid "Cochez au moins un module (ou « Tous les modules »)."
 msgstr ""
 
 msgid "Code source (AGPL-3.0)"
-msgstr ""
-
-msgid "Commandes slash"
 msgstr ""
 
 msgid "Comment vous et votre équipe ouvrez cette page."
@@ -320,9 +379,6 @@ msgstr ""
 msgid "Contenu"
 msgstr ""
 
-msgid "Continuer"
-msgstr ""
-
 msgid ""
 "Copiez Client ID et Client Secret dans le fichier .env, avec l'adresse que vous ouvrez dans votre "
 "navigateur :"
@@ -347,6 +403,12 @@ msgid "Date"
 msgstr ""
 
 msgid "De préférence un salon privé, visible par l'équipe seulement."
+msgstr ""
+
+msgid "Demain"
+msgstr ""
+
+msgid "Derniers changements de l'équipe"
 msgstr ""
 
 msgid "Dernière adresse IP"
@@ -406,6 +468,9 @@ msgstr ""
 msgid "Effacer tes données personnelles (niveaux, économie, LoL…)"
 msgstr ""
 
+msgid "En ce moment"
+msgstr ""
+
 msgid "En erreur"
 msgstr ""
 
@@ -423,6 +488,12 @@ msgstr ""
 
 msgid "Envoyer des messages"
 msgstr ""
+
+#, python-format
+msgid "Et %(num)s autre dans la semaine."
+msgid_plural "Et %(num)s autres dans la semaine."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Exclure temporairement des membres"
 msgstr ""
@@ -446,9 +517,6 @@ msgid "Filtrer par rubrique"
 msgstr ""
 
 msgid "Filtrer par résultat"
-msgstr ""
-
-msgid "Gérer les extensions"
 msgstr ""
 
 msgid "Gérer les messages"
@@ -538,9 +606,6 @@ msgstr ""
 msgid "La connexion par mot de passe est désactivée : utilisez Discord."
 msgstr ""
 
-msgid "La page vous guide et vérifie chaque point."
-msgstr ""
-
 msgid "Langue"
 msgstr ""
 
@@ -562,9 +627,6 @@ msgstr ""
 
 #, python-format
 msgid "Le bot est connecté, mais absent du serveur %(id)s indiqué dans GUILD_ID."
-msgstr ""
-
-msgid "Le bot est hors ligne : les réglages restent modifiables et s'appliquent à son retour."
 msgstr ""
 
 msgid ""
@@ -608,6 +670,9 @@ msgstr ""
 msgid "Les prochaines connexions au tableau de bord apparaîtront ici."
 msgstr ""
 
+msgid "Les réglages restent modifiables et s'appliquent à son retour."
+msgstr ""
+
 msgid "Les rôles sont relus à chaque connexion puis toutes les 10 minutes."
 msgstr ""
 
@@ -630,6 +695,9 @@ msgstr ""
 msgid "Membres"
 msgstr ""
 
+msgid "Menu"
+msgstr ""
+
 msgid "Modifier"
 msgstr ""
 
@@ -646,9 +714,6 @@ msgid ""
 msgstr ""
 
 msgid "Module à développer"
-msgstr ""
-
-msgid "Modules actifs"
 msgstr ""
 
 msgid "Modules autorisés"
@@ -682,9 +747,6 @@ msgid "Non configurée"
 msgstr ""
 
 msgid "Ouvrir avec le mot de passe"
-msgstr ""
-
-msgid "Ouvrir le classement public"
 msgstr ""
 
 msgid "Ouvrir le portail"
@@ -751,6 +813,9 @@ msgstr ""
 msgid "Prêt"
 msgstr ""
 
+msgid "Prêt."
+msgstr ""
+
 msgid "Qui peut ouvrir quels modules, et ce qui a été fait depuis le tableau de bord."
 msgstr ""
 
@@ -787,6 +852,17 @@ msgid "Retirer les accès de %(name)s"
 msgstr ""
 
 msgid "Revenir à l'accueil"
+msgstr ""
+
+msgid "Revoir"
+msgstr ""
+
+msgid ""
+"Rien de prévu dans les sept prochains jours. Les sessions, anniversaires et messages programmés "
+"s'afficheront ici."
+msgstr ""
+
+msgid "Rien ne vous attend"
 msgstr ""
 
 msgid "Réglages"
@@ -838,9 +914,6 @@ msgstr ""
 msgid "Salon inconnu."
 msgstr ""
 
-msgid "Salons"
-msgstr ""
-
 msgid "Se connecter (vocal)"
 msgstr ""
 
@@ -877,10 +950,6 @@ msgid "Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : r
 msgstr ""
 
 msgid "Suivi & annonces"
-msgstr ""
-
-#, python-format
-msgid "Tableau de bord du serveur : %(members)s membres, %(enabled)s modules actifs sur %(total)s."
 msgstr ""
 
 msgid "Tableau de bord du serveur, réservé au staff."
@@ -949,10 +1018,16 @@ msgstr ""
 msgid "Un rôle ou un membre, et les modules qu'il peut ouvrir. Les droits se cumulent."
 msgstr ""
 
+msgid "Un ticket sans réponse, un envoi en échec ou un flux en panne s'affichera ici."
+msgstr ""
+
 msgid "Utiliser le mot de passe de secours"
 msgstr ""
 
 msgid "Vocal & support"
+msgstr ""
+
+msgid "Voir le journal"
 msgstr ""
 
 msgid "Voir les anciens messages"
@@ -962,9 +1037,6 @@ msgid "Voir les logs du serveur"
 msgstr ""
 
 msgid "Voir les salons"
-msgstr ""
-
-msgid "Voir les statistiques"
 msgstr ""
 
 msgid ""
@@ -1038,6 +1110,12 @@ msgid "À compléter"
 msgstr ""
 
 msgid "À corriger"
+msgstr ""
+
+msgid "À traiter"
+msgstr ""
+
+msgid "À venir"
 msgstr ""
 
 msgid "— aucun —"

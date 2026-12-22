@@ -11,6 +11,7 @@ from discord.ext import commands
 from fastapi import APIRouter
 
 from rbot.i18n import _, lazy_gettext, ngettext
+from rbot.home import HomeTask
 from rbot.modules.base import Module
 
 from . import dictionaries as dico
@@ -22,6 +23,8 @@ log = logging.getLogger("rbot.automod")
 #: Durée pendant laquelle une même sanction (par membre et par filtre) n'est pas réappliquée.
 SANCTION_COOLDOWN = 30
 INVITE_CACHE_TTL = 3600
+#: messages relevés en 24 h à partir desquels l'accueil en parle (une sanction suffit)
+HOME_MIN_HITS = 5
 NATIVE_KEYWORD_RULE = lazy_gettext("DiscordiaBot – mots interdits")
 NATIVE_MENTION_RULE = lazy_gettext("DiscordiaBot – mentions de masse")
 NATIVE_MESSAGE = lazy_gettext("Message bloqué par DiscordiaBot : il contient un terme interdit sur ce serveur.")
@@ -45,6 +48,7 @@ class AutomodModule(Module):
     description = lazy_gettext("Auto-modération : dictionnaires d'insultes, de haine et d'arnaques, liens, invitations, "
                                "majuscules, mentions de masse, spam, emojis et pièces jointes.")
     icon = "🤖"
+    glyph = "filter"
     enabled_by_default = False
     default_config: dict[str, Any] = engine.default_config()
     schema = SCHEMA
@@ -80,6 +84,19 @@ class AutomodModule(Module):
         from .cog import AutomodCog
 
         return AutomodCog(self)
+
+    # --- accueil du tableau de bord ---------------------------------------------------------------
+    async def home_tasks(self) -> list[HomeTask]:
+        s = await self.repo.summary(1)
+        if s["hits"] < HOME_MIN_HITS and not s["sanctions"]:
+            return []
+        title = (ngettext("AutoMod a supprimé %(n)s message en 24 heures", "AutoMod a supprimé %(n)s messages en 24 heures",
+                          s["deleted"]) if s["deleted"] else
+                 ngettext("AutoMod a relevé %(n)s message en 24 heures", "AutoMod a relevé %(n)s messages en 24 heures",
+                          s["hits"]))
+        detail = (ngettext("%(n)s sanction appliquée.", "%(n)s sanctions appliquées.", s["sanctions"]) if s["sanctions"]
+                  else _("Aucune sanction appliquée."))
+        return [HomeTask(title, detail, "/modules/automod#journal", _("Lire le journal"))]
 
     def router(self) -> APIRouter | None:
         from .web import build_router

@@ -19,7 +19,8 @@ Pas de React, pas de CDN : HTML Jinja + CSS + JS vanilla. Police Inter variable 
    sur-titres.** Deux couleurs de texte : `var(--foreground)` et `var(--muted-foreground)` (`.muted`). Rouge = erreurs.
 5. **Surfaces sobres** : fond `var(--background)`, cartes `.card` (surface 2, ombre fine, rayon 12), cartes
    imbriquées automatiquement surface 3. Survol/sélection = `var(--hover)` / `var(--active)` (superpositions).
-   Un seul accent : `var(--fluid-accent)` (#6B97FF). Statuts : `--success`, `--warning`, `--info`, `--destructive`.
+   Un seul accent : `var(--fluid-accent)` (#6B97FF) pour les tracés et graphiques ; `--action` (fond des boutons principaux) et
+   `--link` (liens) en sont les versions assez contrastées pour du texte. Textes d'état : `--danger-text`, `--warn-text`, `--good-text`. Statuts : `--success`, `--warning`, `--info`, `--destructive`.
 6. **Rayons concentriques** : conteneur 12 → intérieur 8 (retrait 4). Contrôles 8, badges 6.
 7. **Clair et sombre** : n'utiliser QUE les variables (aucune couleur en dur sauf aperçus Discord `.dc-preview`).
 8. **Mouvement réduit** respecté par le socle (fondus conservés).
@@ -67,7 +68,12 @@ Référence : taste-skill 2.5.1 (Leonxlnx), `references/motion.md` et `copy.md`,
 - État vide : `<div class="empty"><div class="empty-icon">🎁</div><h3>Rien ici</h3><p>Explication + action.</p></div>`.
 - Puces : `.chips > .chip` (avec `<button aria-label="Retirer">×</button>`).
 - Tuiles chiffres : `.tiles > .tile > .k + .v` ; compteur animé : `data-ticker="1234"` sur `.v`.
-- Vitrines (accueil, classement public, stats) seulement : `.hero` (aurora + grille), `.spotlight` (lueur qui suit
+- **Icônes** : `{{ icon('ticket') }}` et `{{ module_icon(module) }}` (`rbot/web/icons.py`, tracés SVG de la couleur du texte). Pas d'emoji
+  dans le menu ni l'accueil ; l'emoji d'un module tiers sans `glyph` sert de repli.
+- **Accueil** (`home.html`, données de `rbot/home.py`) : à traiter, à venir, cartes de module, derniers changements. Pas de héros, pas de
+  compteur décoratif : une ligne n'existe que si elle mène à une action ou à une date. Repère du menu : `.n`.
+- **Menu sur téléphone** : replié derrière le bouton `data-menu`, fermé par Échap.
+- Vitrines (classement public, stats) seulement : `.hero` (aurora + grille), `.spotlight` (lueur qui suit
   la souris), `.bento`.
 - Aperçu Discord : `.dc-preview` (+ `.dc-name`, `.dc-embed` avec `--embed-color`).
 - Formulaires : `label` (colonne), `label.check` (case à gauche), inputs/select/textarea stylés par défaut,

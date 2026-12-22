@@ -1,0 +1,13 @@
+<div class="week">
+  <div>
+    <div class="bars" role="img" aria-label="{{ _('Messages par jour') }} : {% for d in p.days %}{{ d.label }} {{ d.count }}{{ ', ' if not loop.last }}{% endfor %}">
+      {% for d in p.days %}<div class="bar"><b>{{ d.count | number }}</b><div class="pair"><i style="--h:{{ d.before_h }}"></i><i style="--h:{{ d.h }}"></i></div><span>{{ d.label }}</span></div>{% endfor %}
+    </div>
+    <div class="key"><span>{{ _("Semaine précédente") }}</span><span>{{ _("Sept derniers jours") }}</span></div>
+  </div>
+  <dl class="nums">
+    <div><dt>{{ _("Messages") }}</dt><dd>{{ p.messages | number }}</dd>{% if p.messages_trend %}<small class="{{ p.messages_way }}">{{ _("%(trend)s sur une semaine", trend=p.messages_trend) }}</small>{% endif %}</div>
+    <div><dt>{{ _("Temps en vocal") }}</dt><dd>{{ p.voice }}</dd>{% if p.voice_trend %}<small class="{{ p.voice_way }}">{{ _("%(trend)s sur une semaine", trend=p.voice_trend) }}</small>{% endif %}</div>
+    <div><dt>{{ _("Nouveaux membres") }}</dt><dd>{{ p.joins | number }}</dd><small>{{ ngettext("%(num)s départ", "%(num)s départs", p.leaves) }}</small></div>
+  </dl>
+</div>

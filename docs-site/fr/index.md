@@ -16,7 +16,7 @@ hide:
     <a class="dx-btn" href="getting-started/">Installer DiscordiaBot</a>
   </p>
   <figure class="dx-window">
-    <a href="assets/screens/home.webp"><img src="assets/screens/home.webp" width="2040" height="1275" alt="Accueil du tableau de bord : nombre de membres, modules actifs et cartes des modules avec leur interrupteur"></a>
+    <a href="assets/screens/home.webp"><img src="assets/screens/home.webp" width="2040" height="1275" alt="Accueil du tableau de bord : points à traiter, agenda des sept prochains jours et activité du serveur"></a>
   </figure>
   <p class="dx-note">Toutes les captures de ce site montrent l'interface réelle, remplie de membres et de chiffres fictifs.</p>
 </section>

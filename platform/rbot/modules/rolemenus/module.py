@@ -61,6 +61,7 @@ class RoleMenusModule(Module):
     description = lazy_gettext(
         "Menus de rôles à boutons, menu déroulant ou réactions : les membres choisissent leurs rôles.")
     icon = "🎭"
+    glyph = "tag"
     default_config: dict[str, Any] = {}
     schema = SCHEMA
 

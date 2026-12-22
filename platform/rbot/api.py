@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from rbot import __version__
 from rbot.core import Core
+from rbot.home import HomeEvent, HomePanel, HomeTask
 from rbot.modules.base import Module
 
-__all__ = ["Core", "Module", "__version__"]
+__all__ = ["Core", "HomeEvent", "HomePanel", "HomeTask", "Module", "__version__"]

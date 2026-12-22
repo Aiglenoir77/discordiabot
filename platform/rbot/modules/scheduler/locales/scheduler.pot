@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: scheduler 1.0.0\n"
+"Project-Id-Version: scheduler 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -110,6 +110,9 @@ msgid "Contenu"
 msgstr ""
 
 msgid "Copie créée (désactivée). Relisez-la puis activez-la."
+msgstr ""
+
+msgid "Corriger l'envoi"
 msgstr ""
 
 msgid "Couleur"
@@ -328,6 +331,9 @@ msgstr ""
 msgid "Message introuvable."
 msgstr ""
 
+msgid "Message programmé"
+msgstr ""
+
 msgid "Messages"
 msgstr ""
 
@@ -354,6 +360,9 @@ msgid "Premier envoi (facultatif, heure de Paris)"
 msgstr ""
 
 msgid "Prochain envoi"
+msgstr ""
+
+msgid "Programmer un message"
 msgstr ""
 
 msgid "Proposé pour chaque nouveau message."
@@ -387,6 +396,9 @@ msgid "Salon par défaut des nouveaux messages"
 msgstr ""
 
 msgid "Samedi"
+msgstr ""
+
+msgid "Sans titre"
 msgstr ""
 
 msgid ""
@@ -438,6 +450,12 @@ msgstr ""
 msgid "URL de l'image"
 msgstr ""
 
+msgid "Un message programmé a manqué son heure"
+msgstr ""
+
+msgid "Un message programmé n'est pas parti"
+msgstr ""
+
 msgid "Un rôle…"
 msgstr ""
 
@@ -473,6 +491,10 @@ msgid "permissions insuffisantes dans le salon"
 msgstr ""
 
 msgid "salon introuvable"
+msgstr ""
+
+#, python-format
+msgid "« %(name)s » : %(error)s"
 msgstr ""
 
 #, python-format

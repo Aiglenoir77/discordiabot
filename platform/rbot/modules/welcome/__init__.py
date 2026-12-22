@@ -48,6 +48,7 @@ class WelcomeModule(Module):
     title = lazy_gettext("Bienvenue & départs")
     description = lazy_gettext("Message d'arrivée et de départ, MP de bienvenue et rôles automatiques.")
     icon = "👋"
+    glyph = "user-plus"
     default_config = {
         "join_enabled": True,
         "join_channel_id": instance_id("WELCOME_CHANNEL"),

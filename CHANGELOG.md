@@ -4,6 +4,8 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 
 ## [Non publié]
 ### Ajouté
+- Accueil du tableau de bord refait : points à traiter, agenda des sept prochains jours, activité de la semaine, derniers changements de l'équipe ; repères dans le menu, icônes au trait, menu repliable sur téléphone. Chacun n'y voit que ses modules.
+- Contrat des modules 1.1.0 : `glyph`, `home_action`, `home_tasks`, `home_events`, `home_panel`, `home_facts` (tous facultatifs).
 - `platform/pyproject.toml` (paquet `discordiabot`, Python ≥ 3.14, point d'entrée `discordiabot`) et `platform/requirements.lock` (versions exactes testées) ; test de cohérence.
 - RGPD : `/donnees exporter|effacer`, purge optionnelle au départ (`PURGE_ON_LEAVE=1`), transcriptions de tickets effacées ;
   mini-jeux d'argent virtuel désactivés par défaut ; mention de non-affiliation dans le tableau de bord.

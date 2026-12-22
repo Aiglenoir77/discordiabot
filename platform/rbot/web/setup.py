@@ -288,17 +288,16 @@ async def steps(core: "Core", request: Request, probe: bool = False) -> list[Ste
     ]
 
 
-async def progress(core: "Core", request: Request) -> tuple[int, int] | None:
-    """(étapes prêtes, total) pour l'accueil ; None quand c'est terminé. Une installation complète est classée d'elle-même."""
+async def pending(core: "Core", request: Request) -> list[Step] | None:
+    """Étapes à montrer sur l'accueil ; None quand c'est terminé. Une installation complète est classée d'elle-même."""
     await auth.ensure_schema(core.db)
     if await auth.get_meta(core.db, DONE_KEY):
         return None
     todo = [s for s in await steps(core, request) if not s.optional]
-    ready = sum(s.ready for s in todo)
-    if ready == len(todo):
+    if all(s.ready for s in todo):
         await auth.set_meta(core.db, DONE_KEY, "1")
         return None
-    return ready, len(todo)
+    return todo
 
 
 # --- routes ---------------------------------------------------------------------------------
@@ -354,4 +353,4 @@ def build_router() -> APIRouter:
     return router
 
 
-__all__ = ["browser_origin", "build_router", "login_problem", "progress", "same_host", "steps"]
+__all__ = ["browser_origin", "build_router", "login_problem", "pending", "same_host", "steps"]

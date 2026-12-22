@@ -111,9 +111,14 @@
     if (tr && !e.target.closest("a, button, input, select, textarea, label")) location.href = tr.dataset.href;
   });
 
-  /* Téléphone : le menu défile en ligne, la page ouverte doit y être visible */
-  const activeLink = document.querySelector(".sidebar nav a.active");
-  if (activeLink) { const bar = activeLink.closest("nav"); bar.scrollLeft = activeLink.offsetLeft - (bar.clientWidth - activeLink.offsetWidth) / 2; }
+  /* Téléphone : le menu s'ouvre et se referme avec un bouton (Échap le referme) */
+  const burger = document.querySelector("[data-menu]");
+  if (burger) {
+    const bar = burger.closest(".sidebar");
+    const show = (open) => { bar.classList.toggle("open", open); burger.setAttribute("aria-expanded", String(open)); };
+    burger.addEventListener("click", () => show(!bar.classList.contains("open")));
+    bar.addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("open")) { show(false); burger.focus(); } });
+  }
 
   /* --- Compteurs animés -------------------------------------------------------- */
   function setupTicker(el) {

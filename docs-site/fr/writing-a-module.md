@@ -62,6 +62,28 @@ Un module de jeu reprend les cinq onglets communs avec la macro `game_tabs`, et 
 
 Une adresse comme `/modules/monjeu#ligue` ouvre l'onglet qui contient le bloc `id="ligue"`, puis défile jusqu'à lui. Les macros `toggle_row`, `channel_row`, `status_row` et `link_row` dessinent les lignes de réglage et d'état.
 
+### Accueil du tableau de bord
+
+Un module peut alimenter l'accueil. Tout est facultatif, avec `from rbot.api import HomeEvent, HomePanel, HomeTask` :
+
+| Méthode | Ce qu'elle affiche |
+| --- | --- |
+| `home_tasks()` | Des `HomeTask` : un point à traiter, avec son bouton. Leur nombre devient le repère du menu |
+| `home_events()` | Des `HomeEvent` : ce qui arrive dans les sept jours |
+| `home_panel()` | Un `HomePanel` : une carte dessinée par un gabarit du module |
+| `home_facts()` | De courts textes sous le nom de la communauté |
+
+`glyph` choisit une icône du menu dans `rbot/web/icons.py` ; sans lui, l'emoji `icon` s'affiche. `home_action = (texte, adresse)` ajoute un bouton en haut de l'accueil.
+
+```python
+async def home_tasks(self):
+    late = await self.repo.late()
+    return [HomeTask(_("Défi « %(name)s » sans vainqueur", name=c["name"]), level="warn",
+                     href=f"/modules/mygame#c{c['id']}", action=_("Choisir le vainqueur")) for c in late]
+```
+
+Ces méthodes ne sont appelées que si le module est actif et ouvert à la personne connectée. Limitez-les à quelques requêtes SQL : après trois secondes, ou en cas d'erreur, l'accueil s'affiche sans elles.
+
 ## 4. Traductions (fr/en)
 
 Le texte français du code sert d'identifiant ; le catalogue anglais est complet.

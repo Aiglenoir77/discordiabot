@@ -43,6 +43,7 @@ class LogsModule(Module):
     title = lazy_gettext("Journal (logs)")
     description = lazy_gettext("Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans 📋│logs.")
     icon = "📋"
+    glyph = "list"
     enabled_by_default = False
     default_config = {
         "channel_id": instance_id("LOGS_CHANNEL_ID"),

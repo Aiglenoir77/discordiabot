@@ -15,10 +15,10 @@ from fastapi.staticfiles import StaticFiles
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader, select_autoescape
 from starlette.middleware.sessions import SessionMiddleware
 
-from rbot import i18n
+from rbot import home as home_page, i18n
 from rbot.core import Core
 from rbot.i18n import _
-from rbot.web import auth, logins, nav, security, setup
+from rbot.web import auth, icons, logins, nav, security, setup
 from rbot.web.deps import AccessDenied, LoginRequired, flash, get_core, redirect, render, require_login
 
 log = logging.getLogger("rbot.web")
@@ -69,6 +69,10 @@ def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
     env = Environment(loader=ChoiceLoader(loaders), autoescape=select_autoescape(["html"]))
     i18n.install_jinja(env)
     env.filters["localtime"] = _localtime_filter(core.settings.timezone)
+    tz = ZoneInfo(core.settings.timezone)
+    env.filters["clock"] = lambda value: i18n.format_clock(value, tz)
+    env.globals["icon"] = icons.icon
+    env.globals["module_icon"] = icons.module_icon
     env.globals["brand_name"] = settings.brand_name
     env.globals["source_url"] = settings.source_url
     app.state.jinja = env
@@ -245,10 +249,15 @@ def _mount_dashboard(app: FastAPI, core: Core, limiter: security.Limiter) -> Non
 
     @app.get("/", dependencies=[Depends(require_login)])
     async def home(request: Request):
-        guild = core.guild()
-        slash_count = len(core.bot.tree.get_commands()) if core.bot else 0
-        todo = await setup.progress(core, request) if auth.is_manager(request.state.user) else None
-        return render(request, "home.html", guild=guild, slash_count=slash_count, setup_progress=todo)
+        manager = auth.is_manager(request.state.user)
+        shown = [m for s in nav.sections(m for m in core.modules.values()
+                                         if m.name in request.state.allowed and m.name in request.state.enabled)
+                 for m in s.modules]
+        content = await home_page.collect(core, shown)
+        request.state.nav_badges = content.counts
+        return render(request, "home.html", guild=core.guild(), home=content, max_tasks=home_page.MAX_TASKS,
+                      setup_steps=await setup.pending(core, request) if manager else None,
+                      changes=await home_page.team_changes(core) if manager else [])
 
     @app.get("/extensions", dependencies=[Depends(require_login)])
     async def extensions(request: Request, groupe: str = ""):
