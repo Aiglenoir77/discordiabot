@@ -47,6 +47,23 @@ A third-party module is **disabled by default**, its tables must be prefixed wit
 - `await self.get_config()` / `update_config(**changes)`: JSON configuration merged with `default_config`.
 - Text that comes from a form is never passed to `str.format` (use `replace`).
 
+### Game page: five shared tabs
+
+A game module reuses the five shared tabs through the `game_tabs` macro, and provides the five panels:
+
+```html
+{% import "_macros.html" as ui %}
+{{ ui.module_header(module, enabled) }}
+{{ ui.game_tabs(module.name, members=12, todo=2) }}
+<div data-tab-panel="apercu">…</div>
+<div data-tab-panel="membres">…</div>
+<div data-tab-panel="suivi">…</div>
+<div data-tab-panel="competition">…</div>
+<div data-tab-panel="reglages">…</div>
+```
+
+An address such as `/modules/mygame#ligue` opens the tab holding the `id="ligue"` block, then scrolls to it. The `toggle_row`, `channel_row`, `status_row` and `link_row` macros draw setting and status rows.
+
 ## 4. Translations (fr/en)
 
 The French text in the code is the message identifier; the English catalogue is complete.

@@ -11,6 +11,23 @@ Every setting goes through a web interface, on a computer or a phone. There is n
 
 The **Extensions** page lists every module by section: games, server, community, content, voice and support, analytics. A switch turns each one on or off, and its settings are kept. The menu only shows active extensions.
 
+## Set up a game extension
+
+Every game page uses the same five tabs, so the same settings are always in the same place:
+
+| Tab | Content |
+| --- | --- |
+| Overview | Extension status, what needs your attention, latest matches |
+| Members | Linked accounts, hidden accounts |
+| Tracking & announcements | Channels, announcements to turn on, rank roles |
+| Competition | Team balancer, internal league, challenges |
+| Settings | Game key, limits and maintenance |
+
+<figure class="dx-window" markdown="span">
+[![The League of Legends dashboard page: status, pending tasks and latest matches.](assets/screens/lol-admin.webp){ loading=lazy width=2040 height=1275 }](assets/screens/lol-admin.webp)
+<figcaption>The League of Legends dashboard page: status, pending tasks and latest matches.</figcaption>
+</figure>
+
 ## Signing in
 
 - **With Discord**: the bot checks that the person is a member of the server and reads their roles again every 10 minutes.

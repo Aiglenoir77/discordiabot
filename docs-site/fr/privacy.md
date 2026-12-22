@@ -30,7 +30,9 @@ Informez vos membres, indiquez un contact et traitez les demandes que les comman
 
 ## Ce site
 
-Ce site n'utilise ni cookie, ni mesure d'audience, ni ressource chargée depuis un autre domaine. Votre navigateur garde en local le choix du thème clair ou sombre. Il est hébergé par GitHub Pages, qui peut enregistrer les adresses IP des visiteurs pour sa sécurité.
+Ce site ne dépose pas de cookie. Il mesure son audience avec Umami, un outil open source installé sur le serveur du projet (`umami.eagleblack.fr`). À chaque page ouverte, votre navigateur lui envoie l'adresse et le titre de la page, le site d'où vous venez, votre langue et la taille de votre écran. Comme pour toute connexion, ce serveur reçoit aussi votre adresse IP et le nom de votre navigateur. Un bloqueur de publicités empêche cette mesure sans gêner la lecture. Le bot et son tableau de bord ne contiennent pas cet outil.
+
+Votre navigateur garde en local le choix du thème clair ou sombre. Il est hébergé par GitHub Pages, qui peut enregistrer les adresses IP des visiteurs pour sa sécurité.
 
 ## Non-affiliation { #non-affiliation }
 

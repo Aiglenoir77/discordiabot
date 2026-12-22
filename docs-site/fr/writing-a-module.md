@@ -47,6 +47,23 @@ Un module tiers est **désactivé par défaut**, ses tables doivent être préfi
 - `await self.get_config()` / `update_config(**changes)` : configuration JSON fusionnée avec `default_config`.
 - Un texte venant d'un formulaire n'est jamais passé à `str.format` (utiliser `replace`).
 
+### Page d'un jeu : cinq onglets communs
+
+Un module de jeu reprend les cinq onglets communs avec la macro `game_tabs`, et fournit les cinq panneaux :
+
+```html
+{% import "_macros.html" as ui %}
+{{ ui.module_header(module, enabled) }}
+{{ ui.game_tabs(module.name, members=12, todo=2) }}
+<div data-tab-panel="apercu">…</div>
+<div data-tab-panel="membres">…</div>
+<div data-tab-panel="suivi">…</div>
+<div data-tab-panel="competition">…</div>
+<div data-tab-panel="reglages">…</div>
+```
+
+Une adresse comme `/modules/monjeu#ligue` ouvre l'onglet qui contient le bloc `id="ligue"`, puis défile jusqu'à lui. Les macros `toggle_row`, `channel_row`, `status_row` et `link_row` dessinent les lignes de réglage et d'état.
+
 ## 4. Traductions (fr/en)
 
 Le texte français du code sert d'identifiant ; le catalogue anglais est complet.

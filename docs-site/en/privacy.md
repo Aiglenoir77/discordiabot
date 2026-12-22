@@ -30,7 +30,9 @@ Inform your members, give them a contact and handle requests the commands do not
 
 ## This site
 
-This site uses no cookies, no analytics and no resources loaded from another domain. Your browser stores the light or dark theme choice locally. The site is hosted by GitHub Pages, which may record visitors' IP addresses for security.
+This site sets no cookies. It measures its audience with Umami, an open source tool installed on the project's own server (`umami.eagleblack.fr`). Each time you open a page, your browser sends it the page address and title, the site you came from, your language and your screen size. As with any connection, that server also receives your IP address and your browser's name. An ad blocker stops this measurement without affecting the site. The bot and its dashboard do not include this tool.
+
+Your browser stores the light or dark theme choice locally. The site is hosted by GitHub Pages, which may record visitors' IP addresses for security.
 
 ## Non-affiliation { #non-affiliation }
 

@@ -11,6 +11,23 @@ Tous les réglages passent par une interface web, sur ordinateur comme sur tél�
 
 La page **Extensions** présente tous les modules, rangés par rubrique : jeux, serveur, communauté, contenu, vocal et support, analyse. Un interrupteur active ou coupe chacun d'eux, et ses réglages restent enregistrés. Le menu ne montre que les extensions actives.
 
+## Régler une extension de jeu
+
+La page d'un jeu est toujours rangée en cinq onglets, pour retrouver les mêmes réglages au même endroit :
+
+| Onglet | Contenu |
+| --- | --- |
+| Vue d'ensemble | État de l'extension, ce qui reste à traiter, dernières parties |
+| Membres | Comptes liés, comptes masqués |
+| Suivi & annonces | Salons, annonces à activer, rôles de rang |
+| Compétition | Équilibreur d'équipes, ligue interne, défis |
+| Réglages | Clé du jeu, limites et maintenance |
+
+<figure class="dx-window" markdown="span">
+[![La page League of Legends du tableau de bord : état, tâches en attente et dernières parties.](assets/screens/lol-admin.webp){ loading=lazy width=2040 height=1275 }](assets/screens/lol-admin.webp)
+<figcaption>La page League of Legends du tableau de bord : état, tâches en attente et dernières parties.</figcaption>
+</figure>
+
 ## Se connecter
 
 - **Avec Discord** : le bot vérifie que la personne est membre du serveur et relit ses rôles toutes les 10 minutes.
