@@ -13,6 +13,34 @@ Technical settings are read from the environment or the `.env` file. Everything 
 | `GUILD_ID` | Your Discord server ID. | empty |
 | `DASHBOARD_PASSWORD` | Dashboard password, 12 characters or more. Optional with Discord login. | empty |
 
+### Where is this file?
+
+- **Docker**: next to `compose.yaml`. Apply a change with `docker compose up -d`.
+- **Python**: in the `platform` folder. Apply a change by restarting the bot.
+
+Write one value per line, with no space around `=`. Protect the file with `chmod 600 .env`.
+
+### Commented example
+
+```ini
+# Essentials
+DISCORD_TOKEN=your-bot-token
+GUILD_ID=your-server-id
+DASHBOARD_PASSWORD=twelve-characters-or-more
+
+# Discord sign-in, optional
+PUBLIC_URL=https://bot.example.org
+DISCORD_CLIENT_ID=application-id
+DISCORD_CLIENT_SECRET=application-secret
+
+# Behind a reverse proxy
+TRUSTED_PROXY=127.0.0.1
+
+# Public site, optional
+PUBLIC_PORT=8791
+PUBLIC_SITE_URL=https://stats.example.org
+```
+
 ## General
 
 | Variable | Purpose | Default |
@@ -21,6 +49,8 @@ Technical settings are read from the environment or the `.env` file. Everything 
 | `TZ_NAME` | Time zone. | `Europe/Paris` |
 | `DEFAULT_LOCALE` | Starting language, `fr` or `en`. | `fr` |
 | `SOURCE_URL` | Link to the source code, required by the AGPL-3.0 for a modified version. | project repository |
+
+`TZ_NAME` sets the times for levels, birthdays, scheduled messages, giveaways, tickets and statistics. League of Legends hourly statistics and evening recaps stay on `Europe/Paris`.
 
 ## Dashboard
 
@@ -36,6 +66,8 @@ Technical settings are read from the environment or the `.env` file. Everything 
 
 !!! tip "\"redirect_uri\" error with Discord"
     Declare exactly `PUBLIC_URL` followed by `/auth/callback` under **OAuth2 > Redirects** in the developer portal. The address to copy is shown on the dashboard's **Setup** page, which also checks that Discord knows it.
+
+See also: [HTTPS and public site](reverse-proxy.md), with the Caddy and nginx examples and the value to give `TRUSTED_PROXY`, which accepts several comma-separated addresses.
 
 ## Public site
 
@@ -56,3 +88,6 @@ Technical settings are read from the environment or the `.env` file. Everything 
 | `RBOT_EXTRA_MODULES` | Third-party module folders, separated by `:`. | empty |
 | `RBOT_ALLOWED_MODULES` | List of accepted third-party modules. | empty |
 | `RBOT_ALLOW_OVERRIDE` | `1`: a third-party module may replace a built-in one. | `0` |
+
+!!! warning "Third-party modules"
+    A third-party module runs with all the bot's rights. Install only code you trust.

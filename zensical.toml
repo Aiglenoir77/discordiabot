@@ -26,7 +26,12 @@ nav = [
   ] },
   { "Installer" = [
     { "Installation" = "getting-started.md" },
+    { "Application Discord" = "discord-app.md" },
+    { "Avec Docker" = "docker.md" },
     { "Configuration" = "configuration.md" },
+    { "HTTPS et site public" = "reverse-proxy.md" },
+    { "Sauvegardes et mises à jour" = "maintenance.md" },
+    { "Résoudre un problème" = "troubleshooting.md" },
     { "Questions fréquentes" = "faq.md" },
   ] },
   { "Développer" = [

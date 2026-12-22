@@ -93,7 +93,7 @@ hide:
   <h2>Your members, your data, your machine</h2>
   <div class="dx-points">
     <div><h3>A single file</h3><p>Everything fits in one SQLite database that you back up and restore with two included scripts.</p></div>
-    <div><h3>The right to leave</h3><p>Members export or erase their data with <code>/donnees exporter</code> and <code>/donnees effacer</code>.</p></div>
+    <div><h3>The right to leave</h3><p>Members export or erase their data with <code>/data export</code> and <code>/data erase</code>.</p></div>
     <div><h3>Measured access</h3><p>You choose which role opens which module. The dashboard records who changed what.</p></div>
     <div><h3>Open code</h3><p>AGPL-3.0 licence: you can read, change and share the code, and write your own modules.</p></div>
   </div>

@@ -6,7 +6,7 @@
 - Docker, ou Python 3.14 ;
 - un serveur Discord où vous avez la permission **Gérer le serveur**.
 
-Une installation gère un seul serveur Discord.
+Une installation gère un seul serveur Discord. Comptez une demi-heure pour tout mettre en place. Cette page donne le chemin court ; chaque étape renvoie vers son guide détaillé.
 
 ## 1. Créer l'application Discord
 
@@ -17,6 +17,8 @@ Une installation gère un seul serveur Discord.
 
 !!! danger "Le jeton est un mot de passe"
     Qui le possède contrôle votre bot. Ne le collez ni dans un salon, ni dans une capture, ni dans un ticket GitHub.
+
+Guide pas à pas, avec les permissions de chaque module : [Créer l'application Discord](discord-app.md).
 
 ## 2. Récupérer les fichiers et remplir la configuration
 
@@ -60,7 +62,7 @@ Pour obtenir l'identifiant, activez le mode développeur dans Discord, puis fait
     curl -s http://127.0.0.1:8790/health
     ```
 
-    La base, la clé secrète et les caches vivent dans le volume `discordiabot-data`. Le conteneur tourne sans privilèges, avec un système de fichiers en lecture seule. Ports, reverse proxy et passage d'une installation classique à Docker : [guide Docker](https://github.com/Aiglenoir77/discordiabot/blob/main/docs/docker.md).
+    La base, la clé secrète et les caches vivent dans le volume `discordiabot-data`. Le conteneur tourne sans privilèges, avec un système de fichiers en lecture seule. Ports, versions et passage d'une installation Python à Docker : [Installer avec Docker](docker.md).
 
 === "Python"
 
@@ -70,7 +72,7 @@ Pour obtenir l'identifiant, activez le mode développeur dans Discord, puis fait
     python -m rbot.main
     ```
 
-    Un exemple d'unité systemd est fourni dans `deploy/systemd`.
+    Pour un démarrage automatique, installez le [service systemd](maintenance.md#systemd).
 
 ## 4. Premiers réglages
 
@@ -84,7 +86,9 @@ Chaque point est vérifié en direct. La page signale par exemple une permission
 
 Si Discord refuse le jeton ou les intents, le tableau de bord reste ouvert avec le mot de passe de secours et la page explique quoi corriger.
 
-Pour ouvrir le tableau de bord hors de votre réseau, placez un reverse proxy HTTPS devant lui et renseignez `PUBLIC_URL` et `TRUSTED_PROXY`.
+Pour ouvrir le tableau de bord hors de votre réseau, suivez [HTTPS et site public](reverse-proxy.md).
+
+Un point bloque ? Voir [Résoudre un problème](troubleshooting.md).
 
 ## Essayer la démo { #essayer-la-demo }
 
@@ -126,3 +130,5 @@ Le mot de passe est `demo-discordia`. Les options `--host`, `--port` et `--dir` 
     ```
 
 La restauration conserve l'ancienne base. Sauvegardez avant chaque mise à jour.
+
+Sauvegarde automatique, restauration, retour en arrière et surveillance : [Sauvegarder, mettre à jour, surveiller](maintenance.md).

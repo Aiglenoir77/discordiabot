@@ -11,6 +11,8 @@ Every setting goes through a web interface, on a computer or a phone. There is n
 
 The **Extensions** page lists every module by section: games, server, community, content, voice and support, analytics. A switch turns each one on or off, and its settings are kept. The menu only shows active extensions.
 
+To begin, turn on three or four modules, set them up, then add the next ones. An order that works well: Welcome, Rules, Moderation, AutoMod and Log, then engagement. The [permissions table](discord-app.md#permissions) shows what each module asks for.
+
 ## Set up a game extension
 
 Every game page uses the same five tabs, so the same settings are always in the same place:
@@ -33,6 +35,17 @@ Every game page uses the same five tabs, so the same settings are always in the 
 - **With Discord**: the bot checks that the person is a member of the server and reads their roles again every 10 minutes.
 - **With a password**: a backup access of at least 12 characters that grants full rights. It can be disabled.
 
+A session lasts 14 days in the same browser. Five wrong passwords in 10 minutes block the address for 15 minutes.
+
+| Person | With Discord | With the password |
+|---|---|---|
+| Owner, administrators | All modules | All modules |
+| Team listed in **Access** | Their modules | All modules, if they know the password |
+| Ordinary member | Refused | All modules, if they know the password |
+| Someone outside the server | Refused | All modules, if they know the password |
+
+So keep the password as a backup, and give the team access through Discord. See [how to turn it on](discord-app.md#discord-sign-in).
+
 ## Giving access to the team
 
 <figure class="dx-window" markdown="span">
@@ -43,6 +56,12 @@ Every game page uses the same five tabs, so the same settings are always in the 
 The server owner and administrators open every module. For everyone else, you link a role or a member to a list of modules. A Moderator preset opens moderation, AutoMod, the log, tickets, giveaways, polls and sessions.
 
 The **Log** tab records actions made from the dashboard, for 365 days by default.
+
+1. Open **Access** and choose a role, or a member's ID.
+2. Tick their modules, or **all modules**, including those added later.
+3. Save. The person signs in with Discord and sees only their modules.
+
+Rights from several roles add up. Saving a role again replaces its list. A role removed on Discord stops opening the dashboard within 10 minutes.
 
 ## Following sign-ins
 
@@ -55,9 +74,13 @@ The **Sign-ins** page, for the owner and administrators only, shows who signed i
 
 Behind a reverse proxy, set `TRUSTED_PROXY`: without it, every visit seems to come from the proxy.
 
+What about an unknown attempt? A single refusal is not serious: the door stayed closed. If a **successful** sign-in surprises you, change `DASHBOARD_PASSWORD`, give `SECRET_KEY` a new value to close every session, then restart the bot. The command `openssl rand -hex 32` produces one.
+
 ## Language
 
 You choose the server language, English or French. Each visitor can change the language of their own interface, and the bot's private replies follow the member's Discord language.
+
+Commands follow the same rule: a member whose Discord is in English sees `/birthday set`, the others `/anniversaire définir`. See the [command list](commands.md).
 
 ## Public pages
 

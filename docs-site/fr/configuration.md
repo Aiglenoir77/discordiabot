@@ -13,6 +13,34 @@ Les réglages techniques sont lus dans l'environnement ou dans le fichier `.env`
 | `GUILD_ID` | Identifiant de votre serveur Discord. | vide |
 | `DASHBOARD_PASSWORD` | Mot de passe du tableau de bord, 12 caractères ou plus. Facultatif avec la connexion Discord. | vide |
 
+### Où se trouve ce fichier ?
+
+- **Docker** : à côté de `compose.yaml`. Appliquez un changement avec `docker compose up -d`.
+- **Python** : dans le dossier `platform`. Appliquez un changement en redémarrant le bot.
+
+Écrivez une valeur par ligne, sans espace autour de `=`. Protégez le fichier avec `chmod 600 .env`.
+
+### Exemple commenté
+
+```ini
+# Indispensable
+DISCORD_TOKEN=le-jeton-du-bot
+GUILD_ID=identifiant-de-votre-serveur
+DASHBOARD_PASSWORD=douze-caracteres-ou-plus
+
+# Connexion avec Discord, facultatif
+PUBLIC_URL=https://bot.example.org
+DISCORD_CLIENT_ID=identifiant-de-l-application
+DISCORD_CLIENT_SECRET=secret-de-l-application
+
+# Derrière un reverse proxy
+TRUSTED_PROXY=127.0.0.1
+
+# Site public, facultatif
+PUBLIC_PORT=8791
+PUBLIC_SITE_URL=https://stats.example.org
+```
+
 ## Général
 
 | Variable | Rôle | Défaut |
@@ -21,6 +49,8 @@ Les réglages techniques sont lus dans l'environnement ou dans le fichier `.env`
 | `TZ_NAME` | Fuseau horaire. | `Europe/Paris` |
 | `DEFAULT_LOCALE` | Langue de départ, `fr` ou `en`. | `fr` |
 | `SOURCE_URL` | Lien vers le code source, exigé par l'AGPL-3.0 pour une version modifiée. | dépôt du projet |
+
+`TZ_NAME` règle les heures des niveaux, anniversaires, messages programmés, giveaways, tickets et statistiques. Les statistiques horaires et bilans de soirée de League of Legends restent sur `Europe/Paris`.
 
 ## Tableau de bord
 
@@ -32,10 +62,12 @@ Les réglages techniques sont lus dans l'environnement ou dans le fichier `.env`
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | Connexion avec Discord (OAuth2). | vide |
 | `PASSWORD_LOGIN` | `0` désactive la connexion par mot de passe. | `1` |
 | `SECRET_KEY` | Clé de signature des sessions. Vide : générée une fois et conservée. | vide |
-| `TRUSTED_PROXY` | Adresse du reverse proxy dont les en-têtes `X-Forwarded-*` sont acceptés. | vide |
+| `TRUSTED_PROXY` | Adresse, ou adresses séparées par des virgules, du reverse proxy dont les en-têtes `X-Forwarded-*` sont acceptés. | vide |
 
 !!! tip "Erreur « redirect_uri » avec Discord"
     Déclarez exactement `PUBLIC_URL` suivi de `/auth/callback` dans **OAuth2 > Redirects** du portail développeur. L'adresse à copier s'affiche dans la page **Configuration** du tableau de bord, qui vérifie aussi que Discord la connaît.
+
+Voir aussi : [HTTPS et site public](reverse-proxy.md), avec les exemples Caddy et nginx et la valeur à donner à `TRUSTED_PROXY`, qui accepte plusieurs adresses séparées par des virgules.
 
 ## Site public
 
@@ -56,3 +88,6 @@ Les réglages techniques sont lus dans l'environnement ou dans le fichier `.env`
 | `RBOT_EXTRA_MODULES` | Dossiers de modules tiers, séparés par `:`. | vide |
 | `RBOT_ALLOWED_MODULES` | Liste des modules tiers acceptés. | vide |
 | `RBOT_ALLOW_OVERRIDE` | `1` : un module tiers peut remplacer un module interne. | `0` |
+
+!!! warning "Modules tiers"
+    Un module tiers s'exécute avec tous les droits du bot. N'installez que du code en qui vous avez confiance.
