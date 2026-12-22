@@ -63,7 +63,7 @@
   </table></div>
   {% else %}
   <div class="empty">
-    <div class="empty-icon">{{ module.icon }}</div>
+    <div class="empty-icon">{{ module_icon(module) }}</div>
     <h3>{{ _('Aucun panneau') }}</h3>
     <p>{{ _('Crée un panneau, ajoute des catégories (Support, Signalement…), puis publie-le dans un salon.') }}</p>
     <a class="btn primary" href="/modules/{{ module.name }}/panels/new">{{ _('Créer un panneau') }}</a>
@@ -81,7 +81,7 @@
     {% endfor %}</tbody>
   </table></div>
   {% else %}
-  <div class="empty"><div class="empty-icon">✅</div><h3>{{ _('Aucun ticket ouvert') }}</h3>
+  <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Aucun ticket ouvert') }}</h3>
     <p>{{ _('Tout est traité. L\'historique complet est dans') }} <a href="/modules/{{ module.name }}/tickets">{{ _('Tous les tickets') }}</a>.</p></div>
   {% endif %}
 </section>

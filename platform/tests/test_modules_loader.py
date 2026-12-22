@@ -244,7 +244,9 @@ def test_dashboard_warns_about_external_module(tmp_path):
     from jinja2 import Environment, FileSystemLoader
     env = Environment(loader=FileSystemLoader(str(Path(rbot.__file__).parent / "web" / "templates")))
     from rbot import i18n
+    from rbot.web import icons
     i18n.install_jinja(env)
+    env.globals.update(icon=icons.icon, module_icon=icons.module_icon)
     module = SimpleNamespace(icon="x", title="T", description="d", name="n", external=True)
     html = env.get_template("_macros.html").module.module_header(module, True)
     assert "non audité" in html

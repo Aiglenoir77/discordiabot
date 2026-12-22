@@ -225,8 +225,10 @@ msgstr "Ignore bots (messages, voice, roles and nicknames)"
 msgid "Journal (logs)"
 msgstr "Log (logs)"
 
-msgid "Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans 📋│logs."
-msgstr "Logs server activity (joins, messages, roles, voice, sanctions…) in 📋│logs."
+msgid ""
+"Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans le salon de votre "
+"choix."
+msgstr "Logs server activity (joins, messages, roles, voice, sanctions…) in the channel of your choice."
 
 #, python-format
 msgid "Le rôle %(role)s (`%(name)s`) a été créé."

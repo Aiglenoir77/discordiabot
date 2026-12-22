@@ -698,9 +698,6 @@ msgstr ""
 msgid "Terminée le"
 msgstr ""
 
-msgid "Toutes les sessions"
-msgstr ""
-
 msgid "Tu es déjà inscrit à cette session."
 msgstr ""
 

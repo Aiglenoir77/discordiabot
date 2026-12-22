@@ -2,30 +2,8 @@
 {% import "_macros.html" as ui %}
 {% block title %}{{ g.prize }} · {{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
-{{ ui.module_header(module, enabled) }}
-<style>
-  .back { display: inline-block; margin-bottom: 16px; }
-  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .card-head h2 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .kv { display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 10px 16px; margin: 0; }
-  .kv dt { color: var(--muted-foreground); }
-  .kv dd { margin: 0; }
-  .tile .v small { font-size: var(--fs-caption); color: var(--muted-foreground); font-variation-settings: var(--w-normal); }
-  td small { display: block; }
-  @media (max-width: 600px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 8px; } }
-</style>
-<a class="back" href="/modules/giveaways">{{ _('← Tous les giveaways') }}</a>
-
-<div class="tiles">
-  <div class="tile"><div class="k">{{ _('Participants') }}</div><div class="v">{{ participants|length }}</div></div>
-  <div class="tile"><div class="k">{{ _('Gagnants prévus') }}</div><div class="v">{{ g.winners_count }}</div></div>
-  <div class="tile"><div class="k">{{ _('Fin prévue') if g.status == 'running' else _('Fin') }}</div><div class="v" style="font-size:18px;line-height:32px">{{ (g.ended_at_utc or g.ends_at_utc)|localtime }}</div></div>
-</div>
-
-<section class="card">
-  <div class="card-head">
-    <h2>{{ g.prize }} <span class="badge {{ 'ok' if g.status == 'ended' else ('accent' if g.status == 'running' else '') }}">{{ g.status_text }}</span></h2>
-    <div class="actions">
+{% call ui.sub_header(module, g.prize, enabled=enabled) %}
+      <span class="badge {{ 'ok' if g.status == 'ended' else ('accent' if g.status == 'running' else '') }}">{{ g.status_text }}</span>
       {% if g.status == 'running' %}
       <form method="post" action="/modules/giveaways/{{ g.id }}/cancel" data-confirm="{{ _('Annuler ce giveaway sans tirage ?') }}" onsubmit="return confirm(this.dataset.confirm);">
         <button class="btn danger">{{ _('Annuler le giveaway') }}</button></form>
@@ -36,8 +14,22 @@
         <input type="number" name="count" value="1" min="1" max="50" style="width:72px" aria-label="{{ _('Nombre de gagnants à tirer') }}">
         <button class="btn" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Relancer le tirage') }}</button></form>
       {% endif %}
-    </div>
-  </div>
+{% endcall %}
+<style>
+  .kv { display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 10px 16px; margin: 0; }
+  .kv dt { color: var(--muted-foreground); }
+  .kv dd { margin: 0; }
+  .tile .v small { font-size: var(--fs-caption); color: var(--muted-foreground); font-variation-settings: var(--w-normal); }
+  td small { display: block; }
+  @media (max-width: 600px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 8px; } }
+</style>
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _('Participants') }}</div><div class="v">{{ participants|length }}</div></div>
+  <div class="tile"><div class="k">{{ _('Gagnants prévus') }}</div><div class="v">{{ g.winners_count }}</div></div>
+  <div class="tile"><div class="k">{{ _('Fin prévue') if g.status == 'running' else _('Fin') }}</div><div class="v" style="font-size:18px;line-height:32px">{{ (g.ended_at_utc or g.ends_at_utc)|localtime }}</div></div>
+</div>
+
+<section class="card">
   {% if g.description %}<p class="muted">{{ g.description }}</p>{% endif %}
   <dl class="kv">
     <dt>{{ _('Salon') }}</dt><dd>{{ g.channel_text }}</dd>
@@ -71,7 +63,7 @@
     </tbody>
   </table></div>
   {% else %}
-  <div class="empty"><div class="empty-icon">{{ module.icon }}</div><h3>{{ _("Personne n'a encore participé") }}</h3>
+  <div class="empty"><div class="empty-icon">{{ module_icon(module) }}</div><h3>{{ _("Personne n'a encore participé") }}</h3>
     <p>{{ _('Les membres participent avec le bouton du message publié sur Discord.') }}</p></div>
   {% endif %}
 </section>

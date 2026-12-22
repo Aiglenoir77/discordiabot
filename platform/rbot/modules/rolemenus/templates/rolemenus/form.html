@@ -12,7 +12,6 @@
   #rm-options { display: flex; flex-direction: column; gap: 8px; }
   .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .card-head h2 { margin: 0; }
-  .back { display: inline-block; margin-bottom: 16px; }
   /* Aperçu Discord : couleurs Discord autorisées dans .dc-preview */
   .dc-preview .dc-embed h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
   .dc-preview .dc-embed p { margin: 0; white-space: pre-wrap; }
@@ -29,9 +28,7 @@
   .flash ul { margin: 4px 0 0; padding-left: 18px; }
   @media (max-width: 900px) { .rm-opt { grid-template-columns: 1fr 1fr; } }
 </style>
-{{ ui.module_header(module, enabled) }}
-<a class="back" href="/modules/{{ module.name }}">{{ _("← Tous les menus") }}</a>
-
+{{ ui.sub_header(module, menu.name or _('Nouveau menu'), enabled=enabled) }}
 {% if errors %}
 <div class="flash error"><span><strong>{{ _("Le menu n'a pas été enregistré :") }}</strong>
   <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>

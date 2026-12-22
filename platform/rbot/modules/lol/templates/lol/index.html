@@ -18,7 +18,7 @@
   .lol-inline { max-width: 100%; } .lol-inline input { max-width: 130px; }
   .lol-nw { white-space: nowrap; }
   .lol-res { font-variation-settings: var(--w-semibold); }
-  .lol-res.win { color: var(--success); } .lol-res.loss { color: var(--destructive); }
+  .lol-res.win { color: var(--good-text); } .lol-res.loss { color: var(--danger-text); }
   .lol-bar { height: 6px; border-radius: 3px; background: var(--tint); overflow: hidden; }
   .lol-bar span { display: block; height: 100%; background: var(--fluid-accent); border-radius: 3px; }
   .lol-members { list-style: none; margin: 0; padding: 0; }
@@ -108,7 +108,7 @@
             <span class="badge {{ '' if s.remake else ('ok' if s.win else 'error') }}">{{ s.result }}</span></span>
         </div>
         {% else %}
-        <div class="empty"><div class="empty-icon">{{ module.icon }}</div><h3>{{ _('Aucune partie suivie') }}</h3>
+        <div class="empty"><div class="empty-icon">{{ module_icon(module) }}</div><h3>{{ _('Aucune partie suivie') }}</h3>
           <p>{{ _('Les parties apparaissent ici dès qu\'un membre lié joue (récaps actifs par défaut, à couper avec /lol notifications activer:False).') }}</p></div>
         {% endfor %}
       </section>
@@ -198,7 +198,7 @@
       {% endfor %}
     </ul>
     {% else %}
-    <div class="empty"><div class="empty-icon">{{ module.icon }}</div><h3>{{ _('Aucun compte lié') }}</h3>
+    <div class="empty"><div class="empty-icon">{{ module_icon(module) }}</div><h3>{{ _('Aucun compte lié') }}</h3>
       <p>{{ _('Invite les membres à taper /lol lier Nom#TAG, ou lie un compte avec le formulaire ci-dessous.') }}</p></div>
     {% endif %}
   </section>
@@ -247,7 +247,7 @@
       </div>
       {{ ui.checkbox("announce_all_accounts", cfg.announce_all_accounts, _('Annoncer les parties de tous les comptes (sinon, seulement le principal)')) }}
       {{ ui.checkbox("aggregate_accounts", cfg.aggregate_accounts, _('Additionner exploits, badges, séries et progression sur tous les comptes')) }}
-      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Enregistrer les options des comptes') }}</button></div>
+      <div class="actions end"><button class="btn primary">{{ _('Enregistrer les options des comptes') }}</button></div>
     </form>
   </details>
 </div>
@@ -337,7 +337,7 @@
 
   <section class="card" id="actus">
     <div class="list-head"><div><h2>{{ _('Prochaines actus') }}</h2><p>{{ _('« Publier maintenant » envoie un message de test sans toucher à l\'anti-doublon : l\'annonce automatique partira quand même.') }}</p></div></div>
-    {% for kind, title, on in [('rotation', _('🆓 Rotation gratuite'), cfg.rotation_enabled), ('patch', _('🛠️ Notes de patch'), cfg.patch_enabled), ('clash', _('🏆 Clash'), cfg.clash_enabled)] %}
+    {% for kind, title, on in [('rotation', _('Rotation gratuite'), cfg.rotation_enabled), ('patch', _('Notes de patch'), cfg.patch_enabled), ('clash', _('Clash'), cfg.clash_enabled)] %}
     <div class="set-row"><span class="tx"><b>{{ title }}</b>
         <small>{% if not on %}{{ _('Annonce coupée') }} · {% endif %}
         {%- if kind == 'rotation' %}{{ news.rotation.next }}{% if news.rotation.published %} {{ _('(semaine %(week)s déjà publiée)', week=news.rotation.week) }}{% endif %}
@@ -405,7 +405,7 @@
         </div></fieldset>
       {% else %}<p class="muted" style="margin:0">{{ _('Aucun membre lié : ajoute les joueurs ci-dessous.') }}</p>{% endif %}
       {{ ui.textarea("extra", b.extra if b else '', _('Joueurs non liés'), rows=3, hint=_('Un par ligne : « Pseudo, Or II », « Pseudo, 1500 » ou « Pseudo » (non classé).')) }}
-      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Calculer les équipes') }}</button></div>
+      <div class="actions end"><button class="btn primary">{{ _('Calculer les équipes') }}</button></div>
     </form>
   </section>
 
@@ -419,7 +419,7 @@
       <tbody>{% for r in L.standings %}<tr><td class="num">{{ r.rank }}</td><td><div class="lol-who">{{ avatar(r.avatar, r.name) }}<b>{{ r.name }}</b></div></td><td class="r num">{{ r.rating }}</td><td class="r num">{{ r.wins }}</td><td class="r num">{{ r.losses }}</td><td class="r num">{{ r.winrate }} %</td></tr>{% endfor %}</tbody>
     </table></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">🏆</div><h3>{{ _('Aucun match de ligue cette saison') }}</h3><p>{{ _('Lance /lol equipes sur Discord puis enregistre le résultat avec le bouton du message.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('trophy') }}</div><h3>{{ _('Aucun match de ligue cette saison') }}</h3><p>{{ _('Lance /lol equipes sur Discord puis enregistre le résultat avec le bouton du message.') }}</p></div>
     {% endif %}
     {% if L.recent %}
     <details><summary>{{ _('Derniers matchs') }} <span class="badge">{{ L.recent|length }}</span></summary>
@@ -488,7 +488,7 @@
           <small class="muted">{{ _('Sans salon, le salon des récaps est utilisé. Le rôle est retiré au précédent champion.') }}</small>
         </div>
       </div>
-      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Enregistrer') }}</button></div>
+      <div class="actions end"><button class="btn primary">{{ _('Enregistrer') }}</button></div>
     </form>
   </details>
 
@@ -504,7 +504,7 @@
     <div class="actions" style="justify-content:space-between"><span class="muted caption">{{ _('Bonus « tout complété » : %(bonus)s · tirage n° %(redraw)s', bonus=C.week.bonus, redraw=C.week.redraw + 1) }}</span>
       <form method="post" action="/modules/lol/challenges/redraw"><button class="btn small">{{ _('Relancer le tirage') }}</button></form></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">🎯</div><h3>{{ _('Aucun tirage cette semaine') }}</h3><p>{{ _('Le tirage est automatique le lundi quand les défis sont actifs ; tu peux le forcer.') }}</p>
+    <div class="empty"><div class="empty-icon">{{ icon('target') }}</div><h3>{{ _('Aucun tirage cette semaine') }}</h3><p>{{ _('Le tirage est automatique le lundi quand les défis sont actifs ; tu peux le forcer.') }}</p>
       <form method="post" action="/modules/lol/challenges/draw"><button class="btn">{{ _('Tirer les défis maintenant') }}</button></form></div>
     {% endif %}
     {% if C.history %}
@@ -537,7 +537,7 @@
       </div>
       {{ ui.checkbox("challenges_announce", cfg.challenges_announce, _('Annoncer lancement, défis complétés et récap')) }}
       <small class="muted">{{ _('Sans salon, le salon des récaps est utilisé.') }}</small>
-      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Enregistrer') }}</button></div>
+      <div class="actions end"><button class="btn primary">{{ _('Enregistrer') }}</button></div>
     </form>
   </details>
 </div>

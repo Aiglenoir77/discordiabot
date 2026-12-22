@@ -10,7 +10,7 @@
 <header class="top">
   <div>
     <h1>{{ core.community_name }}</h1>
-    <p><span class="live"><span class="state {{ 'ok' if core.connected else 'error' }}"></span>{{ _('Bot connecté') if core.connected else _('Bot hors ligne') }}</span>
+    <p><span class="live"><span class="dot {{ 'ok' if core.connected else 'error' }}"></span>{{ _('Bot connecté') if core.connected else _('Bot hors ligne') }}</span>
     {% if guild %}<span>{{ ngettext("%(num)s membre", "%(num)s membres", guild.member_count or 0) }}</span>{% else %}<span>{{ _("Les réglages restent modifiables et s'appliquent à son retour.") }}</span>{% endif %}
     {% for fact in home.facts %}<span>{{ fact }}</span>{% endfor %}</p>
   </div>

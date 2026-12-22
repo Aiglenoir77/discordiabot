@@ -5,7 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
   .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .list-head p { margin: 0; }
   .sc-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
@@ -15,8 +14,6 @@
   tr.is-off .row-link { color: inherit; }
   tr.is-off td { color: var(--muted-foreground); }
   tr.is-off td .badge { opacity: 0.8; }
-  .btn.ghost.danger { color: var(--destructive); background: transparent; }
-  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
 </style>
 {{ ui.module_header(module, enabled) }}
 
@@ -70,7 +67,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">⏰</div>
+      <div class="empty-icon">{{ icon('clock') }}</div>
       <h3>{{ _('Aucun message programmé') }}</h3>
       <p>{{ _("Prépare une annonce ponctuelle ou récurrente : le bot la publiera à l'heure dite.") }}</p>
       <a class="btn primary" href="/modules/scheduler/new">{{ _('Créer un message') }}</a>
@@ -100,7 +97,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">📭</div>
+      <div class="empty-icon">{{ icon('inbox') }}</div>
       <h3>{{ _("Aucun envoi pour l'instant") }}</h3>
       <p>{{ _('Chaque envoi, programmé ou manuel, sera noté ici avec son statut.') }}</p>
     </div>

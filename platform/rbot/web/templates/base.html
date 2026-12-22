@@ -43,7 +43,7 @@
       {% if user %}
       <div class="who">
         {% if user.avatar %}<img class="avatar" src="{{ user.avatar }}" alt="" width="32" height="32" referrerpolicy="no-referrer">
-        {% else %}<span class="avatar" aria-hidden="true">{{ '🔑' if user.method == 'password' else (user.username or '?')[:1] | upper }}</span>{% endif %}
+        {% else %}<span class="avatar" aria-hidden="true">{{ icon('lock') if user.method == 'password' else (user.username or '?')[:1] | upper }}</span>{% endif %}
         <span class="who-text"><span class="who-name">{{ _('Propriétaire') if user.method == 'password' else user.username }}</span><span class="who-role">{{ user_role }}</span></span>
       </div>
       {% endif %}

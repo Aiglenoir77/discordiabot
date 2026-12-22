@@ -4,10 +4,7 @@
 {% block content %}
 {% macro row(r) %}{% call ui.status_row(r.state, r.title) %}<span class="tx"><b>{{ r.title }}</b>{% if r.text %}<small>{{ r.text }}</small>{% endif %}</span>{% if r.href %}<a class="btn small" href="{{ r.href }}" {% if r.href.startswith('https:') %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ r.action }}</a>{% endif %}{% endcall %}{% endmacro %}
 {% set main = steps | rejectattr("optional") | list %}{% set ready = main | selectattr("ready") | list | length %}
-<header class="page-head"><div>
-  <h1>{{ _("Configuration") }}</h1>
-  <p class="muted">{{ _("Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : rechargez la page après une correction.") }}</p>
-</div><span class="badge {{ 'ok' if ready == main|length else 'info' }}">{{ _("%(ready)s étapes prêtes sur %(total)s", ready=ready, total=main|length) }}</span></header>
+{% call ui.page_header("sliders", _("Configuration"), _("Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : rechargez la page après une correction.")) %}<span class="badge {{ 'ok' if ready == main|length else 'info' }}">{{ _("%(ready)s étapes prêtes sur %(total)s", ready=ready, total=main|length) }}</span>{% endcall %}
 
 {% for s in steps %}
 <section class="card" id="{{ s.key }}" aria-labelledby="t-{{ s.key }}">
@@ -46,7 +43,7 @@ PUBLIC_URL={{ core.settings.public_url if core.settings.oauth_enabled else here 
 {% endfor %}
 
 {% if not done %}
-<form method="post" action="/setup/done" class="actions" style="justify-content:flex-end">
+<form method="post" action="/setup/done" class="actions end">
   <span class="muted">{{ _("Cette page reste accessible dans le menu.") }}</span>
   <button class="btn {{ 'primary' if ready == main|length }}">{{ _("Terminer") if ready == main|length else _("Ne plus me le rappeler") }}</button>
 </form>

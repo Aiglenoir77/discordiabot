@@ -58,6 +58,10 @@ Référence : taste-skill 2.5.1 (Leonxlnx), `references/motion.md` et `copy.md`,
   ouvre l'onglet et les blocs repliés qui le contiennent.
 - **Lignes de réglage ou d'état** : `.set-row` (texte `.tx` à gauche, commande à droite) via `ui.toggle_row`, `ui.channel_row`,
   `ui.link_row`, `ui.status_row` ; bloc replié `details.card.fold` + `ui.fold_title` ; colonnes `.cols-main` (`.side` passe devant sur téléphone).
+- **En-têtes** (un seul `h1` par page, toujours une icône au trait) : `ui.module_header(module, enabled)` pour la page d'un module,
+  `ui.sub_header(module, titre, aide, enabled)` pour ses formulaires et fiches (lien de retour compris), `ui.page_header(glyphe, titre, aide)`
+  pour les pages du socle. Badges et boutons de la page : dans le bloc `{% call %}`, donc à droite du titre.
+- Bouton principal toujours à droite : `.actions.end` dans une carte, pied collant pour un formulaire long.
 - Pied de formulaire collant : `<div class="form-footer"><button class="btn primary">Enregistrer</button></div>`.
 - Boutons : `.btn` (secondaire teinté), `.btn.primary`, `.btn.ghost`, `.btn.danger`, `.btn.small`;
   `.btn.shimmer` uniquement pour UN appel à l'action vitrine.
@@ -65,11 +69,14 @@ Référence : taste-skill 2.5.1 (Leonxlnx), `references/motion.md` et `copy.md`,
 - Badges : `.badge`, `.badge.ok`, `.badge.error`, `.badge.info` (avertissement), `.badge.accent`.
 - Messages : `.flash.ok|.error|.info` (contenu dans un `<span>`).
 - Tableaux : `.table-wrap > table`.
-- État vide : `<div class="empty"><div class="empty-icon">🎁</div><h3>Rien ici</h3><p>Explication + action.</p></div>`.
+- État vide : `<div class="empty"><div class="empty-icon">{{ icon('gift') }}</div><h3>Rien ici</h3><p>Explication + action.</p></div>`.
+- **Texte coloré** : `--good-text`, `--danger-text`, `--warn-text`, `--link`. `--success`, `--destructive`, `--warning` et `--fluid-accent` sont
+  réservés aux points, barres et fonds : en thème clair, ils sont trop pâles pour du texte.
+- Point d'état : `.dot` (`.ok`, `.warn`, `.error`).
 - Puces : `.chips > .chip` (avec `<button aria-label="Retirer">×</button>`).
 - Tuiles chiffres : `.tiles > .tile > .k + .v` ; compteur animé : `data-ticker="1234"` sur `.v`.
 - **Icônes** : `{{ icon('ticket') }}` et `{{ module_icon(module) }}` (`rbot/web/icons.py`, tracés SVG de la couleur du texte). Pas d'emoji
-  dans le menu ni l'accueil ; l'emoji d'un module tiers sans `glyph` sert de repli.
+  d'interface dans le tableau de bord (restent : aperçus Discord, médailles, listes déroulantes) ; l'emoji d'un module tiers sans `glyph` sert de repli.
 - **Accueil** (`home.html`, données de `rbot/home.py`) : à traiter, à venir, cartes de module, derniers changements. Pas de héros, pas de
   compteur décoratif : une ligne n'existe que si elle mène à une action ou à une date. Repère du menu : `.n`.
 - **Menu sur téléphone** : replié derrière le bouton `data-menu`, fermé par Échap.

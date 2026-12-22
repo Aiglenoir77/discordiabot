@@ -984,9 +984,6 @@ msgstr ""
 msgid "— choisir —"
 msgstr ""
 
-msgid "← Tickets de support"
-msgstr ""
-
 #, python-format
 msgid "✏️ Salon renommé en **%(name)s**."
 msgstr ""

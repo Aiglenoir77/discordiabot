@@ -24,6 +24,7 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - `SECURITY.md`, Dependabot, exemple de service systemd durci, détection de secrets en CI.
 
 ### Modifié
+- Tableau de bord unifié : même en-tête sur toutes les pages (icône, retour, état, actions), icônes au trait à la place des emojis, bouton principal toujours à droite, menu qui défile jusqu'à la page ouverte.
 - Statistiques : plus de catégorie réservée par son nom ; une catégorie est protégée si elle contient un salon listé dans `STATS_PROTECTED_CHANNELS`.
 - Plus aucun identifiant, URL ou nom propre à une instance dans le code : tout est configurable (`BRAND_NAME`, `GUILD_ID`, `PUBLIC_URL`…).
 - Mot de passe du tableau de bord obligatoire, `SECRET_KEY` persistée, écoute locale par défaut.

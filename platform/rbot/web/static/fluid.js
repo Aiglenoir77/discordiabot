@@ -111,6 +111,13 @@
     if (tr && !e.target.closest("a, button, input, select, textarea, label")) location.href = tr.dataset.href;
   });
 
+  /* Le menu défile jusqu'à la page ouverte quand elle est plus bas que l'écran */
+  const here = document.querySelector(".sidebar nav a.active");
+  if (here) {
+    const bar = here.closest(".sidebar"), low = here.getBoundingClientRect().bottom - bar.getBoundingClientRect().bottom + 60;
+    if (low > 0) bar.scrollTop += low;
+  }
+
   /* Téléphone : le menu s'ouvre et se referme avec un bouton (Échap le referme) */
   const burger = document.querySelector("[data-menu]");
   if (burger) {

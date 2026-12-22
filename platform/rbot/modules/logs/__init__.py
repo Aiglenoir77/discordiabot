@@ -1,4 +1,4 @@
-"""Module « Journal (logs) » : journalise l'activité du serveur dans 📋│logs."""
+"""Module « Journal (logs) » : journalise l'activité du serveur dans le salon choisi."""
 from __future__ import annotations
 
 import logging
@@ -41,7 +41,7 @@ class LogsModule(Module):
     group = "Serveur"  # i18n: ok
     nav_order = 4
     title = lazy_gettext("Journal (logs)")
-    description = lazy_gettext("Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans 📋│logs.")
+    description = lazy_gettext("Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans le salon de votre choix.")
     icon = "📋"
     glyph = "list"
     enabled_by_default = False

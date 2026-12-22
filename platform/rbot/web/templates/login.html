@@ -3,7 +3,7 @@
 {% block public %}
 {% set password_enabled = password_enabled if password_enabled is defined else true %}
 <div class="login">
-  <h1><span class="brand-mark">⚡</span> {{ brand_name }}</h1>
+  <h1><span class="brand-mark">{{ icon('bolt') }}</span> {{ brand_name }}</h1>
   <p class="muted lead">{{ _("Tableau de bord du serveur, réservé au staff.") }}</p>
   {% if oauth_enabled %}
   <a class="btn primary block" href="/auth/discord">

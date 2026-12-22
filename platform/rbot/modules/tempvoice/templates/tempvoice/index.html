@@ -42,7 +42,7 @@
     <div class="card tv-hub">
       <form method="post" action="/modules/tempvoice/hubs/{{ h.id }}" class="stack">
         <div class="tv-hub-head">
-          <h3>🔊 {{ h.channel_name or _('Salon') }} <code>{{ h.hub_channel_id }}</code></h3>
+          <h3>{{ icon('speaker') }} {{ h.channel_name or _('Salon') }} <code>{{ h.hub_channel_id }}</code></h3>
           {% if h.exists is none %}<span class="badge info">{{ _('Statut inconnu (bot hors ligne)') }}</span>
           {% elif h.exists %}<span class="badge ok">{{ _('Salon présent') }}</span>
           {% else %}<span class="badge error">{{ _('Salon introuvable') }}</span>{% endif %}
@@ -55,7 +55,7 @@
           {{ ui.input("user_limit", h.user_limit, _("Places par défaut"), type="number", hint=_("0 = illimité, max 99")) }}
           {{ ui.input("bitrate", h.bitrate, _("Débit (kbit/s)"), type="number", hint=_("0 = débit par défaut ; plafonné par le niveau de boost")) }}
         </div>
-        <div class="actions" style="justify-content:flex-end"><button class="btn primary small">{{ _('Enregistrer le hub') }}</button></div>
+        <div class="actions end"><button class="btn primary small">{{ _('Enregistrer le hub') }}</button></div>
       </form>
       <div class="tv-hub-foot">
         <span></span>
@@ -69,7 +69,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">{{ module.icon }}</div>
+      <div class="empty-icon">{{ module_icon(module) }}</div>
       <h3>{{ _('Aucun hub pour l\'instant') }}</h3>
       <p>{{ _('Crée un hub ci-dessous, ou associe un salon vocal existant : il suffira de le rejoindre pour obtenir son propre salon.') }}</p>
     </div>
@@ -86,7 +86,7 @@
             {{ category_select("category_id", "", _("Catégorie"), _("— aucune —")) }}
             {{ ui.input("name", default_hub_name, _("Nom du hub")) }}
           </div>
-          <div class="actions"><button class="btn primary">{{ _('Créer le hub') }}</button></div>
+          <div class="actions end"><button class="btn primary">{{ _('Créer le hub') }}</button></div>
         </form>
         {% else %}
         <div class="flash error" style="margin:0"><span>{{ _('Le bot est hors ligne : impossible de créer un salon pour le moment.') }}</span></div>
@@ -141,7 +141,7 @@
     </table>
   </div>
   {% else %}
-  <div class="empty"><div class="empty-icon">🎧</div><h3>{{ _('Aucun salon temporaire actif') }}</h3>
+  <div class="empty"><div class="empty-icon">{{ icon('speaker') }}</div><h3>{{ _('Aucun salon temporaire actif') }}</h3>
     <p>{{ _('Les salons créés par les membres via un hub apparaissent ici tant qu\'ils sont occupés.') }}</p></div>
   {% endif %}
 </section>

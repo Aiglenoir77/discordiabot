@@ -16,7 +16,6 @@
   .tk-q label.check { font-size: var(--fs-caption); min-height: var(--control-h); }
   .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .card-head h2 { margin: 0; }
-  .back { display: inline-block; margin-bottom: 16px; }
   .flash ul { margin: 4px 0 0; padding-left: 18px; }
   /* Aperçu Discord : couleurs Discord autorisées dans .dc-preview */
   .dc-preview .dc-embed h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
@@ -29,9 +28,7 @@
   .dc-preview .tk-select-list small { color: #949ba4; display: block; }
   @media (max-width: 900px) { .tk-q { grid-template-columns: 1fr 1fr; } }
 </style>
-{{ ui.module_header(module, enabled) }}
-<a class="back" href="/modules/{{ module.name }}">{{ _('← Tickets de support') }}</a>
-
+{{ ui.sub_header(module, panel.title or _('Nouveau panneau'), enabled=enabled) }}
 {% if errors %}
 <div class="flash error"><span><strong>{{ _('Le panneau n\'a pas été enregistré :') }}</strong>
   <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>

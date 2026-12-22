@@ -503,9 +503,6 @@ msgstr ""
 msgid "— choisir —"
 msgstr ""
 
-msgid "← Tous les menus"
-msgstr ""
-
 #, python-format
 msgid "✅ Rôle ajouté : %(roles)s"
 msgid_plural "✅ Rôles ajoutés : %(roles)s"

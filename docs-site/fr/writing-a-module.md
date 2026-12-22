@@ -45,6 +45,20 @@ Un module tiers est **désactivé par défaut**, ses tables doivent être préfi
 - `await self.get_config()` / `update_config(**changes)` : configuration JSON fusionnée avec `default_config`.
 - Un texte venant d'un formulaire n'est jamais passé à `str.format` (utiliser `replace`).
 
+### En-tête des pages
+
+Trois macros de `_macros.html` donnent le même en-tête partout, avec l'icône du module (`glyph`) :
+
+- `ui.module_header(module, enabled)` : page principale, avec l'interrupteur ;
+- `ui.sub_header(module, titre, aide, enabled)` : formulaire ou fiche, avec le lien de retour ;
+- `ui.page_header(glyphe, titre, aide)` : page sans module.
+
+```html
+{% call ui.sub_header(module, "Modifier l'événement", enabled=enabled) %}
+  <button class="btn primary" form="evenement">Enregistrer</button>
+{% endcall %}
+```
+
 ### Page d'un jeu : cinq onglets communs
 
 Un module de jeu reprend les cinq onglets communs avec la macro `game_tabs`, et fournit les cinq panneaux :

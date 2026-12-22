@@ -487,7 +487,7 @@ def test_pages_crud_and_config(client_factory):
     with client_factory(["alerts"]) as client:
         m = client.core.modules["alerts"]
         r = client.get("/modules/alerts")
-        assert r.status_code == 200 and "Aucun abonnement" in r.text and "📡" in r.text
+        assert r.status_code == 200 and "Aucun abonnement" in r.text and 'class="empty-icon"><svg' in r.text
         for t in ("youtube", "twitch", "rss"):
             assert client.get(f"/modules/alerts/new?type={t}").status_code == 200
 

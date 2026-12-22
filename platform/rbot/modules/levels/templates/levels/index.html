@@ -85,12 +85,12 @@
             {{ avatar(p.avatar_url, p.initial, 'lg') }}
             <div class="who" title="{{ p.username }}">{{ p.username or p.user_id }}</div>
             <div class="base"><span class="medal" aria-hidden="true">{{ {1: '🥇', 2: '🥈', 3: '🥉'}[p.rank] }}</span>
-              <span>{{ _('Niveau') }} <b class="num">{{ p.level }}</b></span><small class="muted num">{{ p.xp_label }} XP</small></div>
+              <span>{{ _('Niveau') }} <b class="num">{{ p.level }}</b></span><small class="num">{{ p.xp_label }} XP</small></div>
           </div>
           {% endfor %}
         </div>
         {% else %}
-        <div class="empty"><div class="empty-icon">🏆</div><h3>{{ _('Podium vide') }}</h3><p>{{ _('Le podium se remplira dès que les membres gagneront de l\'XP en discutant ou en vocal.') }}</p></div>
+        <div class="empty"><div class="empty-icon">{{ icon('trophy') }}</div><h3>{{ _('Podium vide') }}</h3><p>{{ _('Le podium se remplira dès que les membres gagneront de l\'XP en discutant ou en vocal.') }}</p></div>
         {% endif %}
       </section>
 
@@ -114,7 +114,7 @@
             {% for h, l in [(2, '2 h'), (24, '24 h'), (48, _('Week-end (48 h)')), (168, _('1 semaine'))] %}<button type="button" class="btn ghost small" data-boost-hours="{{ h }}">{{ l }}</button>{% endfor %}
           </div>
           {{ ui.checkbox("announce", False, _("Annoncer l'événement dans le salon choisi")) }}
-          <div><button class="btn primary">{{ _('Lancer l\'XP boostée') }}</button></div>
+          <div class="actions end"><button class="btn primary">{{ _('Lancer l\'XP boostée') }}</button></div>
         </form>
         {% endif %}
       </details>
@@ -130,7 +130,7 @@
         {% endfor %}
       </ul>
       {% else %}
-      <div class="empty"><div class="empty-icon">✨</div><h3>{{ _('Aucun passage pour l\'instant') }}</h3><p>{{ _('Chaque montée de niveau apparaîtra ici, avec son heure.') }}</p></div>
+      <div class="empty"><div class="empty-icon">{{ icon('star') }}</div><h3>{{ _('Aucun passage pour l\'instant') }}</h3><p>{{ _('Chaque montée de niveau apparaîtra ici, avec son heure.') }}</p></div>
       {% endif %}
     </section>
   </div>
@@ -280,7 +280,7 @@
         <ol class="lv-timeline" id="reward-rows">
           {% for r in rewards %}{{ tier(r.level, r.role_id, r.xp, r.msgs, r.warn) }}{% endfor %}
         </ol>
-        <div class="empty" data-rewards-empty {% if rewards %}hidden{% endif %}><div class="empty-icon">🎁</div><h3>{{ _('Aucune récompense') }}</h3><p>{{ _('Ajoutez un premier palier, par exemple un rôle « Habitué » au niveau 5.') }}</p></div>
+        <div class="empty" data-rewards-empty {% if rewards %}hidden{% endif %}><div class="empty-icon">{{ icon('gift') }}</div><h3>{{ _('Aucune récompense') }}</h3><p>{{ _('Ajoutez un premier palier, par exemple un rôle « Habitué » au niveau 5.') }}</p></div>
         <template id="reward-tpl">{{ tier("", "", 0, 0, False) }}</template>
         <div class="actions"><button type="button" class="btn small" data-add-tier>{{ _('Ajouter un palier') }}</button></div>
         {{ ui.checkbox("keep_old_rewards", cfg.keep_old_rewards, _("Garder les anciens rôles récompenses (sinon seul le plus haut est conservé)")) }}
@@ -375,9 +375,9 @@
     </div>
     {% endif %}
     {% elif q %}
-    <div class="empty"><div class="empty-icon">🔎</div><h3>{{ _('Aucun résultat') }}</h3><p>{{ _('Aucun membre classé ne correspond à « %(q)s ».', q=q) }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('search') }}</div><h3>{{ _('Aucun résultat') }}</h3><p>{{ _('Aucun membre classé ne correspond à « %(q)s ».', q=q) }}</p></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">📊</div><h3>{{ _('Personne n\'a encore gagné d\'XP') }}</h3><p>{{ _('Activez le module : chaque message et chaque minute de vocal compteront.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('chart') }}</div><h3>{{ _('Personne n\'a encore gagné d\'XP') }}</h3><p>{{ _('Activez le module : chaque message et chaque minute de vocal compteront.') }}</p></div>
     {% endif %}
   </section>
 
@@ -398,7 +398,7 @@
         <label><input type="radio" name="action" value="remove"> {{ _('Retirer') }}</label>
       </div>
       <label>{{ _('Quantité d\'XP') }}<input type="number" name="amount" min="0" max="10000000" required data-xp-amount></label>
-      <div class="actions" style="justify-content:flex-end">
+      <div class="actions end">
         <button type="button" class="btn ghost" data-xp-cancel>{{ _('Annuler') }}</button>
         <button class="btn primary">{{ _('Appliquer la modification') }}</button>
       </div>

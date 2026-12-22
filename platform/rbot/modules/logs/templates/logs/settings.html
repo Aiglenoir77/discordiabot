@@ -5,7 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
   .lg-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
   .lg-filter { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .lg-filter label { min-width: 220px; }
@@ -117,7 +116,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">📋</div>
+      <div class="empty-icon">{{ icon('list') }}</div>
       <h3>{% if category %}{{ _("Aucun événement dans cette catégorie") }}{% else %}{{ _("Aucun événement") }}{% endif %}</h3>
       <p>{% if category %}{{ _("Choisis « Toutes » pour revoir l'ensemble du journal.") }}{% else %}{{ _("Les événements apparaîtront ici dès que le bot en observera ; « Envoyer un log de test » permet de vérifier le salon.") }}{% endif %}</p>
     </div>

@@ -65,7 +65,7 @@
   </div>
   {% else %}
   <div class="empty">
-    <div class="empty-icon">{{ module.icon }}</div>
+    <div class="empty-icon">{{ module_icon(module) }}</div>
     <h3>{{ _('Aucun abonnement pour l\'instant') }}</h3>
     <p>{{ _('Ajoutez une chaîne YouTube, une chaîne Twitch ou un flux RSS : le bot publie chaque nouveauté dans le salon choisi.') }}</p>
     <a class="btn primary" href="/modules/alerts/new?type={{ (types.keys()|list)[0] }}">{{ _('Ajouter un abonnement') }}</a>
@@ -92,7 +92,7 @@
   </table>
   </div>
   {% else %}
-  <div class="empty"><div class="empty-icon">🕘</div><h3>{{ _('Aucune publication pour l\'instant') }}</h3>
+  <div class="empty"><div class="empty-icon">{{ icon('clock') }}</div><h3>{{ _('Aucune publication pour l\'instant') }}</h3>
     <p>{{ _('Chaque alerte publiée (ou en erreur) sur Discord est consignée ici.') }}</p></div>
   {% endif %}
 </section>

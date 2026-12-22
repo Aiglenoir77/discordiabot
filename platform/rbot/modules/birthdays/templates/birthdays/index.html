@@ -84,7 +84,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">{{ module.icon }}</div>
+      <div class="empty-icon">{{ module_icon(module) }}</div>
       <h3>{{ _("Aucun anniversaire enregistré") }}</h3>
       <p>{% trans %}Les membres utilisent <code>/anniversaire définir</code>, ou ajoute-les toi-même.{% endtrans %}</p>
       <button type="button" class="btn primary" onclick="document.querySelector('[data-tab=ajouter]').click()">{{ _("Ajouter un anniversaire") }}</button>
@@ -212,7 +212,7 @@
   </table>
   </div>
   {% else %}
-  <div class="empty"><div class="empty-icon">📣</div><h3>{{ _("Aucune annonce pour l'instant") }}</h3>
+  <div class="empty"><div class="empty-icon">{{ icon('bell') }}</div><h3>{{ _("Aucune annonce pour l'instant") }}</h3>
     <p>{{ _("Les annonces envoyées apparaîtront ici, avec le rôle du jour attribué.") }}</p></div>
   {% endif %}
 </section>

@@ -5,7 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
   .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .list-head p { margin: 0; }
   .row-link { color: var(--foreground); }
@@ -14,8 +13,6 @@
   .cc-tags { display: flex; gap: 4px; flex-wrap: wrap; }
   .row-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
   .row-actions form { display: contents; }
-  .btn.ghost.danger { color: var(--destructive); background: transparent; }
-  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
 </style>
 {{ ui.module_header(module, enabled) }}
 
@@ -69,7 +66,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">✨</div>
+      <div class="empty-icon">{{ icon('star') }}</div>
       <h3>{{ _('Aucune commande pour l\'instant') }}</h3>
       <p>{{ _('Crée une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles.') }}</p>
       <a class="btn primary" href="/modules/customcmds/new">{{ _('Créer une commande') }}</a>

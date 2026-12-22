@@ -21,15 +21,7 @@
     .acc-row-actions { justify-content: flex-start; }
   }
 </style>
-<header class="page-head">
-  <div style="display:flex;gap:14px;align-items:flex-start">
-    <span class="module-icon" style="width:44px;height:44px;font-size:22px;border-radius:12px">🔐</span>
-    <div>
-      <h1>{{ _("Accès au tableau de bord") }}</h1>
-      <p class="muted">{{ _("Qui peut ouvrir quels modules, et ce qui a été fait depuis le tableau de bord.") }}</p>
-    </div>
-  </div>
-</header>
+{{ ui.page_header("lock", _("Accès au tableau de bord"), _("Qui peut ouvrir quels modules, et ce qui a été fait depuis le tableau de bord.")) }}
 
 <div class="tabs" data-tabs="acces">
   <button type="button" class="tab" data-tab="acces"><span class="lbl">{{ _("Accès") }}</span> <span class="tab-n">{{ rules|length }}</span></button>
@@ -66,7 +58,7 @@
           <select name="locale" aria-label="{{ _('Langue du serveur') }}">
             {% for code, name in locale_choices() %}<option value="{{ code }}" {{ 'selected' if code == core.locale }}>{{ name }}</option>{% endfor %}
           </select>
-          <button class="btn small">{{ _("Enregistrer") }}</button>
+          <div class="actions end" style="flex-basis:100%"><button class="btn small">{{ _("Enregistrer") }}</button></div>
         </form>
       </div>
     </div>
@@ -89,7 +81,7 @@
             <td><span class="acc-target"><span class="badge {{ 'accent' if r.kind == 'role' }}">{{ _('Rôle') if r.kind == 'role' else _('Membre') }}</span><span>{{ r.name }}</span></span></td>
             <td>
               {% if r.all %}<span class="badge ok">{{ _("Tous les modules") }}</span>
-              {% else %}<div class="chips">{% for n in r.modules %}<span class="chip" style="padding-right:10px">{% if n in titles %}{{ titles[n].icon }} {{ titles[n].title }}{% else %}<span class="muted">{{ _("%(name)s (non installé)", name=n) }}</span>{% endif %}</span>{% endfor %}</div>{% endif %}
+              {% else %}<div class="chips">{% for n in r.modules %}<span class="chip" style="padding-right:10px">{% if n in titles %}{{ module_icon(titles[n]) }} {{ titles[n].title }}{% else %}<span class="muted">{{ _("%(name)s (non installé)", name=n) }}</span>{% endif %}</span>{% endfor %}</div>{% endif %}
             </td>
             <td>
               <div class="acc-row-actions">
@@ -103,7 +95,7 @@
       </table>
     </div>
     {% else %}
-    <div class="empty"><div class="empty-icon">🛡️</div><h3>{{ _("Aucun accès défini") }}</h3><p>{{ _("Seuls le propriétaire et les administrateurs peuvent ouvrir le tableau de bord. Ajoutez un rôle ci-dessous ou appliquez le préréglage Modérateur.") }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('shield') }}</div><h3>{{ _("Aucun accès défini") }}</h3><p>{{ _("Seuls le propriétaire et les administrateurs peuvent ouvrir le tableau de bord. Ajoutez un rôle ci-dessous ou appliquez le préréglage Modérateur.") }}</p></div>
     {% endif %}
   </div>
 
@@ -131,7 +123,7 @@
         {{ ui.checkbox("all", editing and editing.all, _("Tous les modules, y compris ceux ajoutés plus tard")) }}
         <div class="acc-mods">
           {% for m in modules|sort(attribute='title') %}
-          <label class="check"><input type="checkbox" name="modules" value="{{ m.name }}" {{ 'checked' if m.name in sel }}> {{ m.icon }} {{ m.title }}</label>
+          <label class="check"><input type="checkbox" name="modules" value="{{ m.name }}" {{ 'checked' if m.name in sel }}> {{ module_icon(m) }} {{ m.title }}</label>
           {% endfor %}
           {% for n in sel if n not in titles and n != '*' %}
           <label class="check"><input type="checkbox" name="modules" value="{{ n }}" checked> {{ n }} <span class="muted">{{ _("(non installé)") }}</span></label>
@@ -163,7 +155,7 @@
       </table>
     </div>
     {% else %}
-    <div class="empty"><div class="empty-icon">📜</div><h3>{{ _("Journal vide") }}</h3><p>{{ _("Les connexions et les enregistrements apparaîtront ici.") }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('list') }}</div><h3>{{ _("Journal vide") }}</h3><p>{{ _("Les connexions et les enregistrements apparaîtront ici.") }}</p></div>
     {% endif %}
   </div>
 </div>

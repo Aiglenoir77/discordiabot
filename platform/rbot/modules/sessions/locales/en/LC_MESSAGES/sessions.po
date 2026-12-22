@@ -702,9 +702,6 @@ msgstr "Finished"
 msgid "Terminée le"
 msgstr "Finished on"
 
-msgid "Toutes les sessions"
-msgstr "All sessions"
-
 msgid "Tu es déjà inscrit à cette session."
 msgstr "You're already signed up for this session."
 

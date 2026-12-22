@@ -5,7 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
   /* Aperçu Discord : compléments de .dc-preview (socle) */
   .dc-msg { display: flex; gap: 12px; align-items: flex-start; }
   .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
@@ -107,7 +106,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">✅</div>
+      <div class="empty-icon">{{ icon('check') }}</div>
       <h3>{{ _("Aucune validation") }}</h3>
       <p>{{ _("Publie le règlement depuis l'onglet Réglages : chaque clic sur le bouton apparaîtra ici.") }}</p>
     </div>

@@ -517,9 +517,6 @@ msgstr "Check once in the server settings."
 msgid "— choisir —"
 msgstr "— choose —"
 
-msgid "← Tous les menus"
-msgstr "← All menus"
-
 #, python-format
 msgid "✅ Rôle ajouté : %(roles)s"
 msgid_plural "✅ Rôles ajoutés : %(roles)s"

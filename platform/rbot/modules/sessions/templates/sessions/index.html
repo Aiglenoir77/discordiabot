@@ -12,7 +12,7 @@
   .day.past { opacity: .6; }
   .day-head { display: flex; align-items: baseline; gap: 6px; color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); }
   .day-head strong { color: var(--foreground); font-size: var(--fs-body); font-variation-settings: var(--w-semibold); font-variant-numeric: tabular-nums; }
-  .day.today .day-head strong { color: var(--fluid-accent); }
+  .day.today .day-head strong { color: var(--link); }
   .slot { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 6px; color: var(--foreground);
     background: var(--background); box-shadow: inset 3px 0 0 var(--c, var(--fluid-accent)); text-decoration: none; min-width: 0; }
   .slot .t { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
@@ -91,7 +91,7 @@
     </table></div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">{{ module.icon }}</div>
+      <div class="empty-icon">{{ module_icon(module) }}</div>
       <h3>{{ _('Aucune session prévue') }}</h3>
       <p>{{ _('Les membres planifient avec') }} <code>{{ _('/session créer') }}</code> {{ _("sur Discord, ou depuis l'onglet Nouvelle session.") }}</p>
       <button type="button" class="btn primary" onclick="document.querySelector('[data-tab=nouvelle]').click()">{{ _('Planifier une session') }}</button>
@@ -176,7 +176,7 @@
           </label>
         </div>
         {{ ui.input("image_url", "", _('Vignette (URL, optionnelle)'), type="url") }}
-        <div class="actions"><button class="btn primary">{{ _('Enregistrer le jeu') }}</button></div>
+        <div class="actions end"><button class="btn primary">{{ _('Enregistrer le jeu') }}</button></div>
       </div>
     </div>
   </form>
@@ -199,7 +199,7 @@
       </tbody>
     </table></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">🎮</div><h3>{{ _('Catalogue vide') }}</h3>
+    <div class="empty"><div class="empty-icon">{{ icon('pad') }}</div><h3>{{ _('Catalogue vide') }}</h3>
       <p>{{ _('Ajoute les jeux de la communauté : ils sont proposés en autocomplétion dans') }} <code>{{ _('/session créer') }}</code>.</p></div>
     {% endif %}
   </section>

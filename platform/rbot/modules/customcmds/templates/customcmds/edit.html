@@ -22,9 +22,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
-  .back-link { display: inline-flex; margin-bottom: 8px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
-  .back-link:hover { color: var(--foreground); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 16px; align-items: start; }
   .split > aside { position: sticky; top: 16px; }
   @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
@@ -48,14 +45,8 @@
   [hidden] { display: none !important; }
 </style>
 
-<header class="page-head">
-  <div>
-    <a class="back-link" href="/modules/customcmds">← {{ module.title }}</a>
-    <h1>{{ _('Modifier « %(name)s »', name=cmd.name) if cmd.id else _('Nouvelle commande') }}</h1>
-    <p class="muted">{% if cmd.id %}{{ ngettext('Utilisée %(num)s fois.', 'Utilisée %(num)s fois.', cmd.uses) }}{% else %}{{ _('Réponse automatique à une commande slash ou à préfixe.') }}{% endif %}</p>
-  </div>
-  {% if cmd.id %}<span class="badge {{ 'ok' if cmd.enabled else '' }}">{{ _('Active') if cmd.enabled else _('Inactive') }}</span>{% endif %}
-</header>
+{% set head_hint %}{% if cmd.id %}{{ ngettext('Utilisée %(num)s fois.', 'Utilisée %(num)s fois.', cmd.uses) }}{% else %}{{ _('Réponse automatique à une commande slash ou à préfixe.') }}{% endif %}{% endset %}
+{% call ui.sub_header(module, _('Modifier « %(name)s »', name=cmd.name) if cmd.id else _('Nouvelle commande'), head_hint) %}{% if cmd.id %}<span class="badge {{ 'ok' if cmd.enabled else '' }}">{{ _('Active') if cmd.enabled else _('Inactive') }}</span>{% endif %}{% endcall %}
 
 {% if errors %}
 <div class="flash error"><span><strong>{{ _('Commande non enregistrée :') }}</strong>
