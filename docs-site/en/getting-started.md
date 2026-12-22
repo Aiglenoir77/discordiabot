@@ -18,14 +18,30 @@ One installation manages one Discord server.
 !!! danger "The token is a password"
     Whoever holds it controls your bot. Never paste it in a channel, a screenshot or a GitHub issue.
 
-## 2. Get the code and fill in the configuration
+## 2. Get the files and fill in the configuration
 
-```bash
-git clone https://github.com/Aiglenoir77/discordiabot
-cd discordiabot
-```
+=== "Docker"
 
-Three values are enough to start:
+    Two files are enough, the image is already built:
+
+    ```bash
+    mkdir discordiabot && cd discordiabot
+    base=https://raw.githubusercontent.com/Aiglenoir77/discordiabot/main
+    curl -fsSLO $base/compose.yaml
+    curl -fsSL -o .env $base/platform/.env.example && chmod 600 .env
+    ```
+
+=== "Python"
+
+    You need Python 3.14:
+
+    ```bash
+    git clone https://github.com/Aiglenoir77/discordiabot
+    cd discordiabot/platform
+    cp .env.example .env && chmod 600 .env
+    ```
+
+Open `.env`. Three values are enough to start:
 
 ```ini
 DISCORD_TOKEN=your-bot-token
@@ -37,27 +53,24 @@ To get the ID, turn on developer mode in Discord, then right-click your server a
 
 ## 3. Start
 
-### With Docker
+=== "Docker"
 
-```bash
-cp platform/.env.example .env      # then fill in the three values
-docker compose up -d --build
-curl -s http://127.0.0.1:8790/health
-```
+    ```bash
+    docker compose up -d
+    curl -s http://127.0.0.1:8790/health
+    ```
 
-The database, secret key and caches live in the `discordiabot-data` volume. The container runs without privileges, on a read-only file system.
+    The database, secret key and caches live in the `discordiabot-data` volume. The container runs without privileges, on a read-only file system. Ports, reverse proxy and moving an existing installation to Docker: [Docker guide](https://github.com/Aiglenoir77/discordiabot/blob/main/docs/docker.md) (in French).
 
-### From source
+=== "Python"
 
-```bash
-cd platform
-cp .env.example .env && chmod 600 .env
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python -m rbot.main
-```
+    ```bash
+    python -m venv .venv && . .venv/bin/activate
+    pip install -r requirements.txt
+    python -m rbot.main
+    ```
 
-A sample systemd unit is included in `deploy/systemd`.
+    A sample systemd unit is included in `deploy/systemd`.
 
 ## 4. First settings
 
@@ -77,20 +90,39 @@ To open the dashboard outside your network, put an HTTPS reverse proxy in front 
 
 The demo runs the real interface with fictional data. It needs no Discord token and no Riot key, and sends nothing to the Internet.
 
-```bash
-cd platform
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python -m rbot.demo                # then open http://127.0.0.1:8790
-```
+=== "Docker"
+
+    ```bash
+    docker run --rm -p 127.0.0.1:8790:8790 ghcr.io/aiglenoir77/discordiabot python -m rbot.demo --host 0.0.0.0
+    ```
+
+=== "Python"
+
+    ```bash
+    git clone https://github.com/Aiglenoir77/discordiabot && cd discordiabot/platform
+    python -m venv .venv && . .venv/bin/activate
+    pip install -r requirements.txt
+    python -m rbot.demo
+    ```
+
+Then open `http://127.0.0.1:8790`.
 
 The password is `demo-discordia`. The `--host`, `--port` and `--dir` options change the address, port and database folder.
 
 ## Back up and update
 
-```bash
-python scripts/backup.py                    # verified copy of the database
-python scripts/restore.py <file> --yes      # restore
-```
+=== "Docker"
+
+    ```bash
+    docker compose exec discordiabot python scripts/backup.py --dest /data/backups
+    docker compose pull && docker compose up -d      # update
+    ```
+
+=== "Python"
+
+    ```bash
+    python scripts/backup.py                    # verified copy of the database
+    python scripts/restore.py <file> --yes      # restore
+    ```
 
 Restoring keeps the old database. Back up before every update.

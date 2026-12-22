@@ -27,6 +27,7 @@ Technical settings are read from the environment or the `.env` file. Everything 
 | Variable | Purpose | Default |
 |---|---|---|
 | `WEB_HOST`, `WEB_PORT` | Listening address and port. | `127.0.0.1`, `8790` |
+| `BIND_ADDRESS` | Docker only: host address the ports are opened on. | `127.0.0.1` |
 | `PUBLIC_URL` | Dashboard address as seen by the browser. | `http://localhost:8790` |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | Login with Discord (OAuth2). | empty |
 | `PASSWORD_LOGIN` | `0` disables password login. | `1` |

@@ -42,7 +42,7 @@ language = "fr"
 logo = "assets/logo.svg"
 favicon = "assets/logo.svg"
 font = false  # aucune police distante : rien n'est chargé depuis un CDN
-features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "content.code.copy"]
+features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link"]
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
@@ -71,6 +71,8 @@ lang = "en"
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.pymdownx.highlight]
 [project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
 [project.markdown_extensions.toc]
 permalink = true
 [project.markdown_extensions.attr_list]

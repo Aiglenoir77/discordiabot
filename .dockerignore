@@ -7,5 +7,6 @@ platform/data
 platform/tests
 .env
 **/.env
+platform/instance.json
 docs
 examples

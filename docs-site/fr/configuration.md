@@ -27,6 +27,7 @@ Les réglages techniques sont lus dans l'environnement ou dans le fichier `.env`
 | Variable | Rôle | Défaut |
 |---|---|---|
 | `WEB_HOST`, `WEB_PORT` | Adresse et port d'écoute. | `127.0.0.1`, `8790` |
+| `BIND_ADDRESS` | Docker seulement : adresse de la machine où ouvrir les ports. | `127.0.0.1` |
 | `PUBLIC_URL` | Adresse du tableau de bord vue par le navigateur. | `http://localhost:8790` |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET` | Connexion avec Discord (OAuth2). | vide |
 | `PASSWORD_LOGIN` | `0` désactive la connexion par mot de passe. | `1` |
