@@ -58,7 +58,7 @@ class SessionsModule(Module):
         "Planifier des parties : annonce à inscription, liste d'attente, rappels, vocal et événement automatiques.")
     icon = "📅"
     glyph = "calendar"
-    home_action = (lazy_gettext("Créer une session"), "/modules/sessions#nouvelle")
+    home_action = (lazy_gettext("Créer une session"), "/modules/sessions/new")
     enabled_by_default = False
     default_config: dict[str, Any] = {
         "channel_id": DEFAULT_CHANNEL,

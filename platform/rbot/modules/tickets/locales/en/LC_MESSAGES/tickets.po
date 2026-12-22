@@ -540,6 +540,9 @@ msgstr "Required"
 msgid "Ouvert"
 msgstr "Opened"
 
+msgid "Ouvert depuis"
+msgstr "Open for"
+
 msgid "Ouvert le"
 msgstr "Opened on"
 
@@ -559,6 +562,9 @@ msgstr "Opening"
 
 msgid "Ouvrir la transcription"
 msgstr "Open the transcript"
+
+msgid "Ouvrir le salon"
+msgstr "Open the channel"
 
 msgid "Ouvrir le ticket"
 msgstr "Open the ticket"
@@ -610,6 +616,9 @@ msgstr "Permission denied: the bot must be able to see the channel, write in it 
 
 msgid "Permissions et commandes."
 msgstr "Permissions and commands."
+
+msgid "Personne de l'équipe ne s'en occupe encore. Le plus ancien en premier."
+msgstr "Nobody on the team has taken these yet. Oldest first."
 
 msgid "Prendre en charge"
 msgstr "Claim"
@@ -740,6 +749,9 @@ msgstr "Style"
 
 msgid "Style de panneau inconnu."
 msgstr "Unknown panel style."
+
+msgid "Suivis par un membre de l'équipe."
+msgstr "Handled by a team member."
 
 msgid "Support"
 msgstr "Support"
@@ -891,9 +903,6 @@ msgstr "show all tickets"
 msgid "ajouter"
 msgstr "add"
 
-msgid "en attente"
-msgstr "waiting"
-
 msgid "envoi dans le salon des transcriptions impossible"
 msgstr "sending to the transcripts channel failed"
 
@@ -986,6 +995,9 @@ msgstr "“%(label)s”"
 
 msgid "À la fermeture"
 msgstr "On closing"
+
+msgid "À prendre en charge"
+msgstr "Waiting for the team"
 
 msgid "— choisir —"
 msgstr "— choose —"

@@ -85,7 +85,7 @@ Envoyez une annonce à une date précise, chaque semaine ou chaque mois. Si le b
 | Chaque mois | Le 29, 30 ou 31 devient le dernier jour des mois plus courts |
 | À intervalle | De 5 minutes à 366 jours |
 
-Les heures suivent le fuseau `TZ_NAME` et le changement d'heure. Le message peut mentionner un rôle, @here ou @everyone, et associer texte et encadré. Le rattrapage après un arrêt vaut 60 minutes au départ. Vous pouvez aussi envoyer un message tout de suite, le suspendre ou le dupliquer.
+Les heures suivent le fuseau `TZ_NAME` et le changement d'heure. Le message peut mentionner un rôle, @here ou @everyone, et associer texte et encadré. Le rattrapage après un arrêt vaut 60 minutes au départ. Depuis la liste, vous pouvez envoyer un message tout de suite ou le suspendre. Ouvrez-le pour le dupliquer ou le supprimer.
 
 ## Alertes YouTube, Twitch et RSS
 

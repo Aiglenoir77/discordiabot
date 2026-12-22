@@ -69,8 +69,8 @@ def build_router(module: "SessionsModule") -> APIRouter:
             })
         return days
 
-    async def render_index(request: Request, values: dict[str, Any] | None = None, errors: list[str] | None = None,
-                           status: int = 200, tab: str | None = None):
+    @router.get("")
+    async def index(request: Request):
         core = module.core
         cfg = await module.get_config()
         channels, roles = core.text_channels(), core.roles()
@@ -86,21 +86,28 @@ def build_router(module: "SessionsModule") -> APIRouter:
                                                                                     logic.to_iso(wk_end))]
         upcoming = [decorate(s, gmap, channels) for s in await module.repo.upcoming()]
         past = [decorate(s, gmap, channels) for s in await module.repo.past(30)]
-        v = values or {"channel_id": cfg.get("channel_id") or "", "slots": cfg.get("default_slots") or 5,
-                       "duration": dates.format_minutes(int(cfg.get("default_duration") or 120)).replace(" ", "")}
-        resp = render(
+        return render(
             request, "sessions/index.html", module=module, enabled=await module.is_enabled(), config=cfg,
             channels=channels, roles=roles, categories=categories(), games=games_list, upcoming=upcoming, past=past,
             days=week_days(offset, week_rows), offset=offset,
             week_label=_("Semaine du %(day)s %(month)s", day=monday.day, month=dates.month_short(monday.month)),
-            v=v, errors=errors or [], tab=tab, live_count=sum(1 for s in upcoming if s["status"] == "live"),
+            live_count=sum(1 for s in upcoming if s["status"] == "live"),
         )
+
+    async def render_new(request: Request, values: dict[str, Any], errors: list[str] | None = None, status: int = 200):
+        core = module.core
+        resp = render(request, "sessions/new.html", module=module, enabled=await module.is_enabled(), v=values,
+                      errors=errors or [], games=await module.repo.games(), channels=core.text_channels(),
+                      roles=core.roles())
         resp.status_code = status
         return resp
 
-    @router.get("")
-    async def index(request: Request):
-        return await render_index(request)
+    @router.get("/new")
+    async def new(request: Request):
+        cfg = await module.get_config()
+        return await render_new(request, {
+            "channel_id": cfg.get("channel_id") or "", "slots": cfg.get("default_slots") or 5,
+            "duration": dates.format_minutes(int(cfg.get("default_duration") or 120)).replace(" ", "")})
 
     @router.post("/create")
     async def create(request: Request):
@@ -126,12 +133,12 @@ def build_router(module: "SessionsModule") -> APIRouter:
                 "recurrence": "weekly" if (values["weekly"] or (when and when.weekly)) else ""}
         errors += logic.validate_session(data)
         if errors:
-            return await render_index(request, values, errors, status=422, tab="nouvelle")
+            return await render_new(request, values, errors, status=422)
         data["starts_at_utc"] = logic.to_iso(when.start)
         try:
             s = await module.create_session(data)
         except SessionError as exc:
-            return await render_index(request, values, [str(exc)], status=422, tab="nouvelle")
+            return await render_new(request, values, [str(exc)], status=422)
         await module.core.db.audit("sessions_create", f"{s['id']} {s['game']}")
         flash(request, _("Session « %(game)s » publiée pour le %(date)s.", game=s["game"],
                          date=dates.format_local(when.start, module.tz)))
@@ -257,7 +264,7 @@ def build_router(module: "SessionsModule") -> APIRouter:
             await module.repo.delete(sid)
             await module.core.db.audit("sessions_delete", f"{sid} {s['game']}")
             flash(request, _("« %(game)s » retirée de l'historique.", game=s["game"]))
-        return redirect(BASE)
+        return redirect(f"{BASE}#historique")
 
     return router
 

@@ -634,18 +634,30 @@ def test_web_index_tabs(client_factory):
     with client_factory(["sessions"]) as c:
         r = c.get("/modules/sessions")
         assert r.status_code == 200
-        for tab in ("calendrier", "nouvelle", "jeux", "reglages"):
+        for tab in ("prevues", "historique", "jeux", "reglages"):
             assert f'data-tab="{tab}"' in r.text and f'data-tab-panel="{tab}"' in r.text
         assert "Helldivers 2" in r.text and "Aucune session prévue" in r.text
+        assert "Aucune session passée" in r.text and 'href="/modules/sessions/new"' in r.text
         _seed(c)
+        page = c.get("/modules/sessions").text
+        assert page.index("Prochaines sessions") < page.index('id="calendrier"')  # la liste avant la semaine
         r = c.get("/modules/sessions?semaine=1")
         assert "Valorant" in r.text and "1/3" in r.text
+
+
+def test_web_new_page_has_defaults(client_factory):
+    with client_factory(["sessions"]) as c:
+        c.portal.call(lambda: c.core.modules["sessions"].update_config(default_slots=8, default_duration=90))
+        r = c.get("/modules/sessions/new")
+        assert r.status_code == 200 and 'class="back" href="/modules/sessions"' in r.text
+        assert 'value="8"' in r.text and 'value="1h30"' in r.text and "Helldivers 2" in r.text
+        assert c.core.modules["sessions"].home_action[1] == "/modules/sessions/new"
 
 
 def test_web_create_errors(client_factory):
     with client_factory(["sessions"]) as c:
         r = c.post("/modules/sessions/create", data={"game": "", "when": "hier", "slots": "1"})
-        assert r.status_code == 422 and 'data-default="nouvelle"' in r.text
+        assert r.status_code == 422 and 'action="/modules/sessions/create"' in r.text and 'value="hier"' in r.text
         assert "Indique le jeu" in r.text and "places" in r.text
         r = c.post("/modules/sessions/create", data={"game": "Valorant", "when": "samedi 21h", "slots": "5",
                                                      "duration": "2h"})

@@ -3,14 +3,12 @@
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
 <style>
-  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
   .tk-actions { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; justify-content: flex-end; }
   .tk-actions form { display: inline-flex; margin: 0; }
   .tile .v.text-v { font-size: 22px; }
   .tile .hint { color: var(--muted-foreground); font-size: var(--fs-micro); line-height: var(--lh-micro); margin-top: 4px; }
-  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .card-head h2 { margin: 0; }
-  .toolbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .toolbar .tabs { margin-bottom: 0; }
 </style>
 {{ ui.module_header(module, enabled) }}
 
@@ -23,17 +21,42 @@
 </div>
 
 <div class="toolbar">
-  <div class="tabs" data-tabs="tickets">
+  <div class="tabs" data-tabs="tickets"{% if not panels and not waiting and not claimed %} data-default="panneaux"{% endif %}>
+    <button type="button" class="tab" data-tab="ouverts"><span class="lbl">{{ _('Tickets ouverts') }}</span>{% if stats.open %}<span class="tab-n">{{ stats.open }}</span>{% endif %}</button>
     <button type="button" class="tab" data-tab="panneaux"><span class="lbl">{{ _('Panneaux') }}</span>{% if panels %}<span class="tab-n">{{ panels|length }}</span>{% endif %}</button>
-    <button type="button" class="tab" data-tab="ouverts"><span class="lbl">{{ _('Tickets ouverts') }}</span>{% if recent %}<span class="tab-n">{{ recent|length }}</span>{% endif %}</button>
     <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
   </div>
   <a class="btn ghost" href="/modules/{{ module.name }}/tickets">{{ _('Voir tous les tickets') }}</a>
 </div>
 
+<div class="stack" data-tab-panel="ouverts">
+  {% if not core.connected and (waiting or claimed) %}<div class="flash info"><span>{{ _('Bot hors ligne : fermeture depuis le web indisponible.') }}</span></div>{% endif %}
+  {% for title, hint, rows in ((_('À prendre en charge'), _("Personne de l'équipe ne s'en occupe encore. Le plus ancien en premier."), waiting), (_('Pris en charge'), _("Suivis par un membre de l'équipe."), claimed)) if rows %}
+  <section class="card">
+    <div class="card-head"><div><h2>{{ title }}</h2><p>{{ hint }}</p></div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{ _('N°') }}</th><th>{{ _('Catégorie') }}</th><th>{{ _('Auteur') }}</th><th>{{ _('Ouvert depuis') }}</th>{% if rows is sameas claimed %}<th>{{ _('Pris en charge') }}</th>{% endif %}<th></th></tr></thead>
+      <tbody>{% for t in rows %}
+        <tr><td>#{{ fmt(t.number) }}</td><td>{{ t.category_label }}</td><td>{{ t.author_name }}</td>
+          <td><span title="{{ t.opened_at|localtime }}">{{ t.age }}</span></td>{% if rows is sameas claimed %}<td>{{ t.claimed_by_name }}</td>{% endif %}
+          <td><div class="tk-actions">
+            {% if t.channel_id %}<a class="btn small ghost" href="https://discord.com/channels/{{ guild_id }}/{{ t.channel_id }}" target="_blank" rel="noopener">{{ _('Ouvrir le salon') }}</a>{% endif %}
+            <form method="post" action="/modules/{{ module.name }}/tickets/{{ t.id }}/close" data-confirm="{{ _('Fermer ce ticket ? Le salon sera supprimé ou archivé.') }}" onsubmit="return confirm(this.dataset.confirm);">
+              <input type="hidden" name="from" value="index"><button class="btn small ghost danger" {{ 'disabled' if not core.connected }}>{{ _('Fermer le ticket') }}</button>
+            </form>
+          </div></td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% else %}
+  <section class="card"><div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Aucun ticket ouvert') }}</h3>
+    <p>{{ _('Tout est traité. L\'historique complet est dans') }} <a href="/modules/{{ module.name }}/tickets">{{ _('Tous les tickets') }}</a>.</p></div></section>
+  {% endfor %}
+</div>
+
 <section class="card" data-tab-panel="panneaux">
   <div class="card-head">
-    <div><h2>{{ _('Panneaux') }}</h2><small class="muted">{{ _('Le message à boutons depuis lequel les membres ouvrent un ticket.') }}</small></div>
+    <div><h2>{{ _('Panneaux') }}</h2><p>{{ _('Le message à boutons depuis lequel les membres ouvrent un ticket.') }}</p></div>
     {% if panels %}<a class="btn primary" href="/modules/{{ module.name }}/panels/new">{{ _('Créer un panneau') }}</a>{% endif %}
   </div>
   {% if not core.connected %}<div class="flash info"><span>{{ _('Bot hors ligne : publication indisponible.') }}</span></div>{% endif %}
@@ -68,21 +91,6 @@
     <p>{{ _('Crée un panneau, ajoute des catégories (Support, Signalement…), puis publie-le dans un salon.') }}</p>
     <a class="btn primary" href="/modules/{{ module.name }}/panels/new">{{ _('Créer un panneau') }}</a>
   </div>
-  {% endif %}
-</section>
-
-<section class="card" data-tab-panel="ouverts">
-  {% if recent %}
-  <div class="table-wrap"><table>
-    <thead><tr><th>{{ _('N°') }}</th><th>{{ _('Catégorie') }}</th><th>{{ _('Auteur') }}</th><th>{{ _('Ouvert le') }}</th><th>{{ _('Pris en charge') }}</th></tr></thead>
-    <tbody>{% for t in recent %}
-      <tr><td>#{{ fmt(t.number) }}</td><td>{{ t.category_label }}</td><td>{{ t.author_name }}</td>
-        <td>{{ t.opened_at|localtime }}</td><td>{% if t.claimed_by_name %}{{ t.claimed_by_name }}{% else %}<span class="badge info">{{ _('en attente') }}</span>{% endif %}</td></tr>
-    {% endfor %}</tbody>
-  </table></div>
-  {% else %}
-  <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Aucun ticket ouvert') }}</h3>
-    <p>{{ _('Tout est traité. L\'historique complet est dans') }} <a href="/modules/{{ module.name }}/tickets">{{ _('Tous les tickets') }}</a>.</p></div>
   {% endif %}
 </section>
 

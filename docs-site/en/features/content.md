@@ -85,7 +85,7 @@ Send an announcement at a precise date, every week or every month. If the bot wa
 | Every month | The 29th, 30th or 31st becomes the last day of shorter months |
 | At an interval | From 5 minutes to 366 days |
 
-Times follow the `TZ_NAME` time zone and daylight saving. The message can mention a role, @here or @everyone, and combine text and a box. Catching up after a stop is limited to 60 minutes at start. You can also send a message right away, pause it or duplicate it.
+Times follow the `TZ_NAME` time zone and daylight saving. The message can mention a role, @here or @everyone, and combine text and a box. Catching up after a stop is limited to 60 minutes at start. From the list, you can send a message right away or pause it. Open it to duplicate or delete it.
 
 ## YouTube, Twitch and RSS alerts
 

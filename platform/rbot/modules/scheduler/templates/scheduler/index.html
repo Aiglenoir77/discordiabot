@@ -3,12 +3,8 @@
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
 <style>
-  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
-  .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .list-head p { margin: 0; }
   .sc-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
-  .sc-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
+  .sc-actions { display: flex; gap: 10px; justify-content: flex-end; align-items: center; white-space: nowrap; }
   .sc-actions form { display: contents; }
   .row-link { color: var(--foreground); }
   tr.is-off .row-link { color: inherit; }
@@ -18,7 +14,7 @@
 {{ ui.module_header(module, enabled) }}
 
 <div class="tabs" data-tabs="scheduler">
-  <button type="button" class="tab" data-tab="messages"><span class="lbl">{{ _("Messages") }}</span> <span class="muted">{{ messages|length }}</span></button>
+  <button type="button" class="tab" data-tab="messages"><span class="lbl">{{ _("Messages") }}</span>{% if messages %}<span class="tab-n">{{ messages|length }}</span>{% endif %}</button>
   <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _("Historique") }}</span></button>
   <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
 </div>
@@ -26,8 +22,8 @@
 <div data-tab-panel="messages">
   <section class="card">
     <div class="list-head">
-      <div><h2>{{ _("Messages") }}</h2><p class="muted">{{ _("Clique sur un message pour le modifier.") }}</p></div>
-      <a class="btn primary" href="/modules/scheduler/new">{{ _("Créer un message") }}</a>
+      <div><h2>{{ _("Messages") }}</h2><p>{{ _("Le prochain envoi en premier. Cliquez sur un message pour le modifier, le dupliquer ou le supprimer.") }}</p></div>
+      {% if messages %}<a class="btn primary" href="/modules/scheduler/new">{{ _("Créer un message") }}</a>{% endif %}
     </div>
     {% if messages %}
     <div class="table-wrap">
@@ -53,10 +49,6 @@
               </form>
               <form method="post" action="/modules/scheduler/{{ m.id }}/send" data-confirm="{{ _('Envoyer « %(title)s » maintenant ?', title=m.title) }}" onsubmit="return confirm(this.dataset.confirm);">
                 <button class="btn small ghost" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% else %}title="{{ _('Envoyer maintenant') }}"{% endif %}>{{ _("Envoyer") }}</button>
-              </form>
-              <form method="post" action="/modules/scheduler/{{ m.id }}/duplicate"><button class="btn small ghost">{{ _("Dupliquer") }}</button></form>
-              <form method="post" action="/modules/scheduler/{{ m.id }}/delete" data-confirm="{{ _('Supprimer définitivement « %(title)s » ?', title=m.title) }}" onsubmit="return confirm(this.dataset.confirm);">
-                <button class="btn small ghost danger">{{ _("Supprimer") }}</button>
               </form>
             </div>
           </td>

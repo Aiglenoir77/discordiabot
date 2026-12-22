@@ -100,9 +100,6 @@ msgstr ""
 msgid "Choisissez un salon."
 msgstr ""
 
-msgid "Clique sur un message pour le modifier."
-msgstr ""
-
 msgid "Cochez au moins un jour de la semaine."
 msgstr ""
 
@@ -124,7 +121,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-msgid "Date et heure d'envoi (heure de Paris)"
+msgid "Date et heure d'envoi"
 msgstr ""
 
 msgid "Dernier envoi"
@@ -177,10 +174,11 @@ msgstr ""
 msgid "Fréquence"
 msgstr ""
 
-msgid "Heure d'envoi (heure de Paris)"
+#, python-format
+msgid "Fuseau horaire : %(tz)s."
 msgstr ""
 
-msgid "Heures exprimées à l'heure de Paris."
+msgid "Heure d'envoi"
 msgstr ""
 
 msgid "Historique"
@@ -289,6 +287,9 @@ msgstr ""
 msgid "Le pied de l'embed ne doit pas dépasser 2048 caractères."
 msgstr ""
 
+msgid "Le prochain envoi en premier. Cliquez sur un message pour le modifier, le dupliquer ou le supprimer."
+msgstr ""
+
 msgid "Le rôle à mentionner est invalide."
 msgstr ""
 
@@ -356,7 +357,7 @@ msgstr ""
 msgid "Planification"
 msgstr ""
 
-msgid "Premier envoi (facultatif, heure de Paris)"
+msgid "Premier envoi (facultatif)"
 msgstr ""
 
 msgid "Prochain envoi"

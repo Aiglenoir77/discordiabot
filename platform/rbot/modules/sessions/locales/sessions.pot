@@ -94,6 +94,9 @@ msgstr ""
 msgid "Annule d'abord cette session avant de la retirer de l'historique."
 msgstr ""
 
+msgid "Annuler"
+msgstr ""
+
 msgid "Annuler cette session ? Les inscrits seront prévenus en MP."
 msgstr ""
 
@@ -121,6 +124,9 @@ msgstr ""
 msgid "Au-delà des places, les inscrits passent en liste d'attente et sont promus automatiquement."
 msgstr ""
 
+msgid "Aucune session passée"
+msgstr ""
+
 msgid "Aucune session prévue"
 msgstr ""
 
@@ -134,9 +140,6 @@ msgid "Bot hors ligne"
 msgstr ""
 
 msgid "C'est noté : tu ne viens pas."
-msgstr ""
-
-msgid "Calendrier"
 msgstr ""
 
 msgid "Catalogue vide"
@@ -357,6 +360,9 @@ msgstr ""
 msgid "Jeux"
 msgstr ""
 
+msgid "L'annonce est publiée tout de suite, avec ses boutons d'inscription."
+msgstr ""
+
 msgid "L'équipe"
 msgstr ""
 
@@ -415,6 +421,9 @@ msgstr ""
 msgid "Les sessions de jeu sont momentanément désactivées."
 msgstr ""
 
+msgid "Les sessions terminées ou annulées seront listées ici."
+msgstr ""
+
 msgid "Liste d'attente"
 msgstr ""
 
@@ -428,7 +437,14 @@ msgstr ""
 msgid "Mode, rang, niveau attendu, micro obligatoire…"
 msgstr ""
 
+msgid "Modifier"
+msgstr ""
+
 msgid "Modifier l'heure"
+msgstr ""
+
+#, python-format
+msgid "Modifier « %(name)s »"
 msgstr ""
 
 msgid "Ne vient pas"
@@ -505,9 +521,6 @@ msgid "Places proposées par défaut"
 msgstr ""
 
 msgid "Planifier des parties : annonce à inscription, liste d'attente, rappels, vocal et événement automatiques."
-msgstr ""
-
-msgid "Planifier une session"
 msgstr ""
 
 msgid "Planifier une session de jeu"
@@ -666,6 +679,9 @@ msgid "Session « %(game)s » publiée pour le %(date)s."
 msgstr ""
 
 msgid "Session à annuler"
+msgstr ""
+
+msgid "Sessions"
 msgstr ""
 
 msgid "Sessions de jeu"
@@ -897,7 +913,7 @@ msgstr ""
 msgid "session"
 msgstr ""
 
-msgid "sur Discord, ou depuis l'onglet Nouvelle session."
+msgid "sur Discord, ou depuis cette page."
 msgstr ""
 
 msgid "synchronisé avec l'onglet Événements"

@@ -427,6 +427,12 @@ def test_pages_and_crud(client):
 
     r = client.get(f"/modules/scheduler/{mid}/edit")
     assert r.status_code == 200 and "Annonce hebdo" in r.text
+    # dupliquer et supprimer sont sur la page du message, pas dans la liste ; aucun fuseau écrit en dur
+    listing = client.get("/modules/scheduler").text
+    for action in ("duplicate", "delete"):
+        assert f'action="/modules/scheduler/{mid}/{action}"' in r.text and f"/{mid}/{action}" not in listing
+    assert f"/{mid}/send" in listing and "/duplicate" not in client.get("/modules/scheduler/new").text
+    assert "Paris" not in r.text.replace(client.core.settings.timezone, "")
 
     # édition
     r = client.post("/modules/scheduler/save", data={
