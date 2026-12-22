@@ -1,0 +1,526 @@
+# Catalogue de traduction DiscordiaBot (domaine rolemenus), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: rolemenus 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid ""
+"\n"
+"⚠️ Un rôle de ce menu est introuvable sur le serveur. Préviens un administrateur."
+msgstr ""
+
+#, python-format
+msgid "%(member)s (%(name)s) via le menu « %(menu)s »"
+msgstr ""
+
+#, python-format
+msgid "%(where)s : ce rôle est déjà utilisé dans le menu."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : cet emoji est déjà utilisé dans le menu."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : choisis un rôle."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : couleur de bouton inconnue."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : emoji invalide « %(emoji)s » (emoji Unicode comme 🎮, ou <:nom:id> pour un emoji du serveur)."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : la description dépasse %(max)s caractères."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : le libellé dépasse %(max)s caractères."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : le libellé est obligatoire dans un menu déroulant."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : un bouton doit avoir un libellé ou un emoji."
+msgstr ""
+
+#, python-format
+msgid "%(where)s : un emoji est obligatoire pour le style réactions."
+msgstr ""
+
+msgid "0 = illimité. Le mode unique impose 1."
+msgstr ""
+
+msgid "Ajoute au moins une option (un rôle)."
+msgstr ""
+
+msgid "Ajouter un rôle"
+msgstr ""
+
+msgid "Ajoutés"
+msgstr ""
+
+msgid "Aperçu"
+msgstr ""
+
+msgid ""
+"Après une modification, clique sur <strong>Mettre à jour</strong> pour rafraîchir le message publié. Les "
+"boutons existants restent fonctionnels."
+msgstr ""
+
+msgid "Aucun changement : tes rôles sont déjà à jour."
+msgstr ""
+
+msgid "Aucun menu pour le moment"
+msgstr ""
+
+msgid "Autres actions"
+msgstr ""
+
+msgid "Bleu"
+msgstr ""
+
+msgid "Bon à savoir"
+msgstr ""
+
+msgid "Bot hors ligne : la publication est indisponible."
+msgstr ""
+
+msgid "Bot hors ligne : le message Discord n'a pas été supprimé."
+msgstr ""
+
+msgid "Bot hors ligne : publication et suppression des messages indisponibles."
+msgstr ""
+
+msgid "Boutons"
+msgstr ""
+
+msgid "Boutons, menu déroulant ou réactions ; le mode unique ne laisse qu'un rôle à la fois."
+msgstr ""
+
+msgid "Ce menu de rôles n'est plus disponible."
+msgstr ""
+
+msgid "Ce menu ne fonctionne que sur le serveur."
+msgstr ""
+
+msgid "Cette option n'existe plus. Préviens un administrateur."
+msgstr ""
+
+msgid "Choisis tes rôles…"
+msgstr ""
+
+msgid "Choisis un salon de publication."
+msgstr ""
+
+msgid "Clique sur les boutons ci-dessous pour ajouter ou retirer un rôle."
+msgstr ""
+
+msgid "Clique sur un menu pour le modifier, puis publie-le dans un salon."
+msgstr ""
+
+msgid "Comportement"
+msgstr ""
+
+msgid "Couleur"
+msgstr ""
+
+msgid "Couleur du bouton"
+msgstr ""
+
+msgid "Crée un menu, ajoute des rôles (boutons, menu déroulant ou réactions), puis publie-le dans un salon."
+msgstr ""
+
+msgid "Créer un menu"
+msgstr ""
+
+msgid "Descendre"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Description (menu déroulant)"
+msgstr ""
+
+msgid "Dupliquer"
+msgstr ""
+
+msgid "Dupliquer le menu"
+msgstr ""
+
+msgid "Embed publié au-dessus des boutons. Markdown Discord accepté."
+msgstr ""
+
+msgid "Emoji"
+msgstr ""
+
+msgid "Enregistrer et mettre à jour le message"
+msgstr ""
+
+msgid "Enregistrer et publier"
+msgstr ""
+
+msgid "Enregistrer le menu"
+msgstr ""
+
+#, python-format
+msgid "Erreur Discord pendant la publication : %(error)s"
+msgstr ""
+
+msgid "Gris"
+msgstr ""
+
+msgid "Id du rôle (bot hors ligne)"
+msgstr ""
+
+#, python-format
+msgid "Id membre : %(id)s"
+msgstr ""
+
+#, python-format
+msgid "Il te faut le rôle %(name)s pour utiliser ce menu."
+msgstr ""
+
+msgid ""
+"Je n'ai pas la permission de gérer ces rôles : j'ai besoin de « Gérer les rôles » et mon rôle doit être "
+"placé au-dessus d'eux dans la liste des rôles du serveur. Préviens un administrateur."
+msgstr ""
+
+#, python-format
+msgid ""
+"Jusqu'à %(max_options)s options (%(max_reactions)s pour les réactions). Emoji : 🎮 ou &lt;:nom:id&gt; pour "
+"un emoji du serveur."
+msgstr ""
+
+#, python-format
+msgid "La description dépasse %(max)s caractères."
+msgstr ""
+
+msgid "La suppression est définitive."
+msgstr ""
+
+msgid ""
+"Le bot a besoin de la permission <strong>Gérer les rôles</strong>, et son rôle doit être <strong>au-"
+"dessus</strong> des rôles proposés dans la liste des rôles du serveur."
+msgstr ""
+
+msgid "Le bot est hors ligne : impossible de publier le menu pour le moment."
+msgstr ""
+
+msgid "Le menu n'a pas été enregistré :"
+msgstr ""
+
+msgid "Le message Discord n'a pas pu être supprimé (permission refusée ?)."
+msgstr ""
+
+msgid "Le message déjà publié n'est pas modifié tant que tu ne cliques pas sur « Mettre à jour »."
+msgstr ""
+
+msgid "Le message publié n'est pas modifié automatiquement."
+msgstr ""
+
+#, python-format
+msgid "Le nom du menu dépasse %(max)s caractères."
+msgstr ""
+
+msgid "Le nom du menu est obligatoire."
+msgstr ""
+
+msgid "Le nom reste interne ; le salon reçoit le message publié."
+msgstr ""
+
+#, python-format
+msgid "Le nombre maximum de rôles doit être compris entre 0 (illimité) et %(max)s."
+msgstr ""
+
+#, python-format
+msgid "Le titre dépasse %(max)s caractères."
+msgstr ""
+
+msgid "Les rôles en libre-service sont momentanément désactivés. Réessaie plus tard."
+msgstr ""
+
+msgid "Libellé"
+msgstr ""
+
+msgid "Menu"
+msgstr ""
+
+msgid "Menu actif"
+msgstr ""
+
+#, python-format
+msgid "Menu de rôles « %(name)s »"
+msgstr ""
+
+msgid "Menu dupliqué (non publié)."
+msgstr ""
+
+msgid "Menu déroulant"
+msgstr ""
+
+msgid "Menu introuvable."
+msgstr ""
+
+#, python-format
+msgid "Menu « %(name)s » créé. Publie-le pour l'afficher sur Discord."
+msgstr ""
+
+#, python-format
+msgid "Menu « %(name)s » enregistré."
+msgstr ""
+
+#, python-format
+msgid "Menu « %(name)s » mis à jour."
+msgstr ""
+
+#, python-format
+msgid "Menu « %(name)s » publié."
+msgstr ""
+
+#, python-format
+msgid "Menu « %(name)s » supprimé."
+msgstr ""
+
+msgid "Menus"
+msgstr ""
+
+msgid "Menus de rôles"
+msgstr ""
+
+msgid "Menus de rôles à boutons, menu déroulant ou réactions : les membres choisissent leurs rôles."
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Mettre à jour le message"
+msgstr ""
+
+msgid "Mises à jour"
+msgstr ""
+
+msgid "Mode"
+msgstr ""
+
+msgid "Mode inconnu."
+msgstr ""
+
+msgid "Monter"
+msgstr ""
+
+msgid "Nom"
+msgstr ""
+
+msgid "Nom interne"
+msgstr ""
+
+msgid "Normal (ajout et retrait libres)"
+msgstr ""
+
+msgid "Nouveau menu"
+msgstr ""
+
+#, python-format
+msgid "Option %(i)s"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid ""
+"Permission refusée : le bot doit pouvoir voir le salon, y écrire, intégrer des liens et ajouter des "
+"réactions."
+msgstr ""
+
+msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire, intégrer des liens."
+msgstr ""
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Pour le style réactions, la liste « emoji → rôle » est ajoutée automatiquement."
+msgstr ""
+
+#, python-format
+msgid "Publication impossible : %(errors)s"
+msgstr ""
+
+msgid "Publier le menu"
+msgstr ""
+
+msgid "Retirés"
+msgstr ""
+
+msgid "Retrait (retrait seulement)"
+msgstr ""
+
+msgid "Rouge"
+msgstr ""
+
+msgid "Réactions"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Rôle"
+msgstr ""
+
+#, python-format
+msgid "Rôle %(i)s"
+msgstr ""
+
+#, python-format
+msgid "Rôle inconnu (%(id)s)"
+msgstr ""
+
+msgid "Rôle requis (optionnel)"
+msgstr ""
+
+msgid "Rôle requis invalide."
+msgstr ""
+
+msgid "Rôles en libre-service"
+msgstr ""
+
+msgid "Rôles max (menu déroulant)"
+msgstr ""
+
+msgid "Rôles proposés"
+msgstr ""
+
+msgid "Salon"
+msgstr ""
+
+msgid "Salon de publication"
+msgstr ""
+
+msgid "Salon de publication introuvable : vérifie le salon choisi."
+msgstr ""
+
+msgid "Salon modifié : un nouveau message sera publié dans le nouveau salon ; pense à supprimer l'ancien."
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Style d'affichage inconnu."
+msgstr ""
+
+msgid ""
+"Style réactions : permission <strong>Ajouter des réactions</strong> (et <strong>Gérer les messages</strong>"
+" pour retirer les réactions en mode unique)."
+msgstr ""
+
+msgid "Supprimer"
+msgstr ""
+
+msgid "Supprimer aussi le message Discord"
+msgstr ""
+
+msgid "Supprimer ce menu ?"
+msgstr ""
+
+msgid "Supprimer le menu"
+msgstr ""
+
+#, python-format
+msgid "Supprimer le menu « %(name)s » ?"
+msgstr ""
+
+#, python-format
+msgid "Supprimer le menu « %(name)s » et son message Discord ?"
+msgstr ""
+
+msgid "Titre de l'embed"
+msgstr ""
+
+#, python-format
+msgid "Trop d'options : %(n)s (maximum %(max)s pour ce style)."
+msgstr ""
+
+msgid "Tu as déjà ce rôle 👍 (ce menu permet seulement d'ajouter des rôles)."
+msgstr ""
+
+msgid "Tu n'as pas ce rôle : rien à retirer (ce menu permet seulement de retirer des rôles)."
+msgstr ""
+
+msgid "Une erreur est survenue, réessaie dans un instant."
+msgstr ""
+
+msgid "Unique (un seul rôle du menu à la fois)"
+msgstr ""
+
+msgid "Vert"
+msgstr ""
+
+msgid "Visible seulement dans le tableau de bord."
+msgstr ""
+
+msgid "Voir le message sur Discord ↗"
+msgstr ""
+
+msgid "Vérification (ajout seulement)"
+msgstr ""
+
+msgid "inactif"
+msgstr ""
+
+msgid "non publié"
+msgstr ""
+
+msgid "publié"
+msgstr ""
+
+msgid "requis"
+msgstr ""
+
+msgid "rôle"
+msgstr ""
+
+msgid "voir"
+msgstr ""
+
+msgid "À vérifier une fois dans les réglages du serveur."
+msgstr ""
+
+msgid "— choisir —"
+msgstr ""
+
+msgid "← Tous les menus"
+msgstr ""
+
+#, python-format
+msgid "✅ Rôle ajouté : %(roles)s"
+msgid_plural "✅ Rôles ajoutés : %(roles)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "➖ Rôle retiré : %(roles)s"
+msgid_plural "➖ Rôles retirés : %(roles)s"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "🎭 Choisis tes rôles"
+msgstr ""
+
+msgid "🎭 Rôles en libre-service"
+msgstr ""
+

@@ -1,0 +1,24 @@
+# DiscordiaBot : démarrage rapide.  1) cp platform/.env.example .env  2) renseigner .env  3) docker compose up -d
+# Sans DISCORD_TOKEN, seul le tableau de bord démarre (utile pour une démonstration).
+services:
+  discordiabot:
+    build: .
+    image: discordiabot:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      WEB_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8790:8790"   # tableau de bord : derrière un reverse proxy HTTPS en production
+    volumes:
+      - discordiabot-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  discordiabot-data:

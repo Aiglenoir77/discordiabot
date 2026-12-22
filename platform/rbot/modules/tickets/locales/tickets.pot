@@ -1,0 +1,1032 @@
+# Catalogue de traduction DiscordiaBot (domaine tickets), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: tickets 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(d)s j %(h)s h"
+msgstr ""
+
+#, python-format
+msgid "%(h)s h %(m)s"
+msgstr ""
+
+#, python-format
+msgid "%(label)s archivé"
+msgstr ""
+
+#, python-format
+msgid "%(label)s fermé"
+msgstr ""
+
+#, python-format
+msgid "%(n)s catégories au maximum."
+msgstr ""
+
+#, python-format
+msgid "%(n)s message · transcription générée le %(date)s par DiscordiaBot"
+msgid_plural "%(n)s messages · transcription générée le %(date)s par DiscordiaBot"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(n)s min"
+msgstr ""
+
+#, python-format
+msgid "%(n)s s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s : %(n)s questions au maximum."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : choisis au moins un rôle staff."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : choisis la catégorie Discord où créer les tickets."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : description trop longue (%(n)s caractères max)."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : le libellé est obligatoire."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : libellé en double."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : libellé trop long (%(n)s caractères max)."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : message d'accueil trop long (%(n)s caractères max)."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : modèle de nom trop long (%(n)s caractères max)."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : variable(s) inconnue(s) dans le modèle de nom : %(vars)s."
+msgstr ""
+
+#, python-format
+msgid "%(name)s, question %(j)s : intitulé trop long (%(n)s caractères max)."
+msgstr ""
+
+#, python-format
+msgid "%(num)s ticket"
+msgid_plural "%(num)s tickets"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "(modifié)"
+msgstr ""
+
+msgid "/ticket ajouter"
+msgstr ""
+
+msgid "/ticket fermer"
+msgstr ""
+
+msgid "/ticket renommer"
+msgstr ""
+
+msgid "/ticket retirer"
+msgstr ""
+
+msgid "0 = aucun."
+msgstr ""
+
+msgid "0 = illimité."
+msgstr ""
+
+msgid "30 derniers jours"
+msgstr ""
+
+#, python-format
+msgid "30 jours, %(n)s pris en charge"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Ajoute au moins une catégorie de ticket."
+msgstr ""
+
+msgid "Ajouter un membre"
+msgstr ""
+
+msgid "Ajouter un membre à ce ticket (staff)"
+msgstr ""
+
+msgid "Ajouter une catégorie"
+msgstr ""
+
+msgid "Ajouter une question"
+msgstr ""
+
+msgid "Aperçu"
+msgstr ""
+
+msgid "Archiver (retirer l'accès de l'auteur, renommer)"
+msgstr ""
+
+msgid "Aucun message."
+msgstr ""
+
+msgid "Aucun panneau"
+msgstr ""
+
+msgid "Aucun ticket ne correspond"
+msgstr ""
+
+msgid "Aucun ticket ouvert"
+msgstr ""
+
+msgid "Aucune catégorie : ajoute-en au moins une."
+msgstr ""
+
+msgid "Auteur"
+msgstr ""
+
+msgid "Avec une raison"
+msgstr ""
+
+msgid "Bon à savoir"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Bonjour {user} 👋\n"
+"Merci d'avoir ouvert un ticket **{category}**. Explique ta demande : un membre du staff va te répondre "
+"rapidement."
+msgstr ""
+
+msgid "Bot hors ligne : fermeture depuis le web indisponible."
+msgstr ""
+
+msgid "Bot hors ligne : la publication est indisponible."
+msgstr ""
+
+msgid "Bot hors ligne : le message Discord n'a pas été supprimé."
+msgstr ""
+
+msgid "Bot hors ligne : publication indisponible."
+msgstr ""
+
+msgid "Bot hors ligne : saisis les ids de catégorie Discord et de rôles (séparés par des virgules)."
+msgstr ""
+
+msgid "Boutons"
+msgstr ""
+
+msgid "Catégorie"
+msgstr ""
+
+#, python-format
+msgid "Catégorie %(i)s"
+msgstr ""
+
+msgid "Catégorie Discord (id)"
+msgstr ""
+
+msgid "Catégorie Discord des tickets"
+msgstr ""
+
+msgid "Catégories"
+msgstr ""
+
+msgid "Catégories de tickets"
+msgstr ""
+
+msgid "Ce que devient le salon une fois le ticket fermé."
+msgstr ""
+
+msgid "Ce ticket est déjà fermé."
+msgstr ""
+
+#, python-format
+msgid "Ce ticket est déjà pris en charge par %(who)s."
+msgstr ""
+
+msgid "Ce ticket est fermé ou introuvable."
+msgstr ""
+
+msgid "Ce ticket est introuvable."
+msgstr ""
+
+msgid "Ce type de ticket n'est plus disponible."
+msgstr ""
+
+msgid "Cette commande s'utilise dans le salon d'un ticket."
+msgstr ""
+
+msgid "Chaque catégorie devient un bouton (ou une option du menu). Choisis une catégorie Discord"
+msgstr ""
+
+msgid "Choisis le salon où publier le panneau."
+msgstr ""
+
+msgid "Choisis le type de demande…"
+msgstr ""
+
+msgid "Clique sur le bouton correspondant à ta demande : un salon privé avec le staff sera créé pour toi."
+msgstr ""
+
+msgid "Commandes dans un ticket :"
+msgstr ""
+
+msgid "Confirmer la fermeture"
+msgstr ""
+
+msgid "Copie HTML de la conversation, conservée sur le serveur."
+msgstr ""
+
+msgid "Couleur"
+msgstr ""
+
+msgid "Crée un panneau, ajoute des catégories (Support, Signalement…), puis publie-le dans un salon."
+msgstr ""
+
+msgid "Créer un panneau"
+msgstr ""
+
+msgid "Dans les catégories choisies, le bot a besoin de"
+msgstr ""
+
+msgid "Descendre"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Description (menu déroulant)"
+msgstr ""
+
+msgid "Discord a refusé le changement de permissions (permission « Gérer les permissions » manquante ?)."
+msgstr ""
+
+msgid "Discord limite les renommages (2 toutes les 10 minutes) : réessaie plus tard."
+msgstr ""
+
+msgid "Durée moyenne d'un ticket"
+msgstr ""
+
+msgid "Délai avant suppression (secondes)"
+msgstr ""
+
+msgid "Délai entre deux ouvertures (secondes)"
+msgstr ""
+
+msgid "Embed affiché au-dessus des boutons. Markdown Discord accepté."
+msgstr ""
+
+msgid "Emoji"
+msgstr ""
+
+msgid "Enregistrer et mettre à jour le panneau"
+msgstr ""
+
+msgid "Enregistrer et publier"
+msgstr ""
+
+msgid "Enregistrer le panneau"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Envoyer des messages"
+msgstr ""
+
+msgid "Envoyer la transcription en MP à l'auteur"
+msgstr ""
+
+#, python-format
+msgid "Erreur Discord pendant la création du ticket : %(error)s"
+msgstr ""
+
+#, python-format
+msgid "Erreur Discord pendant la publication : %(error)s"
+msgstr ""
+
+msgid "Ex. : Quel est ton pseudo en jeu ?"
+msgstr ""
+
+msgid "Ferme d'abord le ticket."
+msgstr ""
+
+msgid "Fermer"
+msgstr ""
+
+msgid "Fermer ce ticket (transcription puis suppression du salon)"
+msgstr ""
+
+msgid "Fermer ce ticket ? Le salon sera supprimé ou archivé."
+msgstr ""
+
+msgid "Fermer ce ticket ? Une transcription sera enregistrée."
+msgstr ""
+
+msgid "Fermer le ticket"
+msgstr ""
+
+msgid "Fermeture"
+msgstr ""
+
+msgid "Fermé le"
+msgstr ""
+
+msgid "Fermé par"
+msgstr ""
+
+msgid "Fermés"
+msgstr ""
+
+msgid "Fermés (30 jours)"
+msgstr ""
+
+msgid "Filtrer les tickets"
+msgstr ""
+
+msgid "Go"
+msgstr ""
+
+msgid "Gérer le ticket de support de ce salon"
+msgstr ""
+
+msgid "Gérer les permissions"
+msgstr ""
+
+msgid "Gérer les salons"
+msgstr ""
+
+#, python-format
+msgid "Id auteur : %(id)s"
+msgstr ""
+
+msgid "Impossible de lire l'historique du salon."
+msgstr ""
+
+msgid "Impossible de retirer l'auteur : ferme plutôt le ticket."
+msgstr ""
+
+msgid "Inconnu"
+msgstr ""
+
+msgid "Inconnue"
+msgstr ""
+
+msgid "Indication"
+msgstr ""
+
+msgid "Intégrer des liens"
+msgstr ""
+
+msgid "Inutile d'ajouter ou de retirer un bot."
+msgstr ""
+
+msgid ""
+"Je n'ai pas pu créer le salon du ticket : il me faut « Gérer les salons » et « Gérer les permissions » dans"
+" la catégorie choisie. Préviens un administrateur."
+msgstr ""
+
+msgid "Joindre des fichiers"
+msgstr ""
+
+msgid "Ko"
+msgstr ""
+
+msgid "La catégorie Discord de ce type de ticket est introuvable. Préviens un administrateur."
+msgstr ""
+
+#, python-format
+msgid "La description dépasse %(n)s caractères."
+msgstr ""
+
+msgid "Le bot est hors ligne : impossible de fermer le ticket pour le moment."
+msgstr ""
+
+msgid "Le bot est hors ligne : impossible de publier le panneau pour le moment."
+msgstr ""
+
+msgid "Le bot ne supprime que les salons de tickets qu'il a créés."
+msgstr ""
+
+msgid "Le message Discord n'a pas pu être supprimé (permission refusée ?)."
+msgstr ""
+
+msgid "Le message déjà publié n'est pas modifié tant que tu ne cliques pas sur « Mettre à jour »."
+msgstr ""
+
+msgid "Le message à boutons depuis lequel les membres ouvrent un ticket."
+msgstr ""
+
+msgid "Le panneau n'a pas été enregistré :"
+msgstr ""
+
+msgid "Le salon où les membres trouvent le panneau."
+msgstr ""
+
+msgid "Le titre du panneau est obligatoire."
+msgstr ""
+
+#, python-format
+msgid "Le titre dépasse %(n)s caractères."
+msgstr ""
+
+msgid "Les tickets existants sont conservés."
+msgstr ""
+
+msgid "Les tickets ne s'ouvrent que sur le serveur."
+msgstr ""
+
+msgid "Les tickets sont momentanément désactivés."
+msgstr ""
+
+msgid "Les tickets sont momentanément désactivés. Réessaie plus tard."
+msgstr ""
+
+msgid "Libellé"
+msgstr ""
+
+msgid "Limites pour éviter les doublons et le spam de tickets."
+msgstr ""
+
+msgid "Lire l'historique"
+msgstr ""
+
+msgid "Membre à ajouter"
+msgstr ""
+
+msgid "Membre à ajouter au ticket"
+msgstr ""
+
+msgid "Membre à retirer"
+msgstr ""
+
+msgid "Mentionner les rôles staff à l'ouverture"
+msgstr ""
+
+msgid "Menu déroulant"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Message d'accueil"
+msgstr ""
+
+msgid "Message d'accueil :"
+msgstr ""
+
+msgid "Mettre à jour le panneau"
+msgstr ""
+
+msgid "Mo"
+msgstr ""
+
+msgid "Modifie les filtres ou"
+msgstr ""
+
+msgid "Modèle de nom :"
+msgstr ""
+
+msgid "Modèle de nom du salon"
+msgstr ""
+
+msgid "Monter"
+msgstr ""
+
+msgid "Nouveau nom du salon"
+msgstr ""
+
+msgid "Nouveau panneau"
+msgstr ""
+
+msgid "Nouvelle catégorie"
+msgstr ""
+
+msgid "N°"
+msgstr ""
+
+msgid "Obligatoire"
+msgstr ""
+
+msgid "Ouvert"
+msgstr ""
+
+msgid "Ouvert le"
+msgstr ""
+
+#, python-format
+msgid "Ouvert le %(opened)s UTC · fermé le %(closed)s UTC"
+msgstr ""
+
+msgid "Ouverts"
+msgstr ""
+
+msgid "Ouverture"
+msgstr ""
+
+msgid "Ouvrir la transcription"
+msgstr ""
+
+msgid "Panneau"
+msgstr ""
+
+msgid "Panneau actif (ouverture de tickets possible)"
+msgstr ""
+
+msgid "Panneau introuvable."
+msgstr ""
+
+#, python-format
+msgid "Panneau « %(title)s » créé. Publie-le pour l'afficher sur Discord."
+msgstr ""
+
+#, python-format
+msgid "Panneau « %(title)s » enregistré."
+msgstr ""
+
+#, python-format
+msgid "Panneau « %(title)s » mis à jour."
+msgstr ""
+
+#, python-format
+msgid "Panneau « %(title)s » publié."
+msgstr ""
+
+#, python-format
+msgid "Panneau « %(title)s » supprimé (l'historique des tickets est conservé)."
+msgstr ""
+
+msgid "Panneaux"
+msgstr ""
+
+msgid "Panneaux d'ouverture de tickets : salon privé avec le staff, transcription HTML à la fermeture."
+msgstr ""
+
+msgid "Pas de transcription pour ce ticket"
+msgstr ""
+
+#, python-format
+msgid "Patiente encore %(n)s s avant d'ouvrir un nouveau ticket."
+msgstr ""
+
+msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire et intégrer des liens."
+msgstr ""
+
+msgid "Permissions et commandes."
+msgstr ""
+
+msgid "Prendre en charge"
+msgstr ""
+
+msgid "Pris en charge"
+msgstr ""
+
+msgid "Pris en charge par"
+msgstr ""
+
+msgid "Prise en charge moyenne"
+msgstr ""
+
+msgid "Pseudo, id, n°, raison"
+msgstr ""
+
+msgid "Publication"
+msgstr ""
+
+#, python-format
+msgid "Publication impossible : %(errors)s"
+msgstr ""
+
+msgid "Publier le panneau"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+msgid "Questions à l'ouverture"
+msgstr ""
+
+msgid "Qui veux-tu ajouter à ce ticket ?"
+msgstr ""
+
+msgid "Raison"
+msgstr ""
+
+msgid "Raison (facultatif)"
+msgstr ""
+
+msgid "Raison de la fermeture"
+msgstr ""
+
+msgid "Raison de la fermeture (facultatif)"
+msgstr ""
+
+msgid "Recherche"
+msgstr ""
+
+msgid "Renommage refusé par Discord."
+msgstr ""
+
+msgid "Renommer le salon de ce ticket (staff)"
+msgstr ""
+
+msgid "Retirer un membre de ce ticket (staff)"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages des tickets enregistrés."
+msgstr ""
+
+msgid "Réponse longue"
+msgstr ""
+
+msgid "Rôles staff"
+msgstr ""
+
+msgid "Rôles staff (ids)"
+msgstr ""
+
+msgid "Salon"
+msgstr ""
+
+msgid "Salon de publication"
+msgstr ""
+
+msgid "Salon de publication introuvable : vérifie le salon choisi."
+msgstr ""
+
+msgid "Salon de publication invalide."
+msgstr ""
+
+msgid "Salon des transcriptions"
+msgstr ""
+
+msgid "Salon du ticket introuvable."
+msgstr ""
+
+msgid "Salon introuvable."
+msgstr ""
+
+msgid "Salon modifié : un nouveau message sera publié ; pense à supprimer l'ancien."
+msgstr ""
+
+msgid "Salon supprimé manuellement"
+msgstr ""
+
+msgid "Seul le staff peut ajouter un membre au ticket."
+msgstr ""
+
+msgid "Seul le staff peut gérer les membres d'un ticket."
+msgstr ""
+
+msgid "Seul le staff peut prendre en charge un ticket."
+msgstr ""
+
+msgid "Seul le staff peut renommer un ticket."
+msgstr ""
+
+msgid "Seul le staff peut supprimer un ticket archivé."
+msgstr ""
+
+msgid "Seuls l'auteur du ticket et le staff peuvent le fermer."
+msgstr ""
+
+msgid "Seuls l'auteur du ticket et le staff peuvent obtenir la transcription."
+msgstr ""
+
+msgid "Statut"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Style de panneau inconnu."
+msgstr ""
+
+msgid "Support"
+msgstr ""
+
+msgid "Suppression"
+msgstr ""
+
+msgid "Supprimer"
+msgstr ""
+
+msgid "Supprimer aussi le message Discord"
+msgstr ""
+
+msgid "Supprimer ce panneau ? Les tickets existants sont conservés."
+msgstr ""
+
+msgid "Supprimer la catégorie"
+msgstr ""
+
+msgid "Supprimer la question"
+msgstr ""
+
+msgid "Supprimer le panneau"
+msgstr ""
+
+msgid "Supprimer le salon"
+msgstr ""
+
+msgid "Tableau de bord"
+msgstr ""
+
+msgid "Ticket"
+msgstr ""
+
+#, python-format
+msgid "Ticket #%(n)s"
+msgstr ""
+
+#, python-format
+msgid "Ticket #%(n)s : ajout par %(member)s"
+msgstr ""
+
+#, python-format
+msgid "Ticket #%(n)s : retrait par %(member)s"
+msgstr ""
+
+#, python-format
+msgid "Ticket #%(n)s archivé supprimé"
+msgstr ""
+
+#, python-format
+msgid "Ticket #%(n)s de %(author)s — %(label)s"
+msgstr ""
+
+#, python-format
+msgid "Ticket #%(n)s ouvert par %(author)s"
+msgstr ""
+
+#, python-format
+msgid "Ticket #%(n)s — %(label)s"
+msgstr ""
+
+#, python-format
+msgid "Ticket : %(label)s"
+msgstr ""
+
+msgid "Ticket inconnu"
+msgstr ""
+
+msgid "Ticket introuvable."
+msgstr ""
+
+#, python-format
+msgid "Ticket renommé par %(member)s"
+msgstr ""
+
+msgid "Tickets"
+msgstr ""
+
+msgid "Tickets de support"
+msgstr ""
+
+msgid "Tickets ouverts"
+msgstr ""
+
+msgid "Tickets ouverts max par membre et par catégorie"
+msgstr ""
+
+msgid "Titre"
+msgstr ""
+
+msgid "Titre de l'embed"
+msgstr ""
+
+msgid "Tous"
+msgstr ""
+
+msgid "Tous les tickets"
+msgstr ""
+
+msgid "Tout est traité. L'historique complet est dans"
+msgstr ""
+
+msgid "Toutes"
+msgstr ""
+
+msgid "Transcription"
+msgstr ""
+
+msgid "Transcription du ticket"
+msgstr ""
+
+msgid "Transcriptions"
+msgstr ""
+
+#, python-format
+msgid "Tu as déjà %(open)s tickets ouverts dans cette catégorie (maximum %(max)s)."
+msgstr ""
+
+msgid "Tu as déjà un ticket ouvert dans cette catégorie : utilise-le ou ferme-le d'abord."
+msgstr ""
+
+msgid "Un bouton par catégorie, ou un menu déroulant."
+msgstr ""
+
+msgid "Vide = message par défaut."
+msgstr ""
+
+msgid "Voir le message sur Discord ↗"
+msgstr ""
+
+msgid "Voir les salons"
+msgstr ""
+
+msgid "Voir tous les tickets"
+msgstr ""
+
+msgid "affiche tous les tickets"
+msgstr ""
+
+msgid "ajouter"
+msgstr ""
+
+msgid "en attente"
+msgstr ""
+
+msgid "envoi dans le salon des transcriptions impossible"
+msgstr ""
+
+msgid "et"
+msgstr ""
+
+msgid "existante"
+msgstr ""
+
+msgid "fermer"
+msgstr ""
+
+msgid "fermé"
+msgstr ""
+
+msgid "fichier"
+msgstr ""
+
+msgid "inactif"
+msgstr ""
+
+msgid "membre"
+msgstr ""
+
+msgid "nom"
+msgstr ""
+
+msgid "non publié"
+msgstr ""
+
+msgid "o"
+msgstr ""
+
+msgid "ouvert"
+msgstr ""
+
+msgid "où créer les salons, et les rôles staff qui verront les tickets."
+msgstr ""
+
+#, python-format
+msgid "pris en charge par %(name)s"
+msgstr ""
+
+msgid "publié"
+msgstr ""
+
+msgid "raison"
+msgstr ""
+
+msgid "renommer"
+msgstr ""
+
+msgid "retirer"
+msgstr ""
+
+msgid "salon"
+msgstr ""
+
+msgid "salon introuvable, pas de transcription"
+msgstr ""
+
+msgid "support"
+msgstr ""
+
+msgid "tableau de bord"
+msgstr ""
+
+msgid "toi"
+msgstr ""
+
+msgid "transcription impossible (historique illisible)"
+msgstr ""
+
+msgid "transcription non enregistrée (erreur disque)"
+msgstr ""
+
+#, python-format
+msgid "transcription-ticket-%(n)s.html"
+msgstr ""
+
+msgid "voir"
+msgstr ""
+
+#, python-format
+msgid "« %(label)s »"
+msgstr ""
+
+msgid "À la fermeture"
+msgstr ""
+
+msgid "— choisir —"
+msgstr ""
+
+msgid "← Tickets de support"
+msgstr ""
+
+#, python-format
+msgid "✏️ Salon renommé en **%(name)s**."
+msgstr ""
+
+#, python-format
+msgid "➕ %(member)s a été ajouté au ticket."
+msgstr ""
+
+#, python-format
+msgid "➖ %(member)s a été retiré du ticket."
+msgstr ""
+
+msgid "🎫 Besoin d'aide ?"
+msgstr ""
+
+#, python-format
+msgid "🎫 Ticket #%(n)s — %(label)s"
+msgstr ""
+
+msgid "🎫 Ticket ouvert"
+msgstr ""
+
+#, python-format
+msgid "🎫 Ton ticket est ouvert : %(channel)s"
+msgstr ""
+
+#, python-format
+msgid "📄 Ticket #%(n)s — %(label)s"
+msgstr ""
+
+msgid "📄 Transcription actuelle du ticket :"
+msgstr ""
+
+msgid "🔒 Fermer · 🙋 Prendre en charge (staff) · ➕ Ajouter un membre (staff) · 📄 Transcription"
+msgstr ""
+
+#, python-format
+msgid "🔒 Ticket #%(n)s fermé."
+msgstr ""
+
+msgid "🔒 Ticket fermé"
+msgstr ""
+
+#, python-format
+msgid "🔒 Ticket fermé. Ce salon sera supprimé dans %(n)s s."
+msgstr ""
+
+#, python-format
+msgid "🔒 Ton ticket #%(n)s sur le serveur a été fermé. Voici sa transcription."
+msgstr ""
+
+msgid "🗄️ Ticket fermé et archivé : l'auteur n'y a plus accès."
+msgstr ""
+
+msgid "🗑️ Suppression du salon…"
+msgstr ""
+
+#, python-format
+msgid "🙋 %(member)s prend en charge ce ticket."
+msgstr ""
+

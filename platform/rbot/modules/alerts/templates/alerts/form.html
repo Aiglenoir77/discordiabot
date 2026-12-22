@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  #al-form [hidden] { display: none !important; }
+  .al-vars code { margin-right: 4px; }
+  .back { display: inline-block; margin-bottom: 16px; }
+  .flash ul { margin: 4px 0 0; padding-left: 18px; }
+</style>
+
+<a class="back" href="/modules/alerts">{{ _('← Retour à la liste') }}</a>
+
+{% if errors %}
+<div class="flash error"><span><strong>{{ _('L\'abonnement n\'a pas été enregistré :') }}</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span>
+</div>
+{% endif %}
+{% if v.type == 'twitch' and not has_twitch %}
+<div class="flash info"><span>{{ _('Identifiants Twitch absents : cet abonnement restera inactif tant que le Client ID et le Client Secret ne sont pas renseignés dans les réglages du module.') }}</span></div>
+{% endif %}
+
+<form method="post" action="/modules/alerts/save" id="al-form">
+  <input type="hidden" name="id" value="{{ v.id or '' }}">
+  <section class="card">
+    <h2>{{ _('Modifier l\'abonnement') if v.id else _('Nouvel abonnement') }}</h2>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Source') }}</h3><p>{{ _('La plateforme et la chaîne ou le flux à surveiller.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          <label>{{ _('Plateforme') }}
+            <select name="type" id="al-type">
+              {% for key, label in types.items() %}<option value="{{ key }}" {{ 'selected' if v.type == key }}>{{ label }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>{{ _('Source') }}
+            <input name="source" value="{{ v.source or '' }}" required>
+            {% for key, hint in hints.items() %}<small class="muted" data-type="{{ key }}">{{ hint }}</small>{% endfor %}
+          </label>
+        </div>
+        {{ ui.input("name", v.name, _("Nom affiché"), hint=_("Ex. le nom de la chaîne. Par défaut : la source.")) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Publication') }}</h3><p>{{ _('Le salon qui reçoit les alertes et la mention éventuelle.') }}</p></div>
+      <div class="section-body">
+        {{ ui.channel_select("channel_id", channels, v.channel_id, label=_("Salon des alertes"), allow_empty=False) }}
+        <div class="row">
+          <label>{{ _('Mention') }}
+            <select name="mention_kind" id="mention_kind">
+              <option value="" {{ 'selected' if not v.mention_kind }}>{{ _('Aucune') }}</option>
+              <option value="everyone" {{ 'selected' if v.mention_kind == 'everyone' }}>@everyone</option>
+              <option value="here" {{ 'selected' if v.mention_kind == 'here' }}>@here</option>
+              <option value="role" {{ 'selected' if v.mention_kind == 'role' }}>{{ _('Un rôle…') }}</option>
+            </select>
+          </label>
+          <div id="mention_role_wrap">{{ ui.role_select("mention_role", roles, v.mention_role, label=_("Rôle à mentionner"), allow_empty=False) }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Message') }}</h3><p>{{ _('Laisser vide pour le modèle par défaut.') }}</p></div>
+      <div class="section-body">
+        <label>{{ _('Modèle du message') }}
+          <textarea name="template" rows="3" id="al-template">{{ v.template or '' }}</textarea>
+          <small class="muted al-vars">{{ _('Variables :') }} <code>{name}</code><code>{title}</code><code>{url}</code><code>{mention}</code><span data-type="twitch"><code>{game}</code></span></small>
+          {% for key, tpl in default_templates.items() %}<small class="muted" data-type="{{ key }}">{{ _('Par défaut :') }} <code>{{ tpl }}</code></small>{% endfor %}
+        </label>
+        {{ ui.checkbox("embed_enabled", v.embed_enabled, _("Ajouter un embed (titre, miniature, couleur de la plateforme)")) }}
+        <div data-type="youtube">{{ ui.checkbox("ignore_shorts", v.ignore_shorts, _("Ignorer les Shorts")) }}</div>
+        <div data-type="twitch">{{ ui.checkbox("edit_on_end", v.edit_on_end, _("Modifier le message à la fin du live (« Le live est terminé »)")) }}</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Activation') }}</h3><p>{{ _('Un abonnement inactif est conservé mais n\'est plus contrôlé.') }}</p></div>
+      <div class="section-body">{{ ui.checkbox("enabled", v.enabled, _("Abonnement actif")) }}</div>
+    </div>
+  </section>
+  <div class="form-footer">
+    <a class="btn ghost" href="/modules/alerts">{{ _('Annuler') }}</a>
+    <button class="btn primary">{{ _('Enregistrer l\'abonnement') if v.id else _('Créer l\'abonnement') }}</button>
+  </div>
+</form>
+
+<script>
+(() => {
+  const type = document.getElementById("al-type");
+  const mk = document.getElementById("mention_kind");
+  const roleWrap = document.getElementById("mention_role_wrap");
+  function sync() {
+    document.querySelectorAll("#al-form [data-type]").forEach(el => { el.hidden = el.dataset.type !== type.value; });
+    roleWrap.hidden = mk.value !== "role";
+  }
+  type.addEventListener("change", sync); mk.addEventListener("change", sync); sync();
+})();
+</script>
+{% endblock %}

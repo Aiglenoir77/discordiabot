@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .list-head p { margin: 0; }
+  .sc-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .sc-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
+  .sc-actions form { display: contents; }
+  .row-link { color: var(--foreground); }
+  tr.is-off .row-link { color: inherit; }
+  tr.is-off td { color: var(--muted-foreground); }
+  tr.is-off td .badge { opacity: 0.8; }
+  .btn.ghost.danger { color: var(--destructive); background: transparent; }
+  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
+</style>
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="scheduler">
+  <button type="button" class="tab" data-tab="messages"><span class="lbl">{{ _("Messages") }}</span> <span class="muted">{{ messages|length }}</span></button>
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _("Historique") }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
+</div>
+
+<div data-tab-panel="messages">
+  <section class="card">
+    <div class="list-head">
+      <div><h2>{{ _("Messages") }}</h2><p class="muted">{{ _("Clique sur un message pour le modifier.") }}</p></div>
+      <a class="btn primary" href="/modules/scheduler/new">{{ _("Créer un message") }}</a>
+    </div>
+    {% if messages %}
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ _('Message') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Planification') }}</th><th>{{ _('Prochain envoi') }}</th><th>{{ _('Dernier envoi') }}</th><th></th></tr></thead>
+      <tbody>
+      {% for m in messages %}
+        <tr class="{{ '' if m.enabled else 'is-off' }}" data-href="/modules/scheduler/{{ m.id }}/edit">
+          <td>
+            <a href="/modules/scheduler/{{ m.id }}/edit" class="row-link"><strong>{{ m.title }}</strong></a>
+            {% if m.embed_enabled or m.mention %}<div class="sc-tags">{% if m.embed_enabled %}<span class="badge">{{ _("Embed") }}</span>{% endif %}
+              {% if m.mention %}<span class="badge">{{ '@' ~ m.mention if m.mention in ('everyone', 'here') else _('@rôle') }}</span>{% endif %}</div>{% endif %}
+          </td>
+          <td>{{ m.channel_text }}</td>
+          <td>{{ m.schedule_text }}</td>
+          <td>{% if m.enabled %}{{ m.next_text }}{% else %}<span class="badge">{{ _("Inactif") }}</span>{% endif %}</td>
+          <td>{{ m.last_text }}
+            {% if m.last_status %}<div class="sc-tags"><span class="badge {{ m.status_kind }}">{{ m.last_status_text }}</span></div>{% endif %}</td>
+          <td>
+            <div class="sc-actions">
+              <form method="post" action="/modules/scheduler/{{ m.id }}/toggle">
+                <button class="switch {{ 'on' if m.enabled }}" role="switch" aria-checked="{{ 'true' if m.enabled else 'false' }}" aria-label="{{ _('Désactiver « %(title)s »', title=m.title) if m.enabled else _('Activer « %(title)s »', title=m.title) }}" title="{{ _('Désactiver') if m.enabled else _('Activer') }}"><span></span></button>
+              </form>
+              <form method="post" action="/modules/scheduler/{{ m.id }}/send" data-confirm="{{ _('Envoyer « %(title)s » maintenant ?', title=m.title) }}" onsubmit="return confirm(this.dataset.confirm);">
+                <button class="btn small ghost" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% else %}title="{{ _('Envoyer maintenant') }}"{% endif %}>{{ _("Envoyer") }}</button>
+              </form>
+              <form method="post" action="/modules/scheduler/{{ m.id }}/duplicate"><button class="btn small ghost">{{ _("Dupliquer") }}</button></form>
+              <form method="post" action="/modules/scheduler/{{ m.id }}/delete" data-confirm="{{ _('Supprimer définitivement « %(title)s » ?', title=m.title) }}" onsubmit="return confirm(this.dataset.confirm);">
+                <button class="btn small ghost danger">{{ _("Supprimer") }}</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">⏰</div>
+      <h3>{{ _('Aucun message programmé') }}</h3>
+      <p>{{ _("Prépare une annonce ponctuelle ou récurrente : le bot la publiera à l'heure dite.") }}</p>
+      <a class="btn primary" href="/modules/scheduler/new">{{ _('Créer un message') }}</a>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<div data-tab-panel="historique" hidden>
+  <section class="card">
+    <h2>{{ _('Historique des envois') }}</h2>
+    {% if runs %}
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Message') }}</th><th>{{ _('Statut') }}</th><th>{{ _('Détail') }}</th></tr></thead>
+      <tbody>
+      {% for r in runs %}
+        <tr>
+          <td style="white-space:nowrap">{{ r.ts_text }}</td>
+          <td>{{ r.title or _('#%(id)s (supprimé)', id=r.message_id) }}</td>
+          <td><span class="badge {{ r.status_kind }}">{{ r.status_text }}</span></td>
+          <td class="muted">{{ r.error }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">📭</div>
+      <h3>{{ _("Aucun envoi pour l'instant") }}</h3>
+      <p>{{ _('Chaque envoi, programmé ou manuel, sera noté ici avec son statut.') }}</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<div data-tab-panel="reglages" hidden>
+  <form method="post" action="/modules/scheduler/config">
+    <div class="card">
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Salon par défaut') }}</h3><p>{{ _('Proposé pour chaque nouveau message.') }}</p></div>
+        <div class="section-body">
+          {{ ui.channel_select("default_channel_id", channels, config.default_channel_id, label=_("Salon par défaut des nouveaux messages")) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Rattrapage') }}</h3><p>{{ _("Si le bot était hors ligne à l'heure prévue, le message est envoyé à son retour seulement si le retard reste inférieur à ce délai ; sinon il passe à l'échéance suivante.") }}</p></div>
+        <div class="section-body">
+          {{ ui.input("catch_up_minutes", config.catch_up_minutes, _("Rattrapage après une coupure (minutes)"), type="number") }}
+        </div>
+      </div>
+    </div>
+    <div class="form-footer"><button class="btn primary">{{ _("Enregistrer les réglages") }}</button></div>
+  </form>
+</div>
+{% endblock %}

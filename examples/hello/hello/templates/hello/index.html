@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<section class="card">
+  <div class="section">
+    <div class="section-head"><h3>Message</h3><p>{user} est remplacé par le pseudo du membre.</p></div>
+    <div class="section-body">
+      <form method="post" action="/modules/hello/save" class="stack">
+        <label>Message de salutation
+          <input name="greeting" value="{{ greeting }}" maxlength="{{ max_greeting }}" required>
+        </label>
+        <div><button class="btn primary">Enregistrer</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="card">
+  <div class="section">
+    <div class="section-head"><h3>Membres les plus salués</h3></div>
+    <div class="section-body">
+      {% if top %}
+      <div class="table-wrap"><table>
+        <thead><tr><th>Membre (id)</th><th>Saluts</th></tr></thead>
+        <tbody>{% for r in top %}<tr><td>{{ r.user_id }}</td><td class="num">{{ r.n }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<p class="muted">Personne n'a encore utilisé /hello.</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

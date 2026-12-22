@@ -1,0 +1,14 @@
+<div id="hx-tip" role="tooltip" aria-hidden="true"></div>
+<script>(function(){var tip=document.getElementById("hx-tip");if(!tip)return;var cur=null;
+function bank(){return document.getElementById("hx-tipbank")}
+function hide(){tip.classList.remove("on");tip.setAttribute("aria-hidden","true");if(cur&&cur.removeAttribute)cur.removeAttribute("aria-describedby");cur=null}
+function show(el){var b=bank();if(!b)return;var k=el.getAttribute("data-tip"),src=b.querySelector('[data-k="'+k+'"]');if(!src)return;tip.innerHTML=src.innerHTML;tip.setAttribute("aria-hidden","false");
+if(cur&&cur.removeAttribute)cur.removeAttribute("aria-describedby");cur=el;el.setAttribute("aria-describedby","hx-tip");tip.style.left="0px";tip.style.top="0px";tip.classList.add("on");
+var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+var x=Math.min(Math.max(8,r.left+r.width/2-w/2),Math.max(8,vw-w-8)),y=r.top-h-8;if(y<8)y=Math.min(r.bottom+8,Math.max(8,vh-h-8));tip.style.left=x+"px";tip.style.top=y+"px"}
+window.hxTipHide=hide;window.hxTipCheck=function(){if(cur&&!document.contains(cur))hide()};
+document.addEventListener("mouseover",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(t)show(t);else if(cur&&!e.target.closest("#hx-tip"))hide()});
+document.addEventListener("focusin",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(t)show(t)});
+document.addEventListener("focusout",function(e){if(e.target.closest&&e.target.closest("[data-tip]"))hide()});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-tip]");if(t){if(cur===t&&e.pointerType==="touch")hide();else show(t)}else hide()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()});window.addEventListener("scroll",hide,{passive:true})})()</script>

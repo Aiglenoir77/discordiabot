@@ -1,0 +1,726 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Détail de la partie') }}{% endblock %}
+{% macro n(x) %}{{ '{:,}'.format(x)|localnum }}{% endmacro %}
+{% macro badges(r) %}{% if r.mvp %}<span class="bd mvp" title="{{ _('Meilleur score de performance de la partie') }}">{{ _('MVP') }}</span>{% endif %}{% if r.boulet %}<span class="bd boulet" title="{{ _('Une partie compliquée, ça arrive à tout le monde : la revanche est pour bientôt !') }}">{{ _('Boulet') }}</span>{% endif %}{% if r.multi %}<span class="bd multi" title="{{ _('Fait d\'armes de la partie') }}">{{ r.multi }}{{ ' kill' if r.penta or r.quadra or r.triple }}</span>{% endif %}{% endmacro %}
+{% macro who(r) %}<div class="nm">{{ m.av(r.champ, 'md') }}<div>{% if r.who.url %}<a class="who" href="{{ r.who.url }}"><b>{{ r.who.name }}</b></a>{% else %}<b>{{ r.who.name }}</b>{% endif %}<small>{% if r.member and r.champ.url %}<a href="{{ r.champ.url }}" style="color:inherit">{{ r.champ.name }}</a>{% else %}{{ r.champ.name }}{% endif %}{% if r.level %} {{ _('· niv. %(level)s', level=r.level) }}{% endif %}{% if r.role %} · {{ r.role }}{% endif %}</small>{{ badges(r) }}</div></div>{% endmacro %}
+{% macro head(t) %}<h3 class="th {{ t.cls }}">{{ t.name }} <span class="res {{ 'win' if t.win }}">{{ _('Victoire') if t.win else _('Défaite') }}</span></h3>{% endmacro %}
+{% macro champ(c, cls='') %}<span class="ci {{ cls }}" aria-hidden="true">{% if c.icon %}<img src="{{ c.icon }}" alt="" loading="lazy" decoding="async">{% else %}{{ c.letter }}{% endif %}</span>{% endmacro %}
+{% macro slot(r, i) %}{% set tk = r.item_tips[i] if (r.item_tips is defined and r.item_tips) else none %}{% set nm = (r.item_names[i] if (r.item_names is defined and r.item_names and r.item_names[i]) else (_('Objet inconnu') if r.item_ids[i] else '')) %}{% set ic = r.icons[i] if i < 6 else r.trinket %}{% set empty = _('Case vide') if i < 6 else _('Balise') %}<i {% if tk and nm %}tabindex="0" data-tip="{{ tk }}" aria-label="{{ nm }}"{% else %}title="{{ nm or empty }}"{% endif %}>{% if ic %}<img src="{{ ic }}" alt="{{ nm }}" loading="lazy">{% endif %}</i>{% endmacro %}
+{% macro ban(c, cls='') %}<span class="ci ban {{ cls }}" {% if c.tip is defined and c.tip %}tabindex="0" data-tip="{{ c.tip }}" {% else %}title="{{ c.title if c.title is defined else c.name }}" {% endif %}aria-label="{{ c.title if c.title is defined else c.name }}" role="img">{% if c.icon %}<img src="{{ c.icon }}" alt="" loading="lazy" decoding="async">{% else %}{{ c.letter }}{% endif %}</span>{% endmacro %}
+{% macro rkb(r) %}{% if r.rk is defined and r.rk %}<span class="rk {{ r.rk.cls }}" title="{{ r.rk.label }}" aria-label="{{ _('Rang : %(label)s', label=r.rk.label) }}"><b>{{ r.rk.abbr }}</b></span>{% endif %}{% endmacro %}
+{% macro mini(list, cls) %}<span class="mn {{ cls }}">{% for s in list %}<i {% if s.tip is defined and s.tip %}tabindex="0" data-tip="{{ s.tip }}" aria-label="{{ s.name }}"{% else %}title="{{ s.title or s.name }}"{% endif %}>{% if s.icon %}<img src="{{ s.icon }}" alt="{{ s.name }}" loading="lazy">{% else %}{{ s.name[:2] }}{% endif %}</i>{% endfor %}</span>{% endmacro %}
+{% macro pills(t) %}{% for o in t.pills %}<span class="op" role="img" {% if o.tip is defined and o.tip %}tabindex="0" data-tip="{{ o.tip }}" aria-label="{{ o.aria }}"{% else %}title="{{ o.label }}" aria-label="{{ o.label }} : {{ o.n }}"{% endif %}><b aria-hidden="true">{{ o.sym }}</b><span class="num">{{ o.n }}</span></span>{% endfor %}{% endmacro %}
+{% block head %}{% include "lol/public_tipcss.html" %}<style>
+  /* ===== bandeau de résultat ===== */
+  .mhero { --rc: var(--hx-remake); --rg: rgba(125, 135, 148, .2); position: relative; margin-top: 4px; border: 1px solid var(--hx-line); border-radius: 22px; overflow: hidden; background: #0b1320; isolation: isolate; box-shadow: 0 30px 60px -40px #000; }
+  .mhero.win { --rc: #4fa8ff; --rg: rgba(79, 168, 255, .22); } .mhero.loss { --rc: #ff5d6c; --rg: rgba(255, 93, 108, .2); }
+  .mhero .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; opacity: .3; filter: saturate(.9); z-index: -3; }
+  .mhero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(ellipse 60% 120% at 0 50%, var(--rg), transparent 70%), linear-gradient(100deg, rgba(8, 14, 24, .96) 12%, rgba(8, 14, 24, .78) 60%, rgba(8, 14, 24, .88)); }
+  .mhero::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--rc), transparent 70%); z-index: 1; }
+  .mh-in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .8fr); gap: 20px 40px; padding: 30px 34px 22px; align-items: center; }
+  .mh-in > * { min-width: 0; }
+  .rs-wrap { display: flex; align-items: center; gap: 22px; }
+  .hero-ic { flex: none; width: 76px; height: 76px; border-radius: 50%; overflow: hidden; border: 4px solid var(--rc); background: var(--hx-panel-2); display: inline-flex; align-items: center; justify-content: center; font: 700 34px var(--hx-display); color: var(--hx-gold); box-shadow: 0 0 0 6px rgba(255, 255, 255, .04), 0 0 46px -4px var(--rc), 0 10px 24px rgba(0, 0, 0, .5); }
+  .hero-ic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rs { font-family: var(--hx-display); font-weight: 900; letter-spacing: .06em; font-size: clamp(38px, 7vw, 74px); line-height: .95; color: var(--rc); text-shadow: 0 0 40px var(--rg); overflow-wrap: anywhere; }
+  .rs small { display: block; margin-top: 12px; font-family: var(--bz-sans); font-size: 13px; letter-spacing: .02em; color: #a9b4c7; font-weight: 600; text-shadow: none; }
+  .mmeta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .mmeta h1 { margin: 0 8px 0 0; font-size: clamp(16px, 2.2vw, 20px); }
+  .score2 { display: grid; gap: 10px; font-variant-numeric: tabular-nums; }
+  .score2 .row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; }
+  .score2 .tt b { display: block; font-size: clamp(40px, 5vw, 60px); line-height: .9; font-weight: 800; letter-spacing: -.03em; }
+  .score2 .tt.blue { text-align: left; } .score2 .tt.red { text-align: right; }
+  .score2 .tt.blue b { color: #4fa8ff; } .score2 .tt.red b { color: #ff7a86; }
+  .score2 .tt span { display: block; margin-top: 6px; font-size: 12px; color: #a9b4c7; }
+  .score2 .vs { align-self: center; color: var(--hx-muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+  .score2 .split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 3px; } .score2 .split span { display: block; height: 8px; min-width: 4px; border-radius: 4px; } .score2 .split .b { background: linear-gradient(90deg, #1b8bd6, #4fa8ff); } .score2 .split .r { background: linear-gradient(90deg, #ff5d6c, #e9402a); }
+  .score2 .lbl { text-align: center; font-size: 11px; color: var(--hx-muted); font-weight: 600; }
+  .mh-foot { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: stretch; padding: 0 34px 24px; }
+  .hlc { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .08); font-size: 13px; min-width: 0; }
+  .hlc b { color: #fff; } .hlc .d { display: block; color: #a9b4c7; font-size: 12px; }
+  .hlc.mv { border-color: rgba(200, 170, 110, .45); background: linear-gradient(100deg, rgba(200, 170, 110, .14), rgba(255, 255, 255, .03)); }
+  .mh-foot .tms { display: flex; gap: 10px 18px; flex-wrap: wrap; align-items: center; margin-left: auto; font-size: 13px; }
+  .mhero .note { margin: 0; border-radius: 0; border-width: 1px 0 0; position: relative; z-index: 1; background: rgba(8, 14, 24, .8); padding: 12px 34px; border-color: rgba(255, 255, 255, .08); }
+  /* ===== onglets collants ===== */
+  .mt-kv { margin: 0; display: grid; gap: 8px; } .mt-kv > div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; } .mt-kv dt { color: var(--hx-muted); } .mt-kv dd { margin: 0; color: var(--hx-gold-hi); font-weight: 600; text-align: right; }
+  .mt-hl { display: grid; gap: 8px; } .mt-hl .hlc { min-width: 0; } .mt-tms { display: grid; gap: 10px; font-size: 13px; } .mt-tms .muted { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .lx-rc .bans { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; } .lx-rc .bans > span:first-child { display: none; } .lx-rc .bans .bg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mtabs.mt-side { position: static; flex-direction: column; align-items: stretch; overflow: visible; margin: 0; padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; gap: 2px; } .mt-side a { min-height: 40px; border-radius: 10px; padding: 0 12px; } .mt-side a:hover { background: rgba(255, 255, 255, .04); } .mt-side a.on, .mt-side a[aria-current="true"] { background: rgba(200, 170, 110, .12); } .mt-side a.on::after, .mt-side a[aria-current="true"]::after { left: 0; right: auto; top: 10px; bottom: 10px; width: 3px; height: auto; border-radius: 3px; }
+  @media (min-width: 1280px) { .mtabs.mt-top { display: none; } } @media (max-width: 1279px) { .lx-rc.mt-card { display: none; } }
+  .mcard { container-type: inline-size; }
+  .mtabs {position: sticky; top: 58px; z-index: 45; display: flex; align-items: center; gap: 2px; overflow-x: auto; margin-top: 14px; padding: 0 8px; border: 1px solid var(--hx-line); border-radius: 14px; background: rgba(11, 18, 29, .9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); scrollbar-width: none; }
+  .mtabs a { flex: none; position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; color: var(--hx-muted); text-decoration: none; font-weight: 600; font-size: 14px; transition: color .15s; }
+  .mtabs a:hover { color: var(--hx-gold-hi); }
+  .mtabs a.on, .mtabs a[aria-current="true"] { color: #fff; }
+  .mtabs a.on::after, .mtabs a[aria-current="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--hx-gold); }
+  .mcard { margin-top: 14px; font-family: Inter, system-ui, sans-serif; --ci: 44px; }
+  @media (min-width: 1100px) { .mcard { --ci: 52px; } .pc { min-height: 70px; } }
+  .js .tp { display: none; } .js .tp.on { display: block; }
+  .vh { margin: 0 0 10px; font-size: 20px; letter-spacing: -.01em; }
+  .tp > h2 { scroll-margin-top: 16px; }
+  .hx-panel.tp { scroll-margin-top: 12px; margin-top: 14px; }
+  /* bans */
+  .bans { margin-left: auto; display: flex; align-items: center; gap: 4px; padding-left: 8px; font-size: 11px; color: var(--hx-muted); flex: none; }
+  .bans .bg { display: inline-flex; gap: 2px; padding: 2px 4px; border-radius: 999px; } .bans .bg.blue { box-shadow: inset 0 0 0 1px rgba(79,168,255,.55); } .bans .bg.red { box-shadow: inset 0 0 0 1px rgba(255,93,108,.55); }
+  .ci.ban { border-radius: 50%; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--hx-blue-dim); background: var(--hx-panel-2); } .ci.ban.red { border-color: var(--hx-loss); } .ci.ban img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bans .ci { width: 32px; height: 32px; font-size: 11px; filter: grayscale(.6); transition: filter .15s; } .bans .ci:hover, .bans .ci:focus-visible { filter: none; }
+  .tb { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; flex: 1 1 100%; } .tb em { font-style: normal; font-size: 12px; color: var(--hx-muted); margin-right: 6px; font-weight: 600; } .tb .ci.ban { width: 32px; height: 32px; filter: grayscale(.6); font-size: 12px; transition: filter .15s; } .tb .ci.ban:hover, .tb .ci.ban:focus-visible { filter: none; }
+  /* ===== en-tête d'équipe ===== */
+  .tr { --tc: #4fa8ff; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding: 12px 16px; margin: 18px 0 8px; border-radius: 14px; border: 1px solid var(--hx-line); background: linear-gradient(100deg, color-mix(in srgb, var(--tc) 16%, transparent), rgba(18, 28, 46, .9) 60%); box-shadow: inset 4px 0 0 var(--tc); font-variant-numeric: tabular-nums; }
+  .tr:first-of-type { margin-top: 0; } .tr.red { --tc: #ff5d6c; }
+  .tr .tn { display: flex; flex-direction: column; font-weight: 800; font-size: 17px; color: var(--tc); margin-right: auto; line-height: 1.15; }
+  .tr .tn em { font-style: normal; font-weight: 700; font-size: 12px; color: var(--hx-muted); letter-spacing: .02em; }
+  .tr .tc { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .tr .tc small { font-size: 11px; font-weight: 600; color: var(--hx-muted); } .tr .tc b { font-size: 15px; color: #fff; font-weight: 700; white-space: nowrap; }
+  .tr .tc.oj { flex-direction: row; align-items: center; gap: 10px; }
+  .oj { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .op { display: inline-flex; align-items: center; gap: 4px; flex: none; white-space: nowrap; } .op b { display: inline-flex; width: 22px; height: 22px; border-radius: 6px; background: #1b2940; color: var(--hx-gold); font-size: 13px; line-height: 1; align-items: center; justify-content: center; }
+  .coin { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6df9a, var(--hx-gold-dim)); margin-right: 6px; vertical-align: -1px; }
+  /* ===== carte de joueur ===== */
+  .pc { --tc: #4fa8ff; position: relative; display: grid; grid-template-columns: calc(var(--ci) + 8px) 46px minmax(140px, 1.3fr) 42px 200px 88px 76px minmax(130px, 1fr); grid-template-areas: "ci sr nm pp it kd cs dm" "dt dt dt dt dt dt dt dt"; gap: 4px 12px; align-items: center; padding: 8px 14px 6px 12px; margin-bottom: 6px; min-height: 64px; border: 1px solid rgba(33, 48, 73, .8); border-radius: 14px; background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 7%, transparent), rgba(15, 24, 38, .8) 40%); transition: transform .18s var(--ui-ease), border-color .18s var(--ui-ease), background-color .18s var(--ui-ease); }
+  .pc.red { --tc: #ff5d6c; } .pc::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--tc); }
+  .pc:hover { border-color: #3a4c6d; z-index: 1; }
+  .pc.me { background: linear-gradient(90deg, rgba(200, 170, 110, .16), rgba(15, 24, 38, .85) 55%); border-color: rgba(200, 170, 110, .45); }
+  .pc .cw { grid-area: ci; position: relative; display: inline-block; width: calc(var(--ci) + 4px); }
+  .pc .ci { position: relative; width: var(--ci); height: var(--ci); border-radius: 50%; border: 2px solid var(--tc); background: var(--hx-panel-2); display: inline-flex; align-items: center; justify-content: center; font-family: var(--hx-display); font-weight: 700; color: var(--hx-gold); overflow: hidden; flex: none; }
+  .pc .ci img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .pc .lv { position: absolute; left: -2px; bottom: -3px; min-width: 18px; height: 18px; padding: 0 3px; border-radius: 9px; background: #0b1320; border: 1px solid var(--hx-line); font-size: 10px; font-weight: 700; color: var(--hx-text); display: inline-flex; align-items: center; justify-content: center; }
+  .pc .sp-c { grid-area: sr; } .pc .nm2 { grid-area: nm; min-width: 0; } .pc .pp-c { grid-area: pp; } .pc .it-c { grid-area: it; } .pc .kda { grid-area: kd; } .pc .ec-c { grid-area: cs; } .pc .dm-c { grid-area: dm; } .pc details { grid-area: dt; }
+  .mn { display: inline-grid; grid-template-columns: 20px; gap: 2px; }
+  .mn i { width: 20px; height: 20px; display: block; background: rgba(1, 10, 19, .7); border-radius: 4px; overflow: hidden; font-style: normal; font-size: 8px; color: var(--hx-muted); text-align: center; line-height: 20px; }
+  .mn.rn i { border-radius: 50%; } .mn i img { width: 100%; height: 100%; display: block; }
+  .pc .sr { display: flex; gap: 4px; align-items: center; }
+  .pc .nm2 b, .pc .nm2 a b { display: block; font-weight: 700; font-size: 14.5px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc.me .nm2 b, .pc.me .nm2 a b { color: var(--hx-gold-hi); }
+  .pc .nm2 small { display: block; color: var(--hx-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc .bds { margin-top: 3px; line-height: 1; }
+  .pp { display: inline-flex; justify-content: center; min-width: 40px; padding: 4px 0; border-radius: 8px; background: #1b2434; color: #c4cbd8; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pp.top1 { background: linear-gradient(145deg, #f3c35e, #a8741c); color: #261802; } .pp.top2 { background: linear-gradient(145deg, #dfe6ee, #8996a5); color: #10161e; } .pp.top3 { background: linear-gradient(145deg, #e6a97c, #a15f33); color: #2a1708; }
+  .pp-c { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .rk { font-size: 11px; font-weight: 800; text-align: center; color: var(--hx-muted); line-height: 1; }
+  .rk b { font-weight: 800; } .rk.iron { color: #a19d94; } .rk.bronze { color: #d99a6e; } .rk.silver { color: #b4c4cf; } .rk.gold { color: #e8c46a; } .rk.plat { color: #4fd1b5; } .rk.emerald { color: #3ddc84; } .rk.diamond { color: #7fb0ff; } .rk.master, .rk.gm, .rk.chall { color: #f4d88a; } .rkm { color: var(--hx-text); }
+  .it { display: inline-grid; grid-template-columns: repeat(7, 26px); gap: 2px; }
+  .it i { width: 26px; height: 26px; display: block; background: #121d30; border-radius: 6px; overflow: hidden; font-style: normal; border: 1px solid rgba(255, 255, 255, .04); }
+  .it i:last-child { border-radius: 50%; background: #3b3a1a; } .it i img { width: 100%; height: 100%; display: block; }
+  .pc .c { text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; } .pc .c b { display: block; font-size: 14px; color: #fff; font-weight: 700; white-space: nowrap; } .pc .c small { color: var(--hx-muted); font-size: 12px; white-space: nowrap; }
+  .pc .c small.hi { color: #f0a53c; font-weight: 700; }
+  .pc .kda b .neg { color: #ff6b7a; }
+  .pc .dm2 { font-variant-numeric: tabular-nums; min-width: 0; } .pc .dm2 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .pc .dm2 b { font-size: 14px; font-weight: 800; color: #fff; } .pc .dm2 small { font-size: 11px; color: var(--hx-muted); font-weight: 600; }
+  .dbar { height: 7px; margin-top: 5px; border-radius: 4px; background: #1a2536; overflow: hidden; display: flex; }
+  .dbar > span { display: block; height: 100%; border-radius: 4px; }
+  .dbar.blue > span { background: linear-gradient(90deg, #1b8bd6, #17c0ea); } .dbar.red > span { background: linear-gradient(90deg, #e9402a, #ff7a3d); }
+  .pc summary { cursor: pointer; font-size: 12px; color: var(--hx-muted); list-style: none; padding: 3px 0; width: max-content; min-height: 24px; }
+  .pc summary::-webkit-details-marker { display: none; } .pc summary::before { content: "＋ "; } .pc details[open] summary::before { content: "－ "; }
+  .pc summary:hover { color: var(--hx-gold-hi); }
+  .xd { display: flex; gap: 6px 18px; flex-wrap: wrap; padding: 6px 0 4px; font-size: 12.5px; color: var(--hx-muted); } .xd b { color: var(--hx-text); font-variant-numeric: tabular-nums; }
+  .ob li[data-tip] { padding: 2px 6px; margin: -2px -6px; border-radius: 6px; } .ob li[data-tip]:hover { background: rgba(255, 255, 255, .05); }
+  .op[data-tip] { padding: 2px 4px; margin: -2px -4px; border-radius: 6px; } .op[data-tip]:hover { background: rgba(255, 255, 255, .06); }
+  /* ===== comparatif des équipes ===== */
+  .sec { margin: 30px 0 14px; font-size: 18px; display: flex; align-items: center; gap: 12px; letter-spacing: -.01em; }
+  .sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--hx-gold-dim), transparent); }
+  .cmpgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .sc2 { display: grid; gap: 8px; background: linear-gradient(170deg, #12203a, #0d1624); border: 1px solid var(--hx-line); border-radius: 14px; padding: 12px 16px 14px; transition: transform .2s var(--ui-ease), border-color .2s var(--ui-ease); }
+  .sc2:hover { border-color: #3a4c6d; transform: translateY(-2px); }
+  .sc2 .tp2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 10px; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+  .sc2 .tp2 em { grid-column: 1 / -1; grid-row: 1; font-style: normal; font-weight: 700; font-size: 12px; color: #a9b4c7; letter-spacing: .02em; text-align: center; }
+  .sc2 .tp2 .b { color: #4fa8ff; grid-row: 2; text-align: left; } .sc2 .tp2 .r { color: #ff7a86; grid-row: 2; text-align: right; }
+  .vb { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #1a2536; gap: 2px; }
+  .vb span { display: block; border-radius: 4px; } .vb span:nth-child(1) { background: linear-gradient(90deg, #1b8bd6, #17c0ea); } .vb span:nth-child(2) { background: linear-gradient(90deg, #ff7a3d, #e9402a); }
+  .gchart { padding: 14px 16px 12px; border: 1px solid var(--hx-line); border-radius: 14px; background: rgba(13, 21, 34, .7); margin: 0 0 14px; }
+  /* ===== tableaux détaillés ===== */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tbl th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--hx-muted); font-weight: 600; padding: 4px 8px; white-space: nowrap; }
+  .tbl th.r { text-align: right; }
+  .tbl td { padding: 7px 8px; border-top: 1px solid var(--hx-line); vertical-align: middle; }
+  .tbl tr.me td { background: rgba(200, 170, 110, .10); } .tbl tr.me td:first-child { box-shadow: inset 3px 0 0 var(--hx-gold); }
+  .tbl tr.sum td { font-weight: 700; color: var(--hx-gold-hi); border-top: 1px solid var(--hx-gold-dim); }
+  .tbl .nm { display: flex; gap: 10px; align-items: center; min-width: 190px; } .tbl .nm small { display: block; color: var(--hx-muted); font-size: 12px; }
+  .tbl .nm b { display: block; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tbl td.r.num { white-space: nowrap; } .dm { min-width: 110px; } .dm .bar { margin-top: 4px; } .scroll { overflow-x: auto; }
+  .th { margin: 20px 0 8px; font-size: 17px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .th.blue { color: var(--hx-blue); } .th.red { color: #ff7a86; } .th .res { font-size: 13px; color: var(--hx-muted); } .th .res.win { color: var(--hx-win); }
+  .bd { display: inline-block; margin-top: 3px; margin-right: 4px; padding: 2px 8px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid; border-radius: 999px; }
+  .bd.mvp { color: #261802; background: linear-gradient(145deg, #f6d27a, #c8963a); border-color: #f0cd78; }
+  .bd.boulet { color: #aeb7c6; border-color: #6c778a; background: rgba(160, 155, 140, .12); }
+  .bd.multi { color: #ffb45e; border-color: #8a5a22; background: rgba(255, 140, 40, .1); }
+  .sc { font-weight: 800; color: var(--hx-gold-hi); }
+  .stk { display: flex; height: 10px; background: rgba(160, 155, 140, .14); overflow: hidden; margin-top: 4px; border-radius: 5px; }
+  .stk > span { display: block; min-width: 0; }
+  .c-phys { background: #e08a3c; } .c-magic { background: var(--hx-blue); } .c-true { background: var(--hx-gold-hi); }
+  .c-taken { background: #a9293a; } .c-mit { background: var(--hx-blue-dim); } .c-gold { background: var(--hx-gold); } .c-blue { background: var(--hx-blue); } .c-red { background: var(--hx-loss); }
+  .lg { display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 0 0 12px; font-size: 13px; color: var(--hx-muted); }
+  .lg i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border-radius: 3px; }
+  .cmp { display: flex; height: 14px; margin: 8px 0 4px; overflow: hidden; border: 1px solid var(--hx-line); border-radius: 7px; }
+  .cmp span:nth-child(1) { background: var(--hx-blue-dim); } .cmp span:nth-child(2) { background: #a9293a; }
+  .objs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .ob { border: 1px solid var(--hx-line); background: var(--hx-panel-2); padding: 14px 16px; border-radius: 14px; }
+  .ob.blue { border-top: 3px solid var(--hx-blue); } .ob.red { border-top: 3px solid var(--hx-loss); }
+  .ob ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; gap: 6px 16px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  /* ===== analyse : point de bascule, courbes, pics de puissance ===== */
+  .turn { display: grid; gap: 10px; padding: 18px 20px; border: 1px solid rgba(200, 170, 110, .45); border-radius: var(--ui-r); background: linear-gradient(160deg, rgba(200, 170, 110, .12), var(--ui-deep) 60%); }
+  .turn.none { border-color: var(--hx-line); background: var(--ui-deep); }
+  .turn .tw { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .turn .tw b { font-size: 22px; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; }
+  .turn p { margin: 0; line-height: 1.55; }
+  .turn .tg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hx-band { animation: bd-in .8s var(--ui-ease, ease) both; }
+  @keyframes bd-in { from { opacity: 0; } to { opacity: 1; } }
+  .evl li.bsc { background: rgba(200, 170, 110, .12); box-shadow: inset 3px 0 0 var(--hx-gold); font-weight: 700; }
+  .spk-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .spk { padding: 14px 16px; border: 1px solid var(--hx-line); border-radius: var(--ui-r); background: var(--ui-deep); display: grid; gap: 8px; min-width: 0; transition: border-color .2s, transform .2s; }
+  .spk:hover { border-color: var(--hx-gold-dim); transform: translateY(-2px); }
+  .spk h4 { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--hx-gold); }
+  .spk .ln { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 4px 10px; align-items: start; }
+  .spk .ln i { width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--hx-blue); } .spk .ln.red i { background: var(--hx-loss); }
+  .spk .ln b { font-size: 14px; overflow-wrap: anywhere; }
+  .spk ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; grid-column: 2; }
+  .spk li { padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid var(--hx-line); font-size: 12px; font-variant-numeric: tabular-nums; max-width: 100%; overflow-wrap: anywhere; }
+  .spk li em { font-style: normal; color: var(--hx-gold-hi); font-weight: 700; margin-right: 5px; }
+  .spk .gp { font-size: 13px; color: var(--hx-muted); margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .hx-band { animation: none; } .spk { transition: none; } .spk:hover { transform: none; } }
+  /* ===== frise chronologique ===== */
+  .evl { list-style: none; margin: 0; padding: 0 0 0 4px; position: relative; display: grid; gap: 2px; }
+  .evl::before { content: ""; position: absolute; left: 77px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--hx-line), var(--hx-gold-dim) 50%, var(--hx-line)); }
+  .evl li { position: relative; display: grid; grid-template-columns: 48px 20px minmax(0, 1fr); gap: 8px; align-items: center; padding: 7px 8px; border-radius: 10px; font-size: 14px; transition: background-color .15s; }
+  .evl li:hover { background: rgba(255, 255, 255, .04); }
+  .evl .t { font-variant-numeric: tabular-nums; color: var(--hx-muted); font-weight: 700; font-size: 13px; text-align: right; }
+  .evl .dot { justify-self: center; width: 12px; height: 12px; border-radius: 50%; background: var(--hx-gold); box-shadow: 0 0 0 4px #0f1a2c; position: relative; z-index: 1; }
+  .evl .dot.blue { background: var(--hx-blue); } .evl .dot.red { background: var(--hx-loss); }
+  .chart { margin: 4px 0 18px; } .chart h3 { font-size: 15px; margin: 0 0 8px; }
+  .chart { overflow-x: auto; }
+  @media (max-width: 640px) { .hx-chart { min-width: 600px; } }
+  .hx-chart { width: 100%; height: auto; display: block; background: rgba(1, 10, 19, .45); border: 1px solid var(--hx-line); border-radius: 10px; }
+  .pick { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .pick a { padding: 6px 12px; min-height: 36px; display: inline-flex; align-items: center; border: 1px solid var(--hx-line); border-radius: 999px; text-decoration: none; font-size: 13px; color: var(--hx-text); }
+  .pick a.blue { border-left: 3px solid var(--hx-blue); } .pick a.red { border-left: 3px solid var(--hx-loss); }
+  .pick a[aria-current="true"] { border-color: var(--hx-gold); color: var(--hx-gold-hi); background: rgba(200, 170, 110, .12); }
+  .note { border: 1px solid var(--hx-gold-dim); background: var(--hx-panel-2); padding: 12px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: space-between; margin-top: 20px; border-radius: 14px; }
+  .tp .note { margin-top: 0; }
+  .note form { margin: 0; }
+  .hl { display: flex; gap: 8px 20px; flex-wrap: wrap; }
+  details.how { margin-top: 18px; color: var(--hx-muted); font-size: 13px; } details.how summary { cursor: pointer; color: var(--hx-text); min-height: 36px; display: flex; align-items: center; }
+  /* ===== probabilité de victoire ===== */
+  .pw-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+  .pw-sum > div { border: 1px solid var(--hx-line); background: linear-gradient(170deg, #12203a, #0d1624); border-radius: 14px; padding: 12px 16px; line-height: 1.5; }
+  .pw-sum > div:first-child { grid-column: 1 / -1; border-color: rgba(200, 170, 110, .4); }
+  .pw-sum small { display: block; color: var(--hx-muted); font-size: 12px; font-weight: 700; margin-bottom: 2px; } .pw-sum b { font-variant-numeric: tabular-nums; }
+  .pw-sum .bl b { color: var(--hx-blue); } .pw-sum .rd b { color: #ff7a86; }
+  @media (max-width: 1100px) {
+    .pc { grid-template-columns: calc(var(--ci) + 8px) minmax(0, 1fr) 46px 88px 80px; grid-template-areas: "ci nm pp kd cs" "ci sr it it it" ". dm dm dm dm" "dt dt dt dt dt"; }
+    .pc .it-c { justify-self: start; } .pc .mn { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 20px; }
+  }
+  @media (max-width: 760px) {
+    .tbl .hide-s { display: none; } .tbl .nm { min-width: 150px; } .tbl .nm b { max-width: 130px; }
+    .mhero { border-radius: 18px; } .mh-in { grid-template-columns: minmax(0, 1fr); padding: 22px 16px 14px; } .mh-foot { padding: 0 16px 18px; } .mh-foot .tms { margin-left: 0; } .mhero .note { padding: 12px 16px; }
+    .rs-wrap { gap: 14px; } .hero-ic { width: 60px; height: 60px; font-size: 24px; }
+    .mcard { --ci: 44px; }
+    .pc { grid-template-columns: calc(var(--ci) + 6px) minmax(0, 1fr) auto; grid-template-areas: "ci nm kd" "ci sr pp" "it it cs" "dm dm dm" "dt dt dt"; padding: 10px 12px 6px 14px; gap: 4px 10px; }
+    .pc .pp-c { justify-self: end; } .pc .ec-c { text-align: right; } .pc .ec-c b, .pc .ec-c small { display: inline; margin-left: 6px; } .pc .kda { text-align: right; } .pc .dm2 b { text-align: left; }
+    .tr { padding: 12px; gap: 8px 16px; } .tr .tn { flex: 1 1 100%; } .tr .tc.oj { flex: 1 1 100%; }
+    .mtabs { top: 56px; } .mtabs a { padding: 0 11px; } .bans { display: none; }
+.cmpgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; } .sc2 { padding: 10px 12px 12px; } .sc2 .tp2 { font-size: 17px; }
+  }
+  @media (hover: hover) and (pointer: fine) { .pc:hover { transform: translateY(-1px); } }
+  @media (prefers-reduced-motion: reduce) { .pc:hover, .sc2:hover { transform: none; } }
+  /* ===== statistiques fines ===== */
+  .fn-pick { margin: 4px 0 12px; } .fn-pick a.lx-c { min-height: 36px; } .fn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hx-muted); flex: none; } .fn-dot.blue { background: #4fa8ff; } .fn-dot.red { background: #ff6b7a; }
+  .fn-lead { margin: 0 0 6px; color: var(--hx-muted); font-size: 13.5px; line-height: 1.55; } .fn-lead b { color: var(--hx-text); }
+  .fn-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; font-size: 12px; color: var(--hx-muted); } .fn-key i { display: inline-block; width: 18px; height: 6px; border-radius: 99px; margin-right: 6px; vertical-align: 1px; }
+  .fn-key .k-me, .fn-line.me i { background: linear-gradient(90deg, #a07a2a, #f0cd78); } .fn-key .k-opp, .fn-line.opp i { background: linear-gradient(90deg, #2f7fd0, #4fa8ff); } .fn-key .k-avg, .fn-line.avg i { background: #7d8798; }
+  .fn-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .fn-tiles .lx-tile small { color: var(--hx-muted); font-size: 11.5px; }
+  .fn-ex { margin: 0 0 16px; } .fn-ex h3, .fn-g h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--hx-gold-hi); }
+  .fn-ex ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .fn-ex li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; } .fn-ex li > b { font-weight: 700; } .fn-ex li > span.m { color: var(--hx-muted); }
+  .fn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; align-items: start; }
+  .fn-g { padding: 14px 18px; } .fn-g.ui-card { background: var(--ui-deep); } .fn-g > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; } .fn-g > summary::-webkit-details-marker { display: none; } .fn-g > summary h3 { margin: 0; flex: 1; }
+  .fn-g > summary h3 { order: 1; } .fn-g > summary { padding: 0; } .fn-n { order: 2; color: var(--hx-muted); font-size: 12px; } .fn-g > summary:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 8px; }
+
+  .fn-r { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 0; border-top: 1px solid rgba(135, 147, 168, .16); } .fn-r:first-of-type { border-top: 0; padding-top: 0; }
+  .fn-l { font-size: 13px; font-weight: 600; color: var(--hx-text); } .fn-b { display: grid; gap: 4px; }
+  .fn-line { display: grid; grid-template-columns: 38px minmax(0, 1fr) minmax(52px, auto); gap: 8px; align-items: center; font-size: 12px; color: var(--hx-muted); } .fn-line b { text-align: right; color: var(--hx-text); font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; } .fn-line em { font-style: normal; font-size: 11px; }
+  .fn-line .ui-tr { height: 7px; } .fn-line b.up { color: var(--ui-ok); } .fn-line b.dn { color: var(--ui-ko); }
+  .fn-note { margin: 14px 0 0; }
+  @container (max-width: 960px) {
+    .pc { grid-template-columns: calc(var(--ci) + 8px) minmax(110px, 1.3fr) 42px 172px 76px 66px minmax(90px, 1fr); grid-template-areas: "ci nm pp it kd cs dm" "dt dt dt dt dt dt dt"; gap: 4px 10px; } .pc .sp-c { display: none; } .pc .it-c .it { gap: 2px; }
+  }
+  @container (max-width: 760px) {
+    .pc .sp-c { display: block; }
+    .pc { grid-template-columns: calc(var(--ci) + 8px) minmax(0, 1fr) 46px 88px 80px; grid-template-areas: "ci nm pp kd cs" "ci sr it it it" ". dm dm dm dm" "dt dt dt dt dt"; }
+    .pc .it-c { justify-self: start; } .pc .mn { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 20px; }
+  }
+  @container (max-width: 560px) {
+    .pc { --ci: 44px; grid-template-columns: calc(var(--ci) + 6px) minmax(0, 1fr) auto; grid-template-areas: "ci nm kd" "ci sr pp" "it it cs" "dm dm dm" "dt dt dt"; padding: 10px 12px 6px 14px; gap: 4px 10px; }
+    .pc .pp-c { justify-self: end; } .pc .ec-c { text-align: right; } .pc .ec-c b, .pc .ec-c small { display: inline; margin-left: 6px; } .pc .kda { text-align: right; } .pc .dm2 b { text-align: left; }
+    .tr { padding: 12px; gap: 8px 16px; } .tr .tn { flex: 1 1 100%; } .tr .tc.oj { flex: 1 1 100%; }
+    .cmpgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  }
+  /* ===== replay ===== */
+  .rp { container-type: inline-size; display: grid; gap: 14px; --rb: #4fa8ff; --rr: #ff5d6c; }
+  .rp-main { display: grid; gap: 10px; min-width: 0; } .rp-side { display: grid; gap: 12px; min-width: 0; align-content: start; }
+  @container (min-width: 860px) { .rp { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); align-items: start; } }
+  .rp-map { position: relative; width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--hx-line); background: #0a1220; touch-action: manipulation; outline-offset: 2px; }
+  .rp-map > img, .rp-map > svg.rp-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .rp-map > img { object-fit: fill; filter: brightness(.62) saturate(.9); } .rp-map::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 60px rgba(5, 11, 22, .55); pointer-events: none; }
+  .rp-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .rp-fx .kl { stroke-width: 1.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; } .rp-fx .kx { stroke-width: 2.4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .rp-fx .blue { stroke: var(--rb); fill: var(--rb); } .rp-fx .red { stroke: var(--rr); fill: var(--rr); }
+  .rp-fx .ruin { fill: rgba(5, 11, 22, .8); stroke-width: 1.5px; vector-effect: non-scaling-stroke; } .rp-fx .ruin-x { stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .rp-fx .ep { stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; } .rp-fx text { font: 700 3.1px Inter, system-ui, sans-serif; fill: #fff; text-anchor: middle; dominant-baseline: central; stroke: none; }
+  .rp-fx .tr { fill: none; stroke: #f0e6d2; stroke-width: 2px; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; vector-effect: non-scaling-stroke; }
+  .rp-fx .mk { fill: none; stroke: #e8c982; stroke-width: 2px; vector-effect: non-scaling-stroke; } .rp-fx .md { fill: none; stroke: #fff; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .rp-fx .fade { animation: rpf 1.2s ease-out; } @keyframes rpf { from { opacity: 0 } to { opacity: 1 } }
+  .rp-p { position: absolute; width: 7%; aspect-ratio: 1; min-width: 24px; max-width: 40px; margin: 0; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; border: 2.5px solid var(--rb); background: #101a2b; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font: 700 12px Inter, system-ui, sans-serif; color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+  .rp-p.red { border-color: var(--rr); } .rp-p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rp-p.dead { opacity: .5; filter: grayscale(1); } .rp-p.hid { display: none; }
+  .rp-p.sel { z-index: 3; box-shadow: 0 0 0 2px #0b1320, 0 0 0 4.5px #f0e6d2, 0 4px 14px rgba(0, 0, 0, .7); } .rp-p:focus-visible { outline: 3px solid #fff; outline-offset: 2px; z-index: 4; }
+  .rp-ctl { display: none; flex-wrap: wrap; align-items: center; gap: 8px 10px; } .js .rp-ctl { display: flex; } .js .rp-nojs { display: none; }
+  .rp-b { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--hx-line); background: #14213a; color: #e8eefc; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .rp-b:hover { border-color: var(--hx-gold); } .rp-b:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } .rp-b[aria-pressed="true"] { background: #243a63; border-color: #8cb8ff; color: #fff; }
+  .rp-b.go { background: #c8aa6e; color: #1a1305; border-color: #c8aa6e; min-width: 92px; } .rp-b.go:hover { background: #dcc283; }
+  .rp-sp { display: inline-flex; gap: 4px; } .rp-sp .rp-b { min-width: 44px; padding: 0 8px; }
+  .rp-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; color: #fff; margin-left: auto; } .rp-time span { color: var(--hx-muted); font-weight: 600; }
+  .rp-track { position: relative; display: none; padding: 2px 0 0; } .js .rp-track { display: block; }
+  .rp-track input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: #c8aa6e; background: transparent; cursor: pointer; }
+  .rp-band { position: absolute; top: 0; height: 6px; border-radius: 3px; background: #c8aa6e; opacity: .9; pointer-events: none; }
+  .rp-band-l { font-size: 11px; color: #e8c982; margin: 2px 0 0; }
+  .rp-chips { display: flex; flex-wrap: wrap; gap: 6px; } .rp-chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--hx-line); color: #e8eefc; font-size: 12px; text-decoration: none; } .rp-chips a::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--rb); } .rp-chips a.red::before { background: var(--rr); }
+  .rp-chips a[aria-pressed="true"], .rp-chips a.on { border-color: #f0e6d2; background: rgba(240, 230, 210, .12); }
+  .rp-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .rp-t { border: 1px solid var(--hx-line); border-radius: 12px; padding: 10px 12px; border-top: 3px solid var(--rb); background: rgba(15, 24, 38, .7); } .rp-t.red { border-top-color: var(--rr); }
+  .rp-t h3 { margin: 0 0 6px; font-size: 13px; color: var(--rb); } .rp-t.red h3 { color: #ff8a96; } .rp-t dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 3px 8px; font-size: 12px; } .rp-t dt { color: var(--hx-muted); } .rp-t dd { margin: 0; text-align: right; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .rp-chart { width: 100%; height: 72px; display: block; border-radius: 10px; background: rgba(15, 24, 38, .7); border: 1px solid var(--hx-line); } .rp-chart .ln { fill: none; stroke: #e8eefc; stroke-width: 1.6px; vector-effect: non-scaling-stroke; } .rp-chart .ar { fill: rgba(200, 170, 110, .16); stroke: none; } .rp-chart .zero { stroke: #8793a8; stroke-opacity: .5; stroke-dasharray: 3 3; stroke-width: 1px; vector-effect: non-scaling-stroke; } .rp-chart .cur { stroke: #f0e6d2; stroke-width: 2px; vector-effect: non-scaling-stroke; } .rp-chart .bd { fill: rgba(200, 170, 110, .28); }
+  .rp-log { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; position: relative; border: 1px solid var(--hx-line); border-radius: 12px; background: rgba(15, 24, 38, .6); }
+  .rp-log li { margin: 0; } .rp-log button { width: 100%; min-height: 36px; display: grid; grid-template-columns: 44px 22px 1fr; align-items: center; gap: 8px; padding: 4px 10px; border: 0; border-bottom: 1px solid rgba(33, 48, 73, .6); background: transparent; color: #c5cee0; font: 500 12.5px Inter, system-ui, sans-serif; text-align: left; cursor: pointer; }
+  .rp-log button:hover { background: rgba(255, 255, 255, .05); } .rp-log button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .js .rp-log li.fut button { opacity: .45; } .rp-log li.now button { background: rgba(200, 170, 110, .16); color: #fff; } .rp-log li.mine button { box-shadow: inset 3px 0 0 #f0e6d2; }
+  .rp-log .c { font-variant-numeric: tabular-nums; color: var(--hx-muted); } .rp-log .m { display: inline-flex; width: 20px; height: 20px; border-radius: 6px; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; background: #3a4660; } .rp-log .blue .m { background: #1f6fb8; } .rp-log .red .m { background: #b8323f; }
+  .rp-note { font-size: 12px; color: var(--hx-muted); margin: 0; } label.rp-ctl { justify-content: flex-start; min-height: 32px; cursor: pointer; }
+  @media (max-width: 520px) { .rp-b { min-width: 44px; padding: 0 8px; } .rp-time { flex: 1 1 100%; margin-left: 0; text-align: right; } .rp-teams { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .rp-fx .fade { animation: none; } }
+</style>
+<script>document.documentElement.classList.add("js")</script>{% endblock %}
+{% set rail_left_title = _('Sommaire de la partie') %}{% set rail_right_title = _('Résumé de la partie') %}
+{% block top %}
+{% if refresh %}<p id="lol-refresh" class="muted" role="status" data-pending="1" style="margin:0 0 10px">{{ _('Chargement du détail…') }}</p>
+{% if not poll %}<script>(function(){var D={{ refresh_delays|tojson }},n=0;
+function done(){var u=new URL(location.href);u.searchParams.delete("r");try{history.replaceState(null,"",u)}catch(e){}location.reload()}
+function step(){var el=document.getElementById("lol-refresh");if(n>=D.length){if(el)el.textContent={{ _('Le détail n\'est pas encore prêt : actualisez la page dans un instant.')|tojson }};return}
+setTimeout(function(){var u=new URL(location.href);u.searchParams.set("r",String(n+1));
+fetch(u.toString(),{credentials:"same-origin"}).then(function(r){return r.ok?r.text():null}).then(function(t){n++;
+if(t!==null&&t.indexOf('data-pending="1"')<0)done();else step()}).catch(function(){n++;step()})},D[n]*1000)}
+step()})()</script>{% endif %}{% endif %}
+{% set me = v.me %}
+{% set t2 = v.teams[:2] if v.teams|length >= 2 else [] %}
+<header class="mhero {{ v.result_cls }}">
+  {% if me and me.splash %}<img class="bg" src="{{ me.splash }}" alt="" loading="lazy">{% endif %}
+  <div class="mh-in">
+    <div>
+      <div class="rs-wrap lx-in">{% if me and me.champ %}<span class="hero-ic"{% if me.champ.tip %} tabindex="0" role="img" data-tip="{{ me.champ.tip }}" aria-label="{{ me.champ.name }}"{% endif %}>{% if me.champ.icon %}<img src="{{ me.champ.icon }}" alt="" width="120" height="120" decoding="async">{% else %}{{ me.champ.letter }}{% endif %}</span>{% endif %}
+        <div class="rs">{{ v.result or _('PARTIE') }}<small>{{ v.queue }} · {{ v.duration }}</small></div></div>
+      <div class="mmeta lx-in" style="--i:1"><span class="eyebrow">{{ _('Détail de la partie') }}</span><span class="chip">{{ v.when }}</span>{% if v.remake %}<span class="chip">{{ _('Remake') }}</span>{% elif v.winner %}<span class="chip {{ 'blue' if v.winner_cls == 'blue' }}">{{ _('Victoire : %(winner)s', winner=v.winner) }}</span>{% endif %}</div>
+      <div class="mmeta" style="margin-top:8px"><h1>{{ v.queue }}</h1>{% if me %}<span class="muted">{{ me.who.name }} · {{ me.champ.name }} · {{ me.k }}/{{ me.d }}/{{ me.a }}</span>{% endif %}</div>
+    </div>
+    {% if t2 %}<div class="score2 lx-in" style="--i:2" role="img" aria-label="{{ _('Score des équipes : %(kills)s contre %(kills2)s kills', kills=t2[0].kills, kills2=t2[1].kills) }}">
+      <div class="row">{% for t in t2 %}<div class="tt {{ t.cls }}"><b>{{ t.kills }}</b><span>{{ n(t.gold) }} or</span></div>{{ '<span class="vs">VS</span>'|safe if loop.first }}{% endfor %}</div>
+      <div class="split" aria-hidden="true"><span class="b" style="flex: {{ t2[0].kills or 1 }}"></span><span class="r" style="flex: {{ t2[1].kills or 1 }}"></span></div>
+      <div class="lbl">{{ _('Kills par équipe') }}</div>
+    </div>{% endif %}
+  </div>
+  {% if not v.full %}
+  <div class="note"><span class="muted">{% if loading %}{{ _('Chargement du détail complet en cours, actualisez dans un instant.') }}{% elif msg == 'cap' %}{{ _('Le plafond de chargements de l\'heure est atteint, réessayez plus tard.') }}{% elif msg == 'busy' or msg == 'recent' %}{{ _('Un chargement a déjà été tenté récemment, réessayez dans quelques minutes.') }}{% elif msg == 'err' %}{{ _('Le détail n\'a pas pu être chargé pour le moment.') }}{% else %}{{ _('Version réduite de la partie : les objectifs, runes et statistiques détaillées ne sont pas encore disponibles.') }}{% endif %}</span>
+    <form method="post" action="{{ base }}/partie/{{ match_id }}/charger"><button class="btn-hx" type="submit">{{ _('Charger le détail') }}</button></form></div>
+  {% elif upgrading or not v.enriched %}
+  <div class="note"><span class="muted">{% if upgrading %}{{ _('Mise à jour du détail (runes et statistiques supplémentaires) en cours, actualisez dans un instant.') }}{% else %}{{ _('Certaines statistiques détaillées ne sont pas disponibles pour cette partie.') }}{% endif %}</span>
+    <form method="post" action="{{ base }}/partie/{{ match_id }}/charger"><button class="btn-hx" type="submit">{{ _('Actualiser le détail') }}</button></form></div>
+  {% endif %}
+</header>
+{% if v.tabs %}<nav class="mtabs mt-top" aria-label="{{ _('Sections de la partie') }}">{% for key, label in v.tabs %}<a href="#{{ key }}" data-tab="{{ key }}">{{ label }}</a>{% endfor %}
+
+</nav>{% endif %}
+{% endblock %}
+{% block rail_left %}
+{% if v.tabs %}<section class="lx-rc mt-card"><h2>{{ _('Sommaire') }}</h2><nav class="mtabs mt-side" aria-label="{{ _('Sections de la partie') }}">{% for key, label in v.tabs %}<a href="#{{ key }}" data-tab="{{ key }}">{{ label }}</a>{% endfor %}
+
+</nav></section>{% endif %}
+{% set fn = v.fines if v.fines is defined else none %}
+{% if fn and fn.available %}<section class="lx-rc"><h2>{{ _('Joueur affiché') }} <span class="sub">{{ _('Statistiques fines') }}</span></h2><nav class="fn-pick lx-chips" aria-label="{{ _('Choisir un joueur') }}">{% for c in fn.choices %}<a class="lx-c" href="{{ c.url }}" {{ 'aria-current=true' if c.on }}><i class="fn-dot {{ c.cls }}"></i>{{ c.name }}</a>{% endfor %}</nav></section>{% endif %}
+<section class="lx-rc"><h2>{{ _('La partie') }}</h2><dl class="mt-kv"><div><dt>{{ _('File') }}</dt><dd>{{ v.queue }}</dd></div><div><dt>{{ _('Durée') }}</dt><dd class="num">{{ v.duration }}</dd></div><div><dt>{{ _('Date') }}</dt><dd>{{ v.when }}</dd></div></dl></section>
+{% endblock %}
+{% block rail_right %}
+{% set t2 = v.teams[:2] if v.teams|length >= 2 else [] %}
+{% if v.mvp or v.boulet %}<section class="lx-rc"><h2>{{ _('MVP et boulet') }}</h2><div class="mt-hl">
+    {% if v.mvp %}<div class="hlc mv"><span class="bd mvp" style="margin:0">{{ _('MVP') }}</span><span><b>{{ v.mvp.who.name }}</b><span class="d">{{ _('%(name)s · %(k)s/%(d)s/%(a)s · score', name=v.mvp.champ.name, k=v.mvp.k, d=v.mvp.d, a=v.mvp.a) }} <span class="sc">{{ v.mvp.score_txt }}</span></span></span></div>{% endif %}
+    {% if v.boulet %}<div class="hlc"><span class="bd boulet" style="margin:0">{{ _('Boulet') }}</span><span><b>{{ v.boulet.who.name }}</b><span class="d">{{ _('%(name)s · %(k)s/%(d)s/%(a)s · score %(score_txt)s — ça arrive, au prochain !', name=v.boulet.champ.name, k=v.boulet.k, d=v.boulet.d, a=v.boulet.a, score_txt=v.boulet.score_txt) }}</span></span></div>{% endif %}
+</div></section>{% endif %}
+{% if v.teams|length >= 2 %}<section class="lx-rc"><h2>{{ _('Équipes') }} <span class="sub">{{ _('objectifs') }}</span></h2><div class="mt-tms">
+{% for t in v.teams %}<span class="muted"><b style="color: {{ '#4fa8ff' if t.cls == 'blue' else '#ff7a86' }}">{{ t.name }}</b> {{ pills(t) }}</span>{% endfor %}
+</div></section>{% endif %}
+{% if v.teams|selectattr('bans')|list %}<section class="lx-rc"><h2>{{ _('Bannissements') }}</h2>{% if v.teams|selectattr('bans')|list %}<div class="bans" role="group" aria-label="{{ _('Bannissements') }}"><span>{{ _('Bannissements') }}</span> {% for t in v.teams %}{% if t.bans %}<span class="bg {{ t.cls }}">{% for c in t.bans %}{{ ban(c, t.cls) }}{% endfor %}</span>{% endif %}{% endfor %}</div>{% endif %}</section>{% endif %}
+{% endblock %}
+{% block content %}
+
+
+<div class="mcard">
+<section class="tp on" id="vue">
+<h2 class="vh">{{ _('Vue d\'ensemble') }}</h2>
+{% for t in v.teams %}
+<div class="tr {{ t.cls }}"><span class="tn {{ t.cls }}">{{ t.name }} <em>{{ _('Victoire') if t.win else _('Défaite') }}</em></span>
+  <span class="tc kd"><small>{{ _('KDA de l\'équipe') }}</small><b class="num">{{ t.kda[0] }} / {{ t.kda[1] }} / {{ t.kda[2] }}</b></span>
+  <span class="tc oj"><span class="oj">{{ pills(t) }}</span></span>
+  <span class="tc ec"><small>Or</small><b class="num"><i class="coin"></i>{{ n(t.gold) }}</b></span>
+  <span class="tc dg"><small>{{ _('Dégâts aux champions') }}</small><b class="num">{{ n(t.dmg) }}</b></span>
+  {% if t.bans %}<span class="tb" role="group" aria-label="{{ _('Bannissements de %(name)s', name=t.name) }}"><em>{{ _('Bannis') }}</em>{% for c in t.bans %}{{ ban(c, t.cls) }}{% endfor %}</span>{% endif %}</div>
+{% for r in t.players %}
+{% set cls = 'blue' if t.cls == 'blue' else 'red' %}
+<article class="pc {{ cls }}{{ ' me' if r.member }}">
+  <div class="cw"><span class="ci"{% if r.champ.tip %} tabindex="0" role="img" data-tip="{{ r.champ.tip }}" aria-label="{{ r.champ.name }}"{% endif %}>{% if r.champ.icon %}<img src="{{ r.champ.icon }}" alt="" loading="lazy" decoding="async">{% else %}{{ r.champ.letter }}{% endif %}</span>{% if r.level %}<span class="lv">{{ r.level }}</span>{% endif %}</div>
+  <div class="sr sp-c">{{ mini(r.spells, 'sp') }}{% if r.runes %}{{ mini(r.runes, 'rn') }}{% endif %}</div>
+  <div class="nm2">{% if r.who.url %}<a class="who" href="{{ r.who.url }}"><b>{{ r.who.name }}</b></a>{% else %}<b>{{ r.who.name }}</b>{% endif %}<small>{% if r.member and r.champ.url %}<a href="{{ r.champ.url }}" style="color:inherit">{{ r.champ.name }}</a>{% else %}{{ r.champ.name }}{% endif %}{% if r.role %} · {{ r.role }}{% endif %}{% if r.rk is defined and r.rk %} · <span class="rkm" title="{{ r.rk.label }}">{{ _('Rang %(abbr)s', abbr=r.rk.abbr) }}</span>{% endif %}</small>{% if r.mvp or r.boulet or r.multi %}<div class="bds">{{ badges(r) }}</div>{% endif %}</div>
+  <div class="pp-c">{% if r.perf_rank %}<span class="pp {{ 'top1' if r.perf_pos == 1 else ('top2' if r.perf_pos == 2 else ('top3' if r.perf_pos == 3)) }}" title="{{ _('Classement de performance dans la partie (score %(score_txt)s)', score_txt=r.score_txt) }}">{{ r.perf_rank }}</span>{% endif %}{{ rkb(r) }}</div>
+  <div class="it-c"><span class="it">{% for i in range(7) %}{{ slot(r, i) }}{% endfor %}</span></div>
+  <div class="c kda"><b>{{ r.k }}/<span class="neg">{{ r.d }}</span>/{{ r.a }}</b><small class="{{ 'hi' if r.d == 0 or (r.k + r.a) >= 3 * r.d }}">{{ _('%(kda_txt)s KDA', kda_txt=r.kda_txt) }}</small></div>
+  <div class="c ec-c"><b>{{ r.cs }} CS</b><small>{{ r.kp }} % KP</small></div>
+  <div class="dm2 dm-c"><span class="top"><small>{{ _('Dégâts') }}</small><b>{{ n(r.dmg) }}</b></span>
+    <div class="dbar {{ cls }}" role="img" aria-label="{{ _('%(dmg_pct)s %% du maximum', dmg_pct=r.dmg_pct) }}"><span style="width: {{ r.dmg_pct }}%"></span></div></div>
+  <details><summary>{{ _('Détails') }}</summary><div class="xd"><span>{{ _('Or') }} <b>{{ n(r.gold) }}</b></span><span>{{ _('CS/min') }} <b>{{ ('%.1f'|format(r.cs_min))|localnum }}</b></span><span>{{ _('Vision') }} <b>{{ r.vision }}</b></span><span>{{ _('Score') }} <b class="sc">{{ r.score_txt }}</b></span>{% if v.enriched %}<span>{{ _('Subis') }} <b>{{ n(r.taken) }}</b></span><span>{{ _('Soins') }} <b>{{ n(r.heal) }}</b></span><span>{{ _('Balises') }} <b>{{ r.wards }}</b></span>{% endif %}</div></details>
+</article>
+{% endfor %}
+{% endfor %}
+
+{% if v.stats %}<h3 class="sec">{{ _('Comparatif des équipes') }}</h3>
+<div class="cmpgrid">{% for s in v.stats %}<div class="sc2"><div class="tp2"><span class="b num">{{ n(s.b) }}</span><em>{{ s.label }}</em><span class="r num">{{ n(s.r) }}</span></div>
+  <div class="vb" role="img" aria-label="{{ _('%(label)s : bleu %(b)s, rouge %(r)s', label=s.label, b=s.b, r=s.r) }}"><span style="width: {{ s.bp }}%"></span><span style="width: {{ 100 - s.bp }}%"></span></div></div>{% endfor %}</div>
+{% endif %}
+
+{% if v.timeline %}<h3 class="sec">{{ _('Écart d\'or et d\'expérience') }}</h3>
+<div class="chart gchart"><h3>{{ _('Écart d\'or par minute') }}</h3>{{ v.timeline.gold_svg|safe }}
+  <p class="lg" style="margin:8px 0 0"><span><i class="c-blue"></i>{{ _('Avantage bleu') }}</span><span><i class="c-red"></i>{{ _('Avantage rouge') }}</span><span>{{ _('Losanges : objectifs, premier sang, gros kills (survol pour le détail)') }}</span></p></div>
+<div class="chart gchart"><h3>{{ _('Écart d\'expérience par minute') }}</h3>{{ v.timeline.xp_svg|safe }}</div>
+{% endif %}
+<details class="how"><summary>{{ _('Comment sont calculés le score, le MVP et le « Boulet » ?') }}</summary>
+  <p>{{ _('Chaque joueur est comparé à la moyenne des dix joueurs : KDA (25 %%), participation aux kills (15 %%), dégâts aux champions (20 %%), vision par minute (10 %%), sbires par minute (10 %%, ignoré pour le support) et objectifs (20 %%). 50 points = une partie moyenne, avec +3 points pour une victoire. Le MVP a le meilleur score ; le « Boulet » a le plus bas, seulement s\'il reste nettement derrière. Pas de badge en remake. C\'est pour le plaisir, pas un jugement !') }}</p></details>
+</section>
+</div>
+
+{% if v.full %}
+{% if v.enriched %}
+<section class="hx-panel tp" id="degats">
+  <h2>{{ _('Dégâts') }}</h2>
+  <p class="lg"><span><i class="c-phys"></i>{{ _('Physiques') }}</span><span><i class="c-magic"></i>{{ _('Magiques') }}</span><span><i class="c-true"></i>{{ _('Vrais') }}</span></p>
+  {% for t in v.teams %}
+  {{ head(t) }}
+  <div class="stk" role="img" aria-label="{{ _('Répartition des dégâts de %(name)s', name=t.name) }}"><span class="c-phys" style="flex: {{ t.tot.phys }}"></span><span class="c-magic" style="flex: {{ t.tot.magic }}"></span><span class="c-true" style="flex: {{ t.tot.true }}"></span></div>
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>{{ _('Joueur') }}</th><th>{{ _('Dégâts aux champions') }}</th><th class="hide-s r">{{ _('Subis') }}</th><th class="hide-s r">{{ _('Mitigés') }}</th><th class="hide-s r">{{ _('Objectifs') }}</th><th class="hide-s r">{{ _('Tours') }}</th><th class="hide-s r">{{ _('Soins') }}</th><th class="hide-s r">{{ _('Boucliers') }}</th><th class="hide-s r">{{ _('Contrôle') }}</th></tr></thead>
+    <tbody>
+    {% for r in t.players %}
+    <tr class="{{ 'me' if r.member }}"><td>{{ who(r) }}</td>
+      <td class="dm num" style="min-width:170px">{{ n(r.dmg) }}<small class="muted hide-s"> {{ _('· %(phys)s phys. · %(magic)s mag. · %(r)s vrais', phys=n(r.phys), magic=n(r.magic), r=n(r.true)) }}</small>
+        <div class="stk" style="width: {{ r.dmg_pct }}%" role="img" aria-label="{{ _('Physiques %(phys)s, magiques %(magic)s, vrais %(r)s', phys=r.phys, magic=r.magic, r=r.true) }}"><span class="c-phys" style="flex: {{ r.phys }}"></span><span class="c-magic" style="flex: {{ r.magic }}"></span><span class="c-true" style="flex: {{ r.true }}"></span></div></td>
+      <td class="hide-s r num">{{ n(r.taken) }}<div class="stk" style="width: {{ r.taken_pct }}%"><span class="c-taken" style="flex: {{ r.taken }}"></span><span class="c-mit" style="flex: {{ r.mitigated }}"></span></div></td>
+      <td class="hide-s r num">{{ n(r.mitigated) }}</td><td class="hide-s r num">{{ n(r.dmg_obj) }}</td><td class="hide-s r num">{{ n(r.dmg_turret) }}</td>
+      <td class="hide-s r num">{{ n(r.heal) }}</td><td class="hide-s r num">{{ n(r.shield) }}</td><td class="hide-s r num">{{ r.cc }} s</td></tr>
+    {% endfor %}
+    <tr class="sum"><td>{{ _('Total équipe') }}</td><td class="num">{{ n(t.tot.dmg) }}</td><td class="hide-s r num">{{ n(t.tot.taken) }}</td><td class="hide-s r num">{{ n(t.tot.mitigated) }}</td><td class="hide-s r num">{{ n(t.tot.dmg_obj) }}</td><td class="hide-s r num">{{ n(t.tot.dmg_turret) }}</td><td class="hide-s r num">{{ n(t.tot.heal) }}</td><td class="hide-s r num">{{ n(t.tot.shield) }}</td><td class="hide-s r num">{{ t.tot.cc }} s</td></tr>
+    </tbody></table></div>
+  {% endfor %}
+  <p class="muted" style="font-size:13px">{{ _('Les dégâts subis (rouge) et mitigés (bleu) sont comparés à ceux du joueur le plus encaissant. Le contrôle est le temps total passé à immobiliser ou ralentir les adversaires.') }}</p>
+</section>
+{% endif %}
+
+<section class="hx-panel tp" id="or">
+  <h2>Or</h2>
+  {% if v.gap %}
+  <div class="cmp" role="img" aria-label="{{ _('Or total par équipe') }}">{% for t in v.teams %}<span style="width: {{ (100 * t.gold / ((v.teams|sum(attribute='gold')) or 1))|round|int }}%"></span>{% endfor %}</div>
+  <p class="muted" style="margin:4px 0 0">{% for t in v.teams %}{{ t.name }} : <b class="num">{{ n(t.gold) }}</b> or{{ ' · ' if not loop.last }}{% endfor %}
+    {% if v.gap.lead %} {{ _('— écart de') }} <b class="num {{ 'pos' if v.gap.lead == 'blue' else 'neg' }}">{{ n(v.gap.abs) }}</b> {{ _('or (%(valeur)s %%) pour %(bleuebluel)s.', valeur=('%.1f'|format(v.gap.pct))|localnum, bleuebluel=_('l\'équipe bleue') if v.gap.lead == 'blue' else _('l\'équipe rouge')) }}{% endif %}</p>
+  {% endif %}
+  {% for t in v.teams %}
+  {{ head(t) }}
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>{{ _('Joueur') }}</th><th>{{ _('Or gagné') }}</th><th class="hide-s r">{{ _('Or/min') }}</th><th class="hide-s r">{{ _('Dépensé') }}</th><th class="r">CS</th><th class="hide-s r">{{ _('Lane') }}</th><th class="hide-s r">{{ _('Camps') }}</th><th class="hide-s r">{{ _('CS/min') }}</th></tr></thead>
+    <tbody>
+    {% for r in t.players %}
+    <tr class="{{ 'me' if r.member }}"><td>{{ who(r) }}</td>
+      <td class="dm num">{{ n(r.gold) }}<div class="bar"><span class="c-gold" style="width: {{ r.gold_pct }}%; background: linear-gradient(90deg, var(--hx-gold-dim), var(--hx-gold))"></span></div></td>
+      <td class="hide-s r num">{{ r.gpm }}</td><td class="hide-s r num">{{ n(r.gold_spent) if r.gold_spent else '—' }}</td>
+      <td class="r num">{{ r.cs }}</td><td class="hide-s r num">{{ r.lane_cs }}</td><td class="hide-s r num">{{ r.jungle_cs }}</td><td class="hide-s r num">{{ ('%.1f'|format(r.cs_min))|localnum }}</td></tr>
+    {% endfor %}
+    <tr class="sum"><td>{{ _('Total équipe') }}</td><td class="num">{{ n(t.tot.gold) }}</td><td class="hide-s"></td><td class="hide-s r num">{{ n(t.tot.gold_spent) if t.tot.gold_spent else '—' }}</td><td class="r num">{{ t.tot.cs }}</td><td class="hide-s r num">{{ t.tot.lane_cs }}</td><td class="hide-s r num">{{ t.tot.jungle_cs }}</td><td class="hide-s"></td></tr>
+    </tbody></table></div>
+  {% endfor %}
+  <p class="muted" style="font-size:13px">{{ _('« Dépensé » correspond à la valeur des objets achetés (or dépensé en boutique).') }}</p>
+</section>
+
+<section class="hx-panel tp" id="vision">
+  <h2>{{ _('Vision') }}</h2>
+  {% for t in v.teams %}
+  {{ head(t) }}
+  <div class="scroll"><table class="tbl">
+    <thead><tr><th>{{ _('Joueur') }}</th><th>{{ _('Score de vision') }}</th><th class="hide-s r">{{ _('Par minute') }}</th><th class="r">{{ _('Balises posées') }}</th><th class="r">{{ _('Détruites') }}</th><th class="hide-s r">{{ _('Contrôle achetées') }}</th></tr></thead>
+    <tbody>
+    {% for r in t.players %}
+    <tr class="{{ 'me' if r.member }}"><td>{{ who(r) }}</td>
+      <td class="dm num">{{ r.vision }}<div class="bar"><span style="width: {{ r.vis_pct }}%"></span></div></td>
+      <td class="hide-s r num">{{ ('%.2f'|format(r.vis_min))|localnum }}</td><td class="r num">{{ r.wards }}</td><td class="r num">{{ r.wards_killed }}</td><td class="hide-s r num">{{ r.control_wards }}</td></tr>
+    {% endfor %}
+    <tr class="sum"><td>{{ _('Total équipe') }}</td><td class="num">{{ t.tot.vision }}</td><td class="hide-s"></td><td class="r num">{{ t.tot.wards }}</td><td class="r num">{{ t.tot.wards_killed }}</td><td class="hide-s r num">{{ t.tot.control_wards }}</td></tr>
+    </tbody></table></div>
+  {% endfor %}
+</section>
+
+<section class="hx-panel tp" id="fines">
+  <h2>{{ _('Statistiques fines') }}</h2>
+  {% set f = v.fines %}
+  {% if f.available %}
+  <nav class="fn-pick lx-chips" aria-label="{{ _('Joueur affiché') }}">{% for c in f.choices %}<a class="lx-c" href="{{ c.url }}" {{ 'aria-current=true' if c.on }}><i class="fn-dot {{ c.cls }}"></i>{{ c.name }} · {{ c.champ }}</a>{% endfor %}</nav>
+  <p class="fn-lead">{{ _('Joueur affiché :') }} <b>{{ f.sel.name }}</b> ({{ f.sel.champ }}){% if f.opp %}{{ _(', comparé à') }} <b>{{ f.opp.name }}</b> {{ _('(%(champ)s), son adversaire direct,', champ=f.opp.champ) }} {% else %}{{ _(', comparé') }} {% endif %}{{ _('et à la moyenne des %(n_avg)s joueurs de la partie.', n_avg=f.n_avg) }}{% if not f.opp %} {{ _('Adversaire direct inconnu ou masqué : aucune comparaison directe.') }}{% endif %}</p>
+  <p class="fn-key"><span><i class="k-me"></i>{{ _('Joueur') }}</span>{% if f.opp %}<span><i class="k-opp"></i>{{ _('Adversaire direct') }}</span>{% endif %}<span><i class="k-avg"></i>{{ _('Moyenne de la partie') }}</span></p>
+  {% if f.tiles %}<div class="fn-tiles">{% for t in f.tiles %}<div class="lx-tile lx-in" style="--c: {{ t.color }}; --i: {{ loop.index0 }}"><b>{{ t.value }}</b><span>{{ t.label }}</span><small>{{ _('moyenne de la partie : %(avg)s', avg=t.avg) }}</small></div>{% endfor %}</div>{% endif %}
+  {% if f.exploits %}<div class="ui-card alt fn-ex"><h3>{{ _('Exploits de la partie') }}</h3>
+    <ul>{% for e in f.exploits %}<li><b>{{ e.name }}</b><span class="m">{{ e.champ }}</span>{% for x in e.badges %}<span class="ui-tag gold">{{ x.text }}</span>{% endfor %}</li>{% endfor %}</ul></div>{% endif %}
+  <div class="fn-grid">
+    {% for g in f.groups %}
+    <details class="ui-card fn-g lx-in" style="--i: {{ loop.index0 }}" open{{ ' data-first' if loop.first }}><summary><h3>{{ g.label }}</h3><span class="fn-n">{{ _('%(rows)s mesure%(s)s', rows=g.rows|length, s='s' if g.rows|length > 1) }}</span></summary>
+      {% for r in g.rows %}
+      <div class="fn-r"><span class="fn-l">{{ r.label }}</span>
+        <div class="fn-b" role="group" aria-label="{{ _('%(label)s : joueur %(me)s, adversaire %(opp)s, moyenne %(avg)s', label=r.label, me=r.me, opp=r.opp, avg=r.avg) if f.opp else _('%(label)s : joueur %(me)s, moyenne %(avg)s', label=r.label, me=r.me, avg=r.avg) }}">
+          <div class="fn-line me"><em>{{ _('Joueur') }}</em><span class="ui-tr"><i style="--w: {{ r.me_w }}%"></i></span><b class="{{ 'up' if r.lead == 'me' else ('dn' if r.lead == 'opp') }}">{{ r.me }}</b></div>
+          {% if f.opp %}<div class="fn-line opp"><em>{{ _('Adv.') }}</em><span class="ui-tr"><i style="--w: {{ r.opp_w }}%"></i></span><b>{{ r.opp }}</b></div>{% endif %}
+          <div class="fn-line avg"><em>{{ _('Moy.') }}</em><span class="ui-tr"><i style="--w: {{ r.avg_w }}%"></i></span><b>{{ r.avg }}</b></div>
+        </div></div>
+      {% endfor %}
+    </details>
+    {% endfor %}
+  </div>
+  <script>if(window.matchMedia&&matchMedia("(max-width:860px)").matches)document.querySelectorAll("#fines details.fn-g:not([data-first])").forEach(function(d){d.removeAttribute("open")})</script>
+  <p class="ui-note fn-note">{{ _('Mesures fournies par Riot (objet « challenges »). Les barres comparent le joueur à son adversaire direct et à la moyenne de la partie ; un écart décrit ce qui s\'est passé, il n\'en donne pas la cause. Les joueurs masqués sont exclus de la moyenne. Vert : meilleur que l\'adversaire direct ; rouge : moins bon (quand « plus » est mieux).') }}</p>
+  {% elif f.pending %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Statistiques fines en cours de chargement') }}</h3><p>{{ _('Cette partie est stockée à l\'ancien format : elle est rechargée une seule fois, en fond, dans la limite du budget Riot. Actualisez dans un instant.') }}</p></div>
+  {% else %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Pas de statistiques fines pour cette partie') }}</h3><p>{{ _('Riot n\'a pas fourni de mesures détaillées pour ce mode de jeu.') }}</p></div>
+  {% endif %}
+</section>
+
+<section class="hx-panel tp" id="objectifs">
+  <h2>{{ _('Objectifs') }}</h2>
+  {% if v.has_obj %}
+  <div class="objs">
+    {% for t in v.teams %}<div class="ob {{ t.cls }}"><b>{{ t.name }}</b>
+      <ul>{% for o in t.obj_rows %}<li {% if o.tip %}tabindex="0" data-tip="{{ o.tip }}" aria-label="{{ o.aria }}"{% endif %}><span class="muted">{{ o.label }}</span> <b class="num">{{ o.n }}</b></li>{% endfor %}</ul>
+      <div class="chips">{% for f in t.firsts %}<span class="chip {{ 'blue' if t.cls == 'blue' }}">{{ f }}</span>{% else %}<span class="muted">{{ _('Aucun « premier »') }}</span>{% endfor %}</div></div>{% endfor %}
+  </div>
+  {% else %}<p class="muted">{{ _('Les objectifs d\'équipe ne sont pas disponibles pour cette partie.') }}</p>{% endif %}
+  <h3 style="margin:20px 0 8px;font-size:15px">{{ _('Chronologie des objectifs') }}</h3>
+  {% if v.timeline and v.timeline.events %}
+  <ul class="evl">{% for e in v.timeline.events %}<li{% if e.k == 'bascule' %} class="bsc"{% endif %}><span class="t">{{ e.clock }}</span><span class="dot {{ e.team }}"></span><span>{{ e.text }}</span></li>{% endfor %}</ul>
+  {% else %}<p class="muted">{% if v.timeline %}{{ _('Aucun objectif relevé dans la chronologie.') }}{% else %}{{ _('Disponible une fois la chronologie chargée (onglet Chronologie).') }}{% endif %}</p>{% endif %}
+</section>
+
+<section class="hx-panel tp" id="proba">
+  <h2>{{ _('Probabilité de victoire') }}</h2>
+  {% if tl_state is defined and tl_state == 'ok' %}
+  {% if v.timeline is defined and v.timeline and v.timeline.prob is defined and v.timeline.prob %}{% set pw = v.timeline.prob %}
+  <div class="chart"><h3>{{ _('Probabilité de victoire estimée') }}</h3>{{ pw.svg|safe }}
+    <p class="lg" style="margin:8px 0 0"><span><i class="c-blue"></i>{{ _('Équipe bleue favorite (au-dessus de 50 %%)') }}</span><span><i class="c-red"></i>{{ _('Équipe rouge favorite') }}</span><span>{{ _('Losanges : baron, âme de dragon, ace, inhibiteur') }}</span></p></div>
+  <div class="pw-sum">
+    <div><small>{{ _('Moment décisif') }}</small><b>{{ _('minute %(n)s', n=pw.decisive.minute) }}</b> {{ _(': %(valeur)s +%(pts)s points (%(from_txt)s → %(to_txt)s pour le bleu)', valeur=pgettext('équipe', 'bleue') if pw.decisive.team == 'blue' else pgettext('équipe', 'rouge'), pts=pw.decisive.pts, from_txt=pw.decisive.from_txt, to_txt=pw.decisive.to_txt) }}{% if pw.decisive.cause %}<br><span class="muted">{{ pw.decisive.cause }}</span>{% endif %}</div>
+    <div class="bl"><small>{{ _('Équipe bleue') }}</small>{{ _('maximum') }} <b>{{ pw.bmax }}</b> ({{ _('minute %(n)s', n=pw.bmax_m) }}) · {{ _('minimum') }} <b>{{ pw.bmin }}</b> ({{ _('minute %(n)s', n=pw.bmin_m) }})</div>
+    <div class="rd"><small>{{ _('Équipe rouge') }}</small>{{ _('maximum') }} <b>{{ pw.rmax }}</b> ({{ _('minute %(n)s', n=pw.rmax_m) }}) · {{ _('minimum') }} <b>{{ pw.rmin }}</b> ({{ _('minute %(n)s', n=pw.rmin_m) }})</div>
+  </div>
+  <p class="muted" style="font-size:13px">{{ _('Estimation indicative calculée à partir de l\'écart d\'or, d\'expérience, de kills et d\'objectifs (tours, dragons, barons, inhibiteurs) ; ce n\'est pas une donnée officielle de Riot.') }}</p>
+  {% else %}<p class="muted">{{ _('Probabilité indisponible pour cette partie.') }}</p>{% endif %}
+  {% else %}<div class="note"><span class="muted">{{ _('La probabilité de victoire s\'appuie sur la chronologie de la partie, chargée une seule fois auprès de Riot.') }}</span>
+    <form method="post" action="{{ base }}/partie/{{ match_id }}/chronologie"><button class="btn-hx" type="submit">{{ _('Charger la chronologie') }}</button></form></div>{% endif %}
+</section>
+
+<section class="hx-panel tp" id="analyse">
+  <h2>{{ _('Analyse') }}</h2>
+  {% if tl_state is defined and tl_state == 'ok' and v.timeline and v.timeline.analysis %}
+  {% set an = v.timeline.analysis %}{% set tp = an.turn %}
+  <h3 class="sec">{{ _('Point de bascule') }}</h3>
+  {% if tp %}
+  <div class="turn {{ '' if tp.clear else 'none' }}">
+    {% if tp.clear %}<div class="tw"><b>{{ tp.window }}</b><span class="chip {{ 'blue' if tp.team == 'blue' }}">{{ _('Avantage %(valeur)s · +%(points)s points', valeur=pgettext('avantage', 'bleu') if tp.team == 'blue' else pgettext('avantage', 'rouge'), points=tp.points) }}</span></div>
+    <div class="tg">{% for o in tp.objs %}<span class="chip">{{ o }}</span>{% endfor %}</div>{% endif %}
+    <p>{{ tp.sentence }}</p>
+  </div>
+  <p class="muted" style="font-size:13px;margin:8px 0 0">{{ _('Fenêtre de 2 à 3 minutes où la probabilité de victoire estimée change le plus ; elle est repérée en or sur les courbes ci-dessous et sur la probabilité.') }}</p>
+  {% else %}<p class="muted">{{ _('Point de bascule indisponible : la partie est trop courte pour estimer une probabilité.') }}</p>{% endif %}
+
+  <h3 class="sec" style="margin-top:22px">{{ _('Courbes d\'or et d\'expérience') }}</h3>
+  {% if an.teams %}
+  <div class="chart gchart"><h3>{{ _('Or cumulé : équipe bleue contre équipe rouge') }}</h3>{{ an.teams.gold_svg|safe }}</div>
+  <div class="chart gchart"><h3>{{ _('Expérience cumulée : équipe bleue contre équipe rouge') }}</h3>{{ an.teams.xp_svg|safe }}</div>
+  {% if an.player %}{% set pl = an.player %}
+  <div class="chart"><h3>{{ _('Un joueur face à son adversaire direct') }}</h3>
+    <div class="pick" role="group" aria-label="{{ _('Choisir un joueur') }}">{% for c in an.choices %}<a class="{{ c.cls }}" href="{{ c.url }}" {% if c.pid == an.selected %}aria-current="true"{% endif %}>{{ c.name }} <span class="muted">· {{ c.champ }}</span></a>{% endfor %}</div>
+    <div class="gchart"><h3>Or</h3>{{ pl.gold_svg|safe }}</div>
+    <div class="gchart" style="margin-top:14px"><h3>{{ _('Expérience') }}</h3>{{ pl.xp_svg|safe }}</div>
+    <p class="muted" style="font-size:13px">{% if pl.opp %}{{ _('Comparé à son vis-à-vis au même poste.') }}{% else %}{{ _('Pas de vis-à-vis identifié au même poste : seule la courbe du joueur est tracée.') }}{% endif %}</p></div>
+  {% endif %}
+  {% else %}<p class="muted">{{ _('Courbes indisponibles : la chronologie compte moins de deux minutes.') }}</p>{% endif %}
+
+  <h3 class="sec" style="margin-top:22px">{{ _('Pics de puissance') }}</h3>
+  {% if an.spikes %}
+  {% set roles = {'TOP': _('Haut'), 'JUNGLE': _('Jungle'), 'MIDDLE': _('Milieu'), 'BOTTOM': _('Bas'), 'UTILITY': _('Support')} %}
+  <div class="spk-g">{% for d in an.spikes %}
+    <article class="spk"><h4>{{ roles.get(d.role, d.role) }}</h4>
+      {% for side, cls in ((d.blue, 'blue'), (d.red, 'red')) %}<div class="ln {{ cls }}"><i aria-hidden="true"></i><b>{{ side.champ }}</b>
+        {% if side.spikes %}<ul>{% for s in side.spikes %}<li title="{{ s.item }}"><em>{{ s.clock }}</em>{{ s.item }}</li>{% endfor %}</ul>{% else %}<span class="muted" style="grid-column:2;font-size:13px">{{ _('Aucun objet complet acheté') }}</span>{% endif %}</div>{% endfor %}
+      {% if d.gap_txt %}<p class="gp">{{ d.gap_txt }}</p>{% endif %}</article>{% endfor %}</div>
+  <p class="muted" style="font-size:13px;margin:10px 0 0">{{ _('Minute d\'achat des trois premiers objets complets (coût total d\'au moins 2 000 or, ou objet final d\'au moins 1 300 or) face à l\'adversaire direct. Un achat tôt n\'est pas un avantage en soi.') }}</p>
+  {% elif an.spikes_ready %}<p class="muted">{{ _('Aucun objet complet repéré pour des joueurs au même poste dans cette partie.') }}</p>
+  {% else %}<p class="muted">{{ _('Pics de puissance indisponibles : les achats de cette chronologie ou les données d\'objets du jeu ne sont pas en cache.') }}</p>{% endif %}
+  {% elif tl_state is defined and tl_state == 'loading' %}<div class="note"><span class="muted">{{ _('Chargement de la chronologie en cours, actualisez dans un instant.') }}</span></div>
+  {% elif tl_state is defined and tl_state == 'empty' %}<p class="muted">{{ _('La chronologie de cette partie n\'est pas disponible chez Riot.') }}</p>
+  {% else %}<div class="note"><span class="muted">{{ _('L\'analyse s\'appuie sur la chronologie de la partie, chargée une seule fois auprès de Riot.') }}</span>
+    <form method="post" action="{{ base }}/partie/{{ match_id }}/chronologie"><button class="btn-hx" type="submit">{{ _('Charger la chronologie') }}</button></form></div>{% endif %}
+</section>
+
+<section class="hx-panel tp" id="replay">
+  <h2>{{ _('Replay de la partie') }}</h2>
+  {% set rp = v.replay %}
+  {% if rp and rp.state == 'ok' %}
+  <div class="rp" id="rp" data-dur="{{ rp.dur }}">
+    <div class="rp-main">
+      <div class="rp-map" id="rp-map" tabindex="0" role="group" aria-label="{{ _('Carte de la partie avec la position des 10 joueurs ; espace : lecture, flèches : plus ou moins 10 secondes') }}">
+        {% if rp.map %}<img src="{{ rp.map }}" alt="" width="512" height="512" decoding="async">{% else %}<svg class="rp-bg" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">{{ rp.backdrop|safe }}</svg>{% endif %}
+        <svg class="rp-fx" id="rp-fx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        {% for p in rp.init %}<button type="button" class="rp-p {{ p.cls }}{{ ' sel' if p.on }}" data-pid="{{ p.pid }}" style="left:{{ p.left }}%;top:{{ p.top }}%" aria-pressed="{{ 'true' if p.on else 'false' }}" aria-label="{{ _('%(name)s (%(champ)s) : suivre ce joueur', name=p.name, champ=p.champ) }}" title="{{ p.name }} · {{ p.champ }}">{% if p.icon %}<img src="{{ p.icon }}" alt="" width="40" height="40" decoding="async">{% else %}{{ p.letter }}{% endif %}</button>{% endfor %}
+      </div>
+      <div class="rp-ctl" role="group" aria-label="{{ _('Commandes du replay') }}">
+        <button type="button" class="rp-b" id="rp-prev" aria-label="{{ _('Événement précédent') }}" title="{{ _('Événement précédent') }}">◀◀</button>
+        <button type="button" class="rp-b go" id="rp-play" aria-label="{{ _('Lecture') }}">{{ _('Lecture') }}</button>
+        <button type="button" class="rp-b" id="rp-next" aria-label="{{ _('Événement suivant') }}" title="{{ _('Événement suivant') }}">▶▶</button>
+        <span class="rp-sp" role="group" aria-label="{{ _('Vitesse (×1 = 10 secondes de jeu par seconde)') }}">{% for sp in (1, 2, 4, 8) %}<button type="button" class="rp-b" data-sp="{{ sp }}" aria-pressed="{{ 'true' if sp == 2 else 'false' }}">×{{ sp }}</button>{% endfor %}</span>
+        <span class="rp-time" id="rp-time" aria-hidden="true">0:00 <span>/ {{ rp.dur_clock }}</span></span>
+      </div>
+      <div class="rp-track"><input type="range" id="rp-range" min="0" max="{{ rp.dur }}" step="1" value="0" aria-label="{{ _('Temps de la partie') }}" aria-valuetext="0:00">{% if rp.band %}<span class="rp-band" style="{{ rp.band_style }}" aria-hidden="true"></span><p class="rp-band-l">{{ _('★ Point de bascule estimé : %(band_text)s', band_text=rp.band_text) }}</p>{% endif %}</div>
+      <noscript><p class="rp-note">{{ _('Le replay animé demande JavaScript : la carte montre les positions au début de la partie, le journal liste les événements.') }}</p></noscript>
+      <p class="rp-nojs rp-note">{{ _('JavaScript est désactivé : la carte montre les positions au début de la partie, le journal liste les événements.') }}</p>
+      <nav class="rp-chips" aria-label="{{ _('Joueur à suivre') }}">{% for c in rp.chips %}<a class="{{ c.cls }}{{ ' on' if c.on }}" href="{{ c.url }}" data-pid="{{ c.pid }}" aria-pressed="{{ 'true' if c.on else 'false' }}">{{ c.name }} · {{ c.champ }}</a>{% endfor %}</nav>
+      <p class="rp-note">{{ _('Positions relevées une fois par minute : les déplacements entre deux relevés sont estimés par interpolation. Vitesse ×1 = 10 secondes de jeu par seconde. Cliquez sur un joueur pour suivre sa trajectoire et surligner ses kills (cercle) et morts (croix).') }}</p>
+    </div>
+    <div class="rp-side">
+      <div class="rp-teams" id="rp-teams">{% for t in rp.teams %}<div class="rp-t {{ t.cls }}" data-team="{{ t.cls }}"><h3>{{ t.name }}</h3><dl><dt>{{ _('Or') }}</dt><dd data-f="gold">{{ '{:,}'.format(t.gold)|localnum }}</dd><dt>{{ _('Kills') }}</dt><dd data-f="kills">{{ t.kills }}</dd><dt>{{ _('Tours restantes') }}</dt><dd data-f="towers">{{ t.towers }}</dd><dt>{{ _('Inhibiteurs restants') }}</dt><dd data-f="inhibs">{{ t.inhibs }}</dd></dl></div>{% endfor %}</div>
+      {% if rp.svg %}<div>{{ rp.svg|safe }}<p class="rp-note" style="margin-top:4px">{{ _('Écart d\'or entre les équipes (au-dessus de la ligne : équipe bleue devant)') }}{% if rp.band %} {{ _('· zone dorée : point de bascule') }}{% endif %}.</p></div>{% endif %}
+      <ol class="rp-log" id="rp-log" aria-label="{{ _('Journal des événements') }}">{% for e in rp.log %}<li class="{{ e.cls }}{{ ' mine' if e.mine }}" data-i="{{ e.i }}" data-t="{{ e.t }}"><button type="button"><span class="c">{{ e.clock }}</span><span class="m" aria-hidden="true">{{ e.mark }}</span><span>{{ e.text }}</span></button></li>{% endfor %}</ol>
+      <p id="rp-live" class="sr-only" aria-live="off" role="status"></p>
+      <label class="rp-note rp-ctl" for="rp-ann"><input type="checkbox" id="rp-ann"> {{ _('Annoncer les événements aux lecteurs d\'écran') }}</label>
+    </div>
+    <script type="application/json" id="rp-data">{{ rp.payload|tojson }}</script>
+  </div>
+  <script>(function(){var root=document.getElementById("rp");if(!root)return;var D=JSON.parse(document.getElementById("rp-data").textContent);
+var reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);var NS="http://www.w3.org/2000/svg",MAPX=148.2,BASE=10;
+var $=function(i){return document.getElementById(i)},fx=$("rp-fx"),range=$("rp-range"),playB=$("rp-play"),timeEl=$("rp-time"),log=$("rp-log"),live=$("rp-live");
+var N=D.pp.length,LT=D.lt,FT=[];for(var i=0;i<N;i++)FT.push(i*60);if(N>=2&&LT>FT[N-2])FT[N-1]=LT;
+var P={},els={};D.p.forEach(function(q){P[q[0]]={team:q[1],name:q[2],champ:q[3],icon:q[4],letter:q[5]}});
+root.querySelectorAll(".rp-p").forEach(function(b){els[b.dataset.pid]=b});
+var EV=D.ev,t=0,sel=D.sel||0,playing=false,speed=2,last=0,lastDraw=-9,lastPast=-1,KT=[];
+EV.forEach(function(e){if(e[1]!=="p"&&KT.indexOf(e[0])<0)KT.push(e[0])});KT.sort(function(a,b){return a-b});
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function px(x){return Math.min(Math.max(x/MAPX*100,0),100)}function py(y){return Math.min(Math.max(100-y/MAPX*100,0),100)}
+function seg(tt){var i=Math.min(Math.floor(tt/60),N-2);if(i<0)i=0;var a=FT[i],b=FT[i+1],f=b>a?(tt-a)/(b-a):0;f=Math.min(Math.max(f,0),1);return[i,reduce?(tt>=FT[N-1]?1:0):f]}
+function at(pid,tt){var s=seg(tt),A=D.pp[s[0]][pid-1],B=D.pp[s[0]+1][pid-1],f=s[1];if(A[0]<0&&B[0]<0)return null;if(A[0]<0)return[B[0],B[1]];if(B[0]<0)return[A[0],A[1]];return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]}
+function deadAt(pid,tt){for(var i=0;i<EV.length;i++){var e=EV[i];if(e[1]==="k"&&e[5]===pid&&tt>=e[0]&&tt<e[0]+20)return e;if(e[0]>tt)break}return null}
+function mk(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function cls(team){return team===100||team===0?"blue":"red"}
+function credit(e){var k=e[4];return P[k]?(P[k].team?200:100):(P[e[5]]?(P[e[5]].team?100:200):0)}
+function paint(){var tt=t;
+for(var pid in els){var q=P[pid];var d=deadAt(+pid,tt);var pos=d?[d[2],d[3]]:at(+pid,tt),b=els[pid];
+if(!pos){b.classList.add("hid");continue}b.classList.remove("hid");b.style.left=px(pos[0])+"%";b.style.top=py(pos[1])+"%";b.classList.toggle("dead",!!d);b.classList.toggle("sel",+pid===sel)}
+if(Math.abs(tt-lastDraw)>=0.25||tt<lastDraw){lastDraw=tt;overlay(tt)}
+range.value=Math.round(tt);range.setAttribute("aria-valuetext",fmt(tt));timeEl.firstChild.nodeValue=fmt(tt)+" ";
+var cur=$("rp-cur");if(cur){var x=(tt/Math.max(LT,1)*300).toFixed(1);cur.setAttribute("x1",x);cur.setAttribute("x2",x)}
+stats(tt);logSync(tt)}
+function overlay(tt){while(fx.firstChild)fx.removeChild(fx.firstChild);
+var defs=mk("defs",{});var cp=mk("clipPath",{id:"rp-cl",clipPathUnits:"objectBoundingBox"});cp.appendChild(mk("circle",{cx:.5,cy:.5,r:.5}));defs.appendChild(cp);fx.appendChild(defs);
+var fade=reduce?"":" fade";
+if(sel){var pts=[];for(var i=0;i<N&&FT[i]<=tt;i++){var a=D.pp[i][sel-1];if(a[0]>=0)pts.push(px(a[0]).toFixed(2)+","+py(a[1]).toFixed(2))}
+var c=at(sel,tt);if(c)pts.push(px(c[0]).toFixed(2)+","+py(c[1]).toFixed(2));if(pts.length>1)fx.appendChild(mk("polyline",{"class":"tr",points:pts.join(" ")}))}
+EV.forEach(function(e){var k=e[1],te=e[0];if(te>tt||k==="p")return;var x=px(e[2]),y=py(e[3]),age=tt-te,g,team;
+if(k==="t"||k==="i"){team=cls(e[5]);var s=k==="i"?2.4:1.8;g=mk("g",{"class":team});g.appendChild(mk("rect",{"class":"ruin "+team,x:x-s,y:y-s,width:s*2,height:s*2,rx:.5}));g.appendChild(mk("line",{"class":"ruin-x "+team,x1:x-s*1.3,y1:y-s*1.3,x2:x+s*1.3,y2:y+s*1.3}));fx.appendChild(g)}
+else if(k==="k"){var mine=sel&&(e[4]===sel||e[5]===sel);
+if(age<12){team=cls(P[e[4]]?(P[e[4]].team?200:100):(P[e[5]]&&P[e[5]].team?100:200));g=mk("g",{"class":team+(age<1.2?fade:""),opacity:(1-age/12).toFixed(2)});
+var kp=P[e[4]]?at(e[4],te):null;if(kp)g.appendChild(mk("line",{"class":"kl "+team,x1:px(kp[0]),y1:py(kp[1]),x2:x,y2:y}));
+g.appendChild(mk("line",{"class":"kx "+team,x1:x-1.6,y1:y-1.6,x2:x+1.6,y2:y+1.6}));g.appendChild(mk("line",{"class":"kx "+team,x1:x+1.6,y1:y-1.6,x2:x-1.6,y2:y+1.6}));
+var pk=P[e[4]];if(pk&&pk.icon)g.appendChild(mk("image",{href:pk.icon,x:x+1.8,y:y-5.4,width:3.8,height:3.8,"clip-path":"url(#rp-cl)"}));else if(pk){g.appendChild(mk("circle",{"class":"ep "+team,cx:x+3.7,cy:y-3.5,r:2.1}));g.appendChild(mk("text",{x:x+3.7,y:y-3.5},pk.letter))}
+fx.appendChild(g)}
+if(mine){if(e[4]===sel)fx.appendChild(mk("circle",{"class":"mk",cx:x,cy:y,r:2.6}));else{fx.appendChild(mk("line",{"class":"md",x1:x-2,y1:y-2,x2:x+2,y2:y+2}));fx.appendChild(mk("line",{"class":"md",x1:x+2,y1:y-2,x2:x-2,y2:y+2}))}}}
+else if(age<25){team=e[5]===200?"red":"blue";g=mk("g",{"class":team+(age<1.5?fade:""),opacity:(1-Math.max(age-15,0)/10).toFixed(2)});
+g.appendChild(mk("rect",{"class":"ep "+team,x:x-3,y:y-3,width:6,height:6,rx:1.3,transform:"rotate(45 "+x+" "+y+")"}));g.appendChild(mk("text",{x:x,y:y},{d:"D",b:"B",h:"H",v:"V",a:"A"}[k]));fx.appendChild(g)}})}
+function stats(tt){var s=seg(tt),i=s[0];var gold=[D.gb,D.gr].map(function(a){return Math.round(a[i]+(a[i+1]-a[i])*s[1])});
+var c={blue:{k:0,t:D.tot,i:D.ti},red:{k:0,t:D.tot,i:D.ti}};
+EV.forEach(function(e){if(e[0]>tt)return;if(e[1]==="k"){var cr=credit(e);if(cr)c[cr===100?"blue":"red"].k++}else if(e[1]==="t"){c[cls(e[5])].t--}else if(e[1]==="i"){c[cls(e[5])].i--}});
+["blue","red"].forEach(function(tm,n){var box=root.querySelector('[data-team="'+tm+'"]');if(!box)return;
+box.querySelector('[data-f="gold"]').textContent=gold[n].toLocaleString({{ current_locale()|tojson }});box.querySelector('[data-f="kills"]').textContent=c[tm].k;
+box.querySelector('[data-f="towers"]').textContent=Math.max(c[tm].t,0);box.querySelector('[data-f="inhibs"]').textContent=Math.max(c[tm].i,0)})}
+var items=[].slice.call(log.children);
+function logSync(tt){var cur=-1;items.forEach(function(li,n){var past=+li.dataset.t<=tt;li.classList.toggle("fut",!past);if(past)cur=n});
+items.forEach(function(li,n){li.classList.toggle("now",n===cur)});
+if(cur!==lastPast){if(playing&&cur>=0&&cur>lastPast&&live.getAttribute("aria-live")==="polite")live.textContent=items[cur].textContent;
+if(playing&&cur>=0){var li=items[cur];log.scrollTop=li.offsetTop-log.clientHeight/2+li.offsetHeight/2}lastPast=cur}}
+function setT(v){t=Math.min(Math.max(v,0),LT);paint()}
+function loop(now){if(!playing)return;var dt=(now-last)/1000;last=now;t+=dt*speed*BASE;if(t>=LT){t=LT;paint();stop();return}paint();requestAnimationFrame(loop)}
+function play(){if(t>=LT)t=0;playing=true;playB.textContent="Pause";playB.setAttribute("aria-label","Pause");last=performance.now();requestAnimationFrame(loop)}
+function stop(){playing=false;playB.textContent="Lecture";playB.setAttribute("aria-label","Lecture")}
+function toggle(){playing?stop():play()}
+function jump(dir){var c=dir>0?KT.filter(function(x){return x>t+.5})[0]:KT.filter(function(x){return x<t-1.5}).pop();if(c===undefined)c=dir>0?LT:0;setT(c)}
+function choose(pid){sel=sel===pid?0:pid;root.querySelectorAll("[data-pid]").forEach(function(n){var on=+n.dataset.pid===sel;if(n.tagName==="A"){n.classList.toggle("on",on)}n.setAttribute("aria-pressed",on?"true":"false")});
+items.forEach(function(li){var e=EV[+li.dataset.i];var m=sel&&((e[1]==="k"&&(e[4]===sel||e[5]===sel))||(e[1]!=="k"&&e[4]===sel));li.classList.toggle("mine",!!m)});
+try{var u=new URL(location.href);if(sel)u.searchParams.set("j",sel);else u.searchParams.delete("j");history.replaceState(null,"",u)}catch(e){}lastDraw=-9;paint()}
+playB.addEventListener("click",toggle);$("rp-prev").addEventListener("click",function(){jump(-1)});$("rp-next").addEventListener("click",function(){jump(1)});
+root.querySelectorAll("[data-sp]").forEach(function(b){b.addEventListener("click",function(){speed=+b.dataset.sp;root.querySelectorAll("[data-sp]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})})});
+range.addEventListener("input",function(){setT(+range.value)});
+items.forEach(function(li){li.querySelector("button").addEventListener("click",function(){setT(+li.dataset.t)})});
+root.querySelectorAll(".rp-p,.rp-chips a").forEach(function(n){n.addEventListener("click",function(ev){ev.preventDefault();choose(+n.dataset.pid)})});
+$("rp-ann").addEventListener("change",function(){live.setAttribute("aria-live",this.checked?"polite":"off");live.textContent=""});
+root.addEventListener("keydown",function(ev){var tg=ev.target,tag=tg.tagName;if(ev.ctrlKey||ev.metaKey||ev.altKey||tag==="INPUT"&&tg.type==="checkbox")return;
+if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){ev.preventDefault();setT(t+(ev.key==="ArrowRight"?10:-10))}
+else if((ev.key===" "||ev.code==="Space")&&tag!=="BUTTON"&&tag!=="A"){ev.preventDefault();toggle()}});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&playing)stop()});
+paint()})()</script>
+  {% elif rp and rp.state == 'pending' %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Positions pas encore enregistrées pour cette partie') }}</h3><p>{{ _('Cette partie a été enregistrée avant le replay : le rattrapage les ajoute progressivement, en fond et dans la limite du budget Riot.') }}{% if rp.catchup and rp.catchup.total %} {{ _('Avancement : %(done)s/%(total)s parties.', done=rp.catchup.done, total=rp.catchup.total) }}{% endif %}{% if rp.loading %} {{ _('Le rechargement de cette partie est en cours : actualisez dans un instant.') }}{% else %} {{ _('La page recharge la chronologie une seule fois à l\'ouverture : actualisez dans quelques minutes.') }}{% endif %}</p></div>
+  {% elif tl_state == 'loading' %}
+  <div class="note"><span class="muted">{{ _('Chargement de la chronologie en cours, actualisez dans un instant.') }}</span></div>
+  {% elif tl_state == 'none' %}
+  <div class="note"><span class="muted">{{ _('Le replay s\'appuie sur la chronologie de la partie, chargée une seule fois auprès de Riot.') }}</span>
+    <form method="post" action="{{ base }}/partie/{{ match_id }}/chronologie"><button class="btn-hx" type="submit">{{ _('Charger la chronologie') }}</button></form></div>
+  {% else %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Pas de positions pour cette partie') }}</h3><p>{{ _('Riot n\'a pas fourni les positions des joueurs pour cette partie, ou sa chronologie n\'est pas disponible.') }}</p></div>
+  {% endif %}
+</section>
+
+<section class="hx-panel tp" id="chronologie">
+  <h2>{{ _('Chronologie') }}</h2>
+  {% if tl_state == 'ok' %}
+  {% set tl = v.timeline %}
+  <p class="muted" style="margin:0 0 12px">{{ _('Écart final : or') }} <b class="num {{ 'pos' if tl.gold_final > 0 else 'neg' }}">{{ '%+d'|format(tl.gold_final)|replace('-', '−') }}</b> {{ _('· expérience') }} <b class="num">{{ '%+d'|format(tl.xp_final)|replace('-', '−') }}</b> {{ _('· niveaux cumulés') }} <b class="num">{{ '%+d'|format(tl.lvl_final)|replace('-', '−') }}</b> {{ _('(positif = équipe bleue devant).') }}</p>
+  <p class="muted" style="font-size:13px">{{ _('Les courbes d\'écart d\'or et d\'expérience sont dans la vue d\'ensemble.') }}</p>
+  {% if tl.prob is defined and tl.prob %}<div class="chart"><h3>{{ _('Probabilité de victoire estimée') }}</h3>{{ tl.prob.svg|safe }}<p class="muted" style="font-size:13px;margin:6px 0 0">{{ _('Estimation indicative, détails dans l\'onglet « Probabilité de victoire ».') }}</p></div>{% endif %}
+  <div class="chart"><h3>{{ _('Courbes d\'un joueur') }}</h3>
+    <div class="pick" role="group" aria-label="{{ _('Choisir un joueur') }}">{% for c in tl.choices %}<a class="{{ c.cls }}" href="{{ c.url }}" {% if c.pid == tl.selected %}aria-current="true"{% endif %}>{{ c.name }} <span class="muted">· {{ c.champ }}</span></a>{% endfor %}</div>
+    {% if tl.player_svg %}{{ tl.player_svg|safe }}
+    {% if tl.cs_svg %}<div style="margin-top:14px">{{ tl.cs_svg|safe }}</div>{% endif %}
+    <p class="muted" style="font-size:13px">{% if tl.opp %}{{ _('Comparé à son vis-à-vis au même poste.') }}{% else %}{{ _('Pas de vis-à-vis identifié au même poste.') }}{% endif %}</p>
+    {% else %}<p class="muted">{{ _('Choisissez un joueur pour comparer son or et ses sbires à ceux de son vis-à-vis.') }}</p>{% endif %}</div>
+  {% elif tl_state == 'loading' %}
+  <div class="note"><span class="muted">{{ _('Chargement de la chronologie en cours, actualisez dans un instant.') }}</span></div>
+  {% elif tl_state == 'empty' %}
+  <p class="muted">{{ _('La chronologie de cette partie n\'est pas disponible chez Riot.') }}</p>
+  {% else %}
+  <div class="note"><span class="muted">{% if msg == 'tcap' %}{{ _('Le plafond de chargements de chronologie de l\'heure est atteint, réessayez plus tard.') }}{% elif msg == 'tbusy' %}{{ _('Un chargement a déjà été tenté récemment, réessayez dans quelques minutes.') }}{% elif msg == 'terr' %}{{ _('La chronologie n\'a pas pu être chargée pour le moment.') }}{% else %}{{ _('Les graphiques d\'or, d\'expérience et d\'événements s\'appuient sur la chronologie de la partie, chargée une seule fois auprès de Riot.') }}{% endif %}</span>
+    <form method="post" action="{{ base }}/partie/{{ match_id }}/chronologie"><button class="btn-hx" type="submit">{{ _('Charger la chronologie') }}</button></form></div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% include "lol/public_tipjs.html" %}
+<div class="back" style="display:flex;justify-content:center;margin-top:24px"><a class="btn-hx" href="{{ base }}">{{ _('Retour à l\'accueil') }}</a></div>
+<script>(function(){var tabs=document.querySelectorAll(".mtabs a"),ps=document.querySelectorAll(".tp");if(!tabs.length)return;
+function show(){var h=(location.hash||"#vue").slice(1);if(!document.getElementById(h)||!document.getElementById(h).classList.contains("tp"))h="vue";
+ps.forEach(function(p){p.classList.toggle("on",p.id===h)});tabs.forEach(function(a){var on=a.dataset.tab===h;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
+window.addEventListener("hashchange",show);show()})()</script>
+{% endblock %}

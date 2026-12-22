@@ -1,0 +1,536 @@
+# Catalogue de traduction DiscordiaBot (domaine birthdays), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: birthdays 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid " (%(age)s ans)"
+msgstr " (%(age)s years old)"
+
+#, python-format
+msgid " — %(age)s ans"
+msgstr " — %(age)s years old"
+
+#, python-format
+msgid " — %(when)s."
+msgstr " — %(when)s."
+
+#, python-format
+msgid "%(date)s %(year)s"
+msgstr "%(date)s, %(year)s"
+
+#, python-format
+msgid "%(day)s %(month)s"
+msgstr "%(month)s %(day)s"
+
+#, python-format
+msgid "%(member)s n'a pas enregistré son anniversaire."
+msgstr "%(member)s hasn't saved a birthday."
+
+#, python-format
+msgid "%(n)s anniversaire annoncé."
+msgid_plural "%(n)s anniversaires annoncés."
+msgstr[0] "%(n)s birthday announced."
+msgstr[1] "%(n)s birthdays announced."
+
+#, python-format
+msgid "%(n)s annonce(s), %(errors)s avec erreur : %(first)s"
+msgstr "%(n)s announcement(s), %(errors)s with an error: %(first)s"
+
+msgid "(Modération) Enregistrer l'anniversaire d'un membre"
+msgstr "(Moderation) Save a member's birthday"
+
+msgid "1er"
+msgstr "1st"
+
+msgid "Afficher l'âge"
+msgstr "Show the age"
+
+msgid "Ajouter"
+msgstr "Add"
+
+msgid "Ajouter un anniversaire"
+msgstr "Add a birthday"
+
+msgid "Anniversaire"
+msgstr "Birthday"
+
+#, python-format
+msgid "Anniversaire de %(name)s enregistré."
+msgstr "%(name)s's birthday saved."
+
+#, python-format
+msgid "Anniversaire de %(name)s supprimé."
+msgstr "%(name)s's birthday deleted."
+
+msgid "Anniversaire introuvable."
+msgstr "Birthday not found."
+
+msgid "Anniversaires"
+msgstr "Birthdays"
+
+msgid "Anniversaires des membres"
+msgstr "Member birthdays"
+
+msgid "Annonce"
+msgstr "Announcement"
+
+msgid "Annonce du jour"
+msgstr "Today's announcement"
+
+msgid "Annoncer aujourd'hui maintenant"
+msgstr "Announce today now"
+
+msgid "Annoncer maintenant les anniversaires du jour ?"
+msgstr "Announce today's birthdays now?"
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "Année (facultatif)"
+msgstr "Year (optional)"
+
+msgid "Année de naissance (facultatif)"
+msgstr "Birth year (optional)"
+
+msgid "Attribué pour la journée puis retiré le lendemain. Il doit être placé sous le rôle du bot."
+msgstr "Given for the day, then removed the next day. It must be placed below the bot's role."
+
+msgid "Aucun"
+msgstr "None"
+
+msgid "Aucun anniversaire enregistré"
+msgstr "No birthday saved"
+
+msgid "Aucun anniversaire enregistré pour l'instant : `/anniversaire définir` pour ajouter le tien !"
+msgstr "No birthday saved yet: use `/birthday set` to add yours!"
+
+msgid "Aucun anniversaire à annoncer aujourd'hui (ou déjà annoncé)."
+msgstr "No birthday to announce today (or already announced)."
+
+msgid "Aucune annonce pour l'instant"
+msgstr "No announcement yet"
+
+msgid "Aujourd'hui"
+msgstr "Today"
+
+#, python-format
+msgid ""
+"Aujourd'hui : %(today)s (heure de Paris). Annonce automatique chaque jour à <strong>%(time)s</strong> ; si "
+"le bot était hors ligne à cette heure, l'annonce est faite à son retour tant que c'est encore le même jour."
+" Les membres ayant quitté le serveur ne sont pas annoncés."
+msgstr ""
+"Today: %(today)s (Paris time). Automatic announcement every day at <strong>%(time)s</strong>; if the bot "
+"was offline at that time, the announcement is made when it comes back as long as it is still the same day. "
+"Members who left the server are not announced."
+
+msgid "Bot hors ligne"
+msgstr "Bot offline"
+
+msgid "Calendrier"
+msgstr "Calendar"
+
+msgid "Cette commande est réservée aux membres ayant la permission « Gérer le serveur »."
+msgstr "This command is reserved for members with the \"Manage Server\" permission."
+
+msgid "Choisissez un membre ou indiquez un identifiant Discord valide."
+msgstr "Choose a member or enter a valid Discord id."
+
+msgid "Couleur de l'embed"
+msgstr "Embed colour"
+
+msgid "Couleur invalide (format #RRGGBB)."
+msgstr "Invalid colour (format #RRGGBB)."
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Effacer ta date d'anniversaire"
+msgstr "Delete your birthday"
+
+msgid "Embed festif"
+msgstr "Festive embed"
+
+msgid "Enregistrer l'anniversaire"
+msgstr "Save the birthday"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+msgid "Enregistrer ta date d'anniversaire"
+msgstr "Save your birthday"
+
+msgid "Enregistrés"
+msgstr "Saved"
+
+msgid "Envoyer aussi un MP"
+msgstr "Also send a DM"
+
+msgid "Envoyé en plus de l'annonce publique."
+msgstr "Sent in addition to the public announcement."
+
+msgid "Fin de la journée d'anniversaire"
+msgstr "End of the birthday"
+
+msgid "Heure d'annonce (Paris)"
+msgstr "Announcement time (Paris)"
+
+msgid "Heure d'annonce invalide (format HH:MM)."
+msgstr "Invalid announcement time (format HH:MM)."
+
+msgid "Historique"
+msgstr "History"
+
+msgid "Identifiant de rôle invalide."
+msgstr "Invalid role id."
+
+msgid "Identifiant de salon invalide."
+msgstr "Invalid channel id."
+
+msgid "Jour"
+msgstr "Day"
+
+msgid "Jour (1 à 31)"
+msgstr "Day (1 to 31)"
+
+msgid "Jour et mois doivent être des nombres."
+msgstr "Day and month must be numbers."
+
+#, python-format
+msgid "L'année doit être comprise entre %(min)s et %(max)s."
+msgstr "The year must be between %(min)s and %(max)s."
+
+msgid "L'année doit être un nombre."
+msgstr "The year must be a number."
+
+msgid "L'année est facultative : sans elle, l'âge n'est pas annoncé."
+msgstr "The year is optional: without it, the age is not announced."
+
+#, python-format
+msgid "Le %(day)s %(month)s n'existe pas."
+msgstr "%(month)s %(day)s does not exist."
+
+#, python-format
+msgid "Le 29 février n'existe pas en %(year)s."
+msgstr "February 29 does not exist in %(year)s."
+
+msgid "Le bot est hors ligne : annonce impossible."
+msgstr "The bot is offline: cannot announce."
+
+msgid "Le module Anniversaires est désactivé."
+msgstr "The Birthdays module is disabled."
+
+msgid "Le mois doit être compris entre 1 et 12."
+msgstr "The month must be between 1 and 12."
+
+msgid "Les 10 prochains anniversaires du serveur"
+msgstr "The server's next 10 birthdays"
+
+msgid "Les annonces envoyées apparaîtront ici, avec le rôle du jour attribué."
+msgstr "Sent announcements will appear here, with the day role that was given."
+
+msgid "Les deux modèles de message sont obligatoires."
+msgstr "Both message templates are required."
+
+msgid "Les membres enregistrent leur date d'anniversaire ; le bot la fête chaque année dans le salon choisi."
+msgstr "Members save their birthday; the bot celebrates it every year in the chosen channel."
+
+msgid "Les membres utilisent <code>/anniversaire définir</code>, ou ajoute-les toi-même."
+msgstr "Members use <code>/birthday set</code>, or add them yourself."
+
+#, python-format
+msgid "MP : %(error)s"
+msgstr "DM: %(error)s"
+
+msgid "Membre"
+msgstr "Member"
+
+msgid "Membre (toi par défaut)"
+msgstr "Member (you by default)"
+
+msgid "Membre concerné"
+msgstr "Member concerned"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Message (âge connu)"
+msgstr "Message (age known)"
+
+msgid "Message (âge inconnu ou masqué)"
+msgstr "Message (age unknown or hidden)"
+
+msgid "Message privé"
+msgstr "Direct message"
+
+msgid "Modifier"
+msgstr "Edit"
+
+msgid "Modifier un anniversaire"
+msgstr "Edit a birthday"
+
+msgid "Mois"
+msgstr "Month"
+
+msgid "Nom affiché (facultatif)"
+msgstr "Display name (optional)"
+
+msgid "Ou identifiant Discord"
+msgstr "Or Discord id"
+
+msgid "Par"
+msgstr "By"
+
+msgid "Prochain"
+msgstr "Next"
+
+msgid "Prochains anniversaires"
+msgstr "Upcoming birthdays"
+
+msgid "Repris automatiquement si le bot est connecté."
+msgstr "Filled in automatically if the bot is connected."
+
+msgid "Ré-annoncer (test)"
+msgstr "Announce again (test)"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Rôle"
+msgstr "Role"
+
+msgid "Rôle du jour"
+msgstr "Day role"
+
+msgid "Rôle du jour (facultatif)"
+msgstr "Day role (optional)"
+
+msgid "Salon d'annonce"
+msgstr "Announcement channel"
+
+msgid "Salon et heure de l'annonce quotidienne (heure de Paris)."
+msgstr "Channel and time of the daily announcement (Paris time)."
+
+msgid "Statut"
+msgstr "Status"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+#, python-format
+msgid "Supprimer l'anniversaire de %(name)s ?"
+msgstr "Delete %(name)s's birthday?"
+
+msgid "Titre de l'embed"
+msgstr "Embed title"
+
+msgid "Titre et couleur de l'encadré."
+msgstr "Title and colour of the box."
+
+msgid "Tu n'as pas encore enregistré ton anniversaire : utilise `/anniversaire définir`."
+msgstr "You haven't saved your birthday yet: use `/birthday set`."
+
+msgid "Tu n'avais pas enregistré d'anniversaire."
+msgstr "You hadn't saved a birthday."
+
+msgid "Utilisé si aucun membre n'est choisi."
+msgstr "Used if no member is chosen."
+
+msgid "Variables :"
+msgstr "Variables:"
+
+msgid "Voir la date d'anniversaire d'un membre"
+msgstr "See a member's birthday"
+
+msgid "a quitté le serveur"
+msgstr "left the server"
+
+msgid "admin-définir"
+msgstr "admin-set"
+
+msgid "anniversaire"
+msgstr "birthday"
+
+msgid "annoncé"
+msgstr "announced"
+
+msgid "année"
+msgstr "year"
+
+msgid "août"
+msgstr "August"
+
+msgid "attribué"
+msgstr "given"
+
+msgid "aujourd'hui"
+msgstr "today"
+
+msgid "aujourd'hui 🎉"
+msgstr "today 🎉"
+
+msgid "avril"
+msgstr "April"
+
+#, python-format
+msgid "dans %(n)s jour"
+msgid_plural "dans %(n)s jours"
+msgstr[0] "in %(n)s day"
+msgstr[1] "in %(n)s days"
+
+msgid "demain"
+msgstr "tomorrow"
+
+msgid "décembre"
+msgstr "December"
+
+msgid "définir"
+msgstr "set"
+
+msgid "erreur"
+msgstr "error"
+
+#, python-format
+msgid "erreur Discord %(status)s"
+msgstr "Discord error %(status)s"
+
+msgid "février"
+msgstr "February"
+
+msgid "janvier"
+msgstr "January"
+
+msgid "jour"
+msgstr "day"
+
+msgid "juillet"
+msgstr "July"
+
+msgid "juin"
+msgstr "June"
+
+msgid "mai"
+msgstr "May"
+
+msgid "mars"
+msgstr "March"
+
+msgid "membre"
+msgstr "member"
+
+msgid "mention du membre (@pseudo)"
+msgstr "member mention (@name)"
+
+#, python-format
+msgid "message : %(error)s"
+msgstr "message: %(error)s"
+
+msgid "mois"
+msgstr "month"
+
+msgid "nom du membre, sans mention"
+msgstr "member name, without a mention"
+
+msgid "nom du serveur"
+msgstr "server name"
+
+msgid "novembre"
+msgstr "November"
+
+msgid "octobre"
+msgstr "October"
+
+msgid "permissions insuffisantes"
+msgstr "insufficient permissions"
+
+msgid "prochains"
+msgstr "upcoming"
+
+msgid "retiré"
+msgstr "removed"
+
+#, python-format
+msgid "rôle : %(error)s"
+msgstr "role: %(error)s"
+
+msgid "rôle d'anniversaire introuvable"
+msgstr "birthday role not found"
+
+msgid "salon d'annonce introuvable"
+msgstr "announcement channel not found"
+
+msgid "septembre"
+msgstr "September"
+
+msgid "supprimer"
+msgstr "delete"
+
+msgid "voir"
+msgstr "view"
+
+msgid "Âge"
+msgstr "Age"
+
+msgid "âge atteint (modèle « âge connu » uniquement)"
+msgstr "age reached (\"age known\" template only)"
+
+msgid "— choisir —"
+msgstr "— choose —"
+
+#, python-format
+msgid "🎂 Anniversaire : %(status)s"
+msgstr "🎂 Birthday: %(status)s"
+
+#, python-format
+msgid "🎂 Anniversaire de %(member)s : **%(date)s**"
+msgstr "🎂 %(member)s's birthday: **%(date)s**"
+
+msgid "🎂 Anniversaire défini par un modérateur"
+msgstr "🎂 Birthday set by a moderator"
+
+#, python-brace-format
+msgid "🎂 Joyeux anniversaire {username} ! Toute l'équipe de {server} pense à toi aujourd'hui."
+msgstr "🎂 Happy birthday {username}! The whole {server} team is thinking of you today."
+
+#, python-brace-format
+msgid "🎂 Joyeux anniversaire {user} ! Toute la famille {server} te souhaite une excellente journée 🎉"
+msgstr "🎂 Happy birthday {user}! The whole {server} family wishes you a great day 🎉"
+
+#, python-brace-format
+msgid ""
+"🎂 Joyeux anniversaire {user} ! Tu fêtes tes **{age} ans** aujourd'hui, toute la famille {server} te "
+"souhaite une excellente journée 🎉"
+msgstr "🎂 Happy birthday {user}! You turn **{age}** today, the whole {server} family wishes you a great day 🎉"
+
+#, python-format
+msgid "🎂 L'anniversaire de %(member)s est enregistré : **%(when)s**."
+msgstr "🎂 %(member)s's birthday is saved: **%(when)s**."
+
+msgid "🎂 Prochains anniversaires"
+msgstr "🎂 Upcoming birthdays"
+
+#, python-format
+msgid "🎂 Ton anniversaire est enregistré : **%(when)s**."
+msgstr "🎂 Your birthday is saved: **%(when)s**."
+
+msgid "🎉 Joyeux anniversaire !"
+msgstr "🎉 Happy birthday!"
+
+msgid "🗑️ Ta date d'anniversaire a été effacée."
+msgstr "🗑️ Your birthday has been deleted."
+

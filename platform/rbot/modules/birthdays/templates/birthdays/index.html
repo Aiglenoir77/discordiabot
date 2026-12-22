@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .bd-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
+  .bd-actions form { display: inline-flex; margin: 0; }
+  td small { display: block; }
+  .bd-cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .bd-month { border-radius: var(--radius); padding: 12px; background: var(--surface-3); box-shadow: var(--shadow-surface-2); }
+  .bd-month h3 { margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
+  .bd-month ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .bd-month li { display: flex; gap: 8px; }
+  .bd-month li .d { color: var(--muted-foreground); font-variant-numeric: tabular-nums; min-width: 20px; }
+  .bd-month.is-empty { background: transparent; box-shadow: inset 0 0 0 1px var(--border); }
+  .bd-month.is-empty h3 { color: var(--muted-foreground); }
+  .bd-today-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .bd-today-card p { margin: 0; max-width: 70ch; }
+  .bd-today-card form { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bd-vars code { margin-right: 4px; }
+  .tile .v.small-v { font-size: 18px; }
+</style>
+
+{% set today_rows = rows | selectattr('days_until', 'equalto', 0) | list %}
+<div class="tabs" data-tabs="birthdays" {% if editing %}data-default="ajouter"{% endif %}>
+  <button type="button" class="tab" data-tab="liste"><span class="lbl">{{ _("Anniversaires") }}</span>{% if rows %}<span class="tab-n">{{ rows|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="calendrier"><span class="lbl">{{ _("Calendrier") }}</span></button>
+  <button type="button" class="tab" data-tab="ajouter"><span class="lbl">{{ _('Modifier') if editing else _('Ajouter') }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _("Historique") }}</span></button>
+</div>
+
+<div data-tab-panel="liste">
+  <div class="tiles">
+    <div class="tile"><div class="k">{{ _("Enregistrés") }}</div><div class="v">{{ rows|length }}</div></div>
+    <div class="tile"><div class="k">{{ _("Aujourd'hui") }}</div><div class="v">{{ today_rows|length }}</div></div>
+    <div class="tile"><div class="k">{{ _("Prochain") }}</div>
+      <div class="v small-v">{% if rows %}{{ rows[0].username or rows[0].user_id }} <span class="muted" style="font-size:var(--fs-body)">{{ rows[0].when_text }}</span>{% else %}—{% endif %}</div></div>
+  </div>
+
+  <section class="card bd-today-card">
+    <div>
+      <h2>{{ _("Annonce du jour") }}</h2>
+      <p class="muted"><small>{% trans today=today_text, time=config.announce_time %}Aujourd'hui : {{ today }} (heure de Paris). Annonce automatique chaque jour à
+        <strong>{{ time }}</strong> ; si le bot était hors ligne à cette heure, l'annonce est faite à son
+        retour tant que c'est encore le même jour. Les membres ayant quitté le serveur ne sont pas annoncés.{% endtrans %}</small></p>
+    </div>
+    <form method="post" action="/modules/birthdays/announce" data-confirm="{{ _('Annoncer maintenant les anniversaires du jour ?') }}" onsubmit="return confirm(this.dataset.confirm);">
+      {{ ui.checkbox("force", false, _("Ré-annoncer (test)")) }}
+      <button class="btn" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _("Annoncer aujourd'hui maintenant") }}</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>{{ _("Prochains anniversaires") }}</h2>
+    {% if rows %}
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ _("Membre") }}</th><th>{{ _("Date") }}</th><th>{{ _("Âge") }}</th><th>{{ _("Prochain") }}</th><th></th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr data-href="/modules/birthdays?edit={{ r.user_id }}#ajouter">
+          <td><strong>{{ r.username or r.user_id }}</strong>
+            {% if r.days_until == 0 %}<span class="badge accent">{{ _("aujourd'hui") }}</span>{% endif %}
+            {% if r.left %}<span class="badge">{{ _("a quitté le serveur") }}</span>{% endif %}
+            <small class="muted">{{ r.user_id }}</small></td>
+          <td>{{ r.date_text }}</td>
+          <td>{{ r.age_now if r.age_now is not none else '—' }}</td>
+          <td>{{ r.when_text }}</td>
+          <td>
+            <div class="bd-actions">
+              <a class="btn small ghost" href="/modules/birthdays?edit={{ r.user_id }}#ajouter">{{ _("Modifier") }}</a>
+              <form method="post" action="/modules/birthdays/{{ r.user_id }}/delete" data-confirm="{{ _('Supprimer l\'anniversaire de %(name)s ?', name=r.username) }}" onsubmit="return confirm(this.dataset.confirm);">
+                <button class="btn small danger">{{ _("Supprimer") }}</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">{{ module.icon }}</div>
+      <h3>{{ _("Aucun anniversaire enregistré") }}</h3>
+      <p>{% trans %}Les membres utilisent <code>/anniversaire définir</code>, ou ajoute-les toi-même.{% endtrans %}</p>
+      <button type="button" class="btn primary" onclick="document.querySelector('[data-tab=ajouter]').click()">{{ _("Ajouter un anniversaire") }}</button>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card" data-tab-panel="calendrier">
+  <div class="bd-cal">
+    {% for m in calendar %}
+    <div class="bd-month {{ 'is-empty' if not m['items'] }}">
+      <h3>{{ m.name }}{% if m['items'] %}<span class="badge">{{ m['items']|length }}</span>{% endif %}</h3>
+      {% if m['items'] %}
+      <ul>{% for r in m['items'] %}<li><span class="d">{{ r.day }}</span><span>{{ r.username or r.user_id }}</span></li>{% endfor %}</ul>
+      {% else %}<small class="muted">{{ _("Aucun") }}</small>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<form method="post" action="/modules/birthdays/save" data-tab-panel="ajouter">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Modifier un anniversaire') if editing else _('Ajouter un anniversaire') }}</h3>
+        <p>{{ _("L'année est facultative : sans elle, l'âge n'est pas annoncé.") }}</p></div>
+      <div class="section-body">
+        {% if editing %}
+          <input type="hidden" name="user_id" value="{{ editing.user_id }}">
+          <label>{{ _("Membre") }} <input value="{{ editing.username }} ({{ editing.user_id }})" disabled></label>
+        {% else %}
+          {% if members %}
+          <label>{{ _("Membre") }}
+            <select name="member_id">
+              <option value="">{{ _("— choisir —") }}</option>
+              {% for m in members %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+            </select>
+          </label>
+          {% endif %}
+          <div class="row">
+            {{ ui.input("user_id", "", _("Ou identifiant Discord"), hint=_("Utilisé si aucun membre n'est choisi.")) }}
+            {{ ui.input("username", "", _("Nom affiché (facultatif)"), hint=_("Repris automatiquement si le bot est connecté.")) }}
+          </div>
+        {% endif %}
+        <div class="row">
+          <label>{{ _("Jour") }} <input type="number" name="day" min="1" max="31" required value="{{ editing.day if editing else '' }}"></label>
+          <label>{{ _("Mois") }}
+            <select name="month">
+              {% for name in months %}<option value="{{ loop.index }}" {{ 'selected' if editing and editing.month == loop.index }}>{{ name }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>{{ _("Année (facultatif)") }}
+            <input type="number" name="year" min="{{ min_year }}" max="{{ max_year }}" value="{{ editing.year if editing and editing.year else '' }}">
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="form-footer">
+    {% if editing %}<a class="btn ghost" href="/modules/birthdays">{{ _("Annuler") }}</a>{% endif %}
+    <button class="btn primary">{{ _("Enregistrer l'anniversaire") }}</button>
+  </div>
+</form>
+
+<form method="post" action="/modules/birthdays/config" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Annonce") }}</h3><p>{{ _("Salon et heure de l'annonce quotidienne (heure de Paris).") }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.channel_select("channel_id", channels, config.channel_id, _("Salon d'annonce")) }}
+          {{ ui.input("announce_time", config.announce_time, _("Heure d'annonce (Paris)"), type="time") }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Rôle du jour") }}</h3><p>{{ _("Attribué pour la journée puis retiré le lendemain. Il doit être placé sous le rôle du bot.") }}</p></div>
+      <div class="section-body">{{ ui.role_select("role_id", roles, config.role_id, _("Rôle du jour (facultatif)")) }}</div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Message") }}</h3>
+        <p class="bd-vars">{{ _("Variables :") }} {% for k, v in variables.items() %}<code>{{ '{' ~ k ~ '}' }}</code> {{ v }}{{ ' · ' if not loop.last }}{% endfor %}</p></div>
+      <div class="section-body">
+        {{ ui.textarea("message_template", config.message_template, _("Message (âge connu)"), rows=3) }}
+        {{ ui.textarea("message_template_no_age", config.message_template_no_age, _("Message (âge inconnu ou masqué)"), rows=3) }}
+        {{ ui.checkbox("show_age", config.show_age, _("Afficher l'âge")) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Embed festif") }}</h3><p>{{ _("Titre et couleur de l'encadré.") }}</p></div>
+      <div class="section-body">
+        {{ ui.checkbox("embed_enabled", config.embed_enabled, _("Embed festif")) }}
+        <div class="row">
+          {{ ui.input("embed_title", config.embed_title, _("Titre de l'embed")) }}
+          {{ ui.input("embed_color", config.embed_color, _("Couleur de l'embed"), type="color") }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Message privé") }}</h3><p>{{ _("Envoyé en plus de l'annonce publique.") }}</p></div>
+      <div class="section-body">
+        {{ ui.checkbox("dm_enabled", config.dm_enabled, _("Envoyer aussi un MP")) }}
+        {{ ui.textarea("dm_template", config.dm_template, _("Message privé"), rows=2) }}
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _("Enregistrer les réglages") }}</button></div>
+</form>
+
+<section class="card" data-tab-panel="historique">
+  {% if history %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>{{ _("Jour") }}</th><th>{{ _("Membre") }}</th><th>{{ _("Statut") }}</th><th>{{ _("Rôle") }}</th></tr></thead>
+    <tbody>
+    {% for h in history %}
+      <tr>
+        <td>{{ h.date_local }}</td>
+        <td>{{ h.username or h.user_id }}</td>
+        <td><span class="badge {{ 'ok' if h.ok else 'error' }}">{{ h.status_text }}</span></td>
+        <td>{% if h.role_id %}{{ _('retiré') if h.role_removed else _('attribué') }}{% else %}—{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">📣</div><h3>{{ _("Aucune annonce pour l'instant") }}</h3>
+    <p>{{ _("Les annonces envoyées apparaîtront ici, avec le rôle du jour attribué.") }}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,493 @@
+# Catalogue de traduction DiscordiaBot (domaine logs), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: logs 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid " … (+%(n)s)"
+msgstr ""
+
+#, python-format
+msgid "%(h)s h %(m)s"
+msgstr ""
+
+#, python-format
+msgid "%(m)s min"
+msgstr ""
+
+#, python-format
+msgid "%(user)s a créé l'invitation `%(code)s` pour %(channel)s."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a quitté %(channel)s."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a quitté le serveur."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a rejoint %(channel)s."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a rejoint le serveur."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a été banni du serveur."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a été débanni."
+msgstr ""
+
+#, python-format
+msgid "%(user)s est passé de %(before)s à %(after)s."
+msgstr ""
+
+msgid "*(aucun texte)*"
+msgstr ""
+
+msgid "*(aucun)*"
+msgstr ""
+
+msgid "**Contenu :**"
+msgstr ""
+
+msgid "Activité vocale (arrivée, départ, déplacement)"
+msgstr ""
+
+msgid "Adhésion"
+msgstr ""
+
+msgid "Alertes Twitch / YouTube / RSS"
+msgstr ""
+
+msgid "Ancien pseudo"
+msgstr ""
+
+msgid "Anniversaires"
+msgstr ""
+
+msgid "Annonces"
+msgstr ""
+
+msgid "Après"
+msgstr ""
+
+msgid "Arrivé le"
+msgstr ""
+
+msgid "Arrivées de membres"
+msgstr ""
+
+msgid "Aucun événement"
+msgstr ""
+
+msgid "Aucun événement dans cette catégorie"
+msgstr ""
+
+msgid "AutoMod"
+msgstr ""
+
+msgid "Autres salons (ids)"
+msgstr ""
+
+msgid "Avant"
+msgstr ""
+
+msgid "Bannissements et débannissements"
+msgstr ""
+
+msgid "Bienvenue"
+msgstr ""
+
+msgid "Bot hors ligne : le log de test a été inscrit dans l'historique mais pas envoyé."
+msgstr ""
+
+msgid "Catégorie"
+msgstr ""
+
+msgid "Ce que le bot observe directement sur Discord."
+msgstr ""
+
+msgid "Ceci est un message de test envoyé depuis le tableau de bord : le journal fonctionne !"
+msgstr ""
+
+msgid "Choisis « Toutes » pour revoir l'ensemble du journal."
+msgstr ""
+
+msgid "Commandes personnalisées"
+msgstr ""
+
+msgid "Compte créé"
+msgstr ""
+
+msgid "Compte créé il y a moins de 7 jours."
+msgstr ""
+
+msgid "Conférence"
+msgstr ""
+
+msgid "Conserver l'historique (jours)"
+msgstr ""
+
+msgid "Constructeur d'embeds"
+msgstr ""
+
+msgid "Couleur"
+msgstr ""
+
+msgid "Création / suppression de rôles"
+msgstr ""
+
+msgid "Création / suppression de salons"
+msgstr ""
+
+msgid "Création d'invitations"
+msgstr ""
+
+msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Derniers événements"
+msgstr ""
+
+msgid "DiscordiaBot · module Journal"
+msgstr ""
+
+msgid "Départs de membres"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Envoie un embed de test dans le salon de logs, même si la catégorie « Général » est décochée."
+msgstr ""
+
+msgid "Envoyer un log de test"
+msgstr ""
+
+msgid "Envoyé"
+msgstr ""
+
+msgid "Expire après"
+msgstr ""
+
+msgid "Filtrer le journal"
+msgstr ""
+
+msgid "Forum"
+msgstr ""
+
+msgid "Giveaways"
+msgstr ""
+
+msgid "Général / autres"
+msgstr ""
+
+msgid "Historique local, plus récent en premier."
+msgstr ""
+
+msgid "ID"
+msgstr ""
+
+msgid "ID du message"
+msgstr ""
+
+#, python-format
+msgid "ID utilisateur : %(id)s"
+msgstr ""
+
+msgid "Ids des salons ignorés"
+msgstr ""
+
+msgid "Ignorer les bots (messages, vocal, rôles et pseudos)"
+msgstr ""
+
+msgid "Journal (logs)"
+msgstr ""
+
+msgid "Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans 📋│logs."
+msgstr ""
+
+#, python-format
+msgid "Le rôle %(role)s (`%(name)s`) a été créé."
+msgstr ""
+
+#, python-format
+msgid "Le rôle `@%(name)s` a été supprimé."
+msgstr ""
+
+#, python-format
+msgid "Le salon %(channel)s (`%(name)s`) a été créé."
+msgstr ""
+
+#, python-format
+msgid "Le salon `#%(name)s` a été supprimé."
+msgstr ""
+
+msgid "Les entrées plus anciennes sont purgées automatiquement."
+msgstr ""
+
+msgid ""
+"Les messages et l'activité vocale de ces salons ne sont pas journalisés. Le salon de logs est toujours "
+"ignoré."
+msgstr ""
+
+msgid ""
+"Les événements apparaîtront ici dès que le bot en observera ; « Envoyer un log de test » permet de vérifier"
+" le salon."
+msgstr ""
+
+msgid "Lien"
+msgstr ""
+
+msgid "Log de test envoyé dans le salon de logs."
+msgstr ""
+
+msgid "Logs envoyés par les autres modules (règlement, bienvenue, modération…)."
+msgstr ""
+
+msgid "Membres"
+msgstr ""
+
+msgid "Membres restants"
+msgstr ""
+
+#, python-format
+msgid "Message de %(user)s modifié dans %(channel)s"
+msgstr ""
+
+#, python-format
+msgid "Message de %(user)s supprimé dans %(channel)s."
+msgstr ""
+
+msgid "Messages modifiés"
+msgstr ""
+
+msgid "Messages programmés"
+msgstr ""
+
+msgid "Messages supprimés"
+msgstr ""
+
+msgid "Modération"
+msgstr ""
+
+msgid "Média"
+msgstr ""
+
+msgid "Niveaux & XP"
+msgstr ""
+
+msgid "Nouveau pseudo"
+msgstr ""
+
+msgid "Par"
+msgstr ""
+
+#, python-format
+msgid "Pièces jointes (%(n)s)"
+msgstr ""
+
+msgid "Raison"
+msgstr ""
+
+msgid "Règlement"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages du journal enregistrés."
+msgstr ""
+
+msgid "Résumé"
+msgstr ""
+
+msgid "Rôles"
+msgstr ""
+
+msgid "Rôles en libre-service"
+msgstr ""
+
+msgid "Rôles et pseudos des membres"
+msgstr ""
+
+msgid "Salon"
+msgstr ""
+
+msgid "Salon de logs"
+msgstr ""
+
+msgid "Salon et options"
+msgstr ""
+
+msgid "Salon où le bot publie le journal, et durée de conservation de l'historique affiché ici."
+msgstr ""
+
+msgid "Salons actuellement ignorés"
+msgstr ""
+
+msgid "Salons ignorés"
+msgstr ""
+
+msgid "Salons textuels"
+msgstr ""
+
+msgid "Sondages"
+msgstr ""
+
+msgid "Statistiques"
+msgstr ""
+
+msgid "Textuel"
+msgstr ""
+
+msgid "Tickets de support"
+msgstr ""
+
+msgid "Toutes"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Un id par ligne (salons vocaux, salons Stats…)."
+msgstr ""
+
+#, python-format
+msgid "Un message ancien (absent du cache, contenu inconnu) a été supprimé dans %(channel)s."
+msgstr ""
+
+msgid "Utilisateur"
+msgstr ""
+
+msgid "Utilisations max."
+msgstr ""
+
+msgid "Vocal"
+msgstr ""
+
+msgid "Vocaux temporaires"
+msgstr ""
+
+#, python-format
+msgid "[aller au message](%(url)s)"
+msgstr ""
+
+msgid "aucun"
+msgstr ""
+
+msgid "aucune"
+msgstr ""
+
+msgid "fichier"
+msgstr ""
+
+msgid "illimitées"
+msgstr ""
+
+msgid "inconnu"
+msgstr ""
+
+msgid "jamais"
+msgstr ""
+
+msgid "temporaire"
+msgstr ""
+
+msgid "Échec de l'envoi : vérifiez le salon de logs et les permissions du bot."
+msgstr ""
+
+msgid "Événement"
+msgstr ""
+
+msgid "Événements des modules"
+msgstr ""
+
+msgid "Événements du serveur"
+msgstr ""
+
+msgid "⚠️ Attention"
+msgstr ""
+
+msgid "✏️ Membre modifié"
+msgstr ""
+
+msgid "✏️ Message modifié"
+msgstr ""
+
+msgid "✏️ Pseudo modifié"
+msgstr ""
+
+msgid "➕ Rôles ajoutés"
+msgstr ""
+
+msgid "➖ Rôles retirés"
+msgstr ""
+
+msgid "🎭 Rôle créé"
+msgstr ""
+
+msgid "🎭 Rôles modifiés"
+msgstr ""
+
+msgid "📁 Salon créé"
+msgstr ""
+
+msgid "📤 Départ d'un membre"
+msgstr ""
+
+msgid "📥 Arrivée d'un membre"
+msgstr ""
+
+msgid "🔀 Déplacement vocal"
+msgstr ""
+
+msgid "🔇 Déconnexion vocale"
+msgstr ""
+
+msgid "🔊 Connexion vocale"
+msgstr ""
+
+msgid "🔗 Invitation créée"
+msgstr ""
+
+msgid "🔨 Membre banni"
+msgstr ""
+
+msgid "🕊️ Membre débanni"
+msgstr ""
+
+msgid "🗑️ Message supprimé"
+msgstr ""
+
+msgid "🗑️ Rôle supprimé"
+msgstr ""
+
+msgid "🗑️ Salon supprimé"
+msgstr ""
+
+msgid "🤖 Bot"
+msgstr ""
+
+msgid "🧪 Log de test"
+msgstr ""
+

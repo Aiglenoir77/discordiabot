@@ -1,0 +1,75 @@
+{# Styles propres au module Économie (composants absents du socle), uniquement à partir des variables. #}
+<style>
+  .eco-av { width: 32px; height: 32px; border-radius: 50%; flex: none; object-fit: cover; display: inline-grid; place-items: center;
+            background: color-mix(in oklab, var(--fluid-accent) 22%, var(--surface-3)); color: var(--foreground);
+            font-size: var(--fs-caption); font-variation-settings: var(--w-semibold); box-shadow: var(--image-ring); }
+  .eco-av.lg { width: 48px; height: 48px; font-size: var(--fs-title); }
+  .eco-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .eco-user > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .r { text-align: right; }
+  .eco-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .eco-head h2 { margin: 0; }
+  .eco-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .eco-cols > .card { margin-bottom: 0; }
+  .eco-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .eco-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); min-width: 0; }
+  .eco-list li:first-child { border-top: 0; }
+  .eco-list .rk { width: 28px; flex: none; text-align: center; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .eco-list .txt { flex: 1; min-width: 0; }
+  .eco-list div.txt > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .eco-list a.txt { color: inherit; text-decoration: none; }
+  .eco-list .txt small { color: var(--muted-foreground); }
+  .eco-list .amt { flex: none; font-variant-numeric: tabular-nums; font-variation-settings: var(--w-semibold); }
+  .pos { color: var(--success); }
+  .neg { color: var(--destructive); }
+  .eco-row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 16px; }
+  .eco-sim { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+  .eco-sim > div { padding: 10px 12px; border-radius: var(--radius); background: var(--hover); }
+  .eco-sim .v { font-size: var(--fs-title); line-height: var(--lh-title); font-variation-settings: var(--w-semibold); font-variant-numeric: tabular-nums; }
+  .eco-sim .k { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
+  .eco-sim .total { background: color-mix(in oklab, var(--fluid-accent) 14%, transparent); }
+  .eco-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--tint); }
+  .eco-bar > span { display: block; height: 100%; transition: flex-grow var(--moderate) var(--ease-moderate); }
+  .eco-bar > span:nth-child(1) { background: var(--fluid-accent); }
+  .eco-bar > span:nth-child(2) { background: var(--accent-teal); }
+  .eco-bar > span:nth-child(3) { background: var(--accent-cool); }
+  .eco-bar > span:nth-child(4) { background: var(--warning); }
+  .eco-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
+  .eco-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  .eco-game { display: grid; grid-template-columns: minmax(140px, 1fr) repeat(3, minmax(90px, 120px)); gap: 8px 12px; align-items: end;
+              padding: 10px 12px; border-radius: var(--radius); background: var(--hover); }
+  .eco-game label.check { align-self: center; }
+  .eco-q { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px; border-radius: var(--radius); background: var(--hover); }
+  .eco-q.today { box-shadow: inset 0 0 0 1px var(--fluid-accent); }
+  .eco-q .n { color: var(--muted-foreground); font-variant-numeric: tabular-nums; padding-top: 8px; }
+  .eco-q .body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .eco-q .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .eco-q .choice { display: flex; gap: 6px; align-items: center; }
+  .eco-q .choice input[type=radio] { flex: none; width: 16px; height: 16px; accent-color: var(--fluid-accent); }
+  .eco-q-list { display: flex; flex-direction: column; gap: 8px; }
+  .icon-btn { width: 32px; height: 32px; padding: 0; }
+  .eco-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--border); }
+  .eco-seg label { flex-direction: row; justify-content: center; align-items: center; height: 30px; border-radius: 7px; cursor: pointer; position: relative;
+                   color: var(--muted-foreground); font-variation-settings: var(--w-normal); transition: color var(--fast) var(--ease-fast), background-color var(--fast) var(--ease-fast); }
+  .eco-seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .eco-seg label:has(input:checked) { background: var(--surface-3); color: var(--foreground); box-shadow: var(--shadow-surface-2); font-variation-settings: var(--w-semibold); }
+  .eco-seg label:has(input:focus-visible) { outline: 1px solid var(--focus-ring); }
+  dialog.eco-dialog { border: 0; padding: 20px; border-radius: var(--radius-outer); width: min(560px, calc(100% - 32px)); max-height: calc(100% - 32px);
+                      background: var(--surface-4); color: var(--foreground); box-shadow: var(--shadow-surface-4); }
+  dialog.eco-dialog::backdrop { background: color-mix(in srgb, var(--background) 70%, transparent); }
+  dialog.eco-dialog h2 { margin-top: 0; }
+  [data-kind-only][hidden], [data-empty-q][hidden] { display: none; }
+  .eco-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .eco-profile { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .eco-profile .big { font-size: var(--fs-display); line-height: var(--lh-display); font-variation-settings: var(--w-bold); font-variant-numeric: tabular-nums; }
+  @media (max-width: 980px) { .eco-cols { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    .eco-game { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .eco-game > :first-child { grid-column: 1 / -1; }
+    .eco-q { grid-template-columns: minmax(0, 1fr) auto; }
+    .eco-q .n { display: none; }
+    .eco-q .choices { grid-template-columns: 1fr; }
+    .hide-sm { display: none; }
+  }
+</style>

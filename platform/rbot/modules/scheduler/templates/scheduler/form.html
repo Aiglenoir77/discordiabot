@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .back-link { display: inline-flex; margin-bottom: 8px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
+  .back-link:hover { color: var(--foreground); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 16px; align-items: start; }
+  .split > aside { position: sticky; top: 16px; }
+  @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
+  .flash ul { margin: 4px 0 0; padding-left: 18px; }
+  .sched-days { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  /* Aperçu Discord : compléments de .dc-preview (socle) */
+  .dc-msg { display: flex; gap: 12px; align-items: flex-start; }
+  .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
+  .dc-main { flex: 1; min-width: 0; }
+  .dc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .dc-bot { background: var(--fluid-accent); color: #fff; font-size: 10px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
+  .dc-time { color: #949ba4; font-size: 12px; }
+  .dc-content, .dc-embed-desc { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dc-mention { background: rgb(0 168 252 / 0.18); color: #7cc8ff; border-radius: 3px; padding: 0 2px; }
+  .dc-preview .dc-embed { display: grid; gap: 4px; }
+  .dc-embed-title { color: #f2f3f5; font-variation-settings: var(--w-semibold); }
+  .dc-embed img { max-width: 100%; border-radius: 4px; }
+  .dc-embed-footer { color: #b5bac1; font-size: 12px; }
+  .split .section { grid-template-columns: 1fr; gap: 12px; }
+  [hidden] { display: none !important; }
+</style>
+
+<header class="page-head">
+  <div>
+    <a class="back-link" href="/modules/scheduler">← {{ module.title }}</a>
+    <h1>{{ _('Modifier le message') if v.id else _('Nouveau message') }}</h1>
+    <p class="muted">{{ v.title if v.id else _('Annonce texte ou embed, envoyée une fois ou de façon récurrente.') }}</p>
+  </div>
+  {% if v.id %}<span class="badge {{ 'ok' if v.enabled else '' }}">{{ _('Actif') if v.enabled else _('Inactif') }}</span>{% endif %}
+</header>
+{% if not enabled %}<div class="flash info"><span>{{ _('Le module est désactivé : le message sera enregistré mais pas envoyé.') }}</span></div>{% endif %}
+
+{% if errors %}
+<div class="flash error"><span><strong>{{ _("Le message n'a pas été enregistré :") }}</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span>
+</div>
+{% endif %}
+
+<form method="post" action="/modules/scheduler/save" class="split" id="sched-form">
+  <input type="hidden" name="id" value="{{ v.id or '' }}">
+  <div>
+    <div class="card">
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Destination') }}</h3><p>{{ _("Le titre interne n'apparaît que dans le tableau de bord.") }}</p></div>
+        <div class="section-body">
+          {{ ui.input("title", v.title, _("Titre interne")) }}
+          {{ ui.channel_select("channel_id", channels, v.channel_id, label=_("Salon"), allow_empty=False) }}
+          <div class="row">
+            <label>{{ _('Mention') }}
+              <select name="mention_kind" id="mention_kind">
+                <option value="" {{ 'selected' if not v.mention_kind }}>{{ _('Aucune') }}</option>
+                <option value="everyone" {{ 'selected' if v.mention_kind == 'everyone' }}>@everyone</option>
+                <option value="here" {{ 'selected' if v.mention_kind == 'here' }}>@here</option>
+                <option value="role" {{ 'selected' if v.mention_kind == 'role' }}>{{ _('Un rôle…') }}</option>
+              </select>
+            </label>
+            <div id="mention_role_wrap">{{ ui.role_select("mention_role", roles, v.mention_role, label=_("Rôle à mentionner"), allow_empty=False) }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Contenu') }}</h3><p>{{ _('Markdown Discord accepté. Le texte est facultatif si un embed est utilisé.') }}</p></div>
+        <div class="section-body">
+          {{ ui.textarea("content", v.content, _("Texte du message"), rows=5) }}
+          {{ ui.checkbox("embed_enabled", v.embed_enabled, _("Ajouter un embed")) }}
+        </div>
+      </div>
+      <div class="section" id="embed_fields">
+        <div class="section-head"><h3>{{ _('Embed') }}</h3><p>{{ _('Encadré coloré affiché sous le texte.') }}</p></div>
+        <div class="section-body">
+          <div class="row">
+            {{ ui.input("embed_title", v.embed_title, _("Titre")) }}
+            {{ ui.input("embed_color", v.embed_color or '#6b97ff', _("Couleur"), type="color") }}
+          </div>
+          {{ ui.textarea("embed_description", v.embed_description, _("Description"), rows=6) }}
+          <div class="row">
+            {{ ui.input("embed_image_url", v.embed_image_url, _("URL de l'image"), type="url") }}
+            {{ ui.input("embed_footer", v.embed_footer, _("Pied de page")) }}
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Planification') }}</h3><p>{{ _("Heures exprimées à l'heure de Paris.") }}</p></div>
+        <div class="section-body">
+          <label>{{ _('Fréquence') }}
+            <select name="schedule_type" id="schedule_type">
+              {% for key, label in schedule_types.items() %}
+              <option value="{{ key }}" {{ 'selected' if v.schedule_type == key }}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <div data-types="once interval">
+            <label><span data-types="once">{{ _("Date et heure d'envoi (heure de Paris)") }}</span><span data-types="interval">{{ _("Premier envoi (facultatif, heure de Paris)") }}</span>
+              <input type="datetime-local" name="run_at" value="{{ v.run_at or '' }}">
+            </label>
+          </div>
+          <div data-types="daily weekly monthly">{{ ui.input("time_of_day", v.time_of_day, _("Heure d'envoi (heure de Paris)"), type="time") }}</div>
+          <div data-types="weekly" class="stack" style="gap:8px">
+            <span class="caption muted">{{ _("Jours") }}</span>
+            <div class="sched-days">
+              {% for d in weekdays %}
+              <label class="check"><input type="checkbox" name="weekdays" value="{{ loop.index0 }}" {{ 'checked' if loop.index0 in v.weekdays_list }}> {{ d }}</label>
+              {% endfor %}
+            </div>
+          </div>
+          <div data-types="monthly">
+            {{ ui.input("day_of_month", v.day_of_month, _("Jour du mois"), type="number", hint=_("29, 30 ou 31 : envoyé le dernier jour des mois plus courts.")) }}
+          </div>
+          <div data-types="interval">
+            {{ ui.input("interval_minutes", v.interval_minutes, _("Intervalle (minutes)"), type="number", hint=_("Minimum %(min)s minutes. 1440 = un jour.", min=min_interval)) }}
+          </div>
+          {{ ui.checkbox("enabled", v.enabled, _("Message actif")) }}
+        </div>
+      </div>
+    </div>
+    <div class="form-footer">
+      <a class="btn ghost" href="/modules/scheduler">{{ _("Annuler") }}</a>
+      <button class="btn primary">{{ _("Enregistrer le message") }}</button>
+    </div>
+  </div>
+
+  <aside class="card">
+    <h2>{{ _('Aperçu') }}</h2>
+    <div class="dc-preview">
+      <div class="dc-msg">
+        <div class="dc-avatar" aria-hidden="true">{{ brand_name[:1] }}</div>
+        <div class="dc-main">
+          <div class="dc-head"><span class="dc-name">{{ brand_name }}</span><span class="dc-bot">BOT</span><span class="dc-time">{{ _("Aujourd'hui") }}</span></div>
+          <div class="dc-content" id="pv-content"></div>
+          <div class="dc-embed" id="pv-embed">
+            <div class="dc-embed-title" id="pv-title"></div>
+            <div class="dc-embed-desc" id="pv-desc"></div>
+            <img id="pv-image" alt="">
+            <div class="dc-embed-footer" id="pv-footer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption muted" style="margin:8px 0 0">{{ _("Aperçu approximatif : le Markdown n'est pas interprété.") }}</p>
+  </aside>
+</form>
+
+<script>
+(function () {
+  const f = document.getElementById('sched-form');
+  const $ = (n) => f.elements[n];
+  const byId = (id) => document.getElementById(id);
+  const roleSel = $('mention_role');
+  function roleName() {
+    if (roleSel && roleSel.tagName === 'SELECT' && roleSel.selectedIndex >= 0) return roleSel.options[roleSel.selectedIndex].text;
+    return {{ _('@rôle')|tojson }};
+  }
+  function update() {
+    const type = $('schedule_type').value;
+    document.querySelectorAll('[data-types]').forEach((el) => {
+      el.hidden = !el.dataset.types.split(' ').includes(type);
+    });
+    const kind = $('mention_kind').value;
+    byId('mention_role_wrap').hidden = kind !== 'role';
+    const embedOn = $('embed_enabled').checked;
+    byId('embed_fields').hidden = !embedOn;
+
+    const content = byId('pv-content');
+    content.textContent = '';
+    const mention = kind === 'everyone' ? '@everyone' : kind === 'here' ? '@here' : kind === 'role' ? roleName() : '';
+    if (mention) {
+      const span = document.createElement('span');
+      span.className = 'dc-mention';
+      span.textContent = mention;
+      content.appendChild(span);
+      if ($('content').value.trim()) content.appendChild(document.createTextNode('\n'));
+    }
+    content.appendChild(document.createTextNode($('content').value.trim()));
+
+    const embed = byId('pv-embed');
+    embed.hidden = !embedOn;
+    embed.style.borderLeftColor = $('embed_color').value || '#6b97ff';
+    byId('pv-title').textContent = $('embed_title').value;
+    byId('pv-desc').textContent = $('embed_description').value;
+    byId('pv-footer').textContent = $('embed_footer').value;
+    const img = byId('pv-image');
+    const url = $('embed_image_url').value.trim();
+    img.hidden = !/^https?:\/\//.test(url);
+    if (!img.hidden) img.src = url;
+    ['pv-title', 'pv-desc', 'pv-footer'].forEach((id) => { byId(id).hidden = !byId(id).textContent; });
+  }
+  f.addEventListener('input', update);
+  f.addEventListener('change', update);
+  update();
+})();
+</script>
+{% endblock %}

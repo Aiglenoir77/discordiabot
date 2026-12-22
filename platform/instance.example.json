@@ -1,0 +1,21 @@
+{
+  "_comment": "Copiez en instance.json (ignoré par git) et renseignez les IDs Discord de votre serveur. Clés vides ou absentes = module non préconfiguré.",
+  "MODERATOR_ROLE_ID": "",
+  "MEMBER_ROLE_ID": "",
+  "CLIPS_CHANNEL_ID": "",
+  "BOT_COMMANDS_CHANNEL": "",
+  "BOOST_CHANNEL": "",
+  "BIRTHDAYS_CHANNEL": "",
+  "LOGS_CHANNEL_ID": "",
+  "LOGS_IGNORED_CHANNELS": [],
+  "RULES_CHANNEL": "",
+  "WELCOME_CHANNEL": "",
+  "SCHEDULER_CHANNEL": "",
+  "SESSIONS_CHANNEL": "",
+  "SESSIONS_VOICE_CATEGORY": "",
+  "STATS_PROTECTED_CHANNELS": [],
+  "LOL_CHANNEL": "",
+  "LOL_LIVE_CHANNEL": "",
+  "LOL_DUO_CHANNEL": "",
+  "LOL_NEWS_CHANNEL": ""
+}

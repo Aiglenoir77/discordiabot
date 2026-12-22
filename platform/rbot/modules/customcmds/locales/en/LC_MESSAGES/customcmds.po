@@ -1,0 +1,561 @@
+# Catalogue de traduction DiscordiaBot (domaine customcmds), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: customcmds 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(h)s h %(m)s min"
+msgstr "%(h)s h %(m)s min"
+
+#, python-format
+msgid "%(m)s min"
+msgstr "%(m)s min"
+
+#, python-format
+msgid "%(m)s min %(s)s s"
+msgstr "%(m)s min %(s)s s"
+
+#, python-format
+msgid "%(n)s alias au maximum."
+msgstr "%(n)s aliases at most."
+
+#, python-format
+msgid "%(n)s s"
+msgstr "%(n)s s"
+
+#, python-format
+msgid "%(user)s a utilisé `%(label)s` dans %(channel)s"
+msgstr "%(user)s used `%(label)s` in %(channel)s"
+
+#, python-format
+msgid "%(user)s, je ne peux pas t'envoyer de message privé (MP fermés ?)."
+msgstr "%(user)s, I can't send you a direct message (DMs closed?)."
+
+msgid "(aucune réponse : seules les actions de rôles seront exécutées)"
+msgstr "(no reply: only the role actions will be run)"
+
+#, python-brace-format
+msgid "1er mot des arguments ({arg1} … {arg9})"
+msgstr "1st word of the arguments ({arg1} … {arg9})"
+
+#, python-format
+msgid "Activation impossible : %(errors)s"
+msgstr "Cannot enable: %(errors)s"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Activer"
+msgstr "Enable"
+
+msgid "Ajouter"
+msgstr "Add"
+
+msgid "Alias (commande à préfixe)"
+msgstr "Aliases (prefix command)"
+
+#, python-format
+msgid "Alias : %(aliases)s"
+msgstr "Aliases: %(aliases)s"
+
+#, python-format
+msgid "Alias « %(alias)s » invalide."
+msgstr "Alias \"%(alias)s\" is invalid."
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "Aperçu"
+msgstr "Preview"
+
+msgid "Arguments de test"
+msgstr "Test arguments"
+
+msgid "Aucun = tous les salons."
+msgstr "None = all channels."
+
+msgid "Aucun = tout le monde."
+msgstr "None = everyone."
+
+msgid "Aucune commande pour l'instant"
+msgstr "No command yet"
+
+msgid "Aujourd'hui"
+msgstr "Today"
+
+msgid "Basculer (ajoute ou retire)"
+msgstr "Toggle (adds or removes)"
+
+msgid "Cette commande n'est pas disponible dans ce salon."
+msgstr "This command is not available in this channel."
+
+msgid "Cette commande n'existe plus."
+msgstr "This command no longer exists."
+
+msgid "Cette commande s'utilise uniquement sur un serveur."
+msgstr "This command can only be used in a server."
+
+msgid "Commande"
+msgstr "Command"
+
+msgid "Commande active"
+msgstr "Command enabled"
+
+msgid "Commande introuvable."
+msgstr "Command not found."
+
+msgid "Commande non enregistrée :"
+msgstr "Command not saved:"
+
+msgid "Commande personnalisée"
+msgstr "Custom command"
+
+#, python-format
+msgid "Commande personnalisée %(label)s"
+msgstr "Custom command %(label)s"
+
+#, python-format
+msgid "Commande « %(name)s » activée."
+msgstr "Command \"%(name)s\" enabled."
+
+#, python-format
+msgid "Commande « %(name)s » créée."
+msgstr "Command \"%(name)s\" created."
+
+#, python-format
+msgid "Commande « %(name)s » désactivée."
+msgstr "Command \"%(name)s\" disabled."
+
+#, python-format
+msgid "Commande « %(name)s » mise à jour."
+msgstr "Command \"%(name)s\" updated."
+
+#, python-format
+msgid "Commande « %(name)s » supprimée."
+msgstr "Command \"%(name)s\" deleted."
+
+msgid "Commandes"
+msgstr "Commands"
+
+msgid "Commandes personnalisées"
+msgstr "Custom commands"
+
+msgid "Commandes slash : modification appliquée au prochain démarrage du bot."
+msgstr "Slash commands: change applied at the next bot startup."
+
+#, python-format
+msgid "Commandes slash actives : %(count)s / %(limit)s (limite Discord du serveur, commandes du bot comprises)."
+msgstr "Active slash commands: %(count)s / %(limit)s (Discord server limit, bot commands included)."
+
+#, python-format
+msgid "Commandes slash non enregistrées (conflit de nom ou limite atteinte) : %(names)s"
+msgstr "Slash commands not registered (name conflict or limit reached): %(names)s"
+
+#, python-format
+msgid "Commandes slash synchronisées avec Discord (%(n)s au total)."
+msgstr "Slash commands synced with Discord (%(n)s in total)."
+
+msgid "Commandes à préfixe ou slash créées depuis le web : réponses texte/embed, variables, actions de rôles."
+msgstr "Prefix or slash commands created from the web: text/embed replies, variables, role actions."
+
+msgid "Comportement de la réponse et délai entre deux utilisations."
+msgstr "Reply behaviour and delay between two uses."
+
+#, python-format
+msgid "Copie « %(name)s » créée (désactivée) : modifie-la puis active-la."
+msgstr "Copy \"%(name)s\" created (disabled): edit it, then enable it."
+
+msgid "Couleur"
+msgstr "Color"
+
+msgid "Crée une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles."
+msgstr "Create an automatic reply to a slash or prefix command, with text, embed and role actions."
+
+msgid "Créer la commande"
+msgstr "Create the command"
+
+msgid "Créer une commande"
+msgstr "Create a command"
+
+msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
+msgstr "Ctrl/Cmd + click to select several."
+
+msgid "Description (affichée dans Discord pour la commande slash)"
+msgstr "Description (shown in Discord for the slash command)"
+
+#, python-format
+msgid "Description : %(n)s caractères au maximum."
+msgstr "Description: %(n)s characters at most."
+
+msgid "Description de l'embed"
+msgstr "Embed description"
+
+msgid "Dupliquer"
+msgstr "Duplicate"
+
+msgid "Déclenchement"
+msgstr "Trigger"
+
+msgid "Délai de réutilisation par membre (secondes, 0 = aucun)"
+msgstr "Reuse delay per member (seconds, 0 = none)"
+
+msgid "Désactiver"
+msgstr "Disable"
+
+msgid "Embed"
+msgstr "Embed"
+
+msgid "En mode embed : texte facultatif affiché au-dessus de l'embed."
+msgstr "In embed mode: optional text shown above the embed."
+
+msgid "Enregistrer la commande"
+msgstr "Save the command"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+msgid "Envoyer la réponse en message privé"
+msgstr "Send the reply as a direct message"
+
+msgid "Erreur"
+msgstr "Error"
+
+msgid "Erreur lors de l'enregistrement des commandes slash (voir les journaux)."
+msgstr "Error while registering slash commands (see the logs)."
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Ids séparés par des virgules (bot hors ligne)"
+msgstr "IDs separated by commas (bot offline)"
+
+#, python-format
+msgid "Ignorées (conflit ou limite) : %(names)s."
+msgstr "Ignored (conflict or limit): %(names)s."
+
+msgid "Inactive"
+msgstr "Inactive"
+
+msgid "Je ne peux pas t'envoyer de message privé (MP fermés ?)."
+msgstr "I can't send you a direct message (DMs closed?)."
+
+msgid "L'URL de l'image doit commencer par http:// ou https://."
+msgstr "The image URL must start with http:// or https://."
+
+#, python-format
+msgid "L'alias « %(alias)s » est déjà utilisé."
+msgstr "Alias \"%(alias)s\" is already in use."
+
+#, python-format
+msgid "L'alias « %(alias)s » est identique au nom."
+msgstr "Alias \"%(alias)s\" is the same as the name."
+
+msgid "L'embed est vide : renseigne au moins un titre, une description ou une image."
+msgstr "The embed is empty: fill in at least a title, a description or an image."
+
+msgid "La réponse est vide (et aucune action de rôle n'est définie)."
+msgstr "The reply is empty (and no role action is defined)."
+
+msgid "Le délai de réutilisation ne peut pas être négatif."
+msgstr "The reuse delay cannot be negative."
+
+msgid "Le module Commandes personnalisées est désactivé."
+msgstr "The Custom commands module is disabled."
+
+msgid "Le nom de la commande et la façon de l'appeler."
+msgstr "The command name and how to call it."
+
+#, python-format
+msgid "Le nom « %(name)s » est déjà utilisé par une autre commande personnalisée."
+msgstr "The name \"%(name)s\" is already used by another custom command."
+
+#, python-format
+msgid "Le nom « %(name)s » est déjà utilisé par une commande du bot."
+msgstr "The name \"%(name)s\" is already used by a bot command."
+
+msgid ""
+"Le rôle du bot doit être au-dessus de ces rôles, avec la permission « Gérer les rôles ». Les utilisations "
+"sont notées dans le journal."
+msgstr "The bot role must be above these roles, with the \"Manage Roles\" permission. Uses are recorded in the log."
+
+#, python-format
+msgid "Limite Discord atteinte : %(n)s commandes slash au maximum sur le serveur."
+msgstr "Discord limit reached: %(n)s slash commands at most on the server."
+
+#, python-format
+msgid "Membre : %(id)s"
+msgstr "Member: %(id)s"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Message si la permission manque"
+msgstr "Message when permission is missing"
+
+msgid "Minuscules, chiffres, « - » ou « _ » ; 32 caractères au maximum."
+msgstr "Lowercase letters, digits, \"-\" or \"_\"; 32 characters at most."
+
+#, python-format
+msgid "Modifier « %(name)s »"
+msgstr "Edit \"%(name)s\""
+
+msgid "Ne rien répondre pendant le délai de réutilisation (commandes à préfixe)"
+msgstr "Do not reply during the reuse delay (prefix commands)"
+
+msgid "Nom"
+msgstr "Name"
+
+msgid "Nom invalide : 1 à 32 caractères, lettres minuscules, chiffres, « - » ou « _ », sans espace."
+msgstr "Invalid name: 1 to 32 characters, lowercase letters, digits, \"-\" or \"_\", no spaces."
+
+msgid "Nouvelle commande"
+msgstr "New command"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Options et rôles"
+msgstr "Options and roles"
+
+msgid "Pied de page"
+msgstr "Footer"
+
+msgid "Pour les commandes à préfixe. Ex. « ! » → !regles. 1 à 5 caractères, sans espace."
+msgstr "For prefix commands. E.g. \"!\" → !rules. 1 to 5 characters, no spaces."
+
+msgid "Préfixe"
+msgstr "Prefix"
+
+msgid "Préfixe + slash"
+msgstr "Prefix + slash"
+
+msgid "Préfixe des commandes"
+msgstr "Command prefix"
+
+msgid "Préfixe invalide : 1 à 5 caractères, sans espace."
+msgstr "Invalid prefix: 1 to 5 characters, no spaces."
+
+msgid "Qui peut utiliser la commande, et où."
+msgstr "Who can use the command, and where."
+
+msgid "Refus et délai"
+msgstr "Refusal and delay"
+
+msgid "Restrictions"
+msgstr "Restrictions"
+
+msgid "Retirer"
+msgstr "Remove"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Répondre au message (commande à préfixe)"
+msgstr "Reply to the message (prefix command)"
+
+msgid "Réponse"
+msgstr "Reply"
+
+msgid "Réponse automatique à une commande slash ou à préfixe."
+msgstr "Automatic reply to a slash or prefix command."
+
+#, python-brace-format
+msgid ""
+"Réponse quand un membre n'a pas la permission. Laisser vide pour ne rien répondre (préfixe). Variables : "
+"{user}, {username}, {server}…"
+msgstr ""
+"Reply when a member lacks permission. Leave empty to not reply (prefix). Variables: {user}, {username}, "
+"{server}…"
+
+msgid "Réponse visible uniquement par l'auteur (slash)"
+msgstr "Reply visible only to the author (slash)"
+
+msgid "Rôles"
+msgstr "Roles"
+
+msgid "Rôles ajoutés"
+msgstr "Roles added"
+
+msgid "Rôles autorisés"
+msgstr "Allowed roles"
+
+msgid "Rôles de l'auteur"
+msgstr "Author's roles"
+
+msgid "Rôles retirés"
+msgstr "Roles removed"
+
+msgid "Salons autorisés"
+msgstr "Allowed channels"
+
+msgid "Slash"
+msgstr "Slash"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+#, python-format
+msgid "Supprimer définitivement la commande « %(name)s » ?"
+msgstr "Permanently delete the command \"%(name)s\"?"
+
+msgid "Supprimer le message de la commande (préfixe)"
+msgstr "Delete the command message (prefix)"
+
+#, python-format
+msgid "Synchronisation des commandes slash refusée par Discord (%(status)s)."
+msgstr "Slash command sync refused by Discord (%(status)s)."
+
+#, python-format
+msgid "Séparés par des virgules. Ex. avec le préfixe « %(prefix)s » : %(prefix)sreglement."
+msgstr "Separated by commas. E.g. with the prefix \"%(prefix)s\": %(prefix)srules."
+
+msgid "Texte"
+msgstr "Text"
+
+msgid "Texte au-dessus de l’embed (facultatif)"
+msgstr "Text above the embed (optional)"
+
+msgid "Texte simple ou embed. Les variables sont remplacées à l'envoi."
+msgstr "Plain text or embed. Variables are replaced when sent."
+
+#, python-brace-format
+msgid "Texte transmis à la commande (variable {args})"
+msgstr "Text passed to the command ({args} variable)"
+
+msgid "Titre de l'embed"
+msgstr "Embed title"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Type de déclencheur invalide."
+msgstr "Invalid trigger type."
+
+msgid "Type de réponse invalide."
+msgstr "Invalid reply type."
+
+msgid "URL de l'image"
+msgstr "Image URL"
+
+msgid "Une erreur est survenue pendant l'exécution de la commande."
+msgstr "An error occurred while running the command."
+
+msgid "Usages"
+msgstr "Uses"
+
+msgid "Utilisation :"
+msgstr "Usage:"
+
+#, python-format
+msgid "Utilisée %(num)s fois."
+msgid_plural "Utilisée %(num)s fois."
+msgstr[0] "Used %(num)s time."
+msgstr[1] "Used %(num)s times."
+
+msgid "Valeurs d'exemple à la place des variables."
+msgstr "Sample values in place of the variables."
+
+msgid "bonjour tout le monde"
+msgstr "hello everyone"
+
+msgid "ex. reglement, rules"
+msgstr "e.g. rulebook, rules"
+
+msgid "ex. regles"
+msgstr "e.g. rules"
+
+msgid "identifiant de l'auteur"
+msgstr "author ID"
+
+msgid "mention de l'auteur"
+msgstr "author mention"
+
+msgid "nom"
+msgstr "name"
+
+msgid "nom de l'auteur, sans mention"
+msgstr "author name, without mention"
+
+msgid "nom du serveur"
+msgstr "server name"
+
+msgid "nombre d'utilisations de la commande"
+msgstr "number of times the command was used"
+
+msgid "nombre de membres"
+msgstr "number of members"
+
+msgid "ou"
+msgstr "or"
+
+msgid "salon où la commande est utilisée"
+msgstr "channel where the command is used"
+
+msgid "texte"
+msgstr "text"
+
+msgid "tout le texte après la commande (option « texte » en slash)"
+msgstr "all the text after the command (\"text\" option in slash)"
+
+msgid "un choix au hasard parmi a, b, c"
+msgstr "a random choice among a, b, c"
+
+msgid "Échec de la synchronisation des commandes slash (voir les journaux)."
+msgstr "Slash command sync failed (see the logs)."
+
+#, python-format
+msgid "⏳ Patiente encore %(delay)s avant de réutiliser cette commande."
+msgstr "⏳ Wait another %(delay)s before using this command again."
+
+msgid "⚠️ Discord a refusé la modification des rôles, réessaie plus tard."
+msgstr "⚠️ Discord refused the role change, try again later."
+
+msgid ""
+"⚠️ Je n'ai pas pu modifier tes rôles : il me faut la permission « Gérer les rôles » et mon rôle doit être "
+"placé au-dessus des rôles concernés. Préviens un administrateur."
+msgstr ""
+"⚠️ I could not change your roles: I need the \"Manage Roles\" permission and my role must be placed above "
+"the roles concerned. Tell an administrator."
+
+msgid "⚠️ Un ou plusieurs rôles configurés pour cette commande n'existent plus."
+msgstr "⚠️ One or more roles configured for this command no longer exist."
+
+msgid "⛔ Tu n'as pas la permission d'utiliser cette commande."
+msgstr "⛔ You don't have permission to use this command."
+
+#, python-brace-format
+msgid "⛔ {user}, tu n'as pas la permission d'utiliser cette commande."
+msgstr "⛔ {user}, you don't have permission to use this command."
+
+msgid "✅ C'est fait."
+msgstr "✅ Done."
+
+#, python-format
+msgid "✅ Rôle(s) ajouté(s) : %(roles)s"
+msgstr "✅ Role(s) added: %(roles)s"
+
+msgid "✨ Commande personnalisée"
+msgstr "✨ Custom command"
+
+#, python-format
+msgid "➖ Rôle(s) retiré(s) : %(roles)s"
+msgstr "➖ Role(s) removed: %(roles)s"
+
+msgid "📬 Réponse envoyée en message privé."
+msgstr "📬 Reply sent as a direct message."
+

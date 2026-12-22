@@ -1,0 +1,563 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Économie & mini-jeux') }} · {{ brand_name }}{% endblock %}
+
+{% macro amount(n) %}{{ (n|int)|number }}{% endmacro %}
+{% macro coins(n) %}{{ amount(n) }} {{ cfg.currency_symbol }}{% endmacro %}
+
+{% macro multi_select(name, items, selected, prefix, hint) %}
+  {% if items %}
+  <select name="{{ name }}" multiple size="6">
+    {% for it in items %}
+    <option value="{{ it.id }}" {{ 'selected' if it.id in selected }}>{{ prefix }}{{ it.name }}{% if it.category %} ({{ it.category }}){% endif %}</option>
+    {% endfor %}
+  </select>
+  <small class="muted">{{ _('Ctrl/Cmd + clic pour en sélectionner plusieurs.') }}</small>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected|join(', ') }}" placeholder="{{ hint }}">
+  {% endif %}
+{% endmacro %}
+
+{% macro id_picker(name, items, selected, prefix, placeholder, empty=none) %}
+  {% if items %}
+  <select name="{{ name }}" aria-label="{{ placeholder }}">
+    <option value="">{{ empty or _('— choisir —') }}</option>
+    {% for it in items %}<option value="{{ it.id }}" {{ 'selected' if it.id == (selected|string) }}>{{ prefix }}{{ it.name }}</option>{% endfor %}
+  </select>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected or '' }}" placeholder="{{ placeholder }}" aria-label="{{ placeholder }}">
+  {% endif %}
+{% endmacro %}
+
+{% macro user(name, uid, initial) %}<div class="eco-user"><span class="eco-av" aria-hidden="true">{{ initial }}</span><span>{{ name or uid }}</span></div>{% endmacro %}
+
+{% macro question(i, q, today) %}
+<li class="eco-q {{ 'today' if today }}" data-q>
+  <span class="n" data-q-n>{{ i }}</span>
+  <div class="body">
+    <label class="caption">{{ _('Question') }}{% if today %} <span class="badge accent">{{ _('Aujourd\'hui') }}</span>{% endif %}
+      <input name="q_text" value="{{ q.q if q else '' }}" maxlength="300" placeholder="{{ _('Ex. Quel studio a créé Hollow Knight ?') }}"></label>
+    <div class="choices" role="radiogroup" aria-label="{{ _('Choix et bonne réponse') }}">
+      {% for c in range(4) %}
+      <div class="choice">
+        <input type="radio" value="{{ c }}" data-answer {{ 'checked' if (q and q.answer == c) or (not q and c == 0) }} aria-label="{{ _('Bonne réponse : choix %(c)s', c='ABCD'[c]) }}" title="{{ _('Bonne réponse') }}">
+        <input name="q_c{{ c }}" value="{{ q.choices[c] if q and q.choices|length > c else '' }}" maxlength="80" placeholder="{{ _('Choix %(c)s (facultatif)', c='ABCD'[c]) if c > 1 else _('Choix %(c)s', c='ABCD'[c]) }}" aria-label="{{ _('Choix %(c)s', c='ABCD'[c]) }}">
+      </div>
+      {% endfor %}
+    </div>
+    <input type="hidden" name="q_answer" value="{{ q.answer if q else 0 }}" data-answer-value>
+  </div>
+  <button type="button" class="btn small ghost icon-btn" data-remove-q aria-label="{{ _('Supprimer la question') }}" title="{{ _('Supprimer la question') }}">×</button>
+</li>
+{% endmacro %}
+
+{% block content %}
+{% include "economy/_styles.html" %}
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="economy" {% if selected %}data-default="membres"{% endif %}>
+  <button type="button" class="tab" data-tab="apercu"><span class="lbl">{{ _('Vue d\'ensemble') }}</span></button>
+  <button type="button" class="tab" data-tab="membres"><span class="lbl">{{ _('Membres') }}</span></button>
+  <button type="button" class="tab" data-tab="boutique"><span class="lbl">{{ _('Boutique') }}</span></button>
+  <button type="button" class="tab" data-tab="gains"><span class="lbl">{{ _('Gains') }}</span></button>
+  <button type="button" class="tab" data-tab="jeux"><span class="lbl">{{ _('Jeux et défis') }}</span></button>
+</div>
+
+{# ============================== Vue d'ensemble ============================== #}
+<div data-tab-panel="apercu">
+  <div class="tiles">
+    <div class="tile"><div class="k">{{ _('Masse monétaire') }}</div><div class="v">{{ coins(stats.supply) }}</div></div>
+    <div class="tile"><div class="k">{{ _('Membres actifs (7 j)') }}</div><div class="v">{{ amount(stats.active) }}</div></div>
+    <div class="tile"><div class="k">{{ _('Pièces créées (7 j)') }}</div><div class="v">{{ coins(stats.minted) }}</div></div>
+    <div class="tile"><div class="k">{{ _('Transactions (7 j)') }}</div><div class="v">{{ amount(stats.tx) }}</div></div>
+  </div>
+
+  <div class="eco-cols">
+    <section class="card">
+      <div class="eco-head"><h2>{{ _('Top 10') }}</h2><a class="btn ghost small" href="#membres" data-goto-tab="membres">{{ _('Ouvrir les membres') }}</a></div>
+      {% if top10 %}
+      <ol class="eco-list" data-fluid-hover>
+        {% for r in top10 %}
+        <li><span class="rk">{{ {1: '🥇', 2: '🥈', 3: '🥉'}.get(r.rank, r.rank) }}</span>
+          <a class="txt eco-user" href="?member={{ r.user_id }}#membres"><span class="eco-av" aria-hidden="true">{{ r.initial }}</span><span>{{ r.username or r.user_id }}</span></a>
+          <span class="amt">{{ coins(r.balance) }}</span></li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="empty"><div class="empty-icon">🪙</div><h3>{{ _('Aucun portefeuille') }}</h3><p>{{ _('Les membres reçoivent leurs premières pièces en discutant, en vocal ou avec /daily une fois le module activé.') }}</p></div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>{{ _('Transactions récentes') }}</h2>
+      {% if recent %}
+      <ul class="eco-list">
+        {% for t in recent %}
+        <li><span class="eco-av" aria-hidden="true">{{ t.initial }}</span>
+          <div class="txt"><span>{{ t.username or t.user_id }} · {{ t.label }}</span><small title="{{ t.date }}">{{ t.when }}{% if t.ref and t.reason in ('work',) %} · {{ t.ref }}{% endif %}</small></div>
+          <span class="amt {{ 'pos' if t.delta > 0 else 'neg' if t.delta < 0 }}">{{ '+' if t.delta > 0 }}{{ amount(t.delta) }}</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty"><div class="empty-icon">🧾</div><h3>{{ _('Aucune transaction') }}</h3><p>{{ _('Chaque gain, paiement, achat et mise apparaîtra ici.') }}</p></div>
+      {% endif %}
+    </section>
+  </div>
+
+  {% if flows %}
+  <section class="card" style="margin-top:16px">
+    <h2>{{ _('Flux des 7 derniers jours') }}</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{ _('Origine') }}</th><th class="r">{{ _('Opérations') }}</th><th class="r">{{ _('Solde net') }}</th></tr></thead>
+      <tbody>{% for f in flows %}<tr><td>{{ f.label }}</td><td class="r num">{{ amount(f.n) }}</td>
+        <td class="r num {{ 'pos' if f.total > 0 else 'neg' if f.total < 0 }}">{{ '+' if f.total > 0 }}{{ amount(f.total) }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+</div>
+
+{# ================================== Gains ================================== #}
+<div data-tab-panel="gains" hidden>
+<form method="post" action="/modules/economy/settings/gains" id="eco-gains">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Monnaie') }}</h3><p>{{ _('Nom et symbole affichés dans toutes les réponses du bot.') }}</p></div>
+      <div class="section-body"><div class="row">
+        {{ ui.input("currency_name", cfg.currency_name, _("Nom")) }}
+        {{ ui.input("currency_symbol", cfg.currency_symbol, _("Symbole")) }}
+      </div></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Messages') }}</h3><p>{{ _('Petit gain tiré au hasard, une seule fois par délai. Les bots ne gagnent rien.') }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("msg_enabled", cfg.message.enabled, _("Gagner des pièces en écrivant")) }}
+        <div class="eco-row3">
+          {{ ui.input("msg_min", cfg.message.min, _("Minimum"), type="number") }}
+          {{ ui.input("msg_max", cfg.message.max, _("Maximum"), type="number") }}
+          {{ ui.input("msg_cooldown", cfg.message.cooldown, _("Délai (secondes)"), type="number") }}
+        </div>
+        <label>{{ _('Salons exclus') }} {{ multi_select("msg_excluded", channels, cfg.message.excluded_channels, "#", _("Ids de salons, séparés par des virgules")) }}</label>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Vocal') }}</h3><p>{{ _('Par minute, seulement à deux humains ou plus, sans sourdine totale et hors salon AFK.') }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("voice_enabled", cfg.voice.enabled, _("Gagner des pièces en vocal")) }}
+        {{ ui.input("voice_per_minute", cfg.voice.per_minute, _("Pièces par minute"), type="number") }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Récompense quotidienne') }}</h3><p>{{ _('<code>/daily</code> une fois par jour (heure de Paris). Chaque jour consécutif ajoute le bonus de série, jusqu\'au plafond. Un jour manqué remet la série à 1.') }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("daily_enabled", cfg.daily.enabled, _("Activer /daily")) }}
+        <div class="eco-row3">
+          {{ ui.input("daily_base", cfg.daily.base, _("Montant de base"), type="number") }}
+          {{ ui.input("daily_step", cfg.daily.streak_step, _("Bonus par jour de série"), type="number") }}
+          {{ ui.input("daily_max", cfg.daily.streak_max_days, _("Plafond de série (jours)"), type="number") }}
+        </div>
+        <small class="muted" data-daily-hint></small>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Travail') }}</h3><p>{{ _('<code>/work</code> donne un montant aléatoire avec une phrase de métier gaming, toutes les N heures.') }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("work_enabled", cfg.work.enabled, _("Activer /work")) }}
+        <div class="eco-row3">
+          {{ ui.input("work_min", cfg.work.min, _("Minimum"), type="number") }}
+          {{ ui.input("work_max", cfg.work.max, _("Maximum"), type="number") }}
+          {{ ui.input("work_cooldown", cfg.work.cooldown_hours, _("Délai (heures)"), type="number") }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <details class="card fold" id="simulateur">
+    <summary>{{ ui.fold_title(_('Simulateur'), _('Combien gagne par jour un membre actif avec ces réglages')) }}</summary>
+    <div class="stack">
+        <p class="muted" style="margin:0">{{ _('Combien gagne par jour un membre actif avec ces réglages, hors mini-jeux et bonus de niveau. Valeurs moyennes, mises à jour pendant la saisie.') }}</p>
+        <div class="eco-row3">
+          <label>{{ _('Messages comptés par jour') }}<input type="number" min="0" max="2000" value="60" data-sim="messages"><small class="muted">{{ _('Au plus un par délai.') }}</small></label>
+          <label>{{ _('Minutes de vocal par jour') }}<input type="number" min="0" max="1440" value="60" data-sim="voice"></label>
+          <label>{{ _('/work par jour') }}<input type="number" min="0" max="24" value="2" data-sim="work"></label>
+          <label>{{ _('Série /daily (jours)') }}<input type="number" min="1" max="365" value="7" data-sim="streak"></label>
+        </div>
+        <div class="eco-sim">
+          <div><div class="k">{{ _('Messages') }}</div><div class="v" data-out="message">{{ amount(sim.message) }}</div></div>
+          <div><div class="k">{{ _('Vocal') }}</div><div class="v" data-out="voice">{{ amount(sim.voice) }}</div></div>
+          <div><div class="k">{{ _('/daily') }}</div><div class="v" data-out="daily">{{ amount(sim.daily) }}</div></div>
+          <div><div class="k">{{ _('/work') }}</div><div class="v" data-out="work">{{ amount(sim.work) }}</div></div>
+          <div class="total"><div class="k">{{ _('Total par jour') }}</div><div class="v" data-out="total">{{ amount(sim.total) }}</div></div>
+        </div>
+        <div class="eco-bar" aria-hidden="true"><span data-bar="message"></span><span data-bar="voice"></span><span data-bar="daily"></span><span data-bar="work"></span></div>
+        <div class="eco-legend"><span><i style="background:var(--fluid-accent)"></i>{{ _('Messages') }}</span><span><i style="background:var(--accent-teal)"></i>{{ _('Vocal') }}</span><span><i style="background:var(--accent-cool)"></i>{{ _('/daily') }}</span><span><i style="background:var(--warning)"></i>{{ _('/work') }}</span></div>
+        <p class="muted" style="margin:0" data-sim-week></p>
+    </div>
+  </details>
+  <details class="card fold" id="niveaux">
+    <summary>{{ ui.fold_title(_('Passage de niveau'), _('Bonus versé à chaque niveau gagné')) }}</summary>
+    <div class="stack">
+        <p class="muted" style="margin:0">{% if levels_present %}{{ _('Lu dans l\'historique du module Niveaux & XP') }}{% if not levels_on %} {{ _('(actuellement inactif : aucun bonus versé)') }}{% endif %}.{% else %}{{ _('Module Niveaux & XP absent : réglage sans effet.') }}{% endif %}</p>
+        {{ ui.toggle_row("levelup_enabled", cfg.levelup.enabled, _("Verser un bonus à chaque niveau gagné")) }}
+        {{ ui.input("levelup_per_level", cfg.levelup.per_level, _("Bonus par niveau"), type="number") }}
+    </div>
+  </details>
+  <details class="card fold" id="paiements">
+    <summary>{{ ui.fold_title(_('Paiements entre membres'), _('Taxe, plafond et âge minimum du compte')) }}</summary>
+    <div class="stack">
+        <p class="muted" style="margin:0">{{ _('<code>/payer</code>. La taxe est prélevée en plus du montant envoyé. Les comptes Discord trop récents ne peuvent ni envoyer ni recevoir.') }}</p>
+        {{ ui.toggle_row("pay_enabled", cfg.pay.enabled, _("Autoriser les paiements")) }}
+        <div class="eco-row3">
+          {{ ui.input("pay_tax", cfg.pay.tax_percent, _("Taxe (%%)"), type="number") }}
+          {{ ui.input("pay_min_days", cfg.pay.min_account_days, _("Âge minimum du compte (jours)"), type="number") }}
+          {{ ui.input("pay_cap", cfg.pay.daily_cap, _("Plafond d'envoi par jour"), type="number") }}
+        </div>
+    </div>
+  </details>
+  <details class="card fold" id="journal">
+    <summary>{{ ui.fold_title(_('Journal et vitrine'), _('Salon du staff, conservation et classement public')) }}</summary>
+    <div class="stack">
+        <p class="muted" style="margin:0">{{ _('Achats, ajustements et gros gains partent dans le journal (module Journaux). Les articles personnalisés sont signalés dans le salon du staff.') }}</p>
+        <div class="row">
+          {{ ui.channel_select("staff_channel", channels, cfg.staff_channel, label=_("Salon du staff")) }}
+          {{ ui.input("big_win", cfg.big_win, _("Gros gain journalisé à partir de"), type="number") }}
+          {{ ui.input("tx_retention", cfg.transactions_retention_days, _("Conserver l'historique des transactions (jours, 0 = illimité)"), type="number") }}
+        </div>
+        {{ ui.toggle_row("public_enabled", cfg.public_enabled, _("Publier le classement sans connexion")) }}
+        <small class="muted">{{ _('Adresse :') }} <a href="{{ public_base }}" target="_blank" rel="noopener">{{ public_base }} ↗</a> {{ _('(pseudos et soldes seulement).') }}</small>
+    </div>
+  </details>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les gains') }}</button></div>
+</form>
+</div>
+
+{# ================================= Boutique ================================= #}
+<div data-tab-panel="boutique" hidden>
+  <section class="card">
+    <div class="eco-head"><h2>{{ _('Articles') }}</h2><button type="button" class="btn primary small" data-item-new>{{ _('Ajouter un article') }}</button></div>
+    {% if items %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{ _('Article') }}</th><th class="hide-sm">{{ _('Type') }}</th><th class="r">{{ _('Prix de l\'article') }}</th><th class="r hide-sm">{{ _('Stock') }}</th><th class="r hide-sm">{{ _('Vendus') }}</th><th class="hide-sm">{{ _('État') }}</th><th></th></tr></thead>
+      <tbody>
+      {% for it in items %}
+      <tr>
+        {% set meta = [] %}
+        {% if it.kind in ('role', 'temp_role', 'color') %}{% set _m = meta.append('@' ~ it.role_name) %}{% endif %}
+        {% if it.kind == 'temp_role' %}{% set _m = meta.append(_('%(n)s j', n=it.duration_days)) %}{% endif %}
+        {% if it.kind == 'xp_boost' %}{% set _m = meta.append(_('XP ×%(mult)s · %(h)s h', mult=it.mult_label, h=it.duration_hours)) %}{% endif %}
+        {% if it.per_member_limit %}{% set _m = meta.append(_('%(n)s par membre', n=it.per_member_limit)) %}{% endif %}
+        {% if it.required_role %}{% set _m = meta.append(_('réservé à @%(role)s', role=it.required_name)) %}{% endif %}
+        <td><b>{{ it.emoji }} {{ it.name }}</b><br><small class="muted">{{ meta|join(' · ') }}</small>
+          {% if it.kind == 'xp_boost' and not levels_on %} <span class="badge info">{{ _('Niveaux inactif') }}</span>{% endif %}</td>
+        <td class="hide-sm">{{ it.kind_label }}</td>
+        <td class="r num">{{ coins(it.price) }}</td>
+        <td class="r num hide-sm">{{ '∞' if it.stock is none else it.stock }}</td>
+        <td class="r num hide-sm">{{ it.sold }}</td>
+        <td class="hide-sm">{% if it.enabled %}<span class="badge ok">{{ _('En vente') }}</span>{% else %}<span class="badge">{{ _('Retiré') }}</span>{% endif %}</td>
+        <td><div class="actions" style="flex-wrap:nowrap;justify-content:flex-end">
+          <button type="button" class="btn small ghost" data-item-edit='{{ it|tojson }}'>{{ _('Modifier') }}</button>
+          <form method="post" action="/modules/economy/shop/{{ it.id }}/toggle" class="hide-sm"><button class="btn small ghost">{{ _('Retirer') if it.enabled else _('Remettre') }}</button></form>
+          <form method="post" action="/modules/economy/shop/{{ it.id }}/delete" data-confirm="{{ _('Supprimer « %(name)s » ?', name=it.name) }}"><button class="btn small ghost icon-btn" aria-label="{{ _('Supprimer l\'article') }}" title="{{ _('Supprimer l\'article') }}">×</button></form>
+        </div></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">🛒</div><h3>{{ _('Boutique vide') }}</h3><p>{{ _('Ajoutez un premier article : un rôle de couleur à 1 500 pièces ou un rôle VIP de 7 jours à 2 500 pièces conviennent aux gains par défaut.') }}</p></div>
+    {% endif %}
+  </section>
+
+  <dialog class="eco-dialog" id="eco-item-dialog" aria-labelledby="eco-item-title">
+    <form method="post" action="/modules/economy/shop/save" class="stack" data-item-form>
+      <h2 id="eco-item-title" data-item-title>{{ _('Nouvel article') }}</h2>
+      <input type="hidden" name="item_id" value="">
+      <div class="row">
+        <label>{{ _('Nom') }}<input name="name" maxlength="80" required></label>
+        <label>{{ _('Emoji') }}<input name="emoji" maxlength="32" placeholder="🎨"></label>
+      </div>
+      <label>{{ _('Type') }}
+        <select name="kind" data-kind>
+          {% for k, label in kinds.items() %}<option value="{{ k }}" {% if k == 'xp_boost' and not levels_present %}disabled{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <div data-kind-only="role temp_role color">
+        <label>{{ _('Rôle donné') }} {{ id_picker("role_id", roles, "", "@", _("Id du rôle")) }}
+          <small class="muted" data-kind-only="color">{{ _('Choisissez un rôle de couleur existant : acheter une couleur retire les autres couleurs de la boutique.') }}</small></label>
+      </div>
+      <div data-kind-only="temp_role"><label>{{ _('Durée (jours)') }}<input type="number" name="duration_days" min="1" max="365" value="7"></label></div>
+      <div class="row" data-kind-only="xp_boost">
+        <label>{{ _('Multiplicateur d\'XP') }}<input type="number" name="xp_multiplier" min="1.1" max="5" step="0.1" value="1.5"></label>
+        <label>{{ _('Durée (heures)') }}<input type="number" name="duration_hours" min="1" max="720" value="24"></label>
+      </div>
+      <p class="muted caption" style="margin:0" data-kind-only="custom">{{ _('L\'achat est signalé dans le salon du staff, qui le traite à la main.') }}</p>
+      <label>{{ _('Description') }}<textarea name="description" rows="2" maxlength="300"></textarea></label>
+      <div class="eco-row3">
+        <label>{{ _('Prix de l\'article') }}<input type="number" name="price" min="0" value="1000" required></label>
+        <label>{{ _('Stock') }}<input type="number" name="stock" min="0" placeholder="{{ _('Illimité') }}"></label>
+        <label>{{ _('Limite par membre') }}<input type="number" name="per_member_limit" min="0" value="0"><small class="muted">{{ _('0 = sans limite') }}</small></label>
+        <label>{{ _('Ordre') }}<input type="number" name="position" min="0" value="0"></label>
+      </div>
+      {{ ui.role_select("required_role", roles, "", label=_("Rôle requis (facultatif)")) }}
+      {{ ui.checkbox("enabled", True, _("En vente")) }}
+      <div class="actions" style="justify-content:flex-end">
+        <button type="button" class="btn ghost" data-item-cancel>{{ _('Annuler') }}</button>
+        <button class="btn primary">{{ _('Enregistrer l\'article') }}</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+{# ====== Mini-jeux et défi du jour : un seul formulaire ====== #}
+<div data-tab-panel="jeux" hidden>
+<form method="post" action="/modules/economy/settings/games" id="eco-games">
+<input type="hidden" name="quiz_form" value="1">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Jeux') }}</h3><p>{{ _('Mises minimale et maximale, et délai entre deux parties d\'un même membre.') }}</p></div>
+      <div class="section-body">
+        {% for key, label in games.items() %}{% set g = cfg.games[key] %}
+        <div class="eco-game">
+          {{ ui.checkbox(key ~ "_enabled", g.enabled, label) }}
+          <label class="caption">{{ _('Mise min.') }}<input type="number" name="{{ key }}_min" min="1" value="{{ g.min_bet }}"></label>
+          <label class="caption">{{ _('Mise max.') }}<input type="number" name="{{ key }}_max" min="1" value="{{ g.max_bet }}"></label>
+          <label class="caption">{{ _('Délai (s)') }}<input type="number" name="{{ key }}_cooldown" min="0" value="{{ g.cooldown }}"></label>
+        </div>
+        {% endfor %}
+        <small class="muted">{{ _('Blackjack : boutons Tirer / Rester, partie remboursée après 2 min sans réponse. Duel : le défié a 60 s pour accepter, sinon la mise est rendue.') }}</small>
+      </div>
+    </div>
+  </section>
+  <section class="card" id="defis">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Défi du jour') }}</h3><p>{{ _('<code>/defi-du-jour</code> publie la question du jour avec quatre boutons. Une seule réponse par membre et par jour (heure de Paris).') }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("quiz_enabled", cfg.quiz.enabled, _("Activer le défi du jour")) }}
+        <div class="row">
+          {{ ui.input("quiz_reward", cfg.quiz.reward, _("Récompense"), type="number") }}
+          <label>{{ _('Qui est récompensé') }}
+            <select name="quiz_mode">
+              <option value="first" {{ 'selected' if cfg.quiz.mode == 'first' }}>{{ _('Le premier qui trouve') }}</option>
+              <option value="all" {{ 'selected' if cfg.quiz.mode == 'all' }}>{{ _('Tous ceux qui trouvent') }}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+  <details class="card fold" id="questions">
+    <summary>{{ ui.fold_title(_('Banque de questions'), _('Ajouter, modifier ou retirer les questions du défi du jour')) }}
+      <span class="badge"><span data-q-count>{{ questions|length }}</span> {{ _('questions') }}</span></summary>
+    <p class="muted" style="margin-top:0">{{ _('Cochez la bonne réponse à gauche de chaque choix. Les questions tournent dans un ordre mélangé, sans répétition avant la fin de la banque.') }} <span class="badge">{{ _('banque personnalisée') if custom_bank else _('banque intégrée') }}</span></p>
+    <ol class="eco-q-list" style="list-style:none;margin:0;padding:0" id="eco-q-rows">
+      {% for q in questions %}{{ question(loop.index, q, loop.index0 == today_index) }}{% endfor %}
+    </ol>
+    <template id="eco-q-tpl">{{ question("", none, false) }}</template>
+    <div class="actions" style="margin-top:12px">
+      <button type="button" class="btn small" data-add-q>{{ _('Ajouter une question') }}</button>
+      {% if custom_bank %}<button class="btn small ghost" form="eco-restore" data-confirm-restore>{{ _('Restaurer la banque intégrée') }}</button>{% endif %}
+    </div>
+  </details>
+  <details class="card fold" id="regles">
+    <summary>{{ ui.fold_title(_('Règles communes'), _('Avantage maison et salons autorisés')) }}</summary>
+    <div class="stack">
+        <p class="muted" style="margin:0">{{ _('Tirages par <code>random.SystemRandom</code>. L\'avantage maison réduit légèrement les gains nets ; il retire des pièces du circuit et limite l\'inflation.') }}</p>
+        {{ ui.input("house_edge", cfg.games.house_edge, _("Avantage maison (%%)"), type="number", hint=_("Entre 0 et 20. 3 %% : à pile ou face, un gain rapporte 97 %% de la mise.")) }}
+        <label>{{ _('Salons autorisés') }} {{ multi_select("game_channels", channels, cfg.games.channels, "#", _("Ids de salons, séparés par des virgules")) }}
+          <small class="muted">{{ _('Aucun salon choisi : partout. Par défaut : 🤖│commandes-bot.') }}</small></label>
+    </div>
+  </details>
+  <details class="card fold" id="machine">
+    <summary>{{ ui.fold_title(_('Table de la machine à sous'), _('Gain brut en multiple de la mise, avec l\'avantage maison enregistré.')) }}</summary>
+    <div class="stack">
+        <div class="table-wrap"><table>
+          <tbody>{% for combo, mult in paytable %}<tr><td>{{ combo }}</td><td class="r num">×{{ mult }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+    </div>
+  </details>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les jeux et défis') }}</button></div>
+</form>
+{% if custom_bank %}<form method="post" action="/modules/economy/quiz" id="eco-restore"><input type="hidden" name="restore" value="1"></form>{% endif %}
+</div>
+
+{# ================================= Membres ================================= #}
+<div data-tab-panel="membres" hidden>
+  {% if selected %}
+  {% set w = selected.wallet %}
+  <section class="card">
+    <div class="eco-head">
+      <div class="eco-profile"><span class="eco-av lg" aria-hidden="true">{{ selected.initial }}</span>
+        <div><h2 style="margin:0">{{ selected.name }}</h2><small class="muted">{% if selected.rank %}{{ _('#%(rank)s au classement', rank=selected.rank) }}{% else %}{{ _('Aucun portefeuille') }}{% endif %}{% if w and w.daily_streak %} · {{ _('série de %(n)s j', n=w.daily_streak) }}{% endif %}</small></div></div>
+      <a class="btn ghost small" href="/modules/economy?q={{ q }}#membres">{{ _('Fermer la fiche') }}</a>
+    </div>
+    <div class="tiles" style="margin-bottom:0">
+      <div class="tile"><div class="k">{{ _('Solde') }}</div><div class="v">{{ coins(w.balance if w else 0) }}</div></div>
+      <div class="tile"><div class="k">{{ _('Gagné au total') }}</div><div class="v">{{ coins(w.earned if w else 0) }}</div></div>
+      <div class="tile"><div class="k">{{ _('Achats actifs') }}</div><div class="v">{{ selected.inventory|length }}</div></div>
+    </div>
+  </section>
+  <div class="eco-cols">
+    <section class="card">
+      <h2>{{ _('Ajuster le solde') }}</h2>
+      <form method="post" action="/modules/economy/member/{{ selected.user_id }}/adjust" class="stack">
+        <div class="eco-seg" role="radiogroup" aria-label="{{ _('Opération') }}">
+          <label><input type="radio" name="action" value="donner" checked> {{ _('Donner') }}</label>
+          <label><input type="radio" name="action" value="retirer"> {{ _('Retirer') }}</label>
+          <label><input type="radio" name="action" value="definir"> {{ _('Définir') }}</label>
+        </div>
+        <label>{{ _('Montant') }}<input type="number" name="amount" min="0" required value="100"></label>
+        <div><button class="btn primary">{{ _('Appliquer l\'ajustement') }}</button></div>
+        <small class="muted">{{ _('Journalisé, comme <code>/coins</code>. Retirer ne descend jamais sous 0.') }}</small>
+      </form>
+      {% if selected.inventory %}
+      <h3 style="margin-top:20px">{{ _('Inventaire') }}</h3>
+      <ul class="eco-list">{% for p in selected.inventory %}<li><div class="txt"><span>{{ p.item_name }}</span><small>{{ kinds.get(p.kind, p.kind) }}{% if p.expires_label %} · {{ _('expire le %(date)s', date=p.expires_label) }}{% endif %}</small></div></li>{% endfor %}</ul>
+      {% endif %}
+    </section>
+    <section class="card">
+      <h2>{{ _('Historique') }}</h2>
+      {% if selected.history %}
+      <ul class="eco-list">
+        {% for t in selected.history %}
+        <li><div class="txt"><span>{{ t.label }}{% if t.ref and t.reason in ('work', 'admin_give', 'admin_take', 'admin_set') %} · {{ t.ref }}{% endif %}</span><small>{{ t.date }}</small></div>
+          <span class="amt {{ 'pos' if t.delta > 0 else 'neg' if t.delta < 0 }}">{{ '+' if t.delta > 0 }}{{ amount(t.delta) }}</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty"><div class="empty-icon">🧾</div><h3>{{ _('Aucune opération') }}</h3><p>{{ _('Rien n\'a encore été gagné ni dépensé par ce membre.') }}</p></div>
+      {% endif %}
+    </section>
+  </div>
+  {% endif %}
+
+  <section class="card" {% if selected %}style="margin-top:16px"{% endif %}>
+    <div class="eco-head"><h2>{{ _('Portefeuilles') }}</h2>
+      <form method="get" action="/modules/economy" class="actions" role="search">
+        <input type="search" name="q" value="{{ q }}" placeholder="{{ _('Pseudo ou id') }}" aria-label="{{ _('Rechercher un membre') }}" style="max-width:220px">
+        <button class="btn small">{{ _('Rechercher') }}</button>
+      </form>
+    </div>
+    {% if rows %}
+    <div class="table-wrap"><table>
+      <thead><tr><th class="r">#</th><th>{{ _('Membre') }}</th><th class="r">{{ _('Solde') }}</th><th class="r hide-sm">{{ _('Gagné') }}</th><th class="r hide-sm">{{ _('Série') }}</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr data-href="/modules/economy?member={{ r.user_id }}&q={{ q }}#membres">
+          <td class="r num muted">{{ r.rank }}</td>
+          <td><a href="/modules/economy?member={{ r.user_id }}&q={{ q }}#membres" class="eco-user" style="color:inherit;text-decoration:none"><span class="eco-av" aria-hidden="true">{{ r.initial }}</span><span>{{ r.username or r.user_id }}</span></a></td>
+          <td class="r num">{{ coins(r.balance) }}</td>
+          <td class="r num hide-sm">{{ amount(r.earned) }}</td>
+          <td class="r num hide-sm">{{ r.daily_streak or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    {% if pages > 1 %}
+    <div class="eco-pager"><span class="muted caption">{{ ngettext('Page %(page)s / %(pages)s · %(num)s membre', 'Page %(page)s / %(pages)s · %(num)s membres', total, page=page, pages=pages) }}</span>
+      <div class="actions">
+        {% if page > 1 %}<a class="btn ghost small" href="?page={{ page - 1 }}&q={{ q }}#membres">{{ _('Page précédente') }}</a>{% endif %}
+        {% if page < pages %}<a class="btn ghost small" href="?page={{ page + 1 }}&q={{ q }}#membres">{{ _('Page suivante') }}</a>{% endif %}
+      </div></div>
+    {% endif %}
+    {% elif q %}
+    <div class="empty"><div class="empty-icon">🔎</div><h3>{{ _('Aucun résultat') }}</h3><p>{{ _('Aucun portefeuille ne correspond à « %(q)s ».', q=q) }}</p></div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">👛</div><h3>{{ _('Aucun portefeuille') }}</h3><p>{{ _('Un portefeuille se crée au premier gain d\'un membre.') }}</p></div>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var TXT = {
+    week: {{ _('Soit environ {n} par semaine.')|tojson }},
+    daily: {{ _('Jour 1 : {base} · plafond atteint au jour {cap} : {top} par jour.')|tojson }},
+    edit: {{ _('Modifier « {name} »')|tojson }},
+    newItem: {{ _('Nouvel article')|tojson }},
+    restore: {{ _('Remplacer votre banque par les questions intégrées ?')|tojson }}
+  };
+  var tpl = function (t, v) { return t.replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined ? v[k] : m; }); };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var nf = function (n) { return Math.round(n).toLocaleString({{ current_locale()|tojson }}); };
+
+  $$("form[data-confirm]").forEach(function (f) {
+    f.addEventListener("submit", function (e) { if (!confirm(f.dataset.confirm)) e.preventDefault(); });
+  });
+
+  /* Simulateur des gains */
+  var gains = document.getElementById("eco-gains");
+  var val = function (name) { var el = gains.elements[name]; var v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : 0; };
+  var on = function (name) { var el = gains.elements[name]; return !!(el && el.checked); };
+  var simIn = function (k) { var v = parseFloat($('[data-sim="' + k + '"]').value); return isFinite(v) ? Math.max(0, v) : 0; };
+  var simulate = function () {
+    var cap = Math.max(1, val("daily_max")), streak = Math.max(1, simIn("streak"));
+    var out = {
+      message: on("msg_enabled") ? (val("msg_min") + val("msg_max")) / 2 * simIn("messages") : 0,
+      voice: on("voice_enabled") ? val("voice_per_minute") * simIn("voice") : 0,
+      daily: on("daily_enabled") ? val("daily_base") + val("daily_step") * (Math.min(streak, cap) - 1) : 0,
+      work: on("work_enabled") ? (val("work_min") + val("work_max")) / 2 * Math.min(simIn("work"), Math.max(1, Math.floor(24 / Math.max(1, val("work_cooldown"))))) : 0
+    };
+    out.total = out.message + out.voice + out.daily + out.work;
+    Object.keys(out).forEach(function (k) { var el = $('[data-out="' + k + '"]'); if (el) el.textContent = nf(out[k]); });
+    ["message", "voice", "daily", "work"].forEach(function (k) { $('[data-bar="' + k + '"]').style.flexGrow = out.total ? out[k] / out.total : 0; });
+    $("[data-sim-week]").textContent = tpl(TXT.week, { n: nf(out.total * 7) });
+    var top = val("daily_base") + val("daily_step") * (cap - 1);
+    $("[data-daily-hint]").textContent = tpl(TXT.daily, { base: nf(val("daily_base")), cap: cap, top: nf(top) });
+  };
+  gains.addEventListener("input", simulate);
+  gains.addEventListener("change", simulate);
+  $$("[data-sim]").forEach(function (el) { el.addEventListener("input", simulate); });
+  simulate();
+
+  /* Boutique : fenêtre d'ajout / de modification */
+  var dlg = document.getElementById("eco-item-dialog"), itemForm = $("[data-item-form]"), kind = $("[data-kind]");
+  var syncKind = function () {
+    $$("[data-kind-only]", itemForm).forEach(function (el) { el.hidden = el.dataset.kindOnly.split(" ").indexOf(kind.value) < 0; });
+  };
+  kind.addEventListener("change", syncKind);
+  var openItem = function (it) {
+    itemForm.reset();
+    var f = itemForm.elements;
+    f.item_id.value = it ? it.id : "";
+    $("[data-item-title]").textContent = it ? tpl(TXT.edit, { name: it.name }) : TXT.newItem;
+    if (it) {
+      ["name", "emoji", "kind", "description", "price", "duration_days", "duration_hours", "xp_multiplier", "per_member_limit", "position"].forEach(function (k) {
+        if (f[k] && it[k] !== null && it[k] !== undefined) f[k].value = it[k];
+      });
+      f.stock.value = it.stock === null ? "" : it.stock;
+      f.role_id.value = it.role_id || ""; f.required_role.value = it.required_role || "";
+      f.enabled.checked = !!it.enabled;
+    }
+    syncKind(); dlg.showModal(); f.name.focus();
+  };
+  $("[data-item-new]").addEventListener("click", function () { openItem(null); });
+  $$("[data-item-edit]").forEach(function (b) { b.addEventListener("click", function () { openItem(JSON.parse(b.dataset.itemEdit)); }); });
+  $("[data-item-cancel]").addEventListener("click", function () { dlg.close(); });
+  syncKind();
+
+  /* Banque de questions */
+  var rows = document.getElementById("eco-q-rows");
+  var renumber = function () {
+    $$("[data-q]", rows).forEach(function (li, i) {
+      $("[data-q-n]", li).textContent = i + 1;
+      $$("[data-answer]", li).forEach(function (r) { r.name = "answer_" + i; });
+    });
+    $("[data-q-count]").textContent = $$("[data-q]", rows).length;
+  };
+  rows.addEventListener("change", function (e) {
+    if (e.target.matches("[data-answer]")) $("[data-answer-value]", e.target.closest("[data-q]")).value = e.target.value;
+  });
+  rows.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-remove-q]"); if (b) { b.closest("[data-q]").remove(); renumber(); }
+  });
+  $("[data-add-q]").addEventListener("click", function () {
+    rows.appendChild($("#eco-q-tpl").content.cloneNode(true)); renumber();
+    var inputs = $$('input[name="q_text"]', rows); inputs[inputs.length - 1].focus();
+  });
+  var restore = $("[data-confirm-restore]");
+  if (restore) restore.addEventListener("click", function (e) { if (!confirm(TXT.restore)) e.preventDefault(); });
+  renumber();
+})();
+</script>
+{% endblock %}

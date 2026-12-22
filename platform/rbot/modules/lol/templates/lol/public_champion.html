@@ -1,0 +1,733 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{% if v is defined and v and v.champ is defined %}{{ _('%(name)s · champion', name=v.champ.name) }}{% else %}{{ _('Champion') }}{% endif %}{% endblock %}
+{% block head %}{% include "lol/public_tipcss.html" %}<style>
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart svg .area { fill: url(#wk-g); stroke: none; }
+  .rr { display: grid; grid-template-columns: minmax(0, 1.4fr) 96px minmax(110px, 1fr); gap: 10px; align-items: center; min-height: 52px; padding: 0 var(--bz-pad); border-top: 1px solid var(--hx-line); }
+  .rr:first-child { border-top: 0; }
+  .itl { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; min-width: 0; }
+  .itl i { width: 34px; height: 34px; display: block; flex: none; background: #0f1826; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .07); }
+  .itl i.rn { border-radius: 50%; } .itl i img { width: 100%; height: 100%; display: block; }
+  .itl .nm { margin-left: 6px; font-weight: 600; color: var(--hx-gold-hi); min-width: 0; }
+  .cols2 { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .cols2 > .hx-panel { margin-top: 14px; }
+  .note { color: var(--hx-muted); font-size: 12px; margin: 8px 0 0; }
+  .games { display: grid; gap: 6px; }
+  .gm { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr) 96px auto; gap: 8px 12px; align-items: center; padding: 8px 12px 8px 14px; min-height: 60px; }
+  .gm a.ov { position: absolute; inset: 0; z-index: 1; }
+  .gm .res b { display: block; font-size: 13px; font-weight: 800; color: var(--hx-muted); } .gm.win .res b { color: var(--bz-win); } .gm.loss .res b { color: var(--bz-loss); }
+  .gm .res small { display: block; color: var(--hx-muted); font-size: 11px; }
+  .roleb { display: grid; gap: 12px; }
+  .roleb > div { display: grid; grid-template-columns: 74px minmax(0, 1fr) 100px; gap: 10px; align-items: center; font-size: 13px; }
+  .chh-ring { display: flex; align-items: center; gap: 16px; justify-self: end; padding: 16px 20px; border-radius: 18px; border: 1px solid rgba(200, 170, 110, .3); background: linear-gradient(165deg, rgba(25, 38, 58, .88), rgba(13, 21, 34, .9)); --rb: #131f31; }
+  .chh-ring b { display: block; font-size: 22px; color: #fff; line-height: 1.1; } .chh-ring small { display: block; color: var(--hx-muted); font-size: 13px; }
+  .chh-id { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .chh-id .av.lg { width: 96px; height: 96px; border-width: 3px; border-color: rgba(200, 170, 110, .55); font-size: 40px; }
+  .chh-id h1 { margin: 8px 0 6px; }
+  .lx-rc .cs-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; gap: 10px; } .lx-rc .cs-tiles .lx-tile { padding: 12px 12px 12px 14px; } .lx-rc .cs-tiles .lx-tile b { font-size: 22px; white-space: normal; }
+  .cs-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .cs-tiles .lx-tile b { font-size: clamp(22px, 2.4vw, 30px); } .cs-tiles .lx-tile span + span { font-size: 12px; }
+  .pl-grid { --min: 280px; }
+  .pl { display: grid; gap: 12px; }
+  .pl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pl-st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+  .pl-st b { display: block; font-size: 16px; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; } .pl-st span { font-size: 11px; color: var(--hx-muted); font-weight: 600; }
+  @media (max-width: 900px) { .cs-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .chh-id { gap: 12px; } .chh-id .av.lg { width: 68px; height: 68px; font-size: 28px; } .chh-ring { justify-self: stretch; }
+    .rr { grid-template-columns: minmax(0, 1fr) 80px 92px; gap: 8px; }
+    .gm { grid-template-columns: 70px minmax(0, 1fr); } .gm .kd2, .gm .it2 { grid-column: 1 / -1; }
+    .roleb > div { grid-template-columns: 62px minmax(0, 1fr) 84px; }
+  }
+
+  /* --- fiche champion : bandeau, jauges, apparences, badges --- */
+  .ch-hero { --ha: rgba(79, 168, 255, .2); }
+  .ch-hero > img.bg { opacity: .78; object-position: 66% 12%; }
+  .ch-hero .lx-head-in { padding-top: 34px; padding-bottom: 14px; min-height: 250px; align-content: end; }
+  .ch-hero .chh-id .av.lg { width: 104px; height: 104px; box-shadow: 0 10px 30px -10px #000; }
+  .ch-title { margin: 0 0 10px; color: #cfd8e6; font-size: clamp(15px, 2vw, 19px); font-style: italic; text-shadow: 0 1px 12px #000; }
+  .ch-chips { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .ch-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(11, 18, 29, .72); color: var(--hx-gold-hi); font-size: 12.5px; font-weight: 600; }
+  .ch-chip.res { border-color: rgba(79, 168, 255, .45); color: #bfe0ff; }
+  a.ch-badge, .ch-badge { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid; transition: transform .2s var(--ui-ease), background-color .2s var(--ui-ease); }
+  .ch-badge.rot { color: #9ff0c4; border-color: rgba(47, 196, 122, .55); background: rgba(47, 196, 122, .14); }
+  .ch-badge.pat { color: #ffd98a; border-color: rgba(232, 184, 74, .55); background: rgba(232, 184, 74, .13); }
+  .ch-badge.new { color: #9fd4ff; border-color: rgba(79, 168, 255, .55); background: rgba(79, 168, 255, .14); }
+  @media (hover: hover) and (pointer: fine) { a.ch-badge:hover { transform: translateY(-1px); background-color: rgba(255, 255, 255, .1); } }
+  .ch-ab { display: flex; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .ch-ab .ab { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .18); background: #0f1826; color: var(--hx-gold-hi); font-weight: 800; }
+  .ch-ab .ab img { width: 100%; height: 100%; display: block; }
+  .ch-ab .ab i { position: absolute; right: 0; bottom: 0; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 6px 0 0 0; background: rgba(5, 9, 16, .86); color: #fff; font-size: 11px; font-style: normal; font-weight: 800; line-height: 15px; text-align: center; }
+  .ch-ab a.ab { text-decoration: none; transition: border-color .2s var(--ui-ease); } .ch-ab a.ab:hover { border-color: var(--hx-gold); }
+  .ch-ab .ab:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .ch-lore { position: relative; margin: 0 32px 22px; max-width: 78ch; }
+  .ch-lore > summary { list-style: none; cursor: pointer; display: block; color: #cdd6e4; font-size: 14.5px; line-height: 1.6; text-shadow: 0 1px 10px #000; }
+  .ch-lore > summary::-webkit-details-marker, .ch-lore > summary::marker { display: none; content: none; } .ch-lore > summary::before { content: none; display: none; }
+  .ch-lore .more, .ch-lore .less { display: inline-flex; align-items: center; min-height: 32px; margin-left: 6px; color: var(--hx-gold-hi); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .ch-lore .less, .ch-lore[open] .ex, .ch-lore[open] .more { display: none; } .ch-lore[open] .less { display: inline-flex; margin: 0; }
+  .ch-lore > summary:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 4px; border-radius: 6px; }
+  .ch-lore .full { margin-top: 8px; display: grid; gap: 10px; max-height: 340px; overflow-y: auto; padding-right: 8px; color: #d5dce8; font-size: 14.5px; line-height: 1.65; scrollbar-width: thin; }
+  .ch-lore .full p { margin: 0; }
+  .ch-g { display: grid; grid-template-columns: 78px minmax(0, 1fr) 34px; gap: 10px; align-items: center; font-size: 13px; min-height: 30px; }
+  .ch-g .lx-meter { height: 9px; } .ch-g b { text-align: right; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; }
+  .ch-f { display: grid; gap: 0; margin: 0; } .ch-f > div { display: flex; justify-content: space-between; gap: 10px; min-height: 32px; align-items: center; border-top: 1px solid var(--hx-line); font-size: 13px; } .ch-f > div:first-child { border-top: 0; }
+  .ch-f dt { color: var(--hx-muted); } .ch-f dd { margin: 0; color: var(--hx-gold-hi); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ch-df { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--hx-text); } .ch-df .up { color: var(--ui-ok); } .ch-df .dn { color: var(--ui-ko); }
+  .pc-card { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(232, 184, 74, .4); background: rgba(232, 184, 74, .07); } .pc-card h3 { margin: 8px 0 0; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--hx-muted); } .pc-card h3:first-child { margin-top: 0; } .pc-card .ch-df { margin-top: 6px; } .pc-card .ch-df .up::before { content: "\25B2\00a0"; } .pc-card .ch-df .dn::before { content: "\25BC\00a0"; }
+  .ch-df li { display: flex; justify-content: space-between; gap: 8px; } .ch-df span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* carrousel d'apparences : liste visible sans JS ; avec JS, défilement par accroche (balayage tactile natif) */
+  .sk { position: relative; }
+  .sk-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .sk-s { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: #0b121d; border: 1px solid var(--hx-line); aspect-ratio: 1215 / 717; }
+  .sk-s img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sk-ph { width: 100%; height: 100%; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--hx-muted); font-size: 13px; background: radial-gradient(ellipse at 50% 30%, rgba(79, 168, 255, .12), transparent 70%), #0d1522; }
+  .sk-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 34px 16px 12px; background: linear-gradient(180deg, transparent, rgba(5, 9, 16, .88)); color: #fff; }
+  .sk-cap b { font-size: 15px; text-shadow: 0 1px 8px #000; } .sk-cap span { font-size: 12px; color: #cdd6e4; }
+  .bz-js .sk-track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 16px; }
+  .bz-js .sk-track::-webkit-scrollbar { display: none; }
+  .bz-js .sk-s { flex: 0 0 100%; scroll-snap-align: center; border-radius: 0; border: 0; aspect-ratio: auto; height: clamp(220px, 40vw, 470px); }
+  .sk-track:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 3px; }
+  .sk-b, .sk-n, .sk-th { display: none; }
+  .bz-js .sk-b { display: grid; place-items: center; position: absolute; top: 50%; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(8, 13, 22, .78); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; z-index: 2; padding: 0 0 3px; transition: background-color .2s var(--ui-ease), transform .2s var(--ui-ease), opacity .2s; }
+  .sk-b.prev { left: 12px; } .sk-b.next { right: 12px; }
+  .bz-js .sk-b:hover:not(:disabled) { background: rgba(200, 170, 110, .35); }
+  .sk-b:disabled { opacity: .3; cursor: default; } .sk-b:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .bz-js .sk-n { display: block; position: absolute; top: 12px; right: 14px; z-index: 2; margin: 0; padding: 3px 11px; border-radius: 999px; background: rgba(8, 13, 22, .78); border: 1px solid rgba(255, 255, 255, .2); color: #fff; font-size: 12px; font-weight: 700; }
+  .bz-js .sk-th { display: flex; gap: 8px; margin: 12px 0 0; padding: 2px 2px 8px; list-style: none; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #2b3b58 transparent; }
+  .sk-th a { display: block; flex: none; width: 104px; height: 61px; border-radius: 9px; overflow: hidden; border: 2px solid transparent; background: #0d1522; color: var(--hx-muted); font-size: 11px; opacity: .72; transition: opacity .2s, border-color .2s; }
+  .sk-th a img { width: 100%; height: 100%; object-fit: cover; display: block; } .sk-th a span { display: grid; place-items: center; height: 100%; }
+  .sk-th a:hover { opacity: 1; } .sk-th a[aria-current="true"] { opacity: 1; border-color: var(--hx-gold); } .sk-th a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { a.ch-badge, .sk-b, .sk-th a { transition: none; transform: none !important; } }
+  @media (max-width: 900px) { .ch-lore { margin: 0 20px 20px; } }
+  @media (min-width: 900px) { .ch-mob { display: none; } }
+  @media (max-width: 640px) {
+    .ch-hero .lx-head-in { min-height: 0; padding-top: 22px; } .ch-hero .chh-id .av.lg { width: 72px; height: 72px; }
+    .ch-lore { margin: 0 16px 18px; } .sk-b { width: 44px; height: 44px; margin-top: -22px; } .sk-b.prev { left: 6px; } .sk-b.next { right: 6px; }
+    .bz-js .sk-s { height: clamp(190px, 56vw, 300px); } .ch-g { grid-template-columns: 70px minmax(0, 1fr) 34px; }
+  }
+
+  /* --- résumé IA (Ollama) : texte rédigé à la demande à partir des seules données de la fiche --- */
+  .co-band { padding: 12px var(--bz-pad, 16px) 16px; } .co-top h2 { margin: 0 0 12px; font-size: 15px; display: flex; align-items: center; gap: 8px; } .co-top h2 .sub { font-size: 12px; font-weight: 500; color: var(--hx-muted); }
+  .co-intro { margin: 0 0 12px; color: var(--hx-muted); font-size: 14px; max-width: 62ch; }
+  .co-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; } .co-act form { margin: 0; } .co-act small { color: var(--hx-muted); font-size: 12px; }
+  .co-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; } .co-empty .co-intro { margin: 0; flex: 1 1 360px; }
+  .co-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .co-row { display: flex; flex-direction: column; gap: 6px; background: var(--ui-deep); border: 1px solid var(--hx-line); border-left: 3px solid var(--hx-gold); border-radius: var(--ui-r-sm); padding: 12px 16px; }
+  .co-row.def { border-left-color: var(--ui-ok); }
+  .co-row .lb { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hx-gold-hi); }
+  .co-row p { margin: 0; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; } .co-row p::first-letter { text-transform: uppercase; }
+  .co-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: var(--hx-muted); font-size: 12px; } .co-meta form { margin: 0; }
+  .co-meta .ai { display: inline-flex; align-items: center; padding: 2px 10px; border: 1px solid var(--hx-line); border-radius: 999px; color: var(--hx-gold-hi); font-weight: 600; }
+  .co-wait { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--ui-deep); border: 1px solid var(--hx-line); border-radius: var(--ui-r-sm); font-size: 14px; } .co-wt { flex: 1 1 auto; min-width: 0; }
+  .co-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--hx-line); } .co-prog i { display: block; height: 100%; width: 32%; background: var(--hx-gold); opacity: .8; margin-left: 34%; }
+  .co-dots { display: inline-flex; gap: 5px; } .co-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hx-gold); opacity: .55; }
+  @media (prefers-reduced-motion: no-preference) { .co-prog i { margin-left: 0; animation: co-s 1.8s ease-in-out infinite; } .co-dots i { animation: co-b 1.2s var(--ui-ease) infinite; } .co-dots i:nth-child(2) { animation-delay: .15s; } .co-dots i:nth-child(3) { animation-delay: .3s; } .co-row { animation: lx-rise .5s var(--ui-ease) both; } .co-row:nth-child(2) { animation-delay: .06s; } .co-row:nth-child(3) { animation-delay: .12s; } .co-row:nth-child(4) { animation-delay: .18s; } }
+  @keyframes co-s { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
+  @keyframes co-b { 0%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-4px); opacity: 1; } }
+  @media (max-width: 640px) { .co-list { grid-template-columns: minmax(0, 1fr); } .co-act .lx-btn { width: 100%; justify-content: center; } }
+
+  /* --- onglet Compétences : sélecteur, fiches par sort, tableau par rang, ordre de montée --- */
+  .sp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 6px; }
+  .sp-sel { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .sp-sel a { display: inline-flex; align-items: center; gap: 9px; min-height: 52px; padding: 5px 14px 5px 5px; border-radius: 13px; border: 1px solid var(--hx-line); background: rgba(23, 35, 53, .7); color: var(--hx-text); font-weight: 700; font-size: 14px; text-decoration: none; transition: border-color .2s var(--ui-ease), background-color .2s var(--ui-ease), transform .2s var(--ui-ease); }
+  .sp-sel a .ik { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 9px; overflow: hidden; background: #0f1826; border: 1px solid rgba(255, 255, 255, .14); color: var(--hx-gold-hi); }
+  .sp-sel a .ik img { width: 100%; height: 100%; display: block; }
+  .sp-sel a kbd { font: inherit; display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 7px; background: rgba(255, 255, 255, .08); color: var(--hx-gold-hi); font-size: 12.5px; }
+  .sp-sel a:hover { border-color: var(--hx-gold); color: #fff; }
+  .sp-sel a[aria-current="true"] { border-color: var(--hx-gold); background: rgba(200, 170, 110, .18); color: #fff; }
+  .sp-sel a:focus-visible, .sp-all:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .sp-all, .sp-hint { display: none; }
+  .sp-js .sp-all { display: inline-flex; } .sp-js .sp-hint { display: block; }
+  .sp-hint { margin: 0 0 4px; color: var(--hx-muted); font-size: 12.5px; }
+  .sp-hint kbd { font: inherit; padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, .08); color: var(--hx-gold-hi); }
+  .sp { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 18px; padding: 20px 0 22px; border-top: 1px solid var(--hx-line); scroll-margin-top: 84px; }
+  .sp[hidden] { display: none; }
+  .sp-ic { position: relative; width: 84px; height: 84px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(200, 170, 110, .5); background: #0f1826; display: grid; place-items: center; color: var(--hx-gold-hi); font-weight: 800; font-size: 28px; }
+  .sp-ic img { width: 100%; height: 100%; display: block; }
+  .sp-ic i { position: absolute; right: 0; bottom: 0; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 9px 0 0 0; background: rgba(5, 9, 16, .88); color: #fff; font-style: normal; font-size: 13px; font-weight: 800; line-height: 24px; text-align: center; }
+  .sp-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 8px; min-width: 0; }
+  .sp-h h3 { margin: 0; font-size: 20px; color: var(--hx-gold-hi); }
+  .sp-b { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid; font-size: 12px; font-weight: 700; }
+  .sp-b.pas { color: #ffd98a; border-color: rgba(232, 184, 74, .55); background: rgba(232, 184, 74, .13); }
+  .sp-b.act { color: #9fd4ff; border-color: rgba(79, 168, 255, .55); background: rgba(79, 168, 255, .14); }
+  .sp-b.ult { color: #ffb48f; border-color: rgba(255, 143, 90, .6); background: rgba(255, 143, 90, .14); }
+  .sp-main { grid-column: 2; min-width: 0; }
+  .sp-d p { margin: 0 0 8px; max-width: 72ch; color: var(--hx-text); font-size: 14.5px; line-height: 1.62; }
+  .sp-tip { margin: 6px 0 0; max-width: 72ch; }
+  .sp-tip > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 32px; color: var(--hx-gold-hi); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .sp-tip > summary:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 3px; border-radius: 6px; }
+  .sp-tip > div { margin-top: 6px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--hx-line); background: rgba(11, 18, 29, .6); color: #c3ccdb; font-size: 13.5px; line-height: 1.6; }
+  .sp-tip p { margin: 0 0 6px; } .sp-tip p:last-child { margin: 0; }
+  .sp-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--hx-muted); font-size: 12.5px; }
+  .sp-meta b { color: var(--hx-gold-hi); font-weight: 700; }
+  .sp-tw { margin-top: 10px; max-width: 460px; overflow-x: auto; border-radius: 10px; border: 1px solid var(--hx-line); }
+  .sp-t { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .sp-t th, .sp-t td { padding: 7px 12px; text-align: right; border-top: 1px solid var(--hx-line); white-space: nowrap; }
+  .sp-t th:first-child, .sp-t td:first-child { text-align: left; }
+  .sp-t thead th { border-top: 0; background: rgba(23, 35, 53, .8); color: var(--hx-muted); font-size: 12px; font-weight: 700; }
+  .sp-t tbody th { color: var(--hx-muted); font-weight: 600; } .sp-t td { color: var(--hx-gold-hi); font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .or-line { margin: 0 0 12px; color: var(--hx-text); font-size: 14.5px; line-height: 1.55; } .or-line b { color: var(--hx-gold-hi); }
+  .og { display: grid; grid-template-columns: 24px repeat(18, minmax(0, 1fr)); gap: 3px; align-items: center; max-width: 720px; }
+  .og > span { text-align: center; font-size: 11px; color: var(--hx-muted); font-variant-numeric: tabular-nums; }
+  .og > .k { font-size: 13px; font-weight: 800; color: var(--hx-gold-hi); }
+  .og > .c { display: grid; place-items: center; aspect-ratio: 1; min-height: 16px; border-radius: 4px; background: rgba(135, 147, 168, .14); color: #0b121d; font-size: 11px; font-weight: 800; line-height: 1; }
+  .og > .c.on { background: var(--k); }
+  .or-open { margin: 12px 0 0; font-size: 13px; color: var(--hx-muted); } .or-open b { color: var(--hx-gold-hi); letter-spacing: .06em; }
+  .tp-l { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; color: var(--hx-text); font-size: 14px; line-height: 1.55; }
+  /* --- onglet Statistiques : calculateur de niveau --- */
+  .sc-ctl { display: none; align-items: center; gap: 10px; margin: 4px 0 16px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--hx-line); background: rgba(11, 18, 29, .6); }
+  .sc-on .sc-ctl { display: flex; }
+  .sc-ctl label { font-weight: 700; font-size: 14px; color: var(--hx-gold-hi); }
+  .sc-ctl button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid var(--hx-line); background: rgba(23, 35, 53, .85); color: var(--hx-gold-hi); font-size: 22px; line-height: 1; cursor: pointer; transition: border-color .2s var(--ui-ease), transform .2s var(--ui-ease); }
+  .sc-ctl button:hover { border-color: var(--hx-gold); } .sc-ctl button:active { transform: scale(.96); }
+  .sc-ctl input[type=range] { flex: 1 1 auto; min-width: 0; height: 44px; accent-color: #c8aa6e; background: transparent; cursor: pointer; }
+  .sc-ctl input[type=number] { width: 66px !important; min-height: 44px; height: 44px; padding: 0 !important; flex: none; text-align: center; border-radius: 12px; border: 1px solid var(--hx-line); background: #0d1522; color: #fff; font: inherit; font-weight: 800; font-size: 17px; }
+  .sc-ctl button:focus-visible, .sc-ctl input:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .sc-tile { padding: 14px 16px 14px 18px; gap: 8px; }
+  .sc-tile .sc-l { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--hx-text); }
+  .sc-tile b { font-size: 26px; }
+  .sc-r { display: grid; gap: 5px; }
+  .sc-r + .sc-r { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hx-line); }
+  .sc-lv { font-size: 12px; font-weight: 600; } .sc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .sc-m { position: relative; display: block; height: 8px; border-radius: 99px; background: rgba(135, 147, 168, .2); }
+  .sc-m i { display: block; height: 100%; width: calc(var(--p, 0) * 1%); border-radius: 99px; background: linear-gradient(90deg, rgba(255, 255, 255, .14), var(--c, var(--hx-blue))); transition: width .28s var(--ui-ease); }
+  .sc-m u { position: absolute; top: -3px; bottom: -3px; left: calc(var(--a, 0) * 1%); width: 2px; margin-left: -1px; background: #eef1f6; opacity: .85; border-radius: 2px; text-decoration: none; transition: left .28s var(--ui-ease); }
+  .sc-t { font-size: 12.5px; line-height: 1.4; }
+  .sc-live { display: none; } .sc-on .sc-live { display: grid; gap: 6px; } .sc-on .sc-static { display: none; }
+  .sc-bs { font-size: 12px; }
+  .sc-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 0; color: var(--hx-muted); font-size: 12px; }
+  .sc-how p { margin: 0 0 8px; max-width: 76ch; color: var(--hx-text); font-size: 14px; line-height: 1.6; }
+  .sc-how code { display: block; margin: 6px 0 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--hx-line); background: rgba(11, 18, 29, .7); color: var(--hx-gold-hi); font-size: 13px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+  @media (hover: hover) and (pointer: fine) { .sp-sel a:hover { transform: translateY(-1px); } }
+  @media (prefers-reduced-motion: reduce) { .sp-sel a, .sc-ctl button, .sc-m i, .sc-m u { transition: none; transform: none !important; } }
+  @media (max-width: 640px) {
+    .sp { grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; } .sp-ic { width: 56px; height: 56px; border-radius: 12px; font-size: 20px; } .sp-ic i { min-width: 18px; height: 18px; line-height: 18px; font-size: 11px; padding: 0 4px; }
+    .sp-h h3 { font-size: 18px; } .sp-main { grid-column: 1 / -1; margin-top: 6px; }
+    .sp-sel a { min-height: 48px; padding-right: 10px; } .sp-sel a .ik { width: 38px; height: 38px; }
+    .sp-t th, .sp-t td { padding: 7px 8px; }
+    .og { gap: 2px; grid-template-columns: 18px repeat(18, minmax(0, 1fr)); } .og > span { font-size: 11px; } .og > .c { min-height: 14px; font-size: 11px; border-radius: 3px; }
+    .sc-ctl { gap: 6px; padding: 8px 10px; } .sc-ctl input[type=number] { width: 56px !important; } .sc-ctl label { display: none; }
+    .sc-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* --- analyse communautaire (phase 3) --- */
+  #duree .chart svg, #patchs .chart svg { max-width: 640px; margin: 0 auto; }
+  .an-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .an-low { display: inline-flex; align-items: center; gap: 5px; min-height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid rgba(232, 184, 74, .55); background: rgba(232, 184, 74, .12); color: #ffd98a; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .an-warn { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(232, 184, 74, .45); background: rgba(232, 184, 74, .09); color: #ffd98a; font-size: 13px; }
+  .an-role { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--hx-line); }
+  .an-role:first-of-type { border-top: 0; }
+  .an-role > b { color: var(--hx-gold-hi); font-size: 14px; } .an-role > b small { display: block; color: var(--hx-muted); font-size: 11.5px; font-weight: 600; }
+  .an-st { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px 10px; margin: 0; }
+  .an-st div { display: grid; gap: 1px; } .an-st dt { color: var(--hx-muted); font-size: 11px; font-weight: 600; } .an-st dd { margin: 0; font-weight: 800; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; font-size: 14.5px; }
+  .an-mix { display: flex; height: 22px; border-radius: 11px; overflow: hidden; background: #0f1826; border: 1px solid var(--hx-line); }
+  .an-mix i { display: block; min-width: 3px; transform-origin: left; animation: an-grow .7s var(--ui-ease) both; }
+  @keyframes an-grow { from { transform: scaleX(0); } }
+  .an-lg { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; }
+  .an-lg li { display: inline-flex; align-items: center; gap: 8px; } .an-lg i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; } .an-lg b { font-variant-numeric: tabular-nums; color: var(--hx-gold-hi); }
+  .an-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+  .an-tiles > div { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hx-line); background: rgba(255, 255, 255, .025); display: grid; gap: 2px; }
+  .an-tiles b { font-size: 21px; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; } .an-tiles span { color: var(--hx-muted); font-size: 12px; font-weight: 600; }
+  .an-sp { display: grid; grid-template-columns: minmax(0, 1.2fr) 74px minmax(110px, 1fr); gap: 10px; align-items: center; min-height: 52px; border-top: 1px solid var(--hx-line); }
+  .an-sp:first-child { border-top: 0; }
+  .an-sort { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; font-size: 12.5px; color: var(--hx-muted); }
+  .an-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .an-dl .dl-l li { grid-template-columns: minmax(0, 1fr) minmax(90px, 40%); }
+  .an-px { display: grid; gap: 14px; }
+  .an-px h3 { margin: 0 0 6px; font-size: 13px; color: var(--hx-gold-hi); }
+  .an-ob { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 18px; }
+  .an-ob > div { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hx-line); background: rgba(255, 255, 255, .025); display: grid; gap: 8px; }
+  .an-ob b { color: var(--hx-gold-hi); font-size: 13px; } .an-ob small { color: var(--hx-muted); font-size: 12px; }
+  .pc-ch { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .pc-ch > li { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(232, 184, 74, .35); background: rgba(232, 184, 74, .06); }
+  .pc-ch .ch-df { margin-top: 8px; } .pc-ch .ch-df .up::before { content: "\25B2\00a0"; } .pc-ch .ch-df .dn::before { content: "\25BC\00a0"; }
+  .pc-tag { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #ffd98a; border: 1px solid rgba(232, 184, 74, .55); background: rgba(232, 184, 74, .12); }
+  .an-fn { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 0; }
+  .an-fn > div { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hx-line); background: rgba(255, 255, 255, .025); display: grid; gap: 2px; }
+  .an-fn dt { color: var(--hx-muted); font-size: 12px; font-weight: 600; } .an-fn dd { margin: 0; font-size: 20px; font-weight: 800; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; } .an-fn dd small { font-size: 11px; color: var(--hx-muted); font-weight: 600; }
+  .an-rc { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .an-rc a { display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--hx-line); background: rgba(255, 255, 255, .03); text-decoration: none; color: var(--hx-text); transition: transform .2s var(--ui-ease), border-color .2s var(--ui-ease); }
+  .an-rc a b { font-size: 22px; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; } .an-rc a span { color: var(--hx-muted); font-size: 12.5px; }
+  @media (hover: hover) and (pointer: fine) { .an-rc a:hover { transform: translateY(-2px); border-color: var(--hx-gold); } }
+  .tk { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .tk li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 13px; line-height: 1.45; }
+  .tk .ic { color: var(--hx-gold); font-size: 18px; margin-top: 1px; } .tk small { display: block; color: var(--hx-muted); font-size: 11.5px; margin-top: 2px; }
+  .tk .itl { margin-top: 6px; }
+  .an-pend { display: flex; gap: 10px; align-items: center; padding: 14px 16px; border-radius: 12px; border: 1px dashed rgba(135, 147, 168, .4); color: var(--hx-muted); font-size: 13px; }
+  .an-pend i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--hx-blue); border-right-color: transparent; animation: an-spin 1s linear infinite; flex: none; }
+  @keyframes an-spin { to { transform: rotate(360deg); } }
+  @media (max-width: 900px) { .an-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .an-dl { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .an-role { grid-template-columns: minmax(0, 1fr); } .an-ob { grid-template-columns: minmax(0, 1fr); } .an-sp { grid-template-columns: minmax(0, 1fr) 62px 92px; gap: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .an-mix i, .an-pend i { animation: none; } .an-rc a { transition: none; transform: none !important; } }
+</style>{% endblock %}
+{% macro lowtag(n) %}{% if n < 10 %}<span class="an-low" title="{{ _('Moins de 10 parties : ce chiffre peut beaucoup changer avec quelques parties de plus') }}">{{ _('échantillon faible') }}</span>{% endif %}{% endmacro %}
+{% macro itm(i) %}<i {% if i.tip %}tabindex="0" data-tip="{{ i.tip }}" aria-label="{{ i.name }}"{% else %}title="{{ i.name }}"{% endif %}>{% if i.icon %}<img src="{{ i.icon }}" alt="{{ i.name }}" loading="lazy" width="32" height="32">{% endif %}</i>{% endmacro %}
+{% macro rn(i, cls='rn') %}<i class="{{ cls }}" {% if i.tip %}tabindex="0" data-tip="{{ i.tip }}" aria-label="{{ i.name }}"{% else %}title="{{ i.name }}"{% endif %}>{% if i.icon %}<img src="{{ i.icon }}" alt="{{ i.name }}" loading="lazy" width="32" height="32">{% endif %}</i>{% endmacro %}
+{% set rail_left_title = _('Sommaire') %}{% set rail_right_title = _('Profil et stats') %}
+{% block top %}{% if v is defined and v and v.champ is defined %}{% set r = v.riot if v.riot is defined else {'state': 'pending'} %}{% set fl = v.flags if v.flags is defined and v.flags else {} %}
+<header class="lx-head ch-hero" id="identite">
+  {% if v.splash %}<img class="bg" src="{{ v.splash }}" alt="" fetchpriority="high">{% endif %}
+  <div class="lx-head-in">
+    <div class="chh-id">
+      {{ m.av(v.champ, 'lg round') }}
+      <div style="min-width:0"><span class="lx-kick"><span class="ic ic-shield" aria-hidden="true"></span>{% if r.state == 'ready' and r.tags %}{{ _('Champion · %(tags)s', tags=r.tags|join(', ')) }}{% else %}{{ _('Champion') }}{% endif %}</span><h1>{{ v.champ.name }}</h1>
+        {% if r.state == 'ready' and r.c.title %}<p class="ch-title">{{ r.c.title[:1]|upper ~ r.c.title[1:] }}</p>{% endif %}
+        <div class="ch-chips">
+          {% if r.state == 'ready' and r.partype %}<span class="ch-chip res">{{ r.partype }}</span>{% endif %}
+          {% if fl.rotation %}<a class="ch-badge rot" href="{{ base }}/rotation"><span class="ic ic-gift" aria-hidden="true"></span>{{ _('En rotation gratuite cette semaine') }}</a>{% endif %}
+          {% if fl.patch %}<a class="ch-badge {{ 'new' if fl.patch.new else 'pat' }}" href="{{ base }}/patch"><span class="ic ic-wrench" aria-hidden="true"></span>{{ _('Nouveau au patch ') if fl.patch.new else _('Modifié au dernier patch ') }}{{ fl.patch.version }}</a>{% endif %}
+        </div>
+        <p style="margin:10px 0 0"><a class="ch-badge" style="color:var(--hx-text);border-color:var(--hx-line);background:rgba(23,35,53,.7)" href="{{ base }}/champions/comparer?a={{ v.cid }}"><span class="ic ic-swords" aria-hidden="true"></span>{{ _('Comparer avec…') }}</a></p>
+        {% if r.state == 'ready' and r.abilities %}<ul class="ch-ab" aria-label="{{ _('Compétences') }}">{% for a in r.abilities %}<li><a class="ab" href="{{ base }}/champion/{{ v.cid }}?onglet=competences#sp-{{ a.slot|lower }}" aria-label="{{ a.slot }} : {{ a.name }}" title="{{ a.slot }} · {{ a.name }}">{% if a.icon %}<img src="{{ a.icon }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% endif %}<i>{{ a.slot }}</i></a></li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+    {% if v.community %}<div class="chh-ring">{{ m.ring(v.sum.winrate|round(0)|int, '84px') }}<span><b class="num">{{ _('%(games)s partie%(s)s · %(wins)s V · %(losses)s D', games=v.sum.games, s='s' if v.sum.games > 1, wins=v.sum.wins, losses=v.sum.losses) }}</b><small>{{ _('Communauté · %(avg_k)s / %(avg_d)s / %(avg_a)s de moyenne', avg_k=v.sum.avg_k, avg_d=v.sum.avg_d, avg_a=v.sum.avg_a) }}</small></span></div>
+    {% else %}<div class="chh-ring" style="--rb:#131f31"><span><b>{{ _('Pas encore joué') }}</b><small>{{ _('Aucune partie suivie de la communauté') }}</small></span></div>{% endif %}
+  </div>
+  {% if r.state == 'ready' and r.blurb %}<details class="ch-lore"><summary><span class="ex">{{ r.blurb }}</span>{% if r.lore_more %}<span class="more">{{ _('Lire la suite') }}</span><span class="less">{{ _('Replier l\'histoire') }}</span>{% endif %}</summary>{% if r.lore_more %}<div class="full">{% for p in r.lore %}<p>{{ p }}</p>{% endfor %}</div>{% endif %}</details>{% endif %}
+</header>
+{% endif %}{% endblock %}
+{% block rail_left %}{% if v is defined and v and v.champ is defined %}{% set tab = v.tab if v.tab is defined else 'vue' %}{% set r = v.riot if v.riot is defined else {'state': 'pending'} %}{% set vb = base ~ '/champion/' ~ v.cid ~ '?onglet=vue' %}
+<section class="lx-rc"><h2>{{ _('Sommaire') }}</h2><nav class="lx-chips cv-tabs" aria-label="{{ _('Sommaire de la fiche') }}">
+  <a class="lx-c" href="{{ vb }}#identite">{{ _('Identité') }}</a>{% if r.state == 'ready' and r.skins %}<a class="lx-c" href="{{ vb }}#apparences">{{ _('Apparences') }}</a>{% endif %}{% if r.state == 'ready' %}<a class="lx-c" href="{{ base }}/champion/{{ v.cid }}?onglet=competences#competences">{{ _('Compétences') }}</a><a class="lx-c" href="{{ base }}/champion/{{ v.cid }}?onglet=statistiques#calculateur">{{ _('Statistiques') }}</a>{% endif %}{% if v.community %}<a class="lx-c" href="{{ vb }}#joueurs-communaute">{{ _('Joueurs') }}</a><a class="lx-c" href="{{ vb }}#evolution">{{ _('Communauté') }}</a>{% endif %}</nav></section>
+{% if v.tabs and (v.community or r.state == 'ready') %}<section class="lx-rc"><h2>{{ _('Onglets') }}</h2><nav class="lx-chips cv-tabs" aria-label="{{ _('Sections du champion') }}">{% for k, label in v.tabs %}<a class="lx-c" href="?onglet={{ k }}" {% if k == tab %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav></section>{% endif %}
+<section class="lx-rc"><h2>{{ _('Autres pages') }}</h2><nav class="lx-chips"><a class="lx-c" href="{{ base }}/champions">{{ _('Tous les champions') }}</a><a class="lx-c" href="{{ base }}/champions/comparer?a={{ v.cid }}">{{ _('Comparer avec…') }}</a><a class="lx-c" href="{{ base }}/rotation">{{ _('Rotation') }}</a><a class="lx-c" href="{{ base }}/stats">{{ _('Stats') }}</a></nav></section>
+{% endif %}{% endblock %}
+{% block rail_right %}{% if v is defined and v and v.champ is defined %}{% set r = v.riot if v.riot is defined else {'state': 'pending'} %}{% set fl = v.flags if v.flags is defined and v.flags else {} %}
+{% if r.state == 'ready' %}<section class="lx-rc"><h2>{{ _('Profil') }} <span class="sub">{{ _('notes Riot /10') }}</span></h2>
+  <div style="display:grid;gap:6px">{% for g in r.gauges %}<div class="ch-g"><span>{{ g.label }}</span><span class="lx-meter" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{ g.val }}" aria-label="{{ _('%(label)s : %(val)s sur 10', label=g.label, val=g.val) }}" style="--p: {{ g.pct }}; --c: {{ g.color }}; --c1: {{ g.color }}"><i></i></span><b class="num">{{ g.val }}</b></div>{% endfor %}</div></section>{% endif %}
+{% if fl.rotation or fl.patch %}<section class="lx-rc"><h2>{{ _('Cette semaine') }}</h2>
+  {% if fl.rotation %}<p style="margin:0 0 8px"><a class="ch-badge rot" href="{{ base }}/rotation"><span class="ic ic-gift" aria-hidden="true"></span>{{ _('En rotation gratuite') }}</a></p><p class="muted" style="margin:0 0 10px;font-size:12.5px">{{ _('Rotation du %(rstrip)s', rstrip=fl.rotation.label.rstrip('.')) }}{% if fl.rotation.newbies %} {{ _('(réservée aux nouveaux joueurs)') }}{% endif %}.</p>{% endif %}
+  {% if fl.patch %}<p style="margin:0"><a class="ch-badge {{ 'new' if fl.patch.new else 'pat' }}" href="{{ base }}/patch"><span class="ic ic-wrench" aria-hidden="true"></span>{{ _('%(valeur)s · patch %(version)s', valeur=_('Nouveau') if fl.patch.new else _('Modifié'), version=fl.patch.version) }}</a></p>
+  {% if fl.patch.groups is defined and fl.patch.groups %}<div class="pc-card" id="patch-champion" aria-label="{{ _('Modifications du patch %(version)s', version=fl.patch.version) }}">{% for gp in fl.patch.groups %}<h3>{{ gp.title }}</h3><ul class="ch-df">{% for d in gp.diffs %}<li><span>{{ d.label }}</span><span class="{{ d.dir }}">{% if d.old %}{{ d.old }} → {{ d.new }} {{ d.unit }}{% else %}{{ d.text }}{% endif %}</span></li>{% endfor %}</ul>{% endfor %}<p class="muted" style="margin:8px 0 0;font-size:12px">{{ _('Vert : plus favorable, rouge : moins favorable.') }} <a href="{{ base }}/patch">{{ _('Tout le patch') }}</a>.</p></div>
+  {% elif fl.patch.diffs %}<ul class="ch-df">{% for d in fl.patch.diffs %}<li><span>{{ d.label }}</span><span class="{{ d.dir }}">{% if d.old %}{{ d.old }} → {{ d.new }} {{ d.unit }}{% else %}{{ d.text }}{% endif %}</span></li>{% endfor %}</ul>{% if fl.patch.more %}<p class="muted" style="margin:6px 0 0;font-size:12px">{{ _('+ %(more)s autre%(s)s changement%(s)s.', more=fl.patch.more, s='s' if fl.patch.more > 1) }}</p>{% endif %}{% endif %}{% endif %}</section>{% endif %}
+{% if r.state == 'ready' %}<section class="lx-rc"><h2>{{ _('Au niveau 1') }} <span class="sub">{{ _('stats de base') }}</span></h2>
+  <dl class="ch-f">{% for f in r.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.val }}</dd></div>{% endfor %}</dl><p style="margin:10px 0 0;font-size:12.5px"><a href="{{ base }}/champion/{{ v.cid }}?onglet=statistiques#calculateur">{{ _('Calculer au niveau choisi') }}</a></p></section>{% endif %}
+{% if v.community and v.takeaways is defined %}<section class="lx-rc" id="a-retenir"><h2>{{ _('À retenir') }} <span class="sub">{{ _('communauté') }}</span></h2>
+{% if v.takeaways %}<ul class="tk">{% for t in v.takeaways %}<li><span class="ic ic-{{ t.icon }}" aria-hidden="true"></span><span>{{ t.text }}{% if t.get('items') %}<span class="itl">{% for i in t.get('items') %}{{ itm(i) }}{% endfor %}</span>{% endif %}<small>{{ _('%(v)s parties', v=t.n) }}</small></span></li>{% endfor %}</ul>
+<p class="muted" style="margin:10px 0 0;font-size:12px;line-height:1.45">{{ _('Des corrélations observées sur la communauté, jamais des causes.') }} <a href="?onglet=analyse">{{ _('Voir l\'analyse') }}</a>.</p>
+{% else %}<p class="muted" style="margin:0;font-size:13px;line-height:1.5">{{ _('Pas encore assez de parties : une affirmation demande au moins 5 parties.') }}{% if v.tab != 'analyse' %} <a href="?onglet=analyse">{{ _('Voir l\'analyse') }}</a>.{% endif %}</p>{% endif %}</section>{% endif %}
+{% if not v.community %}<section class="lx-rc"><h2>{{ _('Communauté') }}</h2><p class="muted" style="margin:0;font-size:13px;line-height:1.5">{{ _('Aucune partie suivie avec %(name)s : winrate, builds et confrontations apparaîtront dès qu\'un membre le jouera.', name=v.champ.name) }}</p></section>{% else %}
+<section class="lx-rc"><h2>{{ _('Stats clés') }} <span class="sub">{{ _('communauté') }}</span></h2>
+<div class="cs-tiles" aria-label="{{ _('Résumé communauté') }}">
+  <div class="lx-tile" style="--c:var(--hx-gold)"><span class="ic ic-swords" aria-hidden="true"></span><b class="num">{{ v.sum.games }}</b><span>{{ _('Parties') }}</span><span>{{ _('%(wins)s V · %(losses)s D', wins=v.sum.wins, losses=v.sum.losses) }}</span></div>
+  <div class="lx-tile" style="--c:var(--hx-blue)"><span class="ic ic-target" aria-hidden="true"></span><b class="num">{{ v.sum.kda_txt }}</b><span>{{ _('KDA') }}</span><span class="num">{{ v.sum.avg_k }} / {{ v.sum.avg_d }} / {{ v.sum.avg_a }}</span></div>
+  <div class="lx-tile" style="--c:var(--hx-gold-hi)"><span class="ic ic-bolt" aria-hidden="true"></span><b class="num">{{ v.sum.cs_txt }}</b><span>{{ _('CS/min') }}</span></div>
+  <div class="lx-tile" style="--c:#ff8f5a"><span class="ic ic-flame" aria-hidden="true"></span><b class="num">{{ v.sum.dmg_min|int }}</b><span>{{ _('Dégâts/min') }}</span></div>
+  <div class="lx-tile" style="--c:var(--ui-ok)"><span class="ic ic-eye" aria-hidden="true"></span><b class="num">{{ v.sum.vision }}</b><span>{{ _('Vision') }}</span><span>{{ _('par partie') }}</span></div>
+  <div class="lx-tile" style="--c:var(--hx-blue)"><span class="ic ic-users" aria-hidden="true"></span><b class="num">{{ v.sum.kp|int }} %</b><span>{{ _('Participation') }}</span><span>{{ _('aux kills') }}</span></div>
+  <div class="lx-tile" style="--c:var(--hx-gold)"><span class="ic ic-clock" aria-hidden="true"></span><b class="num">{{ v.sum.dur_txt }}</b><span>{{ _('Durée moyenne') }}</span></div>
+  <div class="lx-tile" style="--c:#e8b84a"><span class="ic ic-crown" aria-hidden="true"></span><b class="num">{{ v.sum.penta }} / {{ v.sum.quadra }}</b><span>{{ _('Penta / Quadra') }}</span></div>
+</section>{% endif %}{% endif %}{% endblock %}
+{% block content %}
+{% if v is defined and v and v.champ is defined %}
+{% set tab = v.tab if v.tab is defined else 'vue' %}
+
+{% set r = v.riot if v.riot is defined else {'state': 'pending'} %}
+{% if tab == 'vue' %}
+{% if v.ai is defined and v.ai %}{% set ai = v.ai %}{% set ru = base ~ '/champion/' ~ v.cid ~ '/resume-ia' %}
+<section class="hx-panel co-band" id="resume-ia" aria-labelledby="co-h">
+<div class="co-top"><h2 id="co-h"><span class="ic ic-bolt" aria-hidden="true"></span>{{ _('Résumé IA') }} <span class="sub">{{ _('rédigé à la demande') }}</span></h2></div>
+<div id="coach-box" data-state="{{ ai.state }}" data-poll="{{ ru }}/etat?k={{ ai.key }}" data-post="{{ ru }}" data-limit="{{ ai.max }}">
+{% if ai.state == 'off' %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Le résumé IA n\'est pas activé') }}</h3><p>{{ _('Il rédige un court texte à partir des données de cette fiche. Un administrateur peut l\'activer dans le tableau de bord.') }}</p></div>
+{% elif ai.state == 'nourl' %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Le résumé IA n\'est pas configuré') }}</h3><p>{{ _('Aucun serveur Ollama valide n\'est renseigné dans le tableau de bord.') }}</p></div>
+{% elif ai.state == 'pending' %}
+  <div class="co-wait" role="status"><span class="co-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="co-wt">{{ _('Le résumé est en cours de rédaction… cela prend en général moins d\'une minute.') }}</span><span class="co-prog" aria-hidden="true"><i></i></span></div>
+  <noscript><p class="ui-note">{{ _('Actualisez la page dans un instant pour voir le résumé.') }}</p></noscript>
+{% elif ai.state == 'ready' %}
+  <div class="co-list">{% for g in ai.groups %}<div class="co-row {{ 'def' if g.lb == 'Contre lui' }}"><span class="lb">{{ g.lb }}</span>{% for t in g.ps %}<p>{{ t }}</p>{% endfor %}</div>{% endfor %}</div>
+  <div class="co-meta"><span class="ai">{{ _('Généré par IA') }}</span><span>{{ _('À partir des données de la fiche — modèle %(model)s — %(ago)s', model=ai.model, ago=ai.ago) }}</span>
+    {% if ai.can_regen %}<form method="post" action="{{ ru }}"><input type="hidden" name="force" value="1"><button class="lx-btn ghost" type="submit">{{ _('Régénérer le résumé') }}</button></form>
+    {% elif ai.wait_min %}<span>{{ _('Régénération possible dans %(wait_min)s min.', wait_min=ai.wait_min) }}</span>{% endif %}</div>
+  <p class="ui-note" style="margin:10px 0 0">{{ _('Reformulation automatique des données de la fiche : elle peut se tromper et n\'explique rien. La fiche reste la référence.') }}</p>
+{% else %}
+  {% if ai.state == 'error' %}<p class="alert" role="alert" style="margin:0 0 12px"><b>{{ _('Résumé indisponible.') }}</b> {{ ai.msg }}</p>{% endif %}
+  <div class="co-empty"><p class="co-intro">{{ _('Un court texte en français : l\'identité du champion, les forces et faiblesses de son kit, deux conseils de jeu, un conseil pour le jouer contre lui') }}{% if v.community and v.sum.games >= 10 %} {{ _('et ce que montrent les parties de la communauté') }}{% endif %}{{ _('. Il n\'utilise que les données de cette fiche ; rien n\'est envoyé hors du serveur de la communauté.') }}</p>
+  <div class="co-act"><form method="post" action="{{ ru }}"><button class="lx-btn" type="submit"{{ ' disabled' if ai.limit }}>{{ _('Réessayer') if ai.state == 'error' else _('Générer le résumé IA') }}</button></form>
+    <small>{% if ai.limit %}{{ _('Limite horaire atteinte (%(max)s générations par heure).', max=ai.max) }}{% else %}{{ _('Génération en arrière-plan, sans quitter la page.') }}{% endif %}</small></div></div>
+{% endif %}
+</div>
+</section>
+<script>(function(){var b=document.getElementById("coach-box");if(!b)return;
+var L={gen:{{ _('Générer le résumé IA')|tojson }},regen:{{ _('Régénérer le résumé')|tojson }}},poll=b.getAttribute("data-poll"),post=b.getAttribute("data-post"),MAX=110000,timer=0,t0=0,gen=0,secs=null;
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function icon(n){var s=el("span","ic ic-"+n);s.setAttribute("aria-hidden","true");return s}
+function formBtn(label,force,ghost,off){var f=el("form");f.method="post";f.action=post;if(force){var i=el("input");i.type="hidden";i.name="force";i.value="1";f.appendChild(i)}
+ var bt=el("button","lx-btn"+(ghost?" ghost":""),label);bt.type="submit";if(off)bt.disabled=true;f.appendChild(bt);return f}
+function empty(h,p){var d=el("div","lx-empty");d.appendChild(icon("chart"));d.appendChild(el("h3",null,h));d.appendChild(el("p",null,p));return d}
+function wait(txt){var w=el("div","co-wait");w.setAttribute("role","status");var d=el("span","co-dots");d.setAttribute("aria-hidden","true");for(var k=0;k<3;k++)d.appendChild(el("i"));
+ w.appendChild(d);secs=el("span","co-wt",txt||{{ _('Le résumé est en cours de rédaction… cela prend en général moins d\'une minute.')|tojson }});w.appendChild(secs);
+ var pr=el("span","co-prog");pr.setAttribute("aria-hidden","true");pr.appendChild(el("i"));w.appendChild(pr);return w}
+function show(nodes){gen++;secs=null;while(b.firstChild)b.removeChild(b.firstChild);nodes.forEach(function(n){b.appendChild(n)})}
+function render(j){var st=j.state;b.setAttribute("data-state",st);var n=[];
+ if(st==="pending"){n.push(wait())}
+ else if(st==="ready"){var l=el("div","co-list");(j.groups||[]).forEach(function(g){var r=el("div","co-row"+(g.lb==="Contre lui"?" def":""));r.appendChild(el("span","lb",g.lb||""));(g.ps||[]).forEach(function(t){r.appendChild(el("p",null,t))});l.appendChild(r)});n.push(l);
+  var m=el("div","co-meta");m.appendChild(el("span","ai",{{ _('Généré par IA')|tojson }}));m.appendChild(el("span",null,{{ _('À partir des données de la fiche — modèle ')|tojson }}+(j.model||"")+" — "+(j.ago||{{ _('à l\'instant')|tojson }})));
+  if(j.can_regen)m.appendChild(formBtn(L.regen,true,true));else if(j.wait_min)m.appendChild(el("span",null,{{ _('Régénération possible dans ')|tojson }}+j.wait_min+" min."));
+  n.push(m);var nt=el("p","ui-note",{{ _('Reformulation automatique des données de la fiche : elle peut se tromper et n\'explique rien. La fiche reste la référence.')|tojson }});nt.style.margin="10px 0 0";n.push(nt)}
+ else if(st==="off")n.push(empty({{ _('Le résumé IA n\'est pas activé')|tojson }},{{ _('Il rédige un court texte à partir des données de cette fiche. Un administrateur peut l\'activer dans le tableau de bord.')|tojson }}));
+ else if(st==="nourl")n.push(empty({{ _('Le résumé IA n\'est pas configuré')|tojson }},{{ _('Aucun serveur Ollama valide n\'est renseigné dans le tableau de bord.')|tojson }}));
+ else{if(st==="error"){var a=el("p","alert");a.setAttribute("role","alert");a.style.margin="0 0 12px";a.appendChild(el("b",null,{{ _('Résumé indisponible.')|tojson }}));a.appendChild(document.createTextNode(" "+(j.msg||"")));n.push(a)}
+  var e=el("div","co-empty");e.appendChild(el("p","co-intro",{{ _('Un court texte en français : l\'identité du champion, les forces et faiblesses de son kit, deux conseils de jeu, un conseil pour le jouer contre lui et, s\'il y a assez de parties, ce que montre la communauté. Il n\'utilise que les données de cette fiche ; rien n\'est envoyé hors du serveur de la communauté.')|tojson }}));
+  var c=el("div","co-act");c.appendChild(formBtn(st==="error"?{{ _('Réessayer')|tojson }}:L.gen,false,false,!!j.limit));c.appendChild(el("small",null,j.limit?"Limite horaire atteinte ("+(j.max||b.getAttribute("data-limit"))+{{ _(' générations par heure).')|tojson }}:{{ _('Génération en arrière-plan, sans quitter la page.')|tojson }}));e.appendChild(c);n.push(e)}
+ show(n)}
+function late(){var w=b.querySelector(".co-wait");if(!w)return;if(secs)secs.textContent={{ _('Le résumé prend plus de temps que prévu. ')|tojson }};var a=el("button","lx-btn ghost",{{ _('Vérifier maintenant')|tojson }});a.type="button";a.addEventListener("click",function(){go(true)});w.appendChild(a)}
+function delay(ms){return ms<10000?2000:(ms<30000?3000:5000)}
+function once(){if(!b.isConnected)return;fetch(poll,{headers:{Accept:"application/json"},credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(j&&j.state&&j.state!=="pending"){render(j);return}next()}).catch(next)}
+function next(){if(!b.isConnected)return;var ms=Date.now()-t0;if(ms>=MAX){late();return}timer=setTimeout(once,delay(ms))}
+function go(reset){clearTimeout(timer);if(reset||!t0)t0=Date.now();if(reset&&!b.querySelector(".co-wait"))show([wait()]);timer=setTimeout(once,2000)}
+setInterval(function(){if(secs&&t0){var s=Math.round((Date.now()-t0)/1000);if(s>=5&&s<=Math.round(MAX/1000))secs.textContent={{ _('Le résumé est en cours de rédaction… ')|tojson }}+s+" s"}},1000);
+b.addEventListener("submit",function(e){var f=e.target;if(!f||f.tagName!=="FORM"||!window.fetch||!window.URLSearchParams)return;e.preventDefault();
+ var btn=f.querySelector("button");if(btn)btn.disabled=true;show([wait({{ _('Demande envoyée…')|tojson }})]);t0=Date.now();
+ fetch(f.action,{method:"POST",body:new URLSearchParams(new FormData(f)),credentials:"same-origin",redirect:"follow",cache:"no-store"}).then(function(){go(false)},function(){go(false)})});
+if(poll&&b.getAttribute("data-state")==="pending"){t0=Date.now();secs=b.querySelector(".co-wt");go(false)}
+})();</script>
+{% endif %}
+{% if r.state == 'ready' %}<section class="hx-panel ch-mob" aria-label="{{ _('Profil de %(name)s', name=v.champ.name) }}"><h2>{{ _('Profil') }} <span class="sub">{{ _('notes Riot /10') }}</span></h2>
+  <div style="display:grid;gap:6px">{% for g in r.gauges %}<div class="ch-g"><span>{{ g.label }}</span><span class="lx-meter" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="{{ g.val }}" aria-label="{{ _('%(label)s : %(val)s sur 10', label=g.label, val=g.val) }}" style="--p: {{ g.pct }}; --c: {{ g.color }}; --c1: {{ g.color }}"><i></i></span><b class="num">{{ g.val }}</b></div>{% endfor %}</div></section>{% endif %}
+{% if r.state == 'ready' and r.skins %}
+<section class="hx-panel" id="apparences" aria-labelledby="sk-h"><h2 id="sk-h">{{ _('Apparences') }} <span class="sub num">{{ _('%(skins_total)s apparence%(s)s', skins_total=r.skins_total, s='s' if r.skins_total > 1) }}</span></h2>
+  <div class="sk" data-sk>
+    <ul class="sk-track" tabindex="0" aria-label="{{ _('Apparences de %(name)s. Flèches gauche et droite pour parcourir.', name=v.champ.name) }}">
+      {% for sk in r.skins %}<li class="sk-s" id="sk-{{ sk.num }}" data-i="{{ loop.index0 }}">{% if sk.src %}<img src="{{ sk.src }}" alt="{{ v.champ.name }} : {{ sk.label }}" width="1215" height="717" {% if loop.index0 > 1 %}loading="lazy" {% endif %}decoding="async">{% else %}<div class="sk-ph"><span>{{ sk.label }}<br>{{ _('Illustration en cours de chargement') }}</span></div>{% endif %}
+        <div class="sk-cap"><b>{{ sk.label }}</b>{% if sk.chromas %}<span>{{ _('%(chromas)s chroma%(s)s', chromas=sk.chromas, s='s' if sk.chromas > 1) }}</span>{% endif %}</div></li>{% endfor %}
+    </ul>
+    <button type="button" class="sk-b prev" data-dir="-1" aria-label="{{ _('Apparence précédente') }}"><span aria-hidden="true">‹</span></button>
+    <button type="button" class="sk-b next" data-dir="1" aria-label="{{ _('Apparence suivante') }}"><span aria-hidden="true">›</span></button>
+    <p class="sk-n num" aria-live="polite"><span data-cur>1</span> / {{ r.skins|length }}</p>
+  </div>
+  <ul class="sk-th" aria-label="{{ _('Choisir une apparence') }}">{% for sk in r.skins %}<li><a href="#sk-{{ sk.num }}" data-nofluid data-go="{{ loop.index0 }}" aria-label="{{ sk.label }}" {% if loop.first %}aria-current="true"{% endif %}>{% if sk.src %}<img src="{{ sk.src }}" alt="" width="104" height="61" loading="lazy" decoding="async">{% else %}<span>{{ loop.index }}</span>{% endif %}</a></li>{% endfor %}</ul>
+  {% if r.skins_loaded < r.skins_total %}<p class="note">{{ _('%(skins_loaded)s autre%(s)s illustration%(s)s en cours de chargement : rechargez la page dans un instant pour les voir.', skins_loaded=r.skins_total - r.skins_loaded, s='s' if r.skins_total - r.skins_loaded > 1) }}</p>{% endif %}
+</section>
+<script>(function(){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
+[].forEach.call(document.querySelectorAll("[data-sk]"),function(root){if(root.__sk)return;root.__sk=1;
+var tr=root.querySelector(".sk-track"),n=tr.children.length,th=[].slice.call(root.parentNode.querySelectorAll(".sk-th a")),cur=root.querySelector("[data-cur]"),pv=root.querySelector(".prev"),nx=root.querySelector(".next"),strip=root.parentNode.querySelector(".sk-th"),idx=0,tick=0;
+function beh(){return rm&&rm.matches?"auto":"smooth"}
+function set(i){idx=i;cur.textContent=i+1;pv.disabled=i<=0;nx.disabled=i>=n-1;th.forEach(function(a,k){if(k===i)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+var a=th[i];if(a&&strip){var l=a.offsetLeft-strip.clientWidth/2+a.offsetWidth/2;strip.scrollTo({left:Math.max(0,l),behavior:beh()})}}
+function go(i){i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:beh()});set(i)}
+tr.addEventListener("scroll",function(){if(tick)return;tick=requestAnimationFrame(function(){tick=0;var i=Math.round(tr.scrollLeft/(tr.clientWidth||1));if(i!==idx&&i>=0&&i<n)set(i)})},{passive:true});
+pv.addEventListener("click",function(){go(idx-1)});nx.addEventListener("click",function(){go(idx+1)});
+tr.addEventListener("keydown",function(e){var k=e.key;if(k==="ArrowLeft"){go(idx-1)}else if(k==="ArrowRight"){go(idx+1)}else if(k==="Home"){go(0)}else if(k==="End"){go(n-1)}else return;e.preventDefault()});
+th.forEach(function(a,k){a.addEventListener("click",function(e){e.preventDefault();go(k)})});
+set(0)})})();</script>
+{% elif r.state != 'ready' %}
+<section class="hx-panel" id="apparences"><h2>{{ _('Fiche Riot') }}</h2><div class="lx-empty"><span class="ic ic-book" aria-hidden="true"></span><h3>{{ _('Données Riot en cours de chargement') }}</h3><p>{{ _('Le lore, les apparences et les compétences de %(name)s sont récupérés en arrière-plan. Rechargez la page dans quelques instants.', name=v.champ.name) }}</p></div></section>
+{% endif %}
+{% if v.community %}
+{% if v.top_players is defined and v.top_players %}<section class="hx-panel" id="joueurs-communaute"><h2>{{ _('Joueurs de la communauté') }} <span class="sub">{{ _('%(top_players)s membre%(s)s', top_players=v.top_players|length, s='s' if v.top_players|length > 1) }}</span></h2>
+  <div class="lx-grid pl-grid">{% for p in v.top_players %}<article class="lx-card flat pl">
+    <div class="pl-top">{{ m.who(p.p, None, 'sm') }}{% if p.best %}<span class="ui-tag gold"><span class="ic ic-crown" aria-hidden="true"></span>{{ _('Meilleur') }}</span>{% endif %}</div>
+    {{ m.wrline(p.winrate) }}
+    <div class="pl-st"><div><b>{{ p.games }}</b><span>{{ _('Parties') }}</span></div><div><b>{{ p.kda_txt }}</b><span>{{ _('KDA') }}</span></div><div><b>{{ p.cs_txt }}</b><span>{{ _('CS/min') }}</span></div></div>
+  </article>{% endfor %}</div>
+  <p class="note"><a href="?onglet=joueurs">{{ _('Voir tous les joueurs') }}</a> {{ _('· le « meilleur » a le meilleur winrate puis le meilleur KDA.') }}</p></section>{% endif %}
+<div class="lx-grid lx-12 cols2" id="evolution">
+  <section class="hx-panel lx-span-6"><h2>{{ _('Évolution du winrate') }} <span class="sub">{{ _('par semaine') }}</span></h2>
+    {% if v.weeks_svg %}<div class="chart">{{ v.weeks_svg|safe }}</div>
+    <p class="note">{{ _('%(weeks)s semaines avec des parties, %(weeks2)s parties au total.', weeks=v.weeks|length, weeks2=v.weeks|sum(attribute='games')) }}</p>
+    {% else %}<p class="muted" style="margin:0">{{ _('Pas assez de semaines différentes pour tracer une courbe (il en faut au moins deux).') }}</p>{% endif %}
+  </section>
+  <section class="hx-panel lx-span-6"><h2>{{ _('Répartition par poste') }}</h2>
+    {% if v.roles %}<div class="roleb">
+      {% for r in v.roles %}<div><span>{{ r.label }}</span><span class="lx-meter {{ 'ok' if r.winrate >= 55 else ('ko' if r.winrate < 45) }}" role="img" aria-label="{{ _('%(winrate)s %% de victoires', winrate=r.winrate) }}" style="--p: {{ r.winrate }}"><i></i></span><span class="num r">{{ r.games }} · {{ r.winrate }} %</span></div>{% endfor %}
+    </div>
+    {% if v.role_unknown %}<p class="note">{{ _('%(role_unknown)s partie%(s)s sans poste connu (non comptée%(s)s ici).', role_unknown=v.role_unknown, s='s' if v.role_unknown > 1) }}</p>{% endif %}
+    {% else %}<p class="muted" style="margin:0">{{ _('Poste inconnu pour ces parties.') }}</p>{% endif %}
+  </section>
+</div>
+{% else %}<section class="hx-panel" id="joueurs-communaute"><h2>{{ _('Communauté') }}</h2><div class="lx-empty"><span class="ic ic-users" aria-hidden="true"></span><h3>{{ _('Jamais joué par la communauté') }}</h3><p>{{ _('Aucun membre n\'a encore de partie suivie avec %(name)s. La fiche Riot ci-dessus reste complète ; les statistiques de la communauté s\'afficheront dès la première partie.', name=v.champ.name) }}</p></div></section>{% endif %}
+{% elif tab == 'competences' %}
+{% if r.state != 'ready' %}
+<section class="hx-panel" id="competences"><h2>{{ _('Compétences') }}</h2><div class="lx-empty"><span class="ic ic-book" aria-hidden="true"></span><h3>{{ _('Données Riot en cours de chargement') }}</h3><p>{{ _('Les compétences de %(name)s sont récupérées en arrière-plan. Rechargez la page dans quelques instants.', name=v.champ.name) }}</p></div></section>
+{% elif v.skills is defined and v.skills %}
+{% set o = v.order if v.order is defined and v.order else {} %}
+<section class="hx-panel" id="competences" data-sp aria-labelledby="sp-h"><h2 id="sp-h">{{ _('Compétences') }} <span class="sub">{{ _('passif et 4 sorts') }}</span></h2>
+  <div class="sp-bar"><ul class="sp-sel" aria-label="{{ _('Choisir une compétence') }}">{% for sp in v.skills %}<li><a href="#sp-{{ sp.slot|lower }}" data-nofluid data-spk="{{ sp.slot|lower }}" {% if loop.first %}aria-current="true"{% endif %} aria-label="{{ sp.key }} : {{ sp.name }}"><span class="ik">{% if sp.icon %}<img src="{{ sp.icon }}" alt="" width="42" height="42" loading="lazy" decoding="async">{% else %}{{ sp.slot }}{% endif %}</span><kbd>{{ sp.slot }}</kbd></a></li>{% endfor %}</ul>
+    <button type="button" class="lx-c sp-all" data-spall aria-pressed="false">{{ _('Tout afficher') }}</button></div>
+  <p class="sp-hint">{{ _('Touches') }} <kbd>P</kbd> <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> {{ _('pour changer de compétence.') }}</p>
+  {% for sp in v.skills %}<article class="sp" id="sp-{{ sp.slot|lower }}" data-spp="{{ sp.slot|lower }}" aria-labelledby="sp-n-{{ sp.slot|lower }}">
+    <div class="sp-ic" aria-hidden="true">{% if sp.icon %}<img src="{{ sp.icon }}" alt="" width="84" height="84" loading="lazy" decoding="async">{% else %}{{ sp.slot }}{% endif %}<i>{{ sp.slot }}</i></div>
+    <div class="sp-h"><h3 id="sp-n-{{ sp.slot|lower }}">{{ sp.name }}</h3><span class="sp-b {{ 'pas' if sp.slot == 'P' else 'act' }}">{{ sp.kind }}</span>{% if sp.ultimate %}<span class="sp-b ult">{{ _('Ultime') }}</span>{% endif %}{% if sp.slot != 'P' %}<span class="ch-chip">{{ _('Touche %(slot)s', slot=sp.slot) }}</span>{% endif %}</div>
+    <div class="sp-main">
+      <div class="sp-d">{% for pgh in sp.desc %}<p>{{ pgh }}</p>{% else %}<p class="muted">{{ _('Description indisponible.') }}</p>{% endfor %}</div>
+      {% if sp.tip %}<details class="sp-tip"><summary>{{ _('Infobulle complète de Riot') }}</summary><div>{% for pgh in sp.tip %}<p>{{ pgh }}</p>{% endfor %}</div></details>{% endif %}
+      {% if sp.table %}{% set tb = sp.table %}
+      <ul class="sp-meta"><li>{{ _('Rang maximum :') }} <b>{{ tb.maxrank }}</b></li>{% if sp.resource %}<li>{{ _('Ressource :') }} <b>{{ sp.resource }}</b></li>{% endif %}{% if not tb.cols.cost %}<li>{{ _('Sans coût') }}</li>{% endif %}</ul>
+      <div class="sp-tw" tabindex="0" role="region" aria-label="{{ _('Valeurs par rang de %(name)s', name=sp.name) }}"><table class="sp-t"><thead><tr><th scope="col">{{ _('Rang') }}</th>{% if tb.cols.cooldown %}<th scope="col">{{ _('Récupération (s)') }}</th>{% endif %}{% if tb.cols.cost %}<th scope="col">{{ _('Coût') }}</th>{% endif %}{% if tb.cols.range %}<th scope="col">{{ _('Portée') }}</th>{% endif %}</tr></thead>
+        <tbody>{% for row in tb.rows %}<tr><th scope="row">{{ row.rank }}</th>{% if tb.cols.cooldown %}<td>{{ row.cooldown }}</td>{% endif %}{% if tb.cols.cost %}<td>{{ row.cost }}</td>{% endif %}{% if tb.cols.range %}<td>{{ row.range }}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>
+      {% endif %}
+    </div></article>{% endfor %}
+</section>
+<section class="hx-panel" id="ordre" aria-labelledby="or-h"><h2 id="or-h">{{ _('Ordre de montée des sorts') }} <span class="sub">{{ _('le plus joué par la communauté') }}</span></h2>
+  {% if o.seq %}{% set pr = o.priority %}
+  <p class="or-line">{{ _('Ordre le plus joué :') }} <b>{{ pr.key }}</b> {{ _('(priorité de maîtrise) sur') }} <b class="num">{{ pr.games }}</b> {{ _('partie%(s)s avec chronologie,', s='s' if pr.games > 1) }} <b class="num">{{ pr.winrate|round(0)|int }} %</b> {{ _('de victoires.') }}</p>
+  <div class="og" role="img" aria-label="{{ _('Ordre de montée, niveau par niveau :') }} {% for c in o.seq %}{{ loop.index }} {{ c }}{{ ', ' if not loop.last }}{% endfor %}">
+    <span></span>{% for i in range(1, 19) %}<span aria-hidden="true">{{ i }}</span>{% endfor %}
+    {% for key, col in (('Q', '#4fa8ff'), ('W', '#4fd0e0'), ('E', '#e8b84a'), ('R', '#ff8f5a')) %}<span class="k" aria-hidden="true">{{ key }}</span>{% for i in range(18) %}{% set on = o.seq[i] == key if i < o.seq|length else false %}<span class="c{{ ' on' if on }}" aria-hidden="true" {% if on %}style="--k: {{ col }}"{% endif %}>{{ key if on }}</span>{% endfor %}{% endfor %}
+  </div>
+  {% if o.opening %}<p class="or-open">{{ _('Ouverture la plus jouée (niveaux 1 à 6) :') }} <b>{{ o.opening.key }}</b> {{ _('· %(games)s partie%(s)s · %(winrate)s %% de victoires.', games=o.opening.games, s='s' if o.opening.games > 1, winrate=o.opening.winrate|round(0)|int) }}</p>{% endif %}
+  <p class="note">{{ _('Basé sur %(with_data)s partie%(s)s avec chronologie sur %(games)s partie%(s2)s de la communauté avec %(name)s. La grille montre la séquence réelle qui suit le mieux l\'ordre dominant niveau par niveau (%(seq_games)s partie%(s3)s identique%(s3)s). Corrélation observée chez nos membres, pas un conseil de Riot.', with_data=o.with_data, s='s' if o.with_data > 1, games=o.games, s2='s' if o.games > 1, name=v.champ.name, seq_games=o.seq_games, s3='s' if o.seq_games > 1) }}{% if pr.games < 5 %} {{ _('Petit effectif : une indication, pas une règle.') }}{% endif %}</p>
+  {% elif o.pending %}<div class="lx-empty"><span class="ic ic-clock" aria-hidden="true"></span><h3>{{ _('Calcul en cours') }}</h3><p>{{ _('L\'ordre de montée est calculé à partir des chronologies de la communauté. Rechargez la page dans un instant.') }}</p></div>
+  {% else %}<div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Pas encore d\'ordre de montée') }}</h3><p>{% if o.games %}{{ _('%(games)s partie%(s)s avec %(name)s, mais aucune chronologie en cache : ouvrez le détail d\'une partie pour l\'enregistrer.', games=o.games, s='s' if o.games > 1, name=v.champ.name) }}{% else %}{{ _('Aucune partie suivie de la communauté avec %(name)s : l\'ordre apparaîtra dès qu\'un membre le jouera avec sa chronologie.', name=v.champ.name) }}{% endif %}</p></div>{% endif %}
+</section>
+<div class="lx-grid lx-12 cols2" id="conseils">
+  <section class="hx-panel lx-span-6"><h2>{{ _('Jouer avec %(name)s', name=v.champ.name) }} <span class="sub">{{ _('conseils officiels de Riot') }}</span></h2>
+    {% if r.c.ally %}<ul class="tp-l">{% for t in r.c.ally %}<li>{{ t }}</li>{% endfor %}</ul>{% else %}<p class="muted" style="margin:0">{{ _('Riot ne fournit pas de conseil allié pour ce champion.') }}</p>{% endif %}</section>
+  <section class="hx-panel lx-span-6"><h2>{{ _('Jouer contre %(name)s', name=v.champ.name) }} <span class="sub">{{ _('conseils officiels de Riot') }}</span></h2>
+    {% if r.c.enemy %}<ul class="tp-l">{% for t in r.c.enemy %}<li>{{ t }}</li>{% endfor %}</ul>{% else %}<p class="muted" style="margin:0">{{ _('Riot ne fournit pas de conseil adverse pour ce champion.') }}</p>{% endif %}</section>
+</div>
+<script>(function(){var root=document.querySelector("[data-sp]");if(!root||root.__sp)return;root.__sp=1;
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
+var links=[].slice.call(root.querySelectorAll("[data-spk]")),panels=[].slice.call(root.querySelectorAll("[data-spp]")),all=root.querySelector("[data-spall]"),every=false,cur="p";
+function paint(){panels.forEach(function(p){p.hidden=!every&&p.getAttribute("data-spp")!==cur});links.forEach(function(a){if(!every&&a.getAttribute("data-spk")===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});all.setAttribute("aria-pressed",every?"true":"false");all.textContent=every?{{ _('Une seule compétence')|tojson }}:"Tout afficher"}
+function pick(k){if(!root.querySelector('[data-spp="'+k+'"]'))return;cur=k;every=false;paint()}
+var h=(location.hash||"").replace("#sp-","");if(h&&h.length===1)cur=root.querySelector('[data-spp="'+h+'"]')?h:"p";
+root.classList.add("sp-js");paint();
+links.forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();pick(a.getAttribute("data-spk"))})});
+all.addEventListener("click",function(){every=!every;paint()});
+document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;var t=e.target,tn=t&&t.tagName;if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT"||(t&&t.isContentEditable))return;var k=(e.key||"").toLowerCase();if(k.length===1&&"pqwer".indexOf(k)>-1){pick(k)}})})();</script>
+{% else %}
+<section class="hx-panel" id="competences"><h2>{{ _('Compétences') }}</h2><div class="lx-empty"><span class="ic ic-book" aria-hidden="true"></span><h3>{{ _('Compétences indisponibles') }}</h3><p>{{ _('Rechargez la page dans quelques instants.') }}</p></div></section>
+{% endif %}
+{% elif tab == 'statistiques' %}
+{% if r.state != 'ready' %}
+<section class="hx-panel" id="calculateur"><h2>{{ _('Statistiques') }}</h2><div class="lx-empty"><span class="ic ic-book" aria-hidden="true"></span><h3>{{ _('Données Riot en cours de chargement') }}</h3><p>{{ _('Les statistiques de %(name)s sont récupérées en arrière-plan. Rechargez la page dans quelques instants.', name=v.champ.name) }}</p></div></section>
+{% elif v.calc is defined and v.calc %}
+{% set cc = v.calc %}
+<section class="hx-panel" id="calculateur" data-sc aria-labelledby="sc-h"><h2 id="sc-h">{{ _('Statistiques par niveau') }} <span class="sub">{{ _('niveaux 1 à 18') }}</span></h2>
+  <p class="note" style="margin:0 0 10px">{{ _('Valeurs de base de Riot, sans objet ni rune. Avec JavaScript, le curseur recalcule tout instantanément ; sans, les niveaux 1 et 18 sont affichés.') }}</p>
+  <div class="sc-ctl" role="group" aria-label="{{ _('Niveau du champion') }}"><label for="sc-n">{{ _('Niveau') }}</label>
+    <button type="button" data-dec aria-label="{{ _('Niveau précédent') }}">−</button><input type="range" min="1" max="18" step="1" value="18" data-rng aria-label="{{ _('Niveau, curseur de 1 à 18') }}"><button type="button" data-inc aria-label="{{ _('Niveau suivant') }}">+</button>
+    <input type="number" id="sc-n" min="1" max="18" step="1" value="18" inputmode="numeric" data-num></div>
+  <div class="sc-grid">{% set colors = {'hp': '#2fc47a', 'mp': '#4fa8ff', 'armor': '#e8b84a', 'spellblock': '#4fd0e0', 'attackdamage': '#ff8f5a', 'attackspeed': '#e8c46a', 'attackrange': '#8fb4e8', 'movespeed': '#7fd3b0', 'hpregen': '#5fd48f', 'mpregen': '#6fb8ff', 'crit': '#ff6b7a'} %}
+  {% for t in cc.tiles %}<article class="lx-tile sc-tile" data-k="{{ t.key }}" style="--c: {{ colors.get(t.key, '#c8aa6e') }}"><h3 class="sc-l">{{ t.label }}</h3>
+    <div class="sc-static">{% for lv in (1, 18) %}{% set L = t.levels[lv] %}<div class="sc-r"><div class="sc-top"><span class="sc-lv">{{ _('Niveau %(lv)s', lv=lv) }}</span><b class="num">{{ L.txt }}</b></div><span class="sc-m" style="--p: {{ L.fill }}; --a: {{ L.mean }}"><i></i><u></u></span><span class="sc-t">{{ L.text }}</span></div>{% endfor %}</div>
+    {% set L = t.levels[18] %}<div class="sc-live"><b class="num" data-v>{{ L.txt }}</b><span class="sc-bs">{{ _('Niveau 1 :') }} <span class="num">{{ t.base }}</span>{% if t.per %} · {{ t.per }}{% endif %}</span><span class="sc-m" style="--p: {{ L.fill }}; --a: {{ L.mean }}" data-m><i></i><u></u></span><span class="sc-t" data-t>{{ L.text }}</span></div></article>{% endfor %}</div>
+  <p class="sc-leg"><span>{{ _('Barre : valeur rapportée au maximum des champions au même niveau.') }}</span><span>{{ _('Trait clair : moyenne des %(total)s champions.', total=cc.total) }}</span></p>
+  <p class="sr" aria-live="polite" data-live></p>
+</section>
+<section class="hx-panel sc-how" id="calcul"><h2>{{ _('Comment c\'est calculé') }}</h2>
+  <p>{{ _('Les statistiques de base et de croissance viennent de Data Dragon (Riot)') }}{% if cc.version %}{{ _(', version %(version)s', version=cc.version) }}{% endif %}{{ _('. À un niveau n compris entre 1 et 18, avec les formules officielles de croissance :') }}</p>
+  <code>{{ _('statistique = base + croissance × (n − 1) × (0,7025 + 0,0175 × (n − 1))') }}</code>
+  <code>{{ _('vitesse d\'attaque = base × (1 + bonus par niveau × (n − 1) × (0,7025 + 0,0175 × (n − 1)) ÷ 100)') }}</code>
+  <p>{{ _('Le bonus de vitesse d\'attaque par niveau est exprimé en pourcentage. La portée et la vitesse de déplacement ne croissent pas avec le niveau. Au niveau 18, le facteur vaut exactement 17 : la statistique est « base + 17 × croissance ». Les valeurs excluent objets, runes, bonus de compétences et effets passifs.') }}</p>
+  <p>{{ _('Comparaison : les %(total)s champions du patch sont calculés au même niveau ; « plus de PV que 80 %% des champions » signifie que 80 %% des champions ont strictement moins de PV (valeurs arrondies comme à l\'affichage). Pour la ressource et sa régénération, seuls les champions qui en ont une sont comptés.', total=cc.total) }}{% if cc.no_resource %} {{ _('%(name)s n\'utilise ni mana ni énergie : ces deux lignes sont absentes.', name=v.champ.name) }}{% endif %}</p>
+</section>
+{% include "lol/public_statcalc_js.html" %}
+<script type="application/json" id="sc-data">{{ cc.conf|tojson }}</script>
+<script>(function(){var el=document.querySelector("[data-sc]");if(!el||el.__sc)return;
+var cfg;try{cfg=JSON.parse(document.getElementById("sc-data").textContent)}catch(e){return}
+if(!cfg||!cfg.s)return;el.__sc=1;
+var rng=el.querySelector("[data-rng]"),num=el.querySelector("[data-num]"),live=el.querySelector("[data-live]"),tiles={};
+[].forEach.call(el.querySelectorAll(".sc-tile"),function(t){tiles[t.getAttribute("data-k")]=t});
+var LC=window.LXCalc;if(!LC)return;var val=LC.val,rh=LC.rh,fr=LC.fr;
+function cmp(s,n,v){var N=s.pop.length,rv=rh(v,s.d),lo=0,hi=0,sum=0,mx=0;s.pop.forEach(function(x){var y=val(s,x[0],x[1],n),r=rh(y,s.d);if(r<rv)lo++;else if(r>rv)hi++;sum+=y;if(y>mx)mx=y});return{n:N,lo:N?rh(100*lo/N,0):0,hi:N?rh(100*hi/N,0):0,mean:N?sum/N:0,max:mx}}
+function txt(s,c){if(!c.n)return"";if(c.lo===0&&c.hi===0)return{{ _('Identique pour tous les champions')|tojson }};return c.lo>=c.hi?"Plus "+s.n+" que "+c.lo+{{ _(' %% des champions')|tojson }}:"Moins "+s.n+" que "+c.hi+{{ _(' %% des champions')|tojson }}}
+var cur=18;
+function set(n){n=Math.round(Number(n));if(!(n>=1))n=1;if(n>18)n=18;cur=n;rng.value=n;num.value=n;var out=[];
+cfg.s.forEach(function(s){var t=tiles[s.k];if(!t)return;var v=val(s,s.b,s.p,n),c=cmp(s,n,v),mx=c.max||1,m=t.querySelector("[data-m]");
+t.querySelector("[data-v]").textContent=fr(v,s.d)+s.u;m.style.setProperty("--p",Math.min(100,Math.round(1000*v/mx)/10));m.style.setProperty("--a",Math.min(100,Math.round(1000*c.mean/mx)/10));t.querySelector("[data-t]").textContent=txt(s,c)});
+live.textContent="Niveau "+n}
+rng.addEventListener("input",function(){set(rng.value)});
+num.addEventListener("input",function(){if(num.value!=="")set(num.value)});num.addEventListener("change",function(){set(num.value||cur)});
+el.querySelector("[data-dec]").addEventListener("click",function(){set(cur-1)});el.querySelector("[data-inc]").addEventListener("click",function(){set(cur+1)});
+var q=null;try{q=new URLSearchParams(location.search).get("niveau")}catch(e){}
+el.classList.add("sc-on");set(q&&/^\d{1,2}$/.test(q)?q:18)})();</script>
+{% else %}
+<section class="hx-panel" id="calculateur"><h2>{{ _('Statistiques') }}</h2><div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Statistiques indisponibles') }}</h3><p>{{ _('Rechargez la page dans quelques instants.') }}</p></div></section>
+{% endif %}
+{% elif not v.community %}
+<section class="hx-panel"><div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Pas encore de données communautaires') }}</h3><p>{{ _('Aucune partie suivie avec %(name)s.', name=v.champ.name) }} <a href="?onglet=vue">{{ _('Retour à la fiche') }}</a>.</p></div></section>
+{% elif tab == 'analyse' and v.an is defined %}
+{% set a = v.an %}{% set hv = v.heavy if v.heavy is defined else {} %}
+<nav aria-label="{{ _('Sections de l\'analyse') }}"><ul class="an-nav">{% for k, lab in (('poste', _('Poste')), ('duree', _('Durée')), ('degats', _('Dégâts')), ('objectifs', _('Objectifs et or')), ('builds', _('Builds')), ('duels', _('Duels et synergies')), ('patchs', _('Patchs')), ('fines', _('Statistiques fines')), ('records', _('Records'))) %}<li><a class="lx-c" href="#{{ k }}">{{ lab }}</a></li>{% endfor %}</ul></nav>
+<p class="note" style="margin:12px 2px 0">{{ _('Analyse de %(v)s partie%(s)s de la communauté avec %(name)s. Des corrélations observées, pas des causes. %(v2)s', v=a.n, s='s' if a.n > 1, name=v.champ.name, v2=lowtag(a.n)) }}</p>
+{% if a.low %}<p class="an-warn" role="note">{{ _('Échantillon faible : moins de %(low_at)s parties. Les pourcentages ci-dessous peuvent beaucoup bouger avec quelques parties de plus.', low_at=a.low_at) }}</p>{% endif %}
+
+<section class="hx-panel" id="poste" aria-labelledby="po-h"><h2 id="po-h">{{ _('Performance par poste') }} <span class="sub">{{ _('%(role_unknown)s partie%(s)s avec poste connu', role_unknown=a.n - a.role_unknown, s='s' if a.n - a.role_unknown > 1) }}</span></h2>
+  {% if a.roles %}{% for r in a.roles %}<div class="an-role"><b>{{ r.label }}<small class="num">{{ _('%(games)s partie%(s)s · %(share)s %%', games=r.games, s='s' if r.games > 1, share=r.share) }}</small>{{ lowtag(r.games) }}</b>
+    <div style="display:grid;gap:10px">{{ m.wrline(r.winrate, _('%(wins)s V', wins=r.wins)) }}
+    <dl class="an-st"><div><dt>{{ _('KDA') }}</dt><dd>{{ r.kda }}</dd></div><div><dt>{{ _('CS/min') }}</dt><dd>{{ r.cs_min }}</dd></div><div><dt>{{ _('Dégâts/min') }}</dt><dd>{{ r.dmg_min|int }}</dd></div><div><dt>{{ _('Or/min') }}</dt><dd>{{ r.gold_min|int if r.gold_min is not none else '—' }}</dd></div><div><dt>{{ _('Vision/min') }}</dt><dd>{{ r.vision_min }}</dd></div></dl></div></div>{% endfor %}
+  {% if a.role_unknown %}<p class="note">{{ _('%(role_unknown)s partie%(s)s sans poste connu non comptée%(s)s ici.', role_unknown=a.role_unknown, s='s' if a.role_unknown > 1) }}</p>{% endif %}
+  {% else %}<p class="muted" style="margin:0">{{ _('Poste inconnu pour ces parties.') }}</p>{% endif %}
+</section>
+
+<section class="hx-panel" id="duree" aria-labelledby="du-h"><h2 id="du-h">{{ _('Courbe de victoire selon la durée') }} <span class="sub">{{ _('%(dur_n)s partie%(s)s', dur_n=a.dur_n, s='s' if a.dur_n > 1) }}</span></h2>
+  {% if a.dur_svg %}<div class="chart">{{ a.dur_svg|safe }}</div>
+  <p class="note">{{ _('Winrate par tranche de durée, ligne pointillée à 50 %%. Les points creux sont des tranches de moins de 10 parties (échantillon faible) ; la taille d\'un point suit l\'effectif.') }}</p>
+  <ul class="an-lg" aria-label="{{ _('Effectifs par tranche') }}">{% for b in a.dur %}<li><b>{{ b.label }}</b><span class="num">{{ _('%(games)s partie%(s)s', games=b.games, s='s' if b.games > 1) }}{% if b.winrate is not none %} · {{ b.winrate }} %{% endif %}</span>{{ lowtag(b.games) if b.games }}</li>{% endfor %}</ul>
+  {% else %}<p class="muted" style="margin:0">{{ _('Pas de partie à analyser.') }}</p>{% endif %}
+</section>
+
+<section class="hx-panel" id="degats" aria-labelledby="dg-h"><h2 id="dg-h">{{ _('Dégâts et rythme') }} <span class="sub">{{ _('composition, par minute, part d\'équipe') }}</span></h2>
+  {% set d = a.dmg %}
+  {% if d.known %}
+  <div class="an-mix" role="img" aria-label="{{ _('Composition des dégâts :') }} {% for x in d.parts %}{{ x.label|lower }} {{ x.pct }} %{{ ', ' if not loop.last }}{% endfor %}">{% for x in d.parts %}{% if x.pct %}<i style="width: {{ x.pct }}%; background: {{ {'phys': '#ff8f5a', 'magic': '#4fa8ff', 'true': '#e8eaf0'}[x.key] }}"></i>{% endif %}{% endfor %}</div>
+  <ul class="an-lg">{% for x in d.parts %}<li><i style="background: {{ {'phys': '#ff8f5a', 'magic': '#4fa8ff', 'true': '#e8eaf0'}[x.key] }}" aria-hidden="true"></i>{{ x.label }} <b>{{ x.pct }} %</b></li>{% endfor %}</ul>
+  <p class="note">{{ _('Dégâts aux champions sur %(games)s partie%(s)s au détail complet (sur %(of)s). %(games2)s', games=d.games, s='s' if d.games > 1, of=d.of, games2=lowtag(d.games)) }}</p>
+  {% else %}<p class="muted" style="margin:0">{{ _('Composition indisponible : elle n\'est connue que pour les parties dont le détail complet est stocké (%(of)s partie%(s)s ici, aucune avec le détail).', of=d.of, s='s' if d.of > 1) }}</p>{% endif %}
+  {% set av = a.avg %}
+  <div class="an-tiles"><div><b>{{ av.dmg_min|int if av.dmg_min is not none else '—' }}</b><span>{{ _('Dégâts par minute') }}</span></div><div><b>{{ av.gold_min|int if av.gold_min is not none else '—' }}</b><span>{{ _('Or par minute') }}{% if av.gold_n %} ({{ av.gold_n }} p.){% endif %}</span></div><div><b>{{ av.dmg_share ~ ' %' if av.dmg_share is not none else '—' }}</b><span>{{ _('Part des dégâts d\'équipe') }}{% if av.share_n %} ({{ av.share_n }} p.){% endif %}</span></div><div><b>{{ av.kp|int if av.kp is not none else '—' }} %</b><span>{{ _('Participation aux kills') }}</span></div></div>
+</section>
+
+<section class="hx-panel" id="objectifs" aria-labelledby="ob-h"><h2 id="ob-h">{{ _('Objectifs, avance d\'or et pics de puissance') }} <span class="sub">{{ _('quand la chronologie existe') }}</span></h2>
+  {% if hv.pending %}<div class="an-pend" role="status"><i aria-hidden="true"></i><span>{{ _('Calcul en cours à partir des chronologies en cache. Rechargez la page dans un instant.') }}</span></div>
+  {% elif hv.error or not hv.tl %}<p class="muted" style="margin:0">{{ _('Analyse des chronologies indisponible pour l\'instant.') }}</p>
+  {% elif not hv.tl.games %}<div class="lx-empty"><span class="ic ic-clock" aria-hidden="true"></span><h3>{{ _('Aucune chronologie en cache') }}</h3><p>{{ _('Ouvrez le détail d\'une partie pour charger sa chronologie : l\'avance d\'or, les objectifs et les pics de puissance s\'afficheront ici.') }}</p></div>
+  {% else %}{% set t = hv.tl %}
+  <p class="note" style="margin:0 0 12px">{{ _('Basé sur %(games)s partie%(s)s avec chronologie. %(games2)s', games=t.games, s='s' if t.games > 1, games2=lowtag(t.games)) }}</p>
+  <div class="an-px">
+    <div><h3>{{ _('Avance d\'or à 15 minutes') }} <span class="muted" style="font-weight:500">{{ _('contre l\'adversaire direct · %(v)s partie%(s)s', v=t.gold.n, s='s' if t.gold.n > 1) }}{% if t.gold.avg is not none %} {{ _('· écart moyen %(valeur)s%(avg)s or', valeur='+' if t.gold.avg > 0, avg=t.gold.avg) }}{% endif %}</span></h3>
+      {% if t.gold.n %}<div class="bz-rows">{% for g in t.gold.groups %}{% if g.games %}<div class="rr"><span>{{ g.label }}</span><span class="num r">{{ g.games }} p.</span>{{ m.wrline(g.winrate) }}</div>{% endif %}{% endfor %}</div>
+      {% else %}<p class="muted" style="margin:0">{{ _('Adversaire direct ou repère de 15 minutes indisponible.') }}</p>{% endif %}</div>
+    <div><h3>{{ _('Impact des premiers objectifs') }} <span class="muted" style="font-weight:500">{{ _('winrate avec / sans') }}</span></h3>
+      <div class="an-ob">{% for o in t.objectives %}<div><b>{{ o.label }} <small class="num">{{ _('%(known)s partie%(s)s', known=o.known, s='s' if o.known > 1) }}</small></b>
+        {% if o.known %}<span><small>{{ _('Avec : %(games)s p.', games=o['with'].games) }}{% if o['with'].low %} {{ _('· faible') }}{% endif %}</small>{% if o['with'].games %}{{ m.wrline(o['with'].winrate) }}{% endif %}</span><span><small>{{ _('Sans : %(games)s p.', games=o.without.games) }}{% if o.without.low %} {{ _('· faible') }}{% endif %}</small>{% if o.without.games %}{{ m.wrline(o.without.winrate) }}{% endif %}</span>{% else %}<small>{{ _('Information indisponible.') }}</small>{% endif %}</div>{% endfor %}</div></div>
+    <div><h3>{{ _('Pics de puissance') }} <span class="muted" style="font-weight:500">{{ _('minute d\'achat des objets complets, médiane') }}</span></h3>
+      {% set sp = t.spikes %}{% if sp.first.n %}<div class="an-tiles" style="margin:0"><div><b>{{ _('%(median)s min', median=sp.first.median|localnum) }}</b><span>{{ _('1er objet complet · %(v)s partie%(s)s', v=sp.first.n, s='s' if sp.first.n > 1) }}</span></div>{% if sp.second.n %}<div><b>{{ _('%(median)s min', median=sp.second.median|localnum) }}</b><span>{{ _('2e objet complet · %(v)s partie%(s)s', v=sp.second.n, s='s' if sp.second.n > 1) }}</span></div>{% endif %}</div>
+      {% else %}<p class="muted" style="margin:0">{{ _('Achats chronométrés indisponibles (objets à jour en cours de chargement ou chronologie sans achats).') }}</p>{% endif %}</div>
+  </div>
+  {% endif %}
+  <p class="note">{{ _('Ordre de montée des sorts :') }} <a href="?onglet=competences#ordre">{{ _('voir l\'onglet Compétences') }}</a>.</p>
+</section>
+
+<section class="hx-panel" id="builds" aria-labelledby="bu-h"><h2 id="bu-h">{{ _('Builds et sorts d\'invocateur') }} <span class="sub">{{ _('inventaire final · %(games)s partie%(s)s', games=a.builds.games, s='s' if a.builds.games > 1) }}</span></h2>
+  {% set b = a.builds %}
+  <div class="lx-grid lx-12 cols2" style="margin-top:0">
+    <div class="lx-span-6"><h3 style="margin:0 0 8px;font-size:13px">{{ _('Noyau d\'objets (3 objets)') }}</h3>{% if b.combos3 %}<div class="bz-rows">{% for x in b.combos3[:3] %}<div class="rr"><span class="itl">{% for i in x['items'] %}{{ itm(i) }}{% endfor %}</span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>{% else %}<p class="muted" style="margin:0">{{ _('Aucun trio joué au moins deux fois.') }}</p>{% endif %}</div>
+    <div class="lx-span-6"><h3 style="margin:0 0 8px;font-size:13px">{{ _('Bottes') }}</h3>{% if b.boots %}<div class="bz-rows">{% for x in b.boots %}<div class="rr"><span class="itl">{{ itm(x.item) }}<span class="nm">{{ x.item.name }}</span></span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>{% else %}<p class="muted" style="margin:0">{{ _('Aucune botte dans les inventaires finaux.') }}</p>{% endif %}</div>
+  </div>
+  <h3 style="margin:16px 0 8px;font-size:13px">{{ _('Objets finaux fréquents') }}</h3>
+  {% if b['items'] %}<div class="bz-rows">{% for x in b['items'][:6] %}<div class="rr"><span class="itl">{{ itm(x.item) }}<span class="nm">{{ x.item.name }}</span></span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>{% else %}<p class="muted" style="margin:0">{{ _('Pas encore d\'objets exploitables.') }}</p>{% endif %}
+  <h3 style="margin:16px 0 8px;font-size:13px">{{ _('Sorts d\'invocateur') }} <span class="muted" style="font-weight:500">{{ _('pris un par un') }}</span></h3>
+  {% if a.spells %}<div class="bz-rows">{% for x in a.spells %}<div class="rr"><span class="itl">{{ rn(x, '') }}<span class="nm">{{ x.name }}</span></span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>{% else %}<p class="muted" style="margin:0">{{ _('Sorts inconnus.') }}</p>{% endif %}
+  <p class="note">{{ _('Taux = part des parties. L\'ordre d\'achat n\'est pas dans l\'inventaire final : voir « Pics de puissance » ci-dessus.') }} <a href="?onglet=builds">{{ _('Tous les builds') }}</a> · <a href="?onglet=runes">{{ _('Runes') }}</a>.</p>
+</section>
+
+<section class="hx-panel" id="duels" aria-labelledby="dl-h"><h2 id="dl-h">{{ _('Duels et synergies') }} <span class="sub">{{ _('%(min)s parties minimum', min=a.duels.min) }}</span></h2>
+  <div class="an-sort" role="group" aria-label="{{ _('Trier les duels') }}"><span>{{ _('Trier par') }}</span>{% for k, lab in a.duels.sorts.items() %}<a class="lx-c" href="?onglet=analyse&amp;tri={{ k }}#duels" {% if k == a.duels.sort %}aria-current="page"{% endif %}>{{ lab }}</a>{% endfor %}</div>
+  <div class="an-dl">
+    {% for title, lst, icon, emp in ((_('Adversaires directs (même poste)'), a.duels.opponents, 'swords', _('Aucun adversaire du même poste vu ') ~ a.duels.min ~ ' fois.'), (_('Alliés dans l\'équipe'), a.duels.mates, 'users', _('Aucun champion allié vu ') ~ a.duels.min ~ ' fois.')) %}
+    <div class="lx-card flat dl"><span class="dl-t"><span class="ic ic-{{ icon }}" aria-hidden="true"></span>{{ title }}</span>
+      {% if lst %}<ol class="dl-l">{% for x in lst %}<li><span class="who">{{ m.av(x.champ, 'sm round', true) }}<span><b>{{ m.chlink(x.champ) }}</b><small class="num">{{ _('%(games)s partie%(s)s', games=x.games, s='s' if x.games > 1) }}{% if x.low %} {{ _('· faible') }}{% endif %}</small></span></span>{{ m.wrline(x.winrate) }}</li>{% endfor %}</ol>{% else %}<p class="muted" style="margin:0;font-size:13px">{{ emp }}</p>{% endif %}</div>{% endfor %}
+  </div>
+  <p class="note">{{ _('Winrate de nos parties contre (même poste) ou avec ce champion, sur %(opp_known)s partie%(s)s avec poste connu et %(mate_known)s avec équipe connue. Ce sont des corrélations : un petit effectif suffit à les faire changer.', opp_known=a.duels.opp_known, s='s' if a.duels.opp_known > 1, mate_known=a.duels.mate_known) }} <a href="?onglet=confrontations">{{ _('Meilleurs et pires duels') }}</a>.</p>
+</section>
+
+<section class="hx-panel" id="patchs" aria-labelledby="pa-h"><h2 id="pa-h">{{ _('Évolution par patch') }} <span class="sub">{{ _('repères = modifications de Riot') }}</span></h2>
+  {% if hv.pending %}<div class="an-pend" role="status"><i aria-hidden="true"></i><span>{{ _('Calcul en cours. Rechargez la page dans un instant.') }}</span></div>
+  {% elif hv.error or not hv.patch %}<p class="muted" style="margin:0">{{ _('Évolution par patch indisponible pour l\'instant.') }}</p>
+  {% else %}{% set pt = hv.patch %}
+  {% if pt.svg %}<div class="chart">{{ pt.svg|safe }}</div>
+  <p class="note">{{ _('Winrate par patch (%(games)s partie%(s)s). Points creux : moins de 10 parties. Les repères ambre marquent les patchs où Riot a modifié %(name)s.', games=pt.games, s='s' if pt.games > 1, name=v.champ.name) }}{% if pt.est %} {{ _('%(est)s partie%(s)s sans version enregistrée : patch estimé d\'après la date de détection du patch.', est=pt.est, s='s' if pt.est > 1) }}{% endif %}{% if pt.unknown %} {{ _('%(unknown)s partie%(s)s sans patch connu non comptée%(s)s.', unknown=pt.unknown, s='s' if pt.unknown > 1) }}{% endif %}</p>
+  {% elif pt.points %}<p class="muted" style="margin:0">{{ _('Un seul patch observé (%(patch)s, %(games)s partie%(s)s) : il en faut au moins deux pour tracer une courbe.', patch=pt.points[0].patch, games=pt.points[0].games, s='s' if pt.points[0].games > 1) }}</p>
+  {% else %}<p class="muted" style="margin:0">{{ _('Aucun patch identifiable pour ces parties.') }}</p>{% endif %}
+  <h3 style="margin:16px 0 8px;font-size:13px">{{ _('Modifications de %(name)s par patch', name=v.champ.name) }}</h3>
+  {% if pt.changes %}<ul class="pc-ch">{% for c in pt.changes %}<li><span class="pc-tag">{{ _('Patch %(patch)s', patch=c.patch) }}</span><ul class="ch-df">{% for d in c['items'] %}<li><span>{{ d.label }}</span><span class="{{ d.dir }}">{% if d.old %}{{ d.old }} → {{ d.new }} {{ d.unit }}{% else %}{{ d.text }}{% endif %}</span></li>{% endfor %}</ul></li>{% endfor %}</ul>
+  <p class="note">{{ _('Différences entre les notes de patch déjà enregistrées (statistiques de base et valeurs de sorts). Flèche verte : buff, rouge : nerf.') }}</p>
+  {% else %}<p class="muted" style="margin:0">{{ _('Aucune modification de %(name)s dans les patchs enregistrés.', name=v.champ.name) }}</p>{% endif %}
+  {% endif %}
+</section>
+
+<section class="hx-panel" id="fines" aria-labelledby="fi-h"><h2 id="fi-h">{{ _('Statistiques fines') }} <span class="sub">{{ _('moyennes par partie · %(games)s partie%(s)s au format détaillé', games=a.fine.games, s='s' if a.fine.games > 1) }}</span></h2>
+  {% if a.fine.enough %}<dl class="an-fn">{% for f in a.fine['items'] %}<div><dt>{{ f.label }}</dt><dd class="num">{{ f.txt }}{% if f.total is defined %} <small>{{ _('%(total)s au total · %(games_with)s partie%(s)s', total=f.total, games_with=f.games_with, s='s' if f.games_with > 1) }}</small>{% endif %}</dd></div>{% endfor %}</dl>
+  <p class="note">{{ _('Moyennes sur %(games)s partie%(s)s dont le détail à format récent est stocké. %(games2)s', games=a.fine.games, s='s' if a.fine.games > 1, games2=lowtag(a.fine.games)) }}</p>
+  {% else %}<div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Pas assez de parties détaillées') }}</h3><p>{{ _('%(games)s partie%(s)s au format détaillé : il en faut au moins %(min)s. Ouvrir le détail d\'une partie la fait compter ici.', games=a.fine.games, s='s' if a.fine.games > 1, min=a.fine.min) }}</p></div>{% endif %}
+</section>
+
+<section class="hx-panel" id="records" aria-labelledby="re-h"><h2 id="re-h">{{ _('Records du champion') }} <span class="sub">{{ _('meilleures parties de la communauté') }}</span></h2>
+  {% if a.records %}<div class="an-rc">{% for r in a.records %}<a href="{{ r.url }}"><span>{{ r.title }}</span><b>{{ r.value }}</b><span>{{ r.p.name }} · {{ r.k }} / {{ r.d }} / {{ r.a }} · {{ _('victoire') if r.win else _('défaite') }}{% if r.ago %} · {{ r.ago }}{% endif %}</span></a>{% endfor %}</div>
+  <p class="note">{{ _('Chaque carte ouvre la partie. Records parmi %(v)s partie%(s)s.', v=a.n, s='s' if a.n > 1) }}</p>
+  {% else %}<p class="muted" style="margin:0">{{ _('Pas de partie.') }}</p>{% endif %}
+</section>
+{% elif tab == 'builds' and v.builds is defined %}
+{% set b = v.builds %}
+<p class="note" style="margin:12px 2px 0">{{ _('Basé sur l\'inventaire final de %(games)s partie%(s)s. L\'ordre d\'achat et l\'objet de départ ne sont pas conservés.', games=b.games, s='s' if b.games > 1) }}</p>
+<div class="lx-grid lx-12 cols2">
+  <section class="hx-panel lx-span-6"><h2>{{ _('Bottes') }}</h2>
+    {% if b.boots %}<div class="bz-rows">{% for x in b.boots %}<div class="rr"><span class="itl">{{ itm(x.item) }}<span class="nm">{{ x.item.name }}</span></span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucune botte dans les inventaires finaux.') }}</p>{% endif %}</section>
+  <section class="hx-panel lx-span-6"><h2>{{ _('Objets de départ conservés') }}</h2>
+    {% if b.starters %}<div class="bz-rows">{% for x in b.starters %}<div class="rr"><span class="itl">{{ itm(x.item) }}<span class="nm">{{ x.item.name }}</span></span><span class="num r">{{ x.games }}</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Indisponible : l\'objet de départ est généralement revendu ou amélioré avant la fin de la partie, et la chronologie des achats n\'est pas stockée.') }}</p>{% endif %}</section>
+</div>
+<section class="hx-panel"><h2>{{ _('Objets les plus joués') }} <span class="sub">{{ _('fréquence · winrate') }}</span></h2>
+  {% if b['items'] %}<div class="bz-rows">{% for x in b['items'] %}<div class="rr"><span class="itl">{{ itm(x.item) }}<span class="nm">{{ x.item.name }}</span></span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>
+  {% else %}<p class="muted" style="margin:0">{{ _('Pas encore d\'objets exploitables.') }}</p>{% endif %}</section>
+<div class="lx-grid lx-12 cols2">
+  <section class="hx-panel lx-span-6"><h2>{{ _('Builds fréquents') }} <span class="sub">{{ _('3 objets') }}</span></h2>
+    {% if b.combos3 %}<div class="bz-rows">{% for x in b.combos3 %}<div class="rr"><span class="itl">{% for i in x['items'] %}{{ itm(i) }}{% endfor %}</span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucun trio d\'objets joué au moins deux fois.') }}</p>{% endif %}</section>
+  <section class="hx-panel lx-span-6"><h2>{{ _('Builds complets') }} <span class="sub">{{ _('5 objets') }}</span></h2>
+    {% if b.combos5 %}<div class="bz-rows">{% for x in b.combos5 %}<div class="rr"><span class="itl">{% for i in x['items'] %}{{ itm(i) }}{% endfor %}</span><span class="num r">{{ x.games }} · {{ x.pick }} %</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucun build à 5 objets répété.') }}</p>{% endif %}</section>
+</div>
+{% elif tab == 'runes' and v.runes is defined %}
+{% set rn_ = v.runes %}
+<p class="note" style="margin:12px 2px 0">{{ _('Les runes ne sont connues que pour les parties dont le détail complet est stocké : %(games)s partie%(s)s sur %(of)s.', games=rn_.games, s='s' if rn_.games > 1, of=rn_.of) }}</p>
+{% if rn_.games %}
+<div class="lx-grid lx-12 cols2">
+  <section class="hx-panel lx-span-6"><h2>{{ _('Runes clés') }}</h2><div class="bz-rows">
+    {% for x in rn_.keystones %}<div class="rr"><span class="itl">{{ rn(x.rune) }}{{ rn(x.tree) }}<span class="nm">{{ x.rune.name }}</span></span><span class="num r">{{ x.games }}</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div></section>
+  <section class="hx-panel lx-span-6"><h2>{{ _('Arbres secondaires') }}</h2><div class="bz-rows">
+    {% for x in rn_.secondary %}<div class="rr"><span class="itl">{{ rn(x.rune) }}<span class="nm">{{ x.rune.name }}</span></span><span class="num r">{{ x.games }}</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div></section>
+</div>
+{% else %}
+<section class="hx-panel"><div class="lx-empty"><span class="ic ic-book" aria-hidden="true"></span><h3>{{ _('Runes non disponibles') }}</h3><p>{{ _('Ouvrez le détail d\'une partie pour que ses runes soient enregistrées et comptées ici.') }}</p></div></section>
+{% endif %}
+<section class="hx-panel"><h2>{{ _('Sorts d\'invocateur') }}</h2>
+  {% if v.spells %}<div class="bz-rows">{% for x in v.spells %}<div class="rr"><span class="itl">{% for s in x.list %}{{ rn(s, '') }}{% endfor %}<span class="nm">{{ x.list|map(attribute='name')|join(' + ') }}</span></span><span class="num r">{{ x.games }}</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>
+  {% else %}<p class="muted" style="margin:0">{{ _('Sorts inconnus.') }}</p>{% endif %}</section>
+{% elif tab == 'confrontations' and v.matchups is defined %}
+{% set dl = v.duels if v.duels is defined and v.duels else none %}
+{% if dl %}
+<section class="hx-panel" id="duels"><h2>{{ _('Duels et synergies') }} <span class="sub">{{ _('%(min)s parties minimum', min=dl.min) }}</span></h2>
+  <div class="lx-grid dl-grid">
+    {{ m.duelcol(_('Meilleurs adversaires directs'), dl.opponents.best, _('Aucun adversaire du même poste battu assez souvent (%(min)s parties minimum).', min=dl.min), 'swords', 'good') }}
+    {{ m.duelcol(_('Adversaires les plus durs'), dl.opponents.worst, _('Aucun adversaire du même poste ne résiste assez souvent (%(min)s parties minimum).', min=dl.min), 'shield', 'bad') }}
+    {{ m.duelcol(_('Meilleurs coéquipiers'), dl.mates.best, _('Aucun champion allié avec %(min)s parties minimum et plus de 50 %%.', min=dl.min), 'users', 'good') }}
+    {{ m.duelcol(_('Coéquipiers les moins réussis'), dl.mates.worst, _('Aucun champion allié avec %(min)s parties minimum et moins de 50 %%.', min=dl.min), 'users', 'bad') }}
+  </div>
+  <p class="note">{{ _('Winrate de nos parties contre (même poste) ou avec ce champion, sur %(opp_known)s partie%(s)s avec poste connu et %(mate_known)s avec équipe connue. Ce sont des corrélations : un petit effectif suffit à les faire changer.', opp_known=dl.opp_known, s='s' if dl.opp_known > 1, mate_known=dl.mate_known) }}</p>
+</section>
+{% endif %}
+<section class="hx-panel"><h2>{{ _('Confrontations') }} <span class="sub">{{ _('contre le même poste · 2 parties minimum') }}</span></h2>
+  {% if v.matchups %}<div class="bz-rows">{% for x in v.matchups %}<div class="rr"><span class="who">{{ m.av(x.champ, 'sm round') }}<span><b>{% if x.champ.url %}<a href="{{ x.champ.url }}" style="color:inherit;text-decoration:none">{{ x.champ.name }}</a>{% else %}{{ x.champ.name }}{% endif %}</b></span></span><span class="num r">{{ x.games }}</span>{{ m.wrline(x.winrate) }}</div>{% endfor %}</div>
+  {% else %}<div class="lx-empty"><span class="ic ic-swords" aria-hidden="true"></span><h3>{{ _('Pas assez de confrontations') }}</h3><p>{{ _('Il faut au moins deux parties contre le même champion adverse au même poste (%(matchup_known)s partie%(s)s avec poste connu).', matchup_known=v.matchup_known, s='s' if v.matchup_known > 1) }}</p></div>{% endif %}
+</section>
+{% elif tab == 'joueurs' and v.players is defined %}
+<section class="hx-panel"><h2>{{ _('Qui joue %(name)s ?', name=v.champ.name) }}</h2>
+  <div class="lx-grid pl-grid">
+  {% for p in v.players %}<article class="lx-card flat pl">
+    <div class="pl-top">{{ m.who(p.p, None, 'sm') }}{% if p.best %}<span class="ui-tag gold"><span class="ic ic-crown" aria-hidden="true"></span>{{ _('Meilleur') }}</span>{% endif %}</div>
+    {{ m.wrline(p.winrate) }}
+    <div class="pl-st"><div><b>{{ p.games }}</b><span>{{ _('Parties') }}</span></div><div><b>{{ p.kda_txt }}</b><span>{{ _('KDA') }}</span></div><div><b>{{ p.cs_txt }}</b><span>{{ _('CS/min') }}</span></div></div>
+  </article>{% endfor %}
+  </div>
+  <p class="note">{{ _('Le « meilleur » joueur a le meilleur winrate puis le meilleur KDA (2 parties minimum quand c\'est possible).') }}</p>
+</section>
+{% elif tab == 'parties' and v.games is defined %}
+<section class="hx-panel"><h2>{{ _('Parties avec %(name)s', name=v.champ.name) }} <span class="sub">{{ _('%(games)s sur %(games_total)s', games=v.games|length, games_total=v.games_total) }}</span></h2>
+  <div class="games">
+  {% for g in v.games %}
+  <article class="bz-card gm {{ g.state }}"><a class="ov" href="{{ g.url }}" aria-label="{{ _('Détail de la partie de %(name)s, %(result)s', name=g.p.name, result=g.result) }}"></a>
+    <div class="res"><b>{{ g.result }}</b><small>{{ g.queue }}</small><small>{{ g.duration_text }}</small></div>
+    <div class="who">{{ m.av(g.p, 'sm round') }}<span><b>{{ g.p.name }}</b><small>{{ g.when }}</small></span></div>
+    <div class="bz-kda kd2"><b>{{ g.kills }} / <span class="neg">{{ g.deaths }}</span> / {{ g.assists }}</b><small>{{ g.kda_txt }}</small></div>
+    <div class="it2">{{ m.items(g) }}</div>
+  </article>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% include "lol/public_tipjs.html" %}
+{% else %}<div class="lx-empty"><span class="ic ic-shield" aria-hidden="true"></span><h3>{{ _('Champion introuvable') }}</h3><p>{{ _('Aucune donnée pour ce champion.') }}</p></div>
+{% endif %}
+<div class="lx-more"><a class="lx-btn ghost" href="{{ base }}/champions"><span class="ic ic-shield" aria-hidden="true"></span>{{ _('Tous les champions') }}</a></div>
+{% endblock %}

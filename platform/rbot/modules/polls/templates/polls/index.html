@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .poll-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
+  .poll-actions form { display: inline-flex; margin: 0; }
+  td small { display: block; }
+  .poll-checks { display: flex; flex-direction: column; gap: 10px; }
+  .flash ul { margin: 4px 0 0; padding-left: 18px; }
+</style>
+{% if not core.connected %}<div class="flash info"><span>{{ _("Le bot est hors ligne : la publication sera impossible tant qu'il n'est pas connecté.") }}</span></div>{% endif %}
+
+<div class="tabs" data-tabs="polls" {% if errors %}data-default="nouveau"{% endif %}>
+  <button type="button" class="tab" data-tab="sondages"><span class="lbl">{{ _("Sondages") }}</span>{% if polls %}<span class="tab-n">{{ polls|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="nouveau"><span class="lbl">{{ _("Nouveau sondage") }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
+</div>
+
+<section class="card" data-tab-panel="sondages">
+  {% if polls %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ _('Question') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Statut') }}</th><th>{{ _('Votants') }}</th><th>{{ _('Fin') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for p in polls %}
+      <tr data-href="/modules/polls/{{ p.id }}">
+        <td><a href="/modules/polls/{{ p.id }}"><strong>{{ p.question }}</strong></a>
+          <small class="muted">{% trans n=p.n_options %}{{ n }} options{% endtrans %} · {{ _('multiple') if p.multiple else _('unique') }} · {{ _('anonyme') if p.anonymous else _('public') }}{% if not p.live_results %} · {{ _('résultats à la fin') }}{% endif %}</small></td>
+        <td>{{ p.channel_text }}</td>
+        <td><span class="badge {{ 'accent' if p.status == 'running' else '' }}">{{ p.status_text }}</span></td>
+        <td>{{ p.voters }}</td>
+        <td>{{ (p.ended_at_utc or p.ends_at_utc)|localtime or '—' }}</td>
+        <td>
+          <div class="poll-actions">
+            {% if p.status == 'running' %}
+            <form method="post" action="/modules/polls/{{ p.id }}/end" data-confirm="{{ _('Clôturer « %(q)s » maintenant ?', q=p.question) }}" onsubmit="return confirm(this.dataset.confirm);">
+              <button class="btn small">{{ _("Clôturer") }}</button></form>
+            {% endif %}
+            <form method="post" action="/modules/polls/{{ p.id }}/delete" data-confirm="{{ _('Supprimer « %(q)s » et son message Discord ?', q=p.question) }}" onsubmit="return confirm(this.dataset.confirm);">
+              <button class="btn small danger">{{ _("Supprimer") }}</button></form>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">{{ module.icon }}</div>
+    <h3>{{ _("Aucun sondage pour l'instant") }}</h3>
+    <p>{{ _('Pose une question à la communauté : le bot publie les options en boutons et compte les votes.') }}</p>
+    <button type="button" class="btn primary" onclick="document.querySelector('[data-tab=nouveau]').click()">{{ _("Créer un sondage") }}</button>
+  </div>
+  {% endif %}
+</section>
+
+<form method="post" action="/modules/polls/create" data-tab-panel="nouveau">
+  {% if errors %}<div class="flash error"><span><strong>{{ _("Le sondage n'a pas été publié :") }}</strong><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>{% endif %}
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Question') }}</h3><p>{{ _('De 2 à 10 options, une par ligne ; emoji facultatif en tête de ligne.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("question", v.question, _("Question *")) }}
+          {{ ui.channel_select("channel_id", channels, v.channel_id, label=_("Salon *")) }}
+        </div>
+        {{ ui.textarea("options_text", v.options_text, _("Options * (une par ligne, de 2 à 10)"), rows=5, hint=_("Ex. « 🍕 Pizza ».")) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Durée') }}</h3><p>{{ _("Sans durée, le sondage reste ouvert jusqu'à sa clôture manuelle.") }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("duration", v.duration, _("Durée (facultative)"), hint=_("Ex. 1h, 2d. Vide = pas de fin automatique.")) }}
+          {{ ui.input("ends_at", v.ends_at, _("… ou date et heure de fin"), type="datetime-local", hint=_("Heure locale (%(tz)s).", tz=core.settings.timezone)) }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Vote') }}</h3><p>{{ _('Qui peut voter et ce que les membres voient.') }}</p></div>
+      <div class="section-body">
+        {{ ui.role_select("required_role_id", roles, v.required_role_id, label=_("Rôle requis pour voter")) }}
+        <div class="poll-checks">
+          {{ ui.checkbox("multiple", v.multiple, _("Choix multiple")) }}
+          {{ ui.checkbox("anonymous", v.anonymous, _("Vote anonyme")) }}
+          {{ ui.checkbox("live_results", v.live_results, _("Résultats visibles en direct")) }}
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _("Publier le sondage") }}</button></div>
+</form>
+
+<form method="post" action="/modules/polls/config" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Salon par défaut') }}</h3><p>{{ _("Proposé à la création d'un sondage.") }}</p></div>
+      <div class="section-body">{{ ui.channel_select("default_channel_id", channels, config.default_channel_id, label=_("Salon proposé par défaut")) }}</div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Commande /sondage') }}</h3><p>{{ _('Sinon, réservée à la permission « Gérer les messages ».') }}</p></div>
+      <div class="section-body">{{ ui.checkbox("allow_everyone", config.allow_everyone, _("Tout le monde peut créer des sondages avec /sondage créer")) }}</div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _("Enregistrer les réglages") }}</button></div>
+</form>
+{% endblock %}

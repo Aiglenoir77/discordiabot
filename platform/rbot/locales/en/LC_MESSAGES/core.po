@@ -1,0 +1,1065 @@
+# Catalogue de traduction DiscordiaBot (domaine core), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: DiscordiaBot 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(module)s : accès non autorisé"
+msgstr "%(module)s: access not allowed"
+
+#, python-format
+msgid "%(module)s activé."
+msgstr "%(module)s enabled."
+
+#, python-format
+msgid "%(module)s désactivé."
+msgstr "%(module)s disabled."
+
+#, python-format
+msgid "%(n)s accès défini."
+msgid_plural "%(n)s accès définis."
+msgstr[0] "%(n)s access rule set."
+msgstr[1] "%(n)s access rules set."
+
+#, python-format
+msgid "%(n)s extension active."
+msgid_plural "%(n)s extensions actives."
+msgstr[0] "%(n)s active extension."
+msgstr[1] "%(n)s active extensions."
+
+#, python-format
+msgid "%(name)s (non installé)"
+msgstr "%(name)s (not installed)"
+
+#, python-format
+msgid "%(ready)s étapes prêtes sur %(total)s"
+msgstr "%(ready)s of %(total)s steps ready"
+
+msgid "(non installé)"
+msgstr "(not installed)"
+
+msgid "18 à 20 chiffres"
+msgstr "18 to 20 digits"
+
+msgid "Accueil"
+msgstr "Home"
+
+msgid "Accès"
+msgstr "Access"
+
+msgid "Accès au tableau de bord"
+msgstr "Dashboard access"
+
+msgid "Accès complet"
+msgstr "Full access"
+
+msgid "Accès du staff"
+msgstr "Staff access"
+
+#, python-format
+msgid "Accès enregistrés pour %(name)s."
+msgstr "Access saved for %(name)s."
+
+msgid "Accès refusé"
+msgstr "Access denied"
+
+#, python-format
+msgid "Accès retirés à %(name)s."
+msgstr "Access removed from %(name)s."
+
+msgid "Accès réservé au staff"
+msgstr "Staff only"
+
+msgid ""
+"Accès réservé au staff : votre compte n'a aucun droit sur le tableau de bord. Demandez à un administrateur de vous en"
+" donner."
+msgstr "Staff only: your account has no rights on the dashboard. Ask an administrator to grant you some."
+
+msgid "Actif"
+msgstr "Active"
+
+msgid "Actif : il ouvre le tableau de bord même si Discord est en panne."
+msgstr "On: it opens the dashboard even when Discord is down."
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Action antérieure à l'identification des auteurs"
+msgstr "Action from before authors were recorded"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Activer"
+msgstr "Enable"
+
+msgid "Activer le journal"
+msgstr "Turn on the log"
+
+msgid "Activer le module"
+msgstr "Enable the module"
+
+msgid "Activez Server Members Intent et Message Content Intent (rubrique Bot du portail), puis redémarrez le bot."
+msgstr "Turn on Server Members Intent and Message Content Intent (Bot section of the portal), then restart the bot."
+
+msgid "Activez ce dont votre serveur a besoin. Seules les extensions actives apparaissent dans le menu."
+msgstr "Turn on what your server needs. Only active extensions appear in the menu."
+
+msgid "Activez-les une par une, selon les besoins de votre serveur."
+msgstr "Turn them on one at a time, as your server needs them."
+
+msgid "Activée"
+msgstr "Enabled"
+
+msgid "Administrateur"
+msgstr "Administrator"
+
+msgid "Administration"
+msgstr "Administration"
+
+msgid "Adresse IP"
+msgstr "IP address"
+
+msgid "Adresse bloquée après trop d'échecs"
+msgstr "Address blocked after too many failures"
+
+msgid "Adresse de retour chez Discord"
+msgstr "Redirect address on Discord"
+
+msgid "Adresse du tableau de bord"
+msgstr "Dashboard address"
+
+msgid "Adresses IP"
+msgstr "IP addresses"
+
+msgid "Adresses IP différentes"
+msgstr "Different IP addresses"
+
+msgid "Affiché sur l'accueil et les pages publiques (League of Legends, niveaux, économie). Vide : le nom du serveur Discord."
+msgstr "Shown on the home page and the public pages (League of Legends, levels, economy). Empty: the Discord server name."
+
+msgid "Ajouter des réactions"
+msgstr "Add Reactions"
+
+msgid "Ajouter l'accès"
+msgstr "Add access"
+
+msgid "Ajouter un accès"
+msgstr "Add access"
+
+msgid "Ajouter un jeu"
+msgstr "Add a game"
+
+msgid "Analyse"
+msgstr "Analytics"
+
+msgid "Annuler la modification"
+msgstr "Cancel editing"
+
+msgid "Appliquer le préréglage Modérateur"
+msgstr "Apply the Moderator preset"
+
+msgid "Aucun accès défini"
+msgstr "No access defined"
+
+msgid "Aucun droit sur le tableau de bord"
+msgstr "No dashboard access"
+
+msgid "Aucun module installé"
+msgstr "No module installed"
+
+msgid "Aucune connexion"
+msgstr "No sign-ins"
+
+msgid "Aucune connexion réussie"
+msgstr "No successful sign-in"
+
+msgid "Aucune extension active"
+msgstr "No active extension"
+
+msgid ""
+"Aucune méthode de connexion n'est disponible : configurer Discord (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET) ou "
+"activer le mot de passe."
+msgstr "No sign-in method is available: configure Discord (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET) or enable the password."
+
+msgid "Aucune pour le moment."
+msgstr "None yet."
+
+msgid "Aucune tentative refusée"
+msgstr "No refused attempts"
+
+msgid "Avec Discord"
+msgstr "With Discord"
+
+msgid "Avec le mot de passe"
+msgstr "With the password"
+
+msgid "Bannir des membres"
+msgstr "Ban Members"
+
+msgid "Bot connecté"
+msgstr "Bot online"
+
+msgid "Bot en ligne"
+msgstr "Bot online"
+
+msgid "Bot hors ligne"
+msgstr "Bot offline"
+
+#, python-format
+msgid "Ce compte Discord n'est pas membre du serveur %(server)s."
+msgstr "This Discord account is not a member of the server %(server)s."
+
+msgid "Ce module est désactivé : réglages conservés, aucune action sur Discord."
+msgstr "This module is disabled: settings are kept, nothing happens on Discord."
+
+msgid "Ce module ne fait pas partie de vos accès au tableau de bord."
+msgstr "This module is not part of your dashboard access."
+
+msgid "Celle du bot, du tableau de bord et des pages publiques."
+msgstr "Used by the bot, the dashboard and the public pages."
+
+msgid "Cette page reste accessible dans le menu."
+msgstr "This page stays available in the menu."
+
+msgid "Changer de thème"
+msgstr "Change theme"
+
+msgid "Choisir"
+msgstr "Choose"
+
+msgid "Choisissez celles dont votre serveur a besoin : le menu se remplit au fur et à mesure."
+msgstr "Pick the ones your server needs: the menu fills up as you go."
+
+msgid "Choisissez un rôle ou saisissez l'identifiant numérique d'un membre."
+msgstr "Pick a role or enter a member's numeric ID."
+
+msgid "Choisissez un rôle pour appliquer le préréglage Modérateur."
+msgstr "Pick a role to apply the Moderator preset."
+
+msgid "Choisissez un salon pour activer le journal."
+msgstr "Choose a channel to turn on the log."
+
+msgid "Choisissez un salon réservé à l'équipe : le bot y note arrivées, sanctions et erreurs."
+msgstr "Choose a staff-only channel: the bot records arrivals, sanctions and errors there."
+
+msgid "Cinq mots de passe incorrects bloquent une adresse pendant 15 minutes."
+msgstr "Five wrong passwords block an address for 15 minutes."
+
+msgid "Cochez au moins un module (ou « Tous les modules »)."
+msgstr "Tick at least one module (or \"All modules\")."
+
+msgid "Code source (AGPL-3.0)"
+msgstr "Source code (AGPL-3.0)"
+
+msgid "Commandes slash"
+msgstr "Slash commands"
+
+msgid "Comment vous et votre équipe ouvrez cette page."
+msgstr "How you and your team open this page."
+
+msgid "Communauté"
+msgstr "Community"
+
+msgid "Compte"
+msgstr "Account"
+
+msgid "Compte Discord"
+msgstr "Discord account"
+
+msgid "Compétition"
+msgstr "Competition"
+
+msgid "Configuration"
+msgstr "Setup"
+
+#, python-format
+msgid "Connecté au serveur %(server)s."
+msgstr "Connected to %(server)s."
+
+#, python-format
+msgid "Connecté en tant que %(name)s."
+msgstr "Signed in as %(name)s."
+
+msgid "Connexion"
+msgstr "Sign in"
+
+msgid "Connexion annulée sur Discord : aucune donnée n'a été transmise."
+msgstr "Sign-in cancelled on Discord: no data was sent."
+
+msgid "Connexion antérieure à l'enregistrement des adresses"
+msgstr "Signed in before addresses were recorded"
+
+msgid "Connexion au tableau de bord"
+msgstr "Dashboard sign-in"
+
+msgid "Connexion avec Discord"
+msgstr "Sign in with Discord"
+
+msgid "Connexion avec Discord désactivée : renseigner DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET dans .env."
+msgstr "Discord sign-in is disabled: set DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET in .env."
+
+msgid "Connexions"
+msgstr "Sign-ins"
+
+msgid "Connexions réussies"
+msgstr "Successful sign-ins"
+
+msgid "Contenu"
+msgstr "Content"
+
+msgid "Continuer"
+msgstr "Continue"
+
+msgid "Copiez Client ID et Client Secret dans le fichier .env, avec l'adresse que vous ouvrez dans votre navigateur :"
+msgstr "Copy Client ID and Client Secret into the .env file, with the address you open in your browser:"
+
+msgid "Corriger sur Discord"
+msgstr "Fix on Discord"
+
+msgid "Créer des fils publics"
+msgstr "Create Public Threads"
+
+msgid "DISCORD_TOKEN est vide dans .env : le bot ne peut pas démarrer."
+msgstr "DISCORD_TOKEN is empty in .env: the bot cannot start."
+
+msgid "Dans Redirects, ajoutez exactement cette adresse, puis enregistrez :"
+msgstr "Under Redirects, add exactly this address, then save:"
+
+msgid "Dans le portail développeur, ouvrez votre application puis OAuth2."
+msgstr "In the developer portal, open your application, then OAuth2."
+
+msgid "Date"
+msgstr "Date"
+
+msgid "De préférence un salon privé, visible par l'équipe seulement."
+msgstr "Preferably a private channel that only the team can see."
+
+msgid "Dernière adresse IP"
+msgstr "Last IP address"
+
+msgid "Dernière connexion"
+msgstr "Last sign-in"
+
+msgid "Dernière tentative"
+msgstr "Last attempt"
+
+#, python-format
+msgid "Discord a interrompu la connexion (%(error)s)."
+msgstr "Discord interrupted the sign-in (%(error)s)."
+
+#, python-format
+msgid "Discord a refusé le code de connexion (HTTP %(status)s)."
+msgstr "Discord rejected the sign-in code (HTTP %(status)s)."
+
+msgid ""
+"Discord ne la connaît pas : la connexion affichera « redirect_uri ». Ajoutez l'adresse ci-dessous dans OAuth2, "
+"Redirects."
+msgstr "Discord does not know it: signing in will show “redirect_uri”. Add the address below under OAuth2, Redirects."
+
+msgid "Discord ne répond pas : réessayez dans un instant."
+msgstr "Discord is not responding: try again in a moment."
+
+msgid ""
+"Discord refuse le jeton du bot. Générez-en un nouveau (rubrique Bot du portail), mettez-le dans DISCORD_TOKEN, puis "
+"redémarrez le bot."
+msgstr ""
+"Discord rejects the bot token. Generate a new one (Bot section of the portal), put it in DISCORD_TOKEN, then restart "
+"the bot."
+
+msgid "Donnez à vos modérateurs les seules extensions dont ils ont besoin."
+msgstr "Give your moderators only the extensions they need."
+
+msgid "Déclarée dans le portail développeur."
+msgstr "Declared in the developer portal."
+
+msgid "Déplacer des membres"
+msgstr "Move Members"
+
+msgid "Désactiver"
+msgstr "Disable"
+
+msgid "Désactiver le module"
+msgstr "Disable the module"
+
+msgid "Désactivé : seule la connexion avec Discord fonctionne."
+msgstr "Off: only Discord sign-in works."
+
+msgid "Détails"
+msgstr "Details"
+
+msgid "Effacer définitivement"
+msgstr "Erase permanently"
+
+msgid "Effacer tes données personnelles (niveaux, économie, LoL…)"
+msgstr "Erase your personal data (levels, economy, LoL…)"
+
+msgid "En erreur"
+msgstr "Error"
+
+msgid "En ordre"
+msgstr "OK"
+
+msgid "Enregistrer"
+msgstr "Save"
+
+msgid "Enregistrer les accès"
+msgstr "Save access"
+
+msgid "Enregistrer pour un rôle ou un membre déjà présent remplace ses accès."
+msgstr "Saving for a role or member that already exists replaces its access."
+
+msgid "Envoyer des messages"
+msgstr "Send Messages"
+
+msgid "Exclure temporairement des membres"
+msgstr "Timeout Members"
+
+msgid "Expulser des membres"
+msgstr "Kick Members"
+
+msgid "Extensions"
+msgstr "Extensions"
+
+msgid "Extensions actives"
+msgstr "Active extensions"
+
+msgid "Facultatif"
+msgstr "Optional"
+
+msgid "Facultatif, mais pratique : chacun se connecte avec son compte, sans mot de passe partagé."
+msgstr "Optional but handy: everyone signs in with their own account, with no shared password."
+
+msgid "Filtrer par rubrique"
+msgstr "Filter by section"
+
+msgid "Filtrer par résultat"
+msgstr "Filter by result"
+
+msgid "Gérer les extensions"
+msgstr "Manage extensions"
+
+msgid "Gérer les messages"
+msgstr "Manage Messages"
+
+msgid "Gérer les rôles"
+msgstr "Manage Roles"
+
+msgid "Gérer les salons"
+msgstr "Manage Channels"
+
+msgid "Historique"
+msgstr "History"
+
+msgid "Id du rôle (bot hors ligne)"
+msgstr "Role ID (bot offline)"
+
+msgid "Id du salon (bot hors ligne)"
+msgstr "Channel ID (bot offline)"
+
+msgid "Identifiant du membre"
+msgstr "Member ID"
+
+msgid "Il doit être présent, avec les bons droits."
+msgstr "It must be on the server, with the right permissions."
+
+#, python-format
+msgid "Il manque, pour vos extensions actives : %(list)s."
+msgstr "Missing for your active extensions: %(list)s."
+
+#, python-format
+msgid "Impossible de lire vos rôles sur le serveur (HTTP %(status)s)."
+msgstr "Could not read your roles on the server (HTTP %(status)s)."
+
+#, python-format
+msgid "Impossible de lire votre profil Discord (HTTP %(status)s)."
+msgstr "Could not read your Discord profile (HTTP %(status)s)."
+
+msgid "Inactif"
+msgstr "Inactive"
+
+msgid "Inconnu"
+msgstr "Unknown"
+
+msgid "Intégrer des liens"
+msgstr "Embed Links"
+
+msgid "Inviter le bot"
+msgstr "Invite the bot"
+
+msgid "Jeux"
+msgstr "Games"
+
+msgid "Journal"
+msgstr "Log"
+
+msgid "Journal du serveur"
+msgstr "Server log"
+
+msgid "Journal vide"
+msgstr "Empty log"
+
+#, python-format
+msgid "L'adresse est la bonne, mais le bot ne reconnaît pas votre reverse proxy : ajoutez TRUSTED_PROXY=%(ip)s dans .env."
+msgstr "The address is right, but the bot does not recognise your reverse proxy: add TRUSTED_PROXY=%(ip)s to .env."
+
+msgid "L'adresse à déclarer et les lignes de .env"
+msgstr "The address to declare and the .env lines"
+
+msgid "La connexion avec Discord n'est pas configurée : utilisez le mot de passe."
+msgstr "Discord sign-in is not configured: use the password."
+
+#, python-format
+msgid ""
+"La connexion avec Discord n'est pas prête : PUBLIC_URL vaut %(url)s, une adresse qui ne fonctionne que sur la machine"
+" du bot. Mettez PUBLIC_URL=%(here)s dans .env, puis redémarrez le bot."
+msgstr ""
+"Discord sign-in is not ready: PUBLIC_URL is %(url)s, an address that only works on the bot's own machine. Set "
+"PUBLIC_URL=%(here)s in .env, then restart the bot."
+
+#, python-format
+msgid ""
+"La connexion avec Discord n'est pas prête : ajoutez l'adresse %(uri)s dans le portail développeur Discord (OAuth2, "
+"Redirects), puis enregistrez."
+msgstr "Discord sign-in is not ready: add the address %(uri)s in the Discord developer portal (OAuth2, Redirects), then save."
+
+msgid "La connexion par mot de passe est désactivée : utilisez Discord."
+msgstr "Password sign-in is disabled: use Discord."
+
+msgid "La page vous guide et vérifie chaque point."
+msgstr "The page guides you and checks every point."
+
+msgid "Langue"
+msgstr "Language"
+
+msgid "Langue du serveur"
+msgstr "Server language"
+
+#, python-format
+msgid "Langue du serveur enregistrée : %(lang)s."
+msgstr "Server language saved: %(lang)s."
+
+msgid "Langue inconnue."
+msgstr "Unknown language."
+
+msgid "Langue par défaut du tableau de bord, des sites publics et du bot. Chaque visiteur peut choisir la sienne."
+msgstr "Default language of the dashboard, the public sites and the bot. Each visitor can pick their own."
+
+msgid "Le bot a les permissions demandées par vos extensions actives."
+msgstr "The bot has the permissions your active extensions need."
+
+#, python-format
+msgid "Le bot est connecté, mais absent du serveur %(id)s indiqué dans GUILD_ID."
+msgstr "The bot is connected, but not on server %(id)s set in GUILD_ID."
+
+msgid "Le bot est hors ligne : les réglages restent modifiables et s'appliquent à son retour."
+msgstr "The bot is offline: settings can still be edited and apply when it comes back."
+
+msgid ""
+"Le bot n'est pas connecté à Discord. Rechargez cette page dans une minute ; si rien ne change, consultez son journal "
+"de démarrage."
+msgstr "The bot is not connected to Discord. Reload this page in a minute; if nothing changes, check its startup log."
+
+#, python-format
+msgid "Le bot ne peut pas écrire dans #%(channel)s : autorisez son rôle dans les permissions de ce salon."
+msgstr "The bot cannot write in #%(channel)s: allow its role in that channel's permissions."
+
+#, python-format
+msgid "Le bot peut gérer %(n)s rôles sur %(total)s, ceux placés sous le sien."
+msgstr "The bot can manage %(n)s of %(total)s roles, the ones placed below its own."
+
+msgid "Le bot sur Discord"
+msgstr "The bot on Discord"
+
+msgid "Le propriétaire et les administrateurs ont déjà tous les droits."
+msgstr "The owner and administrators already have full access."
+
+msgid "Le rôle du bot est tout en bas : il ne peut donner aucun rôle. Montez-le dans Paramètres du serveur, Rôles."
+msgstr "The bot's role is at the very bottom: it cannot give any role. Move it up in Server Settings, Roles."
+
+msgid "Le salon choisi n'existe plus."
+msgstr "The chosen channel no longer exists."
+
+#, python-format
+msgid "Les %(n)s dernières tentatives au plus, la plus récente en premier."
+msgstr "Up to %(n)s attempts, most recent first."
+
+msgid "Les 100 dernières actions faites depuis le tableau de bord, avec leur auteur."
+msgstr "The last 100 actions made from the dashboard, with their author."
+
+msgid "Les connexions et les enregistrements apparaîtront ici."
+msgstr "Sign-ins and saved changes will show up here."
+
+msgid "Les mots de passe incorrects et les comptes sans droit apparaîtront ici."
+msgstr "Wrong passwords and accounts without access will appear here."
+
+msgid "Les prochaines connexions au tableau de bord apparaîtront ici."
+msgstr "The next dashboard sign-ins will appear here."
+
+msgid "Les rôles sont relus à chaque connexion puis toutes les 10 minutes."
+msgstr "Roles are re-read at each sign-in, then every 10 minutes."
+
+#, python-format
+msgid "Les événements sont notés dans #%(channel)s."
+msgstr "Events are recorded in #%(channel)s."
+
+msgid "Lien de connexion expiré ou invalide"
+msgstr "Sign-in link expired or invalid"
+
+msgid "Lien de connexion expiré ou invalide : relancez la connexion avec Discord."
+msgstr "Sign-in link expired or invalid: start the Discord sign-in again."
+
+msgid "Lire le guide"
+msgstr "Read the guide"
+
+msgid "Membre"
+msgstr "Member"
+
+msgid "Membres"
+msgstr "Members"
+
+msgid "Modifier"
+msgstr "Edit"
+
+#, python-format
+msgid "Modifier les accès de %(name)s"
+msgstr "Edit access for %(name)s"
+
+msgid "Module inconnu."
+msgstr "Unknown module."
+
+msgid ""
+"Module tiers non audité : il s'exécute dans le processus du bot avec tous ses droits. N'activez que du code en qui "
+"vous avez confiance."
+msgstr "Unaudited third-party module: it runs inside the bot's process with all its rights. Only enable code you trust."
+
+msgid "Module à développer"
+msgstr "Module to be developed"
+
+msgid "Modules actifs"
+msgstr "Active modules"
+
+msgid "Modules autorisés"
+msgstr "Allowed modules"
+
+msgid "Mot de passe"
+msgstr "Password"
+
+msgid "Mot de passe de secours"
+msgstr "Backup password"
+
+msgid "Mot de passe incorrect"
+msgstr "Wrong password"
+
+msgid "Mot de passe incorrect."
+msgstr "Wrong password."
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "Ne plus me le rappeler"
+msgstr "Stop reminding me"
+
+msgid "Nom affiché si le bot est hors ligne"
+msgstr "Name shown if the bot is offline"
+
+msgid "Nom de la communauté"
+msgstr "Community name"
+
+msgid "Non configurée"
+msgstr "Not configured"
+
+msgid "Ouvrir avec le mot de passe"
+msgstr "Open with the password"
+
+msgid "Ouvrir le classement public"
+msgstr "Open the public leaderboard"
+
+msgid "Ouvrir le portail"
+msgstr "Open the portal"
+
+msgid "Ouvrir le tableau de bord"
+msgstr "Open the dashboard"
+
+msgid "Ouvrir les réglages, les modifier et activer ou couper le module."
+msgstr "Open the settings, change them, and enable or disable the module."
+
+msgid "Page réservée aux administrateurs"
+msgstr "Administrators only"
+
+msgid "Par"
+msgstr "By"
+
+msgid "Par adresse IP"
+msgstr "By IP address"
+
+msgid "Par personne"
+msgstr "By person"
+
+msgid "Parler (vocal)"
+msgstr "Speak (voice)"
+
+msgid "Pas membre du serveur"
+msgstr "Not a server member"
+
+msgid "Permission Administrateur"
+msgstr "Administrator permission"
+
+msgid "Permissions du bot"
+msgstr "Bot permissions"
+
+msgid "Personnes connectées"
+msgstr "People signed in"
+
+msgid "Position de son rôle"
+msgstr "Position of its role"
+
+msgid "Pour qui"
+msgstr "For whom"
+
+msgid "Première configuration"
+msgstr "First-time setup"
+
+msgid "Projet communautaire indépendant, non affilié à Discord, Riot Games ou à tout autre éditeur cité."
+msgstr "Independent community project, not affiliated with Discord, Riot Games or any other publisher mentioned."
+
+msgid "Propriétaire"
+msgstr "Owner"
+
+msgid "Propriétaire du serveur"
+msgstr "Server owner"
+
+#, python-format
+msgid "Préréglage appliqué au rôle %(role)s."
+msgstr "Preset applied to the role %(role)s."
+
+msgid "Présence sur le serveur"
+msgstr "Presence on the server"
+
+msgid "Prêt"
+msgstr "Ready"
+
+msgid "Qui peut ouvrir quels modules, et ce qui a été fait depuis le tableau de bord."
+msgstr "Who can open which modules, and what was done from the dashboard."
+
+#, python-format
+msgid "Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jour."
+msgid_plural "Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jours."
+msgstr[0] "Who signed in to the dashboard, and from where. Everything is erased after %(num)s day."
+msgstr[1] "Who signed in to the dashboard, and from where. Everything is erased after %(num)s days."
+
+msgid "Recevoir une copie de tes données (fichier JSON)"
+msgstr "Get a copy of your data (JSON file)"
+
+#, python-format
+msgid "Redirect URI à déclarer dans le Developer Portal : <code>%(uri)s</code>"
+msgstr "Redirect URI to declare in the Developer Portal: <code>%(uri)s</code>"
+
+msgid "Refusée"
+msgstr "Refused"
+
+msgid "Refusée par Discord"
+msgstr "Refused by Discord"
+
+msgid "Refusées"
+msgstr "Refused"
+
+msgid "Retirer"
+msgstr "Remove"
+
+msgid "Retirer les accès"
+msgstr "Remove access"
+
+#, python-format
+msgid "Retirer les accès de %(name)s"
+msgstr "Remove access from %(name)s"
+
+msgid "Revenir à l'accueil"
+msgstr "Back to home"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Régler"
+msgstr "Configure"
+
+#, python-format
+msgid "Régler %(module)s"
+msgstr "Configure %(module)s"
+
+msgid "Régler la connexion avec Discord"
+msgstr "Set up Discord sign-in"
+
+msgid "Réponse de Discord inattendue (pas de jeton)."
+msgstr "Unexpected response from Discord (no token)."
+
+msgid "Réponse de Discord incomplète : relancez la connexion."
+msgstr "Incomplete response from Discord: start the sign-in again."
+
+msgid "Résultat"
+msgstr "Result"
+
+msgid "Réussie"
+msgstr "Successful"
+
+msgid "Réussies"
+msgstr "Successful"
+
+msgid "Rôle"
+msgstr "Role"
+
+msgid "Rôle ou membre"
+msgstr "Role or member"
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon choisi."
+msgstr "Channel chosen."
+
+msgid "Salon du journal"
+msgstr "Log channel"
+
+msgid "Salon inconnu."
+msgstr "Unknown channel."
+
+msgid "Salons"
+msgstr "Channels"
+
+msgid "Se connecter (vocal)"
+msgstr "Connect (voice)"
+
+msgid "Se connecter avec Discord"
+msgstr "Sign in with Discord"
+
+msgid "Se déconnecter"
+msgstr "Sign out"
+
+msgid "Serveur"
+msgstr "Server"
+
+msgid "Seul le mot de passe fonctionne : renseigner DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET dans .env."
+msgstr "Only the password works: set DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET in .env."
+
+msgid "Seuls le propriétaire du serveur et les administrateurs peuvent ouvrir cette page."
+msgstr "Only the server owner and administrators can open this page."
+
+msgid ""
+"Seuls le propriétaire et les administrateurs peuvent ouvrir le tableau de bord. Ajoutez un rôle ci-dessous ou "
+"appliquez le préréglage Modérateur."
+msgstr "Only the owner and administrators can open the dashboard. Add a role below or apply the Moderator preset."
+
+msgid "Si vous avez modifié .env, redémarrez le bot. Rechargez ensuite cette page."
+msgstr "If you changed .env, restart the bot. Then reload this page."
+
+msgid "Son nom, sa langue et son journal."
+msgstr "Its name, language and log."
+
+msgid "Staff"
+msgstr "Staff"
+
+msgid "Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : rechargez la page après une correction."
+msgstr "Follow the steps in order. Every point is checked live: reload the page after a fix."
+
+msgid "Suivi & annonces"
+msgstr "Tracking & announcements"
+
+#, python-format
+msgid "Tableau de bord du serveur : %(members)s membres, %(enabled)s modules actifs sur %(total)s."
+msgstr "Server dashboard: %(members)s members, %(enabled)s of %(total)s modules active."
+
+msgid "Tableau de bord du serveur, réservé au staff."
+msgstr "Server dashboard, staff only."
+
+msgid "Tentatives refusées"
+msgstr "Refused attempts"
+
+msgid "Terminer"
+msgstr "Finish"
+
+msgid "Tes données personnelles sur ce serveur"
+msgstr "Your personal data on this server"
+
+msgid "Thème clair / sombre"
+msgstr "Light / dark theme"
+
+msgid "Toujours tous les modules, ainsi que cette page."
+msgstr "Always all modules, plus this page."
+
+msgid "Tous les modules"
+msgstr "All modules"
+
+msgid "Tous les modules (accès propriétaire)"
+msgstr "All modules (owner access)"
+
+msgid "Tous les modules, y compris ceux ajoutés plus tard"
+msgstr "All modules, including ones added later"
+
+msgid "Toutes"
+msgstr "All"
+
+msgid "Trop court ou trop simple : mettez au moins 12 caractères dans DASHBOARD_PASSWORD."
+msgstr "Too short or too simple: use at least 12 characters in DASHBOARD_PASSWORD."
+
+msgid "Trop d'échecs de connexion : réessayez plus tard."
+msgstr "Too many failed sign-ins: try again later."
+
+msgid "Un administrateur peut modifier vos droits depuis la page Accès au tableau de bord."
+msgstr "An administrator can change your rights from the Dashboard access page."
+
+msgid "Un autre jeu s'ajoute sous forme de module, à développer ou à installer."
+msgstr "Another game is added as a module, to develop or install."
+
+msgid "Un grand nombre d'adresses est normal sur téléphone. Une adresse que la personne ne reconnaît pas mérite une question."
+msgstr "Many addresses are normal on a phone. An address the person does not recognise is worth asking about."
+
+msgid "Un membre"
+msgstr "A member"
+
+msgid ""
+"Un proxy transmet les visites sans être déclaré : les adresses affichées sont les siennes. Ajoutez son adresse à "
+"TRUSTED_PROXY dans .env, puis redémarrez le bot."
+msgstr ""
+"Visits come through a proxy that has not been declared, so the addresses shown are its own. Add its address to "
+"TRUSTED_PROXY in .env, then restart the bot."
+
+msgid "Un rôle"
+msgstr "A role"
+
+msgid "Un rôle du serveur, ou un membre précis par son identifiant (clic droit sur son pseudo → Copier l'identifiant)."
+msgstr "A server role, or one specific member by ID (right-click their name, then Copy ID)."
+
+msgid "Un rôle ou un membre, et les modules qu'il peut ouvrir. Les droits se cumulent."
+msgstr "A role or a member, and the modules they can open. Rights add up."
+
+msgid "Utiliser le mot de passe de secours"
+msgstr "Use the backup password"
+
+msgid "Vocal & support"
+msgstr "Voice & support"
+
+msgid "Voir les anciens messages"
+msgstr "Read Message History"
+
+msgid "Voir les logs du serveur"
+msgstr "View Audit Log"
+
+msgid "Voir les salons"
+msgstr "View Channels"
+
+msgid "Voir les statistiques"
+msgstr "View statistics"
+
+msgid "Vos rôles sur le serveur déterminent les modules auxquels vous avez accès. Seuls votre identité et vos rôles sont lus."
+msgstr "Your roles on the server decide which modules you can open. Only your identity and your roles are read."
+
+msgid "Votre communauté"
+msgstr "Your community"
+
+#, python-format
+msgid ""
+"Votre compte Discord (%(name)s) n'a aucun droit sur le tableau de bord. Demandez à un administrateur du serveur de "
+"vous en donner, puis reconnectez-vous."
+msgstr ""
+"Your Discord account (%(name)s) has no rights on the dashboard. Ask a server administrator to grant you some, then "
+"sign in again."
+
+msgid ""
+"Votre compte Discord n'a aucun droit sur le tableau de bord. Demandez à un administrateur du serveur de vous en "
+"donner, puis reconnectez-vous."
+msgstr "Your Discord account has no rights on the dashboard. Ask a server administrator to grant you some, then sign in again."
+
+msgid "Votre prochain jeu"
+msgstr "Your next game"
+
+msgid "Votre équipe"
+msgstr "Your team"
+
+msgid "Votre équipe se connecte avec son compte Discord."
+msgstr "Your team signs in with their Discord accounts."
+
+msgid "Vous choisirez les événements notés dans la page Journal."
+msgstr "You choose which events are recorded on the Log page."
+
+#, python-format
+msgid ""
+"Vous utilisez %(here)s, mais PUBLIC_URL vaut %(url)s : Discord renvoie toujours vers cette seconde adresse. Gardez "
+"celle que vous ouvrez vraiment."
+msgstr ""
+"You are using %(here)s, but PUBLIC_URL is %(url)s: Discord always sends you back to the latter. Keep the one you "
+"actually open."
+
+msgid "Vous êtes déconnecté."
+msgstr "You are signed out."
+
+msgid "Vue d'ensemble"
+msgstr "Overview"
+
+msgid "Vérification impossible pour le moment. L'adresse ci-dessous doit figurer dans OAuth2, Redirects."
+msgstr "Cannot be checked right now. The address below must be listed under OAuth2, Redirects."
+
+msgid "donnees"
+msgstr "data"
+
+msgid "effacer"
+msgstr "erase"
+
+msgid "exporter"
+msgstr "export"
+
+msgid "module tiers"
+msgstr "third-party module"
+
+msgid "non noté"
+msgstr "not recorded"
+
+msgid "non notée"
+msgstr "not recorded"
+
+msgid "ou"
+msgstr "or"
+
+msgid "À compléter"
+msgstr "Needs attention"
+
+msgid "À corriger"
+msgstr "To fix"
+
+msgid "— aucun —"
+msgstr "— none —"
+
+msgid ""
+"⚠️ Cela efface définitivement tes niveaux, ta monnaie, tes comptes LoL liés, tes anniversaires, etc. Les sanctions de"
+" modération sont conservées. Confirmer ?"
+msgstr ""
+"⚠️ This permanently erases your levels, your currency, your linked LoL accounts, your birthday, etc. Moderation "
+"sanctions are kept. Confirm?"
+
+#, python-format
+msgid ""
+"✅ %(n)s ligne effacée. Certaines données restent conservées (voir la politique de confidentialité : modération, "
+"parties des autres joueurs)."
+msgid_plural ""
+"✅ %(n)s lignes effacées. Certaines données restent conservées (voir la politique de confidentialité : modération, "
+"parties des autres joueurs)."
+msgstr[0] "✅ %(n)s row erased. Some data is kept (see the privacy policy: moderation, other players' matches)."
+msgstr[1] "✅ %(n)s rows erased. Some data is kept (see the privacy policy: moderation, other players' matches)."
+
+msgid "📦 Voici les données que ce serveur conserve sur toi (les parties des autres joueurs n'y figurent pas)."
+msgstr "📦 Here is the data this server keeps about you (other players' matches are not included)."
+

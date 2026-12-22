@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .st-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .st-hero .big { font-size: 48px; line-height: 52px; font-variation-settings: var(--w-bold); font-variant-numeric: tabular-nums; margin-top: 4px; }
+  .st-hero .side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .st-hero .tabs { margin: 0; }
+  .st-periods .btn { height: 30px; padding: 0 12px; border-radius: 7px; background: transparent; color: var(--muted-foreground); font-variation-settings: var(--w-normal); box-shadow: none; }
+  .st-periods .btn:hover { color: var(--foreground); background: transparent; }
+  .st-periods .btn.active { background: var(--surface-3); color: var(--foreground); box-shadow: var(--shadow-surface-2); font-variation-settings: var(--w-semibold); }
+  .st-range { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .tile .sub { color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); margin-top: 4px; }
+  .tile .v.up { color: var(--success); } .tile .v.down { color: var(--destructive); }
+  .st-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .st-charts .card { margin: 0; min-width: 0; }
+  .st-wide { grid-column: 1 / -1; }
+  .st-charts h2 { margin-bottom: 4px; }
+  .st-charts .card > small { display: block; margin-bottom: 12px; }
+  .chart-box { overflow-x: auto; }
+  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+  svg.chart .bar, svg.chart .cell, svg.chart .pt { transition: opacity var(--fast) var(--ease-fast); }
+  svg.chart:hover .bar { opacity: 0.55; }
+  svg.chart .bar:hover, svg.chart .cell:hover { opacity: 1; stroke: var(--foreground); stroke-width: 1; }
+  .st-counters input[name=template] { min-width: 200px; }
+  .st-counters form { display: flex; gap: 6px; align-items: center; margin: 0; }
+  .st-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
+  .st-actions form { display: inline-flex; margin: 0; }
+  td small { display: block; }
+  @media (max-width: 820px) {
+    .st-charts { grid-template-columns: minmax(0, 1fr); }
+    .st-hero .side { align-items: flex-start; }
+    .st-hero .big { font-size: 40px; line-height: 44px; }
+    .chart-box svg.chart { min-width: 480px; }
+    .st-wide .chart-box svg.chart { min-width: 680px; }
+  }
+</style>
+
+<header class="hero st-hero">
+  <div>
+    <div class="muted">{{ _('Membres sur le serveur') }}</div>
+    <div class="big" {% if d.members_now is not none %}data-ticker="{{ d.members_now }}"{% endif %}>{{ fmt(d.members_now) if d.members_now is not none else '—' }}</div>
+    <div class="muted">{{ _('Du %(start)s au %(end)s', start=d.start.strftime('%d/%m/%Y'), end=d.end.strftime('%d/%m/%Y')) }}</div>
+  </div>
+  <div class="side">
+    <nav class="tabs st-periods" aria-label="{{ _('Période') }}">
+      {% for n, label in periods.items() %}
+        <a class="btn small {{ 'active' if n == days }}" href="?period={{ n }}" {% if n == days %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <a class="btn ghost small" href="/modules/stats/export.csv?period={{ days }}">{{ _('Exporter en CSV') }}</a>
+  </div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _('Variation sur la période') }}</div>
+    <div class="v {{ 'up' if d.members_delta > 0 else ('down' if d.members_delta < 0) }}">{{ fmt_delta(d.members_delta) }}</div>
+    <div class="sub">{{ _('%(joins)s arrivée(s) · %(leaves)s départ(s)', joins=d.joins, leaves=d.leaves) }}</div></div>
+  <div class="tile"><div class="k">{{ _('Messages') }}</div><div class="v">{{ fmt(d.total_messages) }}</div><div class="sub">{{ _('bots exclus') }}</div></div>
+  <div class="tile"><div class="k">{{ _('Vocal') }}</div><div class="v">{{ fmt_min(d.total_voice) }}</div><div class="sub">{{ _('salon AFK exclu') }}</div></div>
+  <div class="tile"><div class="k">{{ _('Membres actifs') }}</div><div class="v">{{ fmt(d.active_members) }}</div>
+    <div class="sub">{{ _('au moins un message ou une minute de vocal') }}</div></div>
+</div>
+{% if pending %}<p class="muted"><small>{{ _('%(n)s message(s) récent(s) en attente d\'écriture (toutes les 60 s).', n=pending) }}</small></p>{% endif %}
+
+<div class="tabs" data-tabs="stats">
+  <button type="button" class="tab" data-tab="activite"><span class="lbl">{{ _('Activité') }}</span></button>
+  <button type="button" class="tab" data-tab="classements"><span class="lbl">{{ _('Classements') }}</span></button>
+  <button type="button" class="tab" data-tab="compteurs"><span class="lbl">{{ _('Salons compteurs') }}</span>{% if counters %}<span class="tab-n">{{ counters|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+</div>
+
+<div class="st-charts" data-tab-panel="activite">
+  <section class="card st-wide"><h2>{{ _('Évolution du nombre de membres') }}</h2><small class="muted">{{ _('Total en fin de journée') }}</small>
+    <div class="chart-box">{{ charts.members }}</div></section>
+  <section class="card"><h2>{{ _('Messages par jour') }}</h2><small class="muted">{{ _('Tous salons confondus') }}</small>
+    <div class="chart-box">{{ charts.messages }}</div></section>
+  <section class="card"><h2>{{ _('Minutes de vocal par jour') }}</h2><small class="muted">{{ _('Temps cumulé des membres connectés') }}</small>
+    <div class="chart-box">{{ charts.voice }}</div></section>
+  <section class="card st-wide"><h2>{{ _('Activité par jour et par heure') }}</h2><small class="muted">{{ _('Messages, heure de Paris ; plus la case est intense, plus il y a d\'activité') }}</small>
+    <div class="chart-box">{{ charts.heatmap }}</div></section>
+</div>
+
+<div class="st-charts" data-tab-panel="classements">
+  <section class="card st-wide"><h2>{{ _('Top 10 des salons') }}</h2><small class="muted">{{ _('Messages sur la période') }}</small>
+    <div class="chart-box">{{ charts.top_channels }}</div></section>
+  <section class="card"><h2>{{ _('Top 10 des membres (messages)') }}</h2><small class="muted">{{ _('Messages sur la période') }}</small>
+    <div class="chart-box">{{ charts.top_members }}</div></section>
+  <section class="card"><h2>{{ _('Top 10 en vocal') }}</h2><small class="muted">{{ _('Minutes sur la période') }}</small>
+    <div class="chart-box">{{ charts.top_voice }}</div></section>
+</div>
+
+<div data-tab-panel="compteurs" id="compteurs">
+  <section class="card">
+    <h2>{{ _('Salons compteurs') }}</h2>
+    <p class="muted"><small>{{ _('Un salon vocal dont le nom affiche une valeur du serveur. Variables :') }}
+      {% for v in counter_vars %}<code>{{ '{' ~ v ~ '}' }}</code> {% endfor %}
+      {{ _('— mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2 par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés.', n=config.counter_interval_minutes) }}
+      {% if preview %}{{ _('Exemple :') }} <strong>{{ preview }}</strong>{% endif %}</small></p>
+
+    {% if counters %}
+    <div class="table-wrap st-counters">
+    <table>
+      <thead><tr><th>{{ _('Salon') }}</th><th>{{ _('Modèle de nom') }}</th><th>{{ _('Dernière mise à jour') }}</th><th></th></tr></thead>
+      <tbody>
+      {% for c in counters %}
+        <tr>
+          <td>🔊 {{ c.channel_name }} {% if c.created %}<span class="badge">{{ _('créé par le bot') }}</span>{% endif %}
+            {% if c.last_error %}<small><span class="badge error">{{ c.last_error }}</span></small>{% endif %}</td>
+          <td>
+            <form method="post" action="/modules/stats/counters/{{ c.id }}/template">
+              <input name="template" value="{{ c.template }}" maxlength="100" aria-label="{{ _('Modèle de nom') }}">
+              <button class="btn small">{{ _('Enregistrer') }}</button>
+            </form>
+          </td>
+          <td>{{ c.last_rename|localtime if c.last_rename else _('jamais') }}</td>
+          <td>
+            <div class="st-actions">
+              <form method="post" action="/modules/stats/counters/{{ c.id }}/remove"
+                    data-confirm="{{ _('Arrêter de mettre à jour ce salon ? Il ne sera pas supprimé de Discord.') }}"
+                    onsubmit="return confirm(this.dataset.confirm);">
+                <button class="btn small ghost">{{ _('Retirer') }}</button>
+              </form>
+              {% if c.created %}
+              <form method="post" action="/modules/stats/counters/{{ c.id }}/delete-channel"
+                    data-confirm="{{ _('Supprimer définitivement le salon « %(name)s » de Discord ?', name=c.channel_name) }}"
+                    onsubmit="return confirm(this.dataset.confirm);">
+                <button class="btn small danger" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Supprimer le salon') }}</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">🔢</div><h3>{{ _('Aucun salon compteur') }}</h3>
+      <p>{{ _('Crée un salon compteur ci-dessous, ou transforme un salon vocal existant.') }}</p></div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Créer un salon compteur') }}</h3><p>{{ _('Salon vocal verrouillé : personne ne peut s\'y connecter.') }}</p></div>
+      <div class="section-body">
+        <form method="post" action="/modules/stats/counters/create" class="stack">
+          <div class="row">
+            <label>{{ _('Catégorie') }}
+              <select name="category_id">
+                <option value="">{{ _('— aucune —') }}</option>
+                {% for c in categories %}
+                  <option value="{{ c.id }}" {{ 'selected' if c.id == (config.counter_category_id|string) }}>{{ c.name }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            {{ ui.input("template", default_template, _("Modèle de nom")) }}
+          </div>
+          <div class="actions"><button class="btn primary" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Créer un salon compteur') }}</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Utiliser un salon vocal existant') }}</h3><p>{{ _('Le salon est renommé à la prochaine mise à jour.') }}</p></div>
+      <div class="section-body">
+        <form method="post" action="/modules/stats/counters/add" class="stack">
+          {% if voice_choices %}
+          <label>{{ _('Salon vocal') }}
+            <select name="channel_id">
+              {% for c in voice_choices %}
+                <option value="{{ c.id }}">🔊 {{ c.name }}{% if c.category %} ({{ c.category }}){% endif %}</option>
+              {% endfor %}
+            </select>
+          </label>
+          {% else %}
+          <p class="muted" style="margin:0">{{ _('Aucun salon vocal disponible.') if core.connected else _('Bot hors ligne : liste des salons indisponible.') }}</p>
+          {% endif %}
+          {{ ui.input("template", default_template, _("Modèle de nom")) }}
+          <div class="actions"><button class="btn" {{ 'disabled' if not voice_choices }}>{{ _('Ajouter le compteur') }}</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<form method="post" action="/modules/stats/config" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Conservation') }}</h3><p>{{ _('Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des messages.') }}</p></div>
+      <div class="section-body">
+        {{ ui.input("retention_days", config.retention_days, _("Conservation des données (jours)"), type="number",
+                    hint=_("Les statistiques plus anciennes sont supprimées une fois par jour (7 à 3650).")) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Salons compteurs') }}</h3><p>{{ _('Fréquence maximale des renommages.') }}</p></div>
+      <div class="section-body">
+        {{ ui.input("counter_interval_minutes", config.counter_interval_minutes, _("Intervalle des compteurs (minutes)"), type="number",
+                    hint=_("10 minutes minimum (limite Discord).")) }}
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+</form>
+
+<script>
+/* Changer de période conserve l'onglet ouvert (#classements, #compteurs…) */
+document.querySelectorAll(".st-periods a").forEach((a) => a.addEventListener("click", () => {
+  a.href = a.getAttribute("href").split("#")[0] + location.hash;
+}));
+</script>
+{% endblock %}

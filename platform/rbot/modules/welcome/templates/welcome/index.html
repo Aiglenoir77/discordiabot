@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .wl-vars { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
+  .wl-label { font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); margin: 16px 0 6px; }
+  .wl-label:first-of-type { margin-top: 0; }
+  /* Aperçu Discord : compléments de .dc-preview (socle) */
+  .dc-msg { display: flex; gap: 12px; align-items: flex-start; }
+  .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
+  .dc-main { flex: 1; min-width: 0; }
+  .dc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .dc-bot { background: var(--fluid-accent); color: #fff; font-size: 10px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
+  .dc-time { color: #949ba4; font-size: 12px; }
+  .dc-text, .dc-preview .dc-embed { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dc-embed-title { color: #f2f3f5; font-variation-settings: var(--w-semibold); white-space: normal; margin-bottom: 4px; }
+</style>
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="welcome">
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
+  <button type="button" class="tab" data-tab="apercu"><span class="lbl">{{ _("Aperçu") }}</span></button>
+</div>
+
+<div data-tab-panel="reglages">
+  <form method="post" action="/modules/{{ module.name }}">
+    <div class="card">
+      <div class="section">
+        <div class="section-head">
+          <h3>{{ _("Message d'arrivée") }}</h3>
+          <p>{{ _("Publié quand un membre rejoint le serveur.") }}</p>
+        </div>
+        <div class="section-body">
+          {{ ui.checkbox("join_enabled", cfg.join_enabled, _("Envoyer un message quand un membre rejoint le serveur")) }}
+          <div class="row">
+            {{ ui.channel_select("join_channel_id", channels, cfg.join_channel_id, _("Salon de bienvenue")) }}
+            <label>{{ _("Format") }}
+              <select name="join_mode">
+                <option value="embed" {{ 'selected' if cfg.join_mode == 'embed' }}>{{ _("Embed (encadré)") }}</option>
+                <option value="text" {{ 'selected' if cfg.join_mode != 'embed' }}>{{ _("Texte simple") }}</option>
+              </select>
+            </label>
+          </div>
+          {{ ui.textarea("join_text", cfg.join_text, _("Texte"), rows=5) }}
+          <div class="row">
+            {{ ui.input("join_title", cfg.join_title, _("Titre de l'embed")) }}
+            {{ ui.input("join_color", cfg.join_color, _("Couleur de l'embed"), type="color") }}
+          </div>
+          {{ ui.checkbox("join_thumbnail", cfg.join_thumbnail, _("Afficher l'avatar du membre en vignette (embed)")) }}
+          <small class="muted">{% if core.connected %}{{ _("« Envoyer un message de test » poste ce message comme si le propriétaire venait d'arriver.") }}{% else %}{{ _("Bot hors ligne : le message de test est indisponible.") }}{% endif %}</small>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head">
+          <h3>{{ _("Message de départ") }}</h3>
+          <p>{{ _("Publié quand un membre quitte le serveur.") }}</p>
+        </div>
+        <div class="section-body">
+          {{ ui.checkbox("leave_enabled", cfg.leave_enabled, _("Envoyer un message quand un membre quitte le serveur")) }}
+          {{ ui.channel_select("leave_channel_id", channels, cfg.leave_channel_id, _("Salon des départs")) }}
+          {{ ui.textarea("leave_text", cfg.leave_text, _("Texte"), rows=3, hint=_("{user} n'a plus d'intérêt ici : préférer {username}.")) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head">
+          <h3>{{ _("Message privé") }}</h3>
+          <p>{{ _("Envoyé au nouveau membre, sauf s'il a fermé ses messages privés.") }}</p>
+        </div>
+        <div class="section-body">
+          {{ ui.checkbox("dm_enabled", cfg.dm_enabled, _("Envoyer un MP de bienvenue au nouveau membre")) }}
+          {{ ui.textarea("dm_text", cfg.dm_text, _("Texte du MP"), rows=3) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head">
+          <h3>{{ _("Rôles automatiques") }}</h3>
+          <p>{{ _("Laisser vide si la validation du règlement donne déjà le rôle Membre.") }}</p>
+        </div>
+        <div class="section-body">
+          {% if roles %}
+          <label>{{ _("Rôles donnés à l'arrivée") }}
+            <select name="autoroles" multiple size="{{ [roles|length, 8]|min }}">
+              {% for r in roles %}
+                <option value="{{ r.id }}" {{ 'selected' if r.id in cfg.autoroles }}>@{{ r.name }}</option>
+              {% endfor %}
+            </select>
+            <small class="muted">{{ _("Ctrl/Cmd + clic pour en choisir plusieurs.") }}</small>
+          </label>
+          {% else %}
+          {{ ui.input("autoroles_text", cfg.autoroles|join(", "), _("Rôles donnés à l'arrivée (ids)"), hint=_("Bot hors ligne : ids séparés par des virgules.")) }}
+          {% endif %}
+          {{ ui.checkbox("ignore_bots", cfg.ignore_bots, _("Ignorer les bots (pas de message ni de rôle)")) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head">
+          <h3>{{ _("Variables") }}</h3>
+          <p>{{ _("Utilisables dans tous les textes ci-dessus.") }}</p>
+        </div>
+        <div class="section-body">
+          <p class="wl-vars">{% for k, v in variables.items() %}<span><code>{{ '{' ~ k ~ '}' }}</code> {{ v }}</span>{% endfor %}</p>
+        </div>
+      </div>
+    </div>
+    <div class="form-footer">
+      <button class="btn" formaction="/modules/{{ module.name }}/test" {{ 'disabled' if not core.connected }} title="{% if core.connected %}{{ _("Poste le message d'arrivée comme si le propriétaire venait d'arriver") }}{% else %}{{ _("Bot hors ligne : test indisponible") }}{% endif %}">{{ _("Envoyer un message de test") }}</button>
+      <button class="btn primary">{{ _("Enregistrer les réglages") }}</button>
+    </div>
+  </form>
+</div>
+
+<div data-tab-panel="apercu" hidden>
+  <section class="card">
+    <h2>{{ _("Aperçu") }}</h2>
+    <p class="muted">{{ _("Réglages enregistrés, avec des valeurs d'exemple à la place des variables.") }}</p>
+    <div class="wl-label">{{ _("Arrivée") }}{% if not cfg.join_enabled %} <span class="badge">{{ _("Désactivé") }}</span>{% endif %}</div>
+    <div class="dc-preview"><div class="dc-msg">
+      <div class="dc-avatar" aria-hidden="true">{{ brand_name[:1] }}</div>
+      <div class="dc-main">
+        <div class="dc-head"><span class="dc-name">{{ brand_name }}</span><span class="dc-bot">BOT</span><span class="dc-time">{{ _("Aujourd'hui") }}</span></div>
+        {% if cfg.join_mode == 'embed' %}
+        <div class="dc-embed" style="--embed-color: {{ cfg.join_color }}">{% if preview.join_title %}<div class="dc-embed-title">{{ preview.join_title }}</div>{% endif %}{{ preview.join_text }}</div>
+        {% else %}
+        <div class="dc-text">{{ preview.join_text }}</div>
+        {% endif %}
+      </div>
+    </div></div>
+    <div class="wl-label">{{ _("Départ") }}{% if not cfg.leave_enabled %} <span class="badge">{{ _("Désactivé") }}</span>{% endif %}</div>
+    <div class="dc-preview"><div class="dc-msg">
+      <div class="dc-avatar" aria-hidden="true">{{ brand_name[:1] }}</div>
+      <div class="dc-main">
+        <div class="dc-head"><span class="dc-name">{{ brand_name }}</span><span class="dc-bot">BOT</span><span class="dc-time">{{ _("Aujourd'hui") }}</span></div>
+        <div class="dc-text">{{ preview.leave_text }}</div>
+      </div>
+    </div></div>
+    <div class="wl-label">{{ _("Message privé") }}{% if not cfg.dm_enabled %} <span class="badge">{{ _("Désactivé") }}</span>{% endif %}</div>
+    <div class="dc-preview"><div class="dc-msg">
+      <div class="dc-avatar" aria-hidden="true">{{ brand_name[:1] }}</div>
+      <div class="dc-main">
+        <div class="dc-head"><span class="dc-name">{{ brand_name }}</span><span class="dc-bot">BOT</span><span class="dc-time">{{ _("Aujourd'hui") }}</span></div>
+        <div class="dc-text">{{ preview.dm_text }}</div>
+      </div>
+    </div></div>
+  </section>
+</div>
+{% endblock %}

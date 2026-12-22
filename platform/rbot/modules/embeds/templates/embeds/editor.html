@@ -1,0 +1,646 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .back-link { display: inline-flex; margin-bottom: 8px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
+  .back-link:hover { color: var(--foreground); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 460px); gap: 16px; align-items: start; }
+  .split > aside { position: sticky; top: 16px; }
+  @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
+  .eb-errors { margin: 4px 0 0; padding-left: 18px; }
+  /* Éditeur construit en JS */
+  #eb-editor > h2 { margin-top: 8px; }
+  #eb-editor > h2:first-child { margin-top: 0; }
+  .eb-embed { border-radius: var(--radius); border-left: 4px solid var(--fluid-accent); background: var(--surface-3); box-shadow: var(--shadow-surface-2); }
+  .eb-embed > summary { padding: 8px 8px 8px 12px; }
+  .eb-embed > summary .eb-sp { flex: 1; }
+  .eb-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 12px; }
+  .eb-group { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .eb-group > h3 { color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+  .eb-item { border-radius: var(--radius); padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 0 0 1px var(--border); }
+  .eb-item-head { display: flex; align-items: center; gap: 4px; font-variation-settings: var(--w-semibold); }
+  .eb-item-head .eb-sp { flex: 1; }
+  .eb-count { font-variation-settings: var(--w-normal); font-size: var(--fs-caption); color: var(--muted-foreground); margin-left: 6px; }
+  .eb-count.over { color: var(--destructive); font-variation-settings: var(--w-semibold); }
+  .eb-lbl { display: flex; justify-content: space-between; }
+  .eb-color { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #eb-editor .eb-color input[type=text] { width: 110px; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius); background: transparent; color: var(--muted-foreground); cursor: pointer; font: inherit; font-size: var(--fs-caption); transition: background-color var(--fast) var(--ease-fast), color var(--fast) var(--ease-fast); }
+  .icon-btn:hover { background: var(--hover); color: var(--foreground); }
+  .icon-btn.del:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
+  .icon-btn.add { box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--foreground); }
+  .eb-total { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: var(--fs-caption); color: var(--muted-foreground); }
+  .eb-total b { color: var(--foreground); }
+  .eb-total b.over { color: var(--destructive); }
+  .eb-checks { display: flex; gap: 8px 20px; flex-wrap: wrap; }
+  dialog { background: var(--surface-3); color: var(--foreground); border: 0; border-radius: var(--radius-outer); box-shadow: var(--shadow-surface-4); width: min(720px, calc(100vw - 32px)); padding: 20px; }
+  dialog::backdrop { background: color-mix(in srgb, var(--background) 70%, transparent); }
+  dialog textarea { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fs-caption); }
+  dialog .actions { margin-top: 12px; }
+  /* Aperçu Discord : compléments de .dc-preview (socle) */
+  .dc-preview.dc-msg { display: flex; gap: 12px; align-items: flex-start; max-height: calc(100vh - 120px); overflow-y: auto; font-size: 16px; }
+  .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
+  .dc-main { flex: 1; min-width: 0; }
+  .dc-head { display: flex; align-items: center; gap: 6px; }
+  .dc-bot { background: var(--fluid-accent); color: #fff; font-size: 10px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
+  .dc-time { color: #949ba4; font-size: 12px; }
+  .dc-content { overflow-wrap: anywhere; }
+  .dc-preview a { color: #00a8fc; } .dc-preview a:hover { text-decoration: underline; }
+  .dc-preview code { background: #2b2d31; padding: 0 0.2em; border-radius: 4px; font-size: 0.85em; color: #dbdee1; box-shadow: 0 0 0 1px #1e1f22; }
+  .dc-preview strong { font-variation-settings: var(--w-bold); }
+  .dc-mention { background: rgb(0 168 252 / 0.18); color: #7cc8ff; border-radius: 3px; padding: 0 2px; }
+  .dc-preview .dc-embed { margin-top: 4px; max-width: 516px; border-left-color: #1e1f22; padding: 8px 16px 16px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+  .dc-embed > * { grid-column: 1; }
+  .dc-embed .dc-thumb { grid-column: 2; grid-row: 1 / span 5; max-width: 80px; max-height: 80px; border-radius: 4px; margin-top: 8px; object-fit: contain; }
+  .dc-author { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; font-variation-settings: var(--w-semibold); color: #f2f3f5; }
+  .dc-author img { width: 24px; height: 24px; border-radius: 50%; }
+  .dc-preview .dc-author a { color: #f2f3f5; }
+  .dc-title { margin-top: 8px; font-variation-settings: var(--w-semibold); color: #f2f3f5; font-size: 16px; }
+  .dc-desc { margin-top: 8px; font-size: 14px; overflow-wrap: anywhere; }
+  .dc-fields { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .dc-field { font-size: 14px; min-width: 0; }
+  .dc-field-name { font-variation-settings: var(--w-semibold); color: #f2f3f5; margin-bottom: 2px; overflow-wrap: anywhere; }
+  .dc-field-value { overflow-wrap: anywhere; }
+  .dc-image { grid-column: 1 / -1 !important; margin-top: 16px; max-width: 100%; max-height: 300px; border-radius: 4px; object-fit: contain; justify-self: start; }
+  .dc-footer { grid-column: 1 / -1 !important; display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: #b5bac1; }
+  .dc-footer img { width: 20px; height: 20px; border-radius: 50%; }
+  .dc-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .dc-btn { background: #4e5058; color: #fff; border-radius: 3px; padding: 0 16px; height: 32px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+  .dc-empty { color: #949ba4; font-style: italic; }
+  .split .section { grid-template-columns: 1fr; gap: 12px; }
+  [hidden] { display: none !important; }
+</style>
+
+<header class="page-head">
+  <div>
+    <a class="back-link" href="/modules/embeds">← {{ module.title }}</a>
+    <h1>{{ _('Modifier « %(name)s »', name=tpl.name) if tpl.id else _('Nouveau message') }}</h1>
+    <p class="muted">{{ _('Texte, embeds et boutons-liens ; l\'aperçu se met à jour pendant la saisie.') }}</p>
+  </div>
+  {% if posts %}<span class="badge accent">{{ ngettext('Publié %(num)s fois', 'Publié %(num)s fois', posts|length) }}</span>{% endif %}
+</header>
+{% if not enabled %}<div class="flash info"><span>{{ _('Le module est désactivé : le modèle sera enregistré, la publication reste possible.') }}</span></div>{% endif %}
+
+{% if errors %}
+<div class="flash error"><span><strong>{{ _('Le message n\'a pas été enregistré :') }}</strong>
+  <ul class="eb-errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span>
+</div>
+{% endif %}
+
+<form method="post" action="/modules/embeds/save" id="eb-form" class="split">
+  <input type="hidden" name="id" value="{{ tpl.id or '' }}">
+  <input type="hidden" name="payload" id="eb-payload">
+  <div>
+    <div class="tabs" data-tabs="editeur">
+      <button type="button" class="tab" data-tab="contenu"><span class="lbl">{{ _('Contenu') }}</span></button>
+      <button type="button" class="tab" data-tab="publication"><span class="lbl">{{ _('Publication') }}</span>{% if posts %} <span class="muted">{{ posts|length }}</span>{% endif %}</button>
+    </div>
+
+    <div data-tab-panel="contenu">
+      <section class="card">
+        <div class="section">
+          <div class="section-head"><h3>{{ _('Modèle') }}</h3><p>{{ _('Le nom n\'est visible que dans le tableau de bord. Le JSON est compatible Discohook et webhooks.') }}</p></div>
+          <div class="section-body">
+            {{ ui.input("name", tpl.name, _("Nom du modèle")) }}
+            <div class="actions">
+              <button type="button" class="btn small ghost" id="eb-export">{{ _('Exporter JSON') }}</button>
+              <button type="button" class="btn small ghost" id="eb-import">{{ _('Importer JSON') }}</button>
+              <button type="button" class="btn small ghost" id="eb-clear">{{ _('Tout effacer') }}</button>
+            </div>
+            <div class="eb-total" id="eb-total"></div>
+          </div>
+        </div>
+      </section>
+      <section class="card stack" id="eb-editor" aria-live="off"></section>
+    </div>
+
+    <div data-tab-panel="publication" hidden>
+      <section class="card">
+        {% if not connected %}<div class="flash info"><span>{{ _('Bot hors ligne : vous pouvez enregistrer, mais pas publier.') }}</span></div>{% endif %}
+        <div class="section">
+          <div class="section-head"><h3>{{ _('Publier') }}</h3><p>{{ _('Enregistre le modèle puis l\'envoie dans le salon choisi. Par défaut, aucune mention ne notifie.') }}</p></div>
+          <div class="section-body">
+            {{ ui.channel_select("channel_id", channels, form.get('channel_id', ''), label=_("Salon"), allow_empty=True) }}
+            <div class="stack" style="gap:8px">
+              <span class="caption muted">{{ _('Mentions autorisées') }}</span>
+              <div class="eb-checks">
+                {{ ui.checkbox("allow_everyone", form.get('allow_everyone'), _("@everyone / @here")) }}
+                {{ ui.checkbox("allow_roles", form.get('allow_roles'), _("Rôles")) }}
+                {{ ui.checkbox("allow_users", form.get('allow_users'), _("Membres")) }}
+              </div>
+            </div>
+            <div class="actions"><button class="btn" name="action" value="publish">{{ _('Enregistrer et publier') }}</button></div>
+          </div>
+        </div>
+        {% if posts %}
+        <div class="section">
+          <div class="section-head"><h3>{{ _('Messages publiés') }}</h3><p>{{ _('Messages envoyés avec ce modèle : « Mettre à jour » les remplace par la version actuelle.') }}</p></div>
+          <div class="section-body">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Salon') }}</th><th></th></tr></thead>
+                <tbody>
+                {% for p in posts %}
+                  <tr>
+                    <td style="white-space:nowrap">{{ p.ts|localtime }}</td>
+                    <td><a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.channel_text }} ↗</a></td>
+                    <td><div class="actions" style="justify-content:flex-end;flex-wrap:nowrap">
+                      <button class="btn small" name="action" value="update:{{ p.id }}">{{ _('Mettre à jour le message publié') }}</button>
+                      <button class="btn small ghost" form="forget-{{ p.id }}" title="{{ _('Retirer de la liste (le message reste sur Discord)') }}">Oublier</button>
+                    </div></td>
+                  </tr>
+                {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+        <div class="section">
+          <div class="section-head"><h3>{{ _('Message existant') }}</h3><p>{{ _('Clic droit sur un message du bot dans Discord, « Copier le lien du message » : il sera remplacé par ce modèle.') }}</p></div>
+          <div class="section-body">
+            <label>{{ _('Lien du message') }}
+              <input name="message_link" value="{{ form.get('message_link', '') }}" placeholder="https://discord.com/channels/…/…/…">
+            </label>
+            <div class="actions"><button class="btn" name="action" value="link">{{ _('Enregistrer et modifier ce message') }}</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="form-footer">
+      <a class="btn ghost" href="/modules/embeds">{{ _('Annuler') }}</a>
+      <button class="btn primary" name="action" value="save">{{ _('Enregistrer le modèle') }}</button>
+    </div>
+  </div>
+
+  <aside class="card">
+    <h2>{{ _('Aperçu') }}</h2>
+    <div class="dc-preview dc-msg" id="eb-preview" aria-label="{{ _('Aperçu Discord') }}"></div>
+    <p class="caption muted" style="margin:8px 0 0">{{ _('Aperçu fidèle au thème sombre de Discord ; le Markdown avancé (titres, listes, spoilers, émojis personnalisés) n\'est pas interprété.') }}</p>
+  </aside>
+</form>
+
+{% for p in posts %}<form method="post" action="/modules/embeds/posts/{{ p.id }}/forget" id="forget-{{ p.id }}"><input type="hidden" name="back" value="editor"></form>{% endfor %}
+
+<dialog id="dlg-export">
+  <h2>{{ _('Exporter le message (JSON)') }}</h2>
+  <p class="muted">{{ _('Format Discord (webhooks, Discohook). « now » dans %(field)s = heure d\'envoi.', field='timestamp') }}</p>
+  <textarea id="export-text" rows="18" readonly aria-label="{{ _('JSON exporté') }}"></textarea>
+  <div class="actions">
+    <span class="muted" id="export-status" style="margin-right:auto"></span>
+    <button type="button" class="btn ghost" data-close>{{ _('Fermer') }}</button>
+    <button type="button" class="btn primary" id="export-copy">{{ _('Copier') }}</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-import">
+  <h2>{{ _('Importer un message (JSON)') }}</h2>
+  <p class="muted">{{ _('Collez un objet %(sample)s (webhook Discord, Discohook) ou un embed seul. Le contenu actuel de l\'éditeur sera remplacé.', sample='{"content": …, "embeds": […]}') }}</p>
+  <textarea id="import-text" rows="16" aria-label="{{ _('JSON à importer') }}" placeholder='{"content": "Bonjour", "embeds": [{"title": "Titre", "color": 5793266}]}'></textarea>
+  <div class="flash error" id="import-errors" hidden style="margin:12px 0 0"></div>
+  <div class="actions" style="justify-content:flex-end">
+    <button type="button" class="btn ghost" data-close>{{ _('Annuler') }}</button>
+    <button type="button" class="btn primary" id="import-go">{{ _('Importer') }}</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  const LIM = {{ limits|tojson }};
+  const INITIAL = {{ tpl.payload|tojson }};
+  const DEFAULT_COLOR = 0x6b97ff;
+  const form = document.getElementById('eb-form');
+  const editor = document.getElementById('eb-editor');
+  const preview = document.getElementById('eb-preview');
+  const collapsed = new WeakSet();
+  const TXT = {
+    up: {{ _('Monter')|tojson }},
+    down: {{ _('Descendre')|tojson }},
+    dup: {{ _('Dupliquer')|tojson }},
+    del: {{ _('Supprimer')|tojson }},
+    embedN: {{ _('Embed {n}')|tojson }},
+    noColor: {{ _('Sans couleur')|tojson }},
+    fieldN: {{ _('Champ {n}')|tojson }},
+    inline: {{ _('En ligne')|tojson }},
+    name: {{ _('Nom')|tojson }},
+    value: {{ _('Valeur')|tojson }},
+    none: {{ _('Aucun')|tojson }},
+    now: {{ _('Maintenant (à l\'envoi)')|tojson }},
+    fixedDate: {{ _('Date fixe : {date}')|tojson }},
+    author: {{ _('Auteur')|tojson }},
+    authorName: {{ _('Nom de l\'auteur')|tojson }},
+    authorUrl: {{ _('Lien de l\'auteur')|tojson }},
+    authorIcon: {{ _('Icône de l\'auteur (URL)')|tojson }},
+    body: {{ _('Corps')|tojson }},
+    title: {{ _('Titre')|tojson }},
+    titleUrl: {{ _('Lien du titre')|tojson }},
+    description: {{ _('Description')|tojson }},
+    mdHint: {{ _('**gras**, *italique*, __souligné__, ~~barré~~, `code`, [lien](https://…)')|tojson }},
+    color: {{ _('Couleur')|tojson }},
+    fieldsH: {{ _('Champs ({n}/{max})')|tojson }},
+    addField: {{ _('+ Ajouter un champ')|tojson }},
+    images: {{ _('Images')|tojson }},
+    image: {{ _('Image (URL)')|tojson }},
+    thumb: {{ _('Vignette (URL)')|tojson }},
+    footer: {{ _('Pied de page')|tojson }},
+    footerText: {{ _('Texte du pied de page')|tojson }},
+    footerIcon: {{ _('Icône du pied de page (URL)')|tojson }},
+    timestamp: {{ _('Horodatage')|tojson }},
+    content: {{ _('Contenu')|tojson }},
+    msgText: {{ _('Texte du message')|tojson }},
+    msgHint: {{ _('Texte au-dessus des embeds (facultatif)')|tojson }},
+    embedsH: {{ _('Embeds ({n}/{max})')|tojson }},
+    addEmbed: {{ _('+ Ajouter un embed')|tojson }},
+    buttonsH: {{ _('Boutons-liens ({n}/{max})')|tojson }},
+    buttonN: {{ _('Bouton {n}')|tojson }},
+    label: {{ _('Libellé')|tojson }},
+    urlHttps: {{ _('URL (https://)')|tojson }},
+    addButton: {{ _('+ Ajouter un bouton-lien')|tojson }},
+    confirmDelEmbed: {{ _('Supprimer l\'embed {n} ?')|tojson }},
+    chars: {{ _('{n} car.')|tojson }},
+    textLbl: {{ _('Texte :')|tojson }},
+    embedsLbl: {{ _('Embeds :')|tojson }},
+    totalChars: {{ _('caractères au total')|tojson }},
+    counts: {{ _('{embeds}/{maxEmbeds} embeds · {buttons}/{maxButtons} boutons')|tojson }},
+    mentionRole: {{ _('@rôle')|tojson }},
+    mentionMember: {{ _('@membre')|tojson }},
+    mentionChannel: {{ _('#salon')|tojson }},
+    emptyName: {{ _('nom')|tojson }},
+    emptyValue: {{ _('valeur')|tojson }},
+    todayAt: {{ _('Aujourd\'hui à {time}')|tojson }},
+    button: {{ _('Bouton')|tojson }},
+    emptyMsg: {{ _('Message vide')|tojson }},
+    copied: {{ _('Copié dans le presse-papiers.')|tojson }},
+    copyFail: {{ _('Copie automatique impossible : utilisez Ctrl+C.')|tojson }},
+    importFail: {{ _('Import impossible :')|tojson }},
+    verifyFail: {{ _('Le serveur n\'a pas pu vérifier le JSON ({err}).')|tojson }},
+    confirmClear: {{ _('Effacer tout le contenu de l\'éditeur ?')|tojson }},
+  };
+  const fmt = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const LANG = document.documentElement.lang || 'fr';
+
+  // ---------- modèle de données ----------
+  const str = (v) => (v === null || v === undefined) ? '' : String(v);
+  function parseColor(v) {
+    if (typeof v === 'number' && v >= 0 && v <= 0xffffff) return v;
+    const m = /^#?([0-9a-f]{6})$/i.exec(str(v).trim());
+    return m ? parseInt(m[1], 16) : null;
+  }
+  const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+  function blankEmbed() {
+    return { author: { name: '', url: '', icon_url: '' }, title: '', url: '', description: '', color: DEFAULT_COLOR,
+             fields: [], image: '', thumbnail: '', footer: { text: '', icon_url: '' }, timestamp: '' };
+  }
+  function fromPayload(p) {
+    p = (p && typeof p === 'object') ? p : {};
+    const embeds = (Array.isArray(p.embeds) ? p.embeds : []).filter((e) => e && typeof e === 'object').map((e) => {
+      const a = e.author || {}, f = e.footer || {};
+      return {
+        author: { name: str(a.name), url: str(a.url), icon_url: str(a.icon_url) },
+        title: str(e.title), url: str(e.url), description: str(e.description), color: parseColor(e.color),
+        fields: (Array.isArray(e.fields) ? e.fields : []).map((x) => ({ name: str(x && x.name), value: str(x && x.value), inline: !!(x && x.inline) })),
+        image: str(e.image && e.image.url), thumbnail: str(e.thumbnail && e.thumbnail.url),
+        footer: { text: str(f.text), icon_url: str(f.icon_url) }, timestamp: str(e.timestamp),
+      };
+    });
+    const buttons = [];
+    (Array.isArray(p.components) ? p.components : []).forEach((row) => {
+      const kids = row && row.type === 1 ? row.components : [row];
+      (kids || []).forEach((b) => { if (b && b.url) buttons.push({ label: str(b.label), url: str(b.url) }); });
+    });
+    return { content: str(p.content), embeds, buttons };
+  }
+  function toPayload(s) {
+    const out = {};
+    if (s.content.trim()) out.content = s.content;
+    out.embeds = s.embeds.map((e) => {
+      const o = {};
+      const a = {};
+      ['name', 'url', 'icon_url'].forEach((k) => { if (e.author[k].trim()) a[k] = e.author[k].trim(); });
+      if (Object.keys(a).length) o.author = a;
+      if (e.title.trim()) o.title = e.title.trim();
+      if (e.url.trim()) o.url = e.url.trim();
+      if (e.description.trim()) o.description = e.description;
+      if (e.color !== null) o.color = e.color;
+      if (e.fields.length) o.fields = e.fields.map((f) => ({ name: f.name, value: f.value, inline: f.inline }));
+      if (e.image.trim()) o.image = { url: e.image.trim() };
+      if (e.thumbnail.trim()) o.thumbnail = { url: e.thumbnail.trim() };
+      const ft = {};
+      ['text', 'icon_url'].forEach((k) => { if (e.footer[k].trim()) ft[k] = e.footer[k].trim(); });
+      if (Object.keys(ft).length) o.footer = ft;
+      if (e.timestamp) o.timestamp = e.timestamp;
+      return o;
+    });
+    if (s.buttons.length) out.components = [{ type: 1, components: s.buttons.map((b) => ({ type: 2, style: 5, label: b.label, url: b.url.trim() })) }];
+    return out;
+  }
+  let state = fromPayload(INITIAL);
+
+  function getPath(path) { return path.split('.').reduce((o, k) => o[k], state); }
+  function setPath(path, value) {
+    const keys = path.split('.'); const last = keys.pop();
+    keys.reduce((o, k) => o[k], state)[last] = value;
+  }
+  function embedLength(e) {
+    return e.title.length + e.description.length + e.author.name.length + e.footer.text.length
+      + e.fields.reduce((n, f) => n + f.name.length + f.value.length, 0);
+  }
+
+  // ---------- construction de l'éditeur ----------
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === false || v === null || v === undefined) continue;
+      if (k === 'text') n.textContent = v; else if (k === 'cls') n.className = v; else n.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat().forEach((c) => { if (c !== null && c !== undefined && c !== false) n.append(c); });
+    return n;
+  }
+  function counter(path, max) { return el('span', { cls: 'eb-count', 'data-count': path, 'data-max': max }); }
+  function input(label, path, opts = {}) {
+    const attrs = { 'data-bind': path, type: opts.type || 'text', placeholder: opts.placeholder || '' };
+    const ctl = opts.rows ? el('textarea', { 'data-bind': path, rows: opts.rows, placeholder: opts.placeholder || '' }) : el('input', attrs);
+    ctl.value = getPath(path);
+    return el('label', {}, el('span', { cls: 'eb-lbl' }, el('span', { text: label }), opts.max ? counter(path, opts.max) : null), ctl);
+  }
+  function btn(text, act, i, j, opts = {}) {
+    return el('button', { type: 'button', cls: 'icon-btn' + (opts.del ? ' del' : '') + (/^\+/.test(text) ? ' add' : ''), 'data-act': act, 'data-i': i, 'data-j': j ?? '', title: opts.title || false, 'aria-label': opts.title || false, disabled: !!opts.disabled, text });
+  }
+  function row(...kids) { return el('div', { cls: 'row' }, ...kids); }
+
+  function buildEmbed(e, i) {
+    const n = state.embeds.length;
+    const p = `embeds.${i}`;
+    const head = el('summary', {},
+      el('span', { text: fmt(TXT.embedN, { n: i + 1 }) }), el('span', { cls: 'eb-count', 'data-embedlen': i }), el('span', { cls: 'eb-sp' }),
+      btn('↑', 'embed-up', i, null, { title: TXT.up, disabled: i === 0 }),
+      btn('↓', 'embed-down', i, null, { title: TXT.down, disabled: i === n - 1 }),
+      btn('⧉', 'embed-dup', i, null, { title: TXT.dup, disabled: n >= LIM.embeds }),
+      btn('✕', 'embed-del', i, null, { title: TXT.del, del: true }));
+    const colorBox = el('div', { cls: 'eb-color' },
+      el('input', { type: 'color', 'data-color': i, value: hex(e.color ?? DEFAULT_COLOR), disabled: e.color === null }),
+      el('input', { type: 'text', 'data-colortext': i, value: e.color === null ? '' : hex(e.color), placeholder: '#6b97ff', maxlength: 7 }),
+      el('label', { cls: 'check' }, el('input', { type: 'checkbox', 'data-nocolor': i, checked: e.color === null }), ' ' + TXT.noColor));
+
+    const fields = e.fields.map((f, j) => el('div', { cls: 'eb-item' },
+      el('div', { cls: 'eb-item-head' }, el('span', { text: fmt(TXT.fieldN, { n: j + 1 }) }), el('span', { cls: 'eb-sp' }),
+        el('label', { cls: 'check' }, el('input', { type: 'checkbox', 'data-bind': `${p}.fields.${j}.inline`, checked: f.inline }), ' ' + TXT.inline),
+        btn('↑', 'field-up', i, j, { disabled: j === 0, title: TXT.up }),
+        btn('↓', 'field-down', i, j, { disabled: j === e.fields.length - 1, title: TXT.down }),
+        btn('✕', 'field-del', i, j, { del: true, title: TXT.del })),
+      input(TXT.name, `${p}.fields.${j}.name`, { max: LIM.field_name }),
+      input(TXT.value, `${p}.fields.${j}.value`, { max: LIM.field_value, rows: 2 })));
+
+    const tsSel = el('select', { 'data-bind': `${p}.timestamp` },
+      el('option', { value: '', text: TXT.none }), el('option', { value: 'now', text: TXT.now }),
+      (e.timestamp && e.timestamp !== 'now') ? el('option', { value: e.timestamp, text: fmt(TXT.fixedDate, { date: e.timestamp }) }) : null);
+    tsSel.value = e.timestamp;
+
+    const det = el('details', { cls: 'eb-embed', open: !collapsed.has(e), 'data-embed': i }, head,
+      el('div', { cls: 'eb-body' },
+        el('div', { cls: 'eb-group' }, el('h3', { text: TXT.author }),
+          input(TXT.authorName, `${p}.author.name`, { max: LIM.author }),
+          row(input(TXT.authorUrl, `${p}.author.url`, { type: 'url', placeholder: 'https://…' }),
+              input(TXT.authorIcon, `${p}.author.icon_url`, { type: 'url', placeholder: 'https://…' }))),
+        el('div', { cls: 'eb-group' }, el('h3', { text: TXT.body }),
+          input(TXT.title, `${p}.title`, { max: LIM.title }),
+          input(TXT.titleUrl, `${p}.url`, { type: 'url', placeholder: 'https://…' }),
+          input(TXT.description, `${p}.description`, { max: LIM.description, rows: 6, placeholder: TXT.mdHint }),
+          el('label', {}, TXT.color, colorBox)),
+        el('div', { cls: 'eb-group' }, el('h3', {}, fmt(TXT.fieldsH, { n: e.fields.length, max: LIM.fields })), fields,
+          el('div', {}, btn(TXT.addField, 'field-add', i, null, { disabled: e.fields.length >= LIM.fields }))),
+        el('div', { cls: 'eb-group' }, el('h3', { text: TXT.images }),
+          row(input(TXT.image, `${p}.image`, { type: 'url', placeholder: 'https://…' }),
+              input(TXT.thumb, `${p}.thumbnail`, { type: 'url', placeholder: 'https://…' }))),
+        el('div', { cls: 'eb-group' }, el('h3', { text: TXT.footer }),
+          input(TXT.footerText, `${p}.footer.text`, { max: LIM.footer }),
+          row(input(TXT.footerIcon, `${p}.footer.icon_url`, { type: 'url', placeholder: 'https://…' }),
+              el('label', {}, TXT.timestamp, tsSel)))));
+    det.style.borderLeftColor = e.color === null ? '#4e5058' : hex(e.color);
+    det.addEventListener('toggle', () => { if (det.open) collapsed.delete(e); else collapsed.add(e); });
+    return det;
+  }
+
+  function buildEditor() {
+    const s = state;
+    editor.replaceChildren(...[
+      el('h2', { text: TXT.content }),
+      input(TXT.msgText, 'content', { max: LIM.content, rows: 4, placeholder: TXT.msgHint }),
+      el('h2', {}, fmt(TXT.embedsH, { n: s.embeds.length, max: LIM.embeds })),
+      s.embeds.map(buildEmbed),
+      el('div', {}, btn(TXT.addEmbed, 'embed-add', null, null, { disabled: s.embeds.length >= LIM.embeds })),
+      el('h2', {}, fmt(TXT.buttonsH, { n: s.buttons.length, max: LIM.buttons })),
+      s.buttons.map((b, k) => el('div', { cls: 'eb-item' },
+        el('div', { cls: 'eb-item-head' }, el('span', { text: fmt(TXT.buttonN, { n: k + 1 }) }), el('span', { cls: 'eb-sp' }),
+          btn('↑', 'button-up', k, null, { disabled: k === 0, title: TXT.up }),
+          btn('↓', 'button-down', k, null, { disabled: k === s.buttons.length - 1, title: TXT.down }),
+          btn('✕', 'button-del', k, null, { del: true, title: TXT.del })),
+        row(input(TXT.label, `buttons.${k}.label`, { max: LIM.label }),
+            input(TXT.urlHttps, `buttons.${k}.url`, { type: 'url', placeholder: 'https://…' })))),
+      el('div', {}, btn(TXT.addButton, 'button-add', null, null, { disabled: s.buttons.length >= LIM.buttons }))].flat());
+    refresh();
+  }
+
+  function move(arr, from, to) { if (to < 0 || to >= arr.length) return; const [x] = arr.splice(from, 1); arr.splice(to, 0, x); }
+  editor.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-act]');
+    if (!b) return;
+    ev.preventDefault();
+    const i = b.dataset.i === '' ? null : +b.dataset.i, j = b.dataset.j === '' ? null : +b.dataset.j;
+    const s = state;
+    switch (b.dataset.act) {
+      case 'embed-add': if (s.embeds.length < LIM.embeds) s.embeds.push(blankEmbed()); break;
+      case 'embed-del': if (confirm(fmt(TXT.confirmDelEmbed, { n: i + 1 }))) s.embeds.splice(i, 1); break;
+      case 'embed-up': move(s.embeds, i, i - 1); break;
+      case 'embed-down': move(s.embeds, i, i + 1); break;
+      case 'embed-dup': if (s.embeds.length < LIM.embeds) s.embeds.splice(i + 1, 0, JSON.parse(JSON.stringify(s.embeds[i]))); break;
+      case 'field-add': if (s.embeds[i].fields.length < LIM.fields) s.embeds[i].fields.push({ name: '', value: '', inline: false }); break;
+      case 'field-del': s.embeds[i].fields.splice(j, 1); break;
+      case 'field-up': move(s.embeds[i].fields, j, j - 1); break;
+      case 'field-down': move(s.embeds[i].fields, j, j + 1); break;
+      case 'button-add': if (s.buttons.length < LIM.buttons) s.buttons.push({ label: '', url: 'https://' }); break;
+      case 'button-del': s.buttons.splice(i, 1); break;
+      case 'button-up': move(s.buttons, i, i - 1); break;
+      case 'button-down': move(s.buttons, i, i + 1); break;
+      default: return;
+    }
+    buildEditor();
+  });
+  // Ne pas soumettre le formulaire avec Entrée dans un champ de l'éditeur
+  editor.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
+
+  function onEdit(ev) {
+    const t = ev.target;
+    if (t.dataset.bind) {
+      setPath(t.dataset.bind, t.type === 'checkbox' ? t.checked : t.value);
+    } else if (t.dataset.color !== undefined) {
+      const i = +t.dataset.color; state.embeds[i].color = parseInt(t.value.slice(1), 16);
+      editor.querySelector(`[data-colortext="${i}"]`).value = t.value;
+    } else if (t.dataset.colortext !== undefined) {
+      const i = +t.dataset.colortext, c = parseColor(t.value);
+      if (c !== null) { state.embeds[i].color = c; editor.querySelector(`[data-color="${i}"]`).value = hex(c); }
+      else if (!t.value.trim()) { state.embeds[i].color = null; }
+      t.style.borderColor = (c === null && t.value.trim()) ? 'var(--error)' : '';
+    } else if (t.dataset.nocolor !== undefined) {
+      const i = +t.dataset.nocolor; const picker = editor.querySelector(`[data-color="${i}"]`);
+      state.embeds[i].color = t.checked ? null : parseInt(picker.value.slice(1), 16);
+      picker.disabled = t.checked; editor.querySelector(`[data-colortext="${i}"]`).value = t.checked ? '' : picker.value;
+    } else return;
+    refresh();
+  }
+  editor.addEventListener('input', onEdit);
+  editor.addEventListener('change', onEdit);
+
+  // ---------- compteurs ----------
+  function refresh() {
+    editor.querySelectorAll('[data-count]').forEach((c) => {
+      const len = str(getPath(c.dataset.count)).length, max = +c.dataset.max;
+      c.textContent = `${len}/${max}`; c.classList.toggle('over', len > max);
+    });
+    state.embeds.forEach((e, i) => {
+      const c = editor.querySelector(`[data-embedlen="${i}"]`); if (c) c.textContent = fmt(TXT.chars, { n: embedLength(e) });
+      const d = editor.querySelector(`[data-embed="${i}"]`); if (d) d.style.borderLeftColor = e.color === null ? '#4e5058' : hex(e.color);
+    });
+    const total = state.embeds.reduce((n, e) => n + embedLength(e), 0);
+    const tot = document.getElementById('eb-total');
+    tot.replaceChildren(
+      el('span', {}, TXT.textLbl + ' ', el('b', { cls: state.content.length > LIM.content ? 'over' : '', text: `${state.content.length}/${LIM.content}` })),
+      el('span', {}, TXT.embedsLbl + ' ', el('b', { cls: total > LIM.total ? 'over' : '', text: `${total}/${LIM.total}` }), ' ' + TXT.totalChars),
+      el('span', {}, fmt(TXT.counts, { embeds: state.embeds.length, maxEmbeds: LIM.embeds, buttons: state.buttons.length, maxButtons: LIM.buttons })));
+    renderPreview();
+  }
+
+  // ---------- Markdown (HTML échappé d'abord) ----------
+  function esc(s) { return str(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function md(src) {
+    const tokens = [];
+    const keep = (html) => '\u0000' + (tokens.push(html) - 1) + '\u0001';
+    let h = esc(src);
+    h = h.replace(/```(?:[a-z0-9]*\n)?([\s\S]+?)```/gi, (m, c) => keep('<code style="display:block;white-space:pre-wrap;padding:.4rem">' + c + '</code>'));
+    h = h.replace(/`([^`\n]+)`/g, (m, c) => keep('<code>' + c + '</code>'));
+    h = h.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => keep('<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'));
+    h = h.replace(/(^|[\s(])(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, (m, pre, u) => pre + keep('<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + '</a>'));
+    h = h.replace(/@(everyone|here)\b/g, (m) => keep('<span class="dc-mention">' + m + '</span>'));
+    h = h.replace(/&lt;@&amp;(\d+)&gt;/g, () => keep('<span class="dc-mention">' + esc(TXT.mentionRole) + '</span>'));
+    h = h.replace(/&lt;@!?(\d+)&gt;/g, () => keep('<span class="dc-mention">' + esc(TXT.mentionMember) + '</span>'));
+    h = h.replace(/&lt;#(\d+)&gt;/g, () => keep('<span class="dc-mention">' + esc(TXT.mentionChannel) + '</span>'));
+    h = h.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+    h = h.replace(/__([\s\S]+?)__/g, '<u>$1</u>');
+    h = h.replace(/~~([\s\S]+?)~~/g, '<s>$1</s>');
+    h = h.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+    h = h.replace(/(^|[^\w])_([^_\n]+)_(?![\w])/g, '$1<em>$2</em>');
+    h = h.replace(/\n/g, '<br>');
+    return h.replace(/\u0000(\d+)\u0001/g, (m, n) => tokens[+n]);
+  }
+  const isUrl = (u) => /^https?:\/\/\S+$/i.test(str(u).trim());
+  function img(url, cls) { const i = el('img', { cls, alt: '', loading: 'lazy' }); i.src = url.trim(); i.onerror = () => { i.hidden = true; }; return i; }
+  function html(tag, cls, markup) { const n = el(tag, { cls }); n.innerHTML = markup; return n; }
+  function tsText(ts) {
+    const d = ts === 'now' ? new Date() : new Date(ts);
+    if (isNaN(d)) return '';
+    const hm = d.toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
+    return ts === 'now' || d.toDateString() === new Date().toDateString() ? fmt(TXT.todayAt, { time: hm }) : `${d.toLocaleDateString(LANG)} ${hm}`;
+  }
+
+  function renderEmbed(e) {
+    const box = el('div', { cls: 'dc-embed' });
+    box.style.borderLeftColor = e.color === null ? '#1e1f22' : hex(e.color);
+    const hasThumb = isUrl(e.thumbnail);
+    if (e.author.name.trim()) {
+      const name = isUrl(e.author.url) ? el('a', { href: e.author.url.trim(), target: '_blank', rel: 'noopener noreferrer', text: e.author.name }) : el('span', { text: e.author.name });
+      box.append(el('div', { cls: 'dc-author' }, isUrl(e.author.icon_url) ? img(e.author.icon_url) : null, name));
+    }
+    if (e.title.trim()) {
+      const t = html('div', 'dc-title', isUrl(e.url) ? '<a href="' + esc(e.url.trim()) + '" target="_blank" rel="noopener noreferrer">' + md(e.title) + '</a>' : md(e.title));
+      box.append(t);
+    }
+    if (e.description.trim()) box.append(html('div', 'dc-desc', md(e.description)));
+    if (e.fields.length) {
+      const grid = el('div', { cls: 'dc-fields' });
+      const perRow = hasThumb ? 2 : 3;
+      let k = 0;
+      while (k < e.fields.length) {
+        if (!e.fields[k].inline) { grid.append(fieldEl(e.fields[k], 12)); k++; continue; }
+        const group = [];
+        while (k < e.fields.length && e.fields[k].inline && group.length < perRow) group.push(e.fields[k++]);
+        group.forEach((f) => grid.append(fieldEl(f, 12 / group.length)));
+      }
+      box.append(grid);
+    }
+    if (hasThumb) box.append(img(e.thumbnail, 'dc-thumb'));
+    if (isUrl(e.image)) box.append(img(e.image, 'dc-image'));
+    const ts = e.timestamp ? tsText(e.timestamp) : '';
+    if (e.footer.text.trim() || ts) {
+      const parts = [e.footer.text.trim(), ts].filter(Boolean).join(' • ');
+      box.append(el('div', { cls: 'dc-footer' }, (isUrl(e.footer.icon_url) && e.footer.text.trim()) ? img(e.footer.icon_url) : null, el('span', { text: parts })));
+    }
+    return box;
+  }
+  function fieldEl(f, span) {
+    const n = el('div', { cls: 'dc-field' },
+      html('div', 'dc-field-name', md(f.name) || '<span class="dc-empty">' + esc(TXT.emptyName) + '</span>'),
+      html('div', 'dc-field-value', md(f.value) || '<span class="dc-empty">' + esc(TXT.emptyValue) + '</span>'));
+    n.style.gridColumn = `span ${span}`;
+    return n;
+  }
+  function renderPreview() {
+    const main = el('div', { cls: 'dc-main' },
+      el('div', { cls: 'dc-head' }, el('span', { cls: 'dc-name', text: {{ brand_name|tojson }} }), el('span', { cls: 'dc-bot', text: 'BOT' }), el('span', { cls: 'dc-time', text: tsText('now') })));
+    if (state.content.trim()) main.append(html('div', 'dc-content', md(state.content)));
+    state.embeds.forEach((e) => main.append(renderEmbed(e)));
+    if (state.buttons.length) main.append(el('div', { cls: 'dc-buttons' }, state.buttons.map((b) => el('span', { cls: 'dc-btn' }, el('span', { text: b.label || TXT.button }), el('span', { text: '↗' })))));
+    if (!state.content.trim() && !state.embeds.length) main.append(el('div', { cls: 'dc-empty', text: TXT.emptyMsg }));
+    preview.replaceChildren(el('div', { cls: 'dc-avatar', text: {{ brand_name[:1]|tojson }} }), main);
+  }
+
+  // ---------- export / import ----------
+  const dlgExport = document.getElementById('dlg-export');
+  const dlgImport = document.getElementById('dlg-import');
+  document.querySelectorAll('dialog [data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+  document.getElementById('eb-export').addEventListener('click', () => {
+    document.getElementById('export-text').value = JSON.stringify(toPayload(state), null, 2);
+    document.getElementById('export-status').textContent = '';
+    dlgExport.showModal();
+  });
+  document.getElementById('export-copy').addEventListener('click', async () => {
+    const ta = document.getElementById('export-text');
+    const status = document.getElementById('export-status');
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(ta.value);
+      else { ta.select(); if (!document.execCommand('copy')) throw new Error(); }
+      status.textContent = TXT.copied;
+    } catch (e) { ta.select(); status.textContent = TXT.copyFail; }
+  });
+  document.getElementById('eb-import').addEventListener('click', () => {
+    document.getElementById('import-errors').hidden = true;
+    dlgImport.showModal();
+  });
+  document.getElementById('import-go').addEventListener('click', async () => {
+    const box = document.getElementById('import-errors');
+    const showErrors = (errs) => { box.replaceChildren(el('span', {}, el('strong', { text: TXT.importFail }), el('ul', { cls: 'eb-errors' }, errs.map((x) => el('li', { text: x }))))); box.hidden = false; };
+    try {
+      const r = await fetch('/modules/embeds/api/validate', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: document.getElementById('import-text').value, credentials: 'same-origin' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      if (!data.ok) return showErrors(data.errors);
+      state = fromPayload(data.payload);
+      buildEditor();
+      dlgImport.close();
+    } catch (e) { showErrors([fmt(TXT.verifyFail, { err: e.message })]); }
+  });
+  document.getElementById('eb-clear').addEventListener('click', () => {
+    if (!confirm(TXT.confirmClear)) return;
+    state = { content: '', embeds: [], buttons: [] }; buildEditor();
+  });
+
+  form.addEventListener('submit', () => { document.getElementById('eb-payload').value = JSON.stringify(toPayload(state)); });
+  buildEditor();
+})();
+</script>
+{% endblock %}

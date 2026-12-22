@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .list-head p { margin: 0; }
+  .row-link { color: var(--foreground); }
+  tr.is-off td { color: var(--muted-foreground); }
+  tr.is-off .row-link { color: inherit; }
+  .cc-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .row-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
+  .row-actions form { display: contents; }
+  .btn.ghost.danger { color: var(--destructive); background: transparent; }
+  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
+</style>
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="customcmds">
+  <button type="button" class="tab" data-tab="commandes"><span class="lbl">{{ _('Commandes') }}</span> <span class="muted">{{ cmds|length }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+</div>
+
+<div data-tab-panel="commandes">
+  {% if skipped %}<div class="flash error"><span>{{ _('Commandes slash non enregistrées (conflit de nom ou limite atteinte) : %(names)s', names=skipped|join(', ')) }}</span></div>{% endif %}
+  <section class="card">
+    <div class="list-head">
+      <div>
+        <h2>{{ _('Commandes') }}</h2>
+        <p class="muted">{{ _('Commandes slash actives : %(count)s / %(limit)s (limite Discord du serveur, commandes du bot comprises).', count=slash_count, limit=slash_limit) }}</p>
+      </div>
+      <a class="btn primary" href="/modules/customcmds/new">{{ _('Créer une commande') }}</a>
+    </div>
+    {% if cmds %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _('Nom') }}</th><th>{{ _('Type') }}</th><th>{{ _('Usages') }}</th><th>{{ _('Active') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for c in cmds %}
+          <tr class="{{ '' if c.enabled else 'is-off' }}" data-href="/modules/customcmds/{{ c.id }}">
+            <td>
+              <a class="row-link" href="/modules/customcmds/{{ c.id }}"><strong>{% if c.trigger_type == 'slash' %}/{% else %}{{ cfg.prefix }}{% endif %}{{ c.name }}</strong></a>
+              {% if c.aliases %}<br><small class="muted">{{ _('Alias : %(aliases)s', aliases=c.aliases|join(', ')) }}</small>{% endif %}
+              {% if c.description %}<br><small class="muted">{{ c.description }}</small>{% endif %}
+            </td>
+            <td><div class="cc-tags"><span class="badge">{{ trigger_types[c.trigger_type] or c.trigger_type }}</span>
+              {% if c.add_role_ids or c.remove_role_ids or c.toggle_role_ids %}<span class="badge accent">{{ _('Rôles') }}</span>{% endif %}</div></td>
+            <td>{{ c.uses }}</td>
+            <td>
+              <form method="post" action="/modules/customcmds/{{ c.id }}/toggle">
+                <button class="switch {{ 'on' if c.enabled }}" role="switch" aria-checked="{{ 'true' if c.enabled else 'false' }}" title="{{ _('Désactiver') if c.enabled else _('Activer') }}" aria-label="{{ _('Désactiver') if c.enabled else _('Activer') }} {{ c.name }}"><span></span></button>
+              </form>
+            </td>
+            <td>
+              <div class="row-actions">
+                <form method="post" action="/modules/customcmds/{{ c.id }}/duplicate"><button class="btn small ghost">{{ _('Dupliquer') }}</button></form>
+                <form method="post" action="/modules/customcmds/{{ c.id }}/delete" data-confirm="{{ _('Supprimer définitivement la commande « %(name)s » ?', name=c.name) }}" onsubmit="return confirm(this.dataset.confirm);">
+                  <button class="btn small ghost danger">{{ _('Supprimer') }}</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">✨</div>
+      <h3>{{ _('Aucune commande pour l\'instant') }}</h3>
+      <p>{{ _('Crée une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles.') }}</p>
+      <a class="btn primary" href="/modules/customcmds/new">{{ _('Créer une commande') }}</a>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<div data-tab-panel="reglages" hidden>
+  <form method="post" action="/modules/customcmds/settings">
+    <div class="card">
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Préfixe') }}</h3><p>{{ _('Pour les commandes à préfixe. Ex. « ! » → !regles. 1 à 5 caractères, sans espace.') }}</p></div>
+        <div class="section-body">{{ ui.input("prefix", cfg.prefix, _("Préfixe des commandes")) }}</div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Refus et délai') }}</h3><p>{{ _('Réponse quand un membre n\'a pas la permission. Laisser vide pour ne rien répondre (préfixe). Variables : {user}, {username}, {server}…') }}</p></div>
+        <div class="section-body">
+          {{ ui.textarea("permission_message", cfg.permission_message, _("Message si la permission manque"), rows=2) }}
+          {{ ui.checkbox("silent_cooldown", cfg.silent_cooldown, _("Ne rien répondre pendant le délai de réutilisation (commandes à préfixe)")) }}
+        </div>
+      </div>
+    </div>
+    <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+  </form>
+</div>
+{% endblock %}

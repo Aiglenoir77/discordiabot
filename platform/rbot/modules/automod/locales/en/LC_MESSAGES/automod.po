@@ -1,0 +1,1353 @@
+# Catalogue de traduction DiscordiaBot (domaine automod), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: automod 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(action)s (gravité %(s)s)"
+msgstr "%(action)s (severity %(s)s)"
+
+#, python-format
+msgid "%(brand)s + appât"
+msgstr "%(brand)s + bait"
+
+#, python-format
+msgid "%(cat)s · gravité %(sev)s : « %(term)s »"
+msgstr "%(cat)s · severity %(sev)s: \"%(term)s\""
+
+#, python-format
+msgid "%(detail)s (message modifié)"
+msgstr "%(detail)s (message edited)"
+
+#, python-format
+msgid "%(label)s de %(d)s"
+msgstr "%(label)s for %(d)s"
+
+#, python-format
+msgid "%(n)s autorisé"
+msgid_plural "%(n)s autorisés"
+msgstr[0] "%(n)s allowed"
+msgstr[1] "%(n)s allowed"
+
+#, python-format
+msgid "%(n)s emoji"
+msgid_plural "%(n)s emojis"
+msgstr[0] "%(n)s emoji"
+msgstr[1] "%(n)s emojis"
+
+#, python-format
+msgid "%(n)s lors de la dernière synchronisation (%(when)s)"
+msgstr "%(n)s at the last sync (%(when)s)"
+
+#, python-format
+msgid "%(n)s mention"
+msgid_plural "%(n)s mentions"
+msgstr[0] "%(n)s mention"
+msgstr[1] "%(n)s mentions"
+
+#, python-format
+msgid "%(n)s message de la rafale supprimé"
+msgid_plural "%(n)s messages de la rafale supprimés"
+msgstr[0] "%(n)s message of the burst deleted"
+msgstr[1] "%(n)s messages of the burst deleted"
+
+#, python-format
+msgid "%(n)s messages en %(s)s s"
+msgstr "%(n)s messages in %(s)s s"
+
+#, python-format
+msgid "%(n)s mot"
+msgid_plural "%(n)s mots"
+msgstr[0] "%(n)s word"
+msgstr[1] "%(n)s words"
+
+#, python-format
+msgid "%(n)s pièce jointe"
+msgid_plural "%(n)s pièces jointes"
+msgstr[0] "%(n)s attachment"
+msgstr[1] "%(n)s attachments"
+
+#, python-format
+msgid "%(n)s spoiler"
+msgid_plural "%(n)s spoilers"
+msgstr[0] "%(n)s spoiler"
+msgstr[1] "%(n)s spoilers"
+
+#, python-format
+msgid "%(num)s changement"
+msgid_plural "%(num)s changements"
+msgstr[0] "%(num)s change"
+msgstr[1] "%(num)s changes"
+
+#, python-format
+msgid "%(num)s dictionnaire"
+msgid_plural "%(num)s dictionnaires"
+msgstr[0] "%(num)s dictionary"
+msgstr[1] "%(num)s dictionaries"
+
+#, python-format
+msgid "%(num)s exemption"
+msgid_plural "%(num)s exemptions"
+msgstr[0] "%(num)s exemption"
+msgstr[1] "%(num)s exemptions"
+
+#, python-format
+msgid "%(num)s filtre actif"
+msgid_plural "%(num)s filtres actifs"
+msgstr[0] "%(num)s active filter"
+msgstr[1] "%(num)s active filters"
+
+#, python-format
+msgid "%(num)s filtre déclenché"
+msgid_plural "%(num)s filtres déclenchés"
+msgstr[0] "%(num)s filter triggered"
+msgstr[1] "%(num)s filters triggered"
+
+#, python-format
+msgid "%(num)s mot-clé à synchroniser"
+msgid_plural "%(num)s mots-clés à synchroniser"
+msgstr[0] "%(num)s keyword to sync"
+msgstr[1] "%(num)s keywords to sync"
+
+#, python-format
+msgid "%(pct)s %% de majuscules (%(n)s lettres)"
+msgstr "%(pct)s %% capitals (%(n)s letters)"
+
+#, python-format
+msgid "%(sev)s : %(what)s"
+msgstr "%(sev)s: %(what)s"
+
+#, python-format
+msgid "%(title)s : %(label)s"
+msgstr "%(title)s: %(label)s"
+
+#, python-format
+msgid "%(title)s : actions"
+msgstr "%(title)s: actions"
+
+#, python-format
+msgid "%(title)s : durée d'exclusion"
+msgstr "%(title)s: timeout duration"
+
+msgid "(message modifié)"
+msgstr "(message edited)"
+
+msgid ""
+"1 : insultes légères (con, débile, ta gueule) · 2 : insultes fortes, contenu sexuel · 3 : haine, "
+"harcèlement, menaces."
+msgstr "1: mild insults (idiot, moron, shut up) · 2: strong insults, sexual content · 3: hate, harassment, threats."
+
+msgid "@Membre"
+msgstr "@Member"
+
+msgid "ARRÊTEZ DE CRIER SUR LE VOCAL SVP"
+msgstr "STOP SHOUTING IN VOICE CHAT PLEASE"
+
+msgid "Accents empilés (zalgo)"
+msgstr "Stacked accents (zalgo)"
+
+msgid "Actif"
+msgstr "Active"
+
+msgid "Action inconnue."
+msgstr "Unknown action."
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Actions :"
+msgstr "Actions:"
+
+msgid "Actions effectuées"
+msgstr "Actions taken"
+
+msgid "Actions par gravité"
+msgstr "Actions by severity"
+
+msgid "Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs."
+msgstr "Turn on what you need: the starting settings suit most servers."
+
+msgid "Actuellement"
+msgstr "Currently"
+
+msgid "Afficher les termes"
+msgstr "Show terms"
+
+msgid "Agir à partir de"
+msgstr "Act from"
+
+msgid "Ajouter le domaine"
+msgstr "Add domain"
+
+msgid "Ajouter le mot"
+msgstr "Add word"
+
+msgid "Ajouter le mot autorisé"
+msgstr "Add allowed word"
+
+msgid "Ajouter le préréglage gaming"
+msgstr "Add the gaming preset"
+
+msgid "Ajouter le rôle"
+msgstr "Add role"
+
+msgid "Ajouter le salon"
+msgstr "Add channel"
+
+msgid "Ajouter une règle native « mentions de masse », bloquant au-delà de"
+msgstr "Add a native \"mass mentions\" rule, blocking beyond"
+
+msgid "Analyse chaque message avec les dictionnaires cochés et vos mots personnalisés."
+msgstr "Scans every message with the ticked dictionaries and your custom words."
+
+#, python-format
+msgid "Aperçu du préréglage « %(title)s »"
+msgstr "Preview of the \"%(title)s\" preset"
+
+msgid "Appliquer le préréglage"
+msgstr "Apply preset"
+
+msgid "Appliqué"
+msgstr "Applied"
+
+msgid "Appliquées aux dictionnaires et aux mots personnalisés selon la gravité du terme le plus grave trouvé."
+msgstr "Applied to dictionaries and custom words according to the severity of the most serious term found."
+
+msgid "Après"
+msgstr "After"
+
+msgid "Arnaques & hameçonnage"
+msgstr "Scams & phishing"
+
+msgid "Aucun domaine : tous les liens seront bloqués"
+msgstr "No domain: all links will be blocked"
+
+msgid "Aucun filtre déclenché"
+msgstr "No filter triggered"
+
+msgid "Aucun membre signalé"
+msgstr "No flagged member"
+
+msgid "Aucun mot autorisé"
+msgstr "No allowed word"
+
+msgid "Aucun mot personnalisé"
+msgstr "No custom word"
+
+msgid "Aucun rôle"
+msgstr "No role"
+
+msgid "Aucun salon"
+msgstr "No channel"
+
+msgid "Aucun terme ne correspond à cette recherche."
+msgstr "No term matches this search."
+
+msgid "Aucun terme à synchroniser : activez au moins un dictionnaire ou ajoutez des mots."
+msgstr "No terms to sync: enable at least one dictionary or add words."
+
+msgid "Aucune détection"
+msgstr "No detection"
+
+msgid "Aucune détection pour ces critères."
+msgstr "No detection for these criteria."
+
+msgid "Aucune règle native trouvée sur Discord : synchronisez d'abord."
+msgstr "No native rule found on Discord: sync first."
+
+msgid ""
+"Auto-modération : dictionnaires d'insultes, de haine et d'arnaques, liens, invitations, majuscules, "
+"mentions de masse, spam, emojis et pièces jointes."
+msgstr ""
+"Auto-moderation: dictionaries of insults, hate and scams, links, invites, capitals, mass mentions, spam, "
+"emojis and attachments."
+
+msgid "AutoMod"
+msgstr "AutoMod"
+
+msgid "AutoMod natif de Discord"
+msgstr "Native Discord AutoMod"
+
+#, python-format
+msgid "AutoMod — %(title)s : %(detail)s"
+msgstr "AutoMod — %(title)s: %(detail)s"
+
+msgid "Autoriser les invitations vers ce serveur"
+msgstr "Allow invites to this server"
+
+msgid "Avertir dans le salon"
+msgstr "Warn in the channel"
+
+msgid "Avertir dans le salon (5 s)"
+msgstr "Warn in the channel (5 s)"
+
+msgid "Avertissement"
+msgstr "Warning"
+
+msgid "Avertissement enregistré (module Modération)"
+msgstr "Warning recorded (Moderation module)"
+
+msgid "Balises spoiler"
+msgstr "Spoiler tags"
+
+msgid "Bienveillant"
+msgstr "Gentle"
+
+msgid "Bloque discord.gg/…, discord.com/invite/…"
+msgstr "Blocks discord.gg/…, discord.com/invite/…"
+
+msgid "Bloque le pire (haine, harcèlement, contenu sexuel, arnaques). Les grossièretés passent."
+msgstr "Blocks the worst (hate, harassment, sexual content, scams). Mild profanity passes."
+
+msgid "Bloque tout lien sauf vers les domaines autorisés."
+msgstr "Blocks every link except to allowed domains."
+
+msgid "Bloquer @everyone / @here"
+msgstr "Block @everyone / @here"
+
+msgid "Bot hors ligne : synchronisation indisponible."
+msgstr "Bot offline: sync unavailable."
+
+msgid "Caractères surchargés d'accents empilés."
+msgstr "Characters overloaded with stacked accents."
+
+msgid "Catégorie"
+msgstr "Category"
+
+msgid "Ce message passerait sans action."
+msgstr "This message would go through without action."
+
+msgid "Chaque message retiré par l'AutoMod sera listé ici avec sa catégorie et sa gravité."
+msgstr "Every message removed by AutoMod will be listed here with its category and severity."
+
+msgid "Choisir un rôle…"
+msgstr "Choose a role…"
+
+msgid "Choisir un salon…"
+msgstr "Choose a channel…"
+
+msgid "Configuration personnalisée."
+msgstr "Custom configuration."
+
+msgid "Contenu sexuel explicite"
+msgstr "Explicit sexual content"
+
+msgid "Créer la règle native"
+msgstr "Create the native rule"
+
+msgid "Date"
+msgstr "Date"
+
+#, python-format
+msgid "Dernière erreur : %(err)s"
+msgstr "Last error: %(err)s"
+
+msgid "Dernières détections"
+msgstr "Latest detections"
+
+#, python-format
+msgid "Dictionnaire « %(title)s »"
+msgstr "Dictionary \"%(title)s\""
+
+msgid "Dictionnaires"
+msgstr "Dictionaries"
+
+msgid "Dictionnaires enregistrés."
+msgstr "Dictionaries saved."
+
+msgid "Dictionnaires inactifs"
+msgstr "Dictionaries off"
+
+msgid ""
+"Dictionnaires intégrés (insultes, haine, contenu sexuel, harcèlement) et mots personnalisés, avec détection"
+" des contournements."
+msgstr "Built-in dictionaries (insults, hate, sexual content, harassment) and custom words, with bypass detection."
+
+msgid "Discord a refusé : le bot doit avoir la permission « Gérer le serveur »."
+msgstr "Discord refused: the bot needs the \"Manage Server\" permission."
+
+#, python-format
+msgid "Discord a refusé la modification : %(err)s"
+msgstr "Discord refused the change: %(err)s"
+
+#, python-format
+msgid "Discord a refusé la suppression : %(err)s"
+msgstr "Discord refused the deletion: %(err)s"
+
+#, python-format
+msgid "Discord a refusé la synchronisation : %(err)s"
+msgstr "Discord refused the sync: %(err)s"
+
+msgid "Discord bloque le message avant son envoi, même si le bot est hors ligne. Créé uniquement sur votre clic."
+msgstr "Discord blocks the message before it is sent, even if the bot is offline. Created only when you click."
+
+msgid "DiscordiaBot – mentions de masse"
+msgstr "DiscordiaBot – mass mentions"
+
+msgid "DiscordiaBot – mots interdits"
+msgstr "DiscordiaBot – banned words"
+
+msgid "Domaine de lien"
+msgstr "Link domain"
+
+#, python-format
+msgid "Domaine suspect : %(host)s (%(term)s)"
+msgstr "Suspicious domain: %(host)s (%(term)s)"
+
+msgid "Domaine à autoriser"
+msgstr "Domain to allow"
+
+msgid "Domaines autorisés"
+msgstr "Allowed domains"
+
+msgid "Domaines sosies"
+msgstr "Lookalike domains"
+
+msgid "Doublons maximum"
+msgstr "Maximum duplicates"
+
+msgid "Durée"
+msgstr "Duration"
+
+msgid "Durée d'exclusion"
+msgstr "Timeout duration"
+
+#, python-format
+msgid "Durée d'exclusion (gravité %(s)s)"
+msgstr "Timeout duration (severity %(s)s)"
+
+msgid "Durée de l'exclusion : 10m, 1h, 1d… (utilisée si « Exclusion » est cochée)."
+msgstr "Timeout duration: 10m, 1h, 1d… (used when \"Timeout\" is ticked)."
+
+msgid "Début de mot"
+msgstr "Word start"
+
+msgid "Déjà en place"
+msgstr "Already in place"
+
+msgid "Désactiver la règle"
+msgstr "Disable the rule"
+
+msgid "Détail"
+msgstr "Details"
+
+msgid "Détecter le texte zalgo"
+msgstr "Detect zalgo text"
+
+msgid "Détecter les contournements"
+msgstr "Detect workarounds"
+
+msgid "Détecter les messages dupliqués"
+msgstr "Detect duplicate messages"
+
+msgid "Détection"
+msgid_plural "Détections"
+msgstr[0] "Detection"
+msgstr[1] "Detections"
+
+msgid "Détections · 7 jours"
+msgstr "Detections · 7 days"
+
+msgid "Emojis Unicode et personnalisés."
+msgstr "Unicode and custom emojis."
+
+msgid "Emojis en masse / zalgo"
+msgstr "Mass emojis / zalgo"
+
+msgid "En plus des exemptions générales de l'onglet Filtres"
+msgstr "In addition to the general exemptions in the Filters tab"
+
+msgid "Enregistrer les filtres"
+msgstr "Save filters"
+
+msgid "Enregistrer les mots"
+msgstr "Save words"
+
+msgid "Entrée active"
+msgstr "Entry enabled"
+
+msgid "Envois répétés (toutes les 0,5 s)"
+msgstr "Repeated sends (every 0.5 s)"
+
+#, python-brace-format
+msgid "Envoyé dans le salon puis supprimé au bout de 5 s. Variables : {user}, {rule}."
+msgstr "Sent in the channel, then deleted after 5 s. Variables: {user}, {rule}."
+
+msgid "Exceptions intégrées"
+msgstr "Built-in exceptions"
+
+msgid "Exclusion"
+msgstr "Timeout"
+
+msgid "Exclusion temporaire"
+msgstr "Timeout"
+
+msgid "Exemples"
+msgstr "Examples"
+
+msgid "Exempter #📸│clips-et-screenshots du filtre des liens : on y partage des clips de toutes sources."
+msgstr "Exempt #📸│clips-et-screenshots from the link filter: clips from all sources are shared there."
+
+msgid "Exempter le salon"
+msgstr "Exempt the channel"
+
+msgid "Exempter les membres ayant la permission « Gérer les messages »"
+msgstr "Exempt members with the \"Manage Messages\" permission"
+
+msgid "Exemptions du filtre des mots"
+msgstr "Word filter exemptions"
+
+msgid "Exemptions enregistrées."
+msgstr "Exemptions saved."
+
+msgid "Exemptions générales"
+msgstr "General exemptions"
+
+msgid "Explicit sexual content"
+msgstr "Explicit sexual content"
+
+msgid "Explorateur des dictionnaires"
+msgstr "Dictionary explorer"
+
+msgid "Expulsion"
+msgstr "Kick"
+
+msgid "Extrait"
+msgstr "Excerpt"
+
+msgid "Faux Nitro, cadeaux Steam, airdrops, faux signalements et domaines sosies de Discord ou Steam."
+msgstr "Fake Nitro, Steam gifts, airdrops, fake reports and lookalike Discord or Steam domains."
+
+msgid "Fenêtre des doublons."
+msgstr "Duplicate window."
+
+msgid "Fenêtre glissante."
+msgstr "Sliding window."
+
+msgid "Fermer l'aperçu"
+msgstr "Close preview"
+
+msgid "Filtre"
+msgstr "Filter"
+
+msgid "Filtre Arnaques"
+msgstr "Scams filter"
+
+msgid "Filtre des mots"
+msgstr "Word filter"
+
+#, python-format
+msgid "Filtre des mots enregistré (%(words)s, %(allowed)s)."
+msgstr "Word filter saved (%(words)s, %(allowed)s)."
+
+msgid "Filtre inconnu."
+msgstr "Unknown filter."
+
+#, python-format
+msgid "Filtre « %(title)s »"
+msgstr "Filter \"%(title)s\""
+
+#, python-format
+msgid "Filtre « %(title)s » enregistré."
+msgstr "Filter \"%(title)s\" saved."
+
+msgid "Filtre « Mots interdits »"
+msgstr "\"Banned words\" filter"
+
+msgid "Filtrer le journal"
+msgstr "Filter the log"
+
+msgid "Filtres"
+msgstr "Filters"
+
+msgid "Filtres de messages"
+msgstr "Message filters"
+
+msgid "Filtres enregistrés."
+msgstr "Filters saved."
+
+msgid "Filtres les plus déclenchés"
+msgstr "Most triggered filters"
+
+msgid "Forme reconnue"
+msgstr "Matched form"
+
+msgid "Grave"
+msgstr "Severe"
+
+msgid "Gravité"
+msgstr "Severity"
+
+#, python-format
+msgid "Gravité %(s)s"
+msgstr "Severity %(s)s"
+
+msgid "Gravité 1 · légère"
+msgstr "Severity 1 · mild"
+
+msgid "Gravité 2 · moyenne"
+msgstr "Severity 2 · medium"
+
+msgid "Gravité 3 · grave"
+msgstr "Severity 3 · severe"
+
+msgid "Gravité et sanctions"
+msgstr "Severity and penalties"
+
+msgid "Gravité par défaut"
+msgstr "Default severity"
+
+msgid "Harcèlement & incitation"
+msgstr "Harassment & incitement"
+
+msgid "Hate speech & slurs"
+msgstr "Hate speech & slurs"
+
+msgid "Id du rôle"
+msgstr "Role ID"
+
+msgid "Id du rôle (bot hors ligne)"
+msgstr "Role ID (bot offline)"
+
+msgid "Id du salon"
+msgstr "Channel ID"
+
+msgid "Id du salon (bot hors ligne)"
+msgstr "Channel ID (bot offline)"
+
+#, python-format
+msgid "Id membre : %(id)s"
+msgstr "Member id: %(id)s"
+
+#, python-format
+msgid "Import : %(n)s ligne traitée."
+msgid_plural "Import : %(n)s lignes traitées."
+msgstr[0] "Import: %(n)s line processed."
+msgstr[1] "Import: %(n)s lines processed."
+
+msgid "Import en masse"
+msgstr "Bulk import"
+
+msgid "Inactif"
+msgstr "Inactive"
+
+msgid ""
+"Incitations au suicide ou à se faire du mal, souhaits de mort, menaces personnelles et menaces de "
+"divulgation (doxx). « Je vais te tuer » en jeu reste toléré."
+msgstr ""
+"Encouragement of suicide or self-harm, death wishes, personal threats and doxxing threats. \"I'll kill "
+"you\" in a game stays tolerated."
+
+msgid "Injures racistes, antisémites, homophobes, transphobes et sexistes anglaises, slogans haineux."
+msgstr "English racist, antisemitic, homophobic, transphobic and sexist slurs, hateful slogans."
+
+msgid "Injures racistes, antisémites, homophobes, transphobes, sexistes et validistes, apologie du nazisme."
+msgstr "Racist, antisemitic, homophobic, transphobic, sexist and ableist slurs, glorification of Nazism."
+
+msgid "Insultes & grossièretés"
+msgstr "Insults & profanity"
+
+msgid ""
+"Insultes adressées à quelqu'un. Les jurons d'exclamation (putain, merde, bordel) et l'argot de jeu (tuer, "
+"défoncer, niquer une partie) sont volontairement tolérés."
+msgstr ""
+"Insults aimed at someone. Exclamation swearing (damn, shit) and gaming slang (kill, destroy, wreck a match)"
+" are deliberately tolerated."
+
+msgid ""
+"Insultes anglaises adressées à quelqu'un. « fuck », « shit », « damn » employés seuls comme exclamation "
+"sont tolérés ; les formes dirigées (« fuck you ») ne le sont pas."
+msgstr ""
+"English insults aimed at someone. \"fuck\", \"shit\", \"damn\" used alone as exclamations are tolerated; "
+"directed forms (\"fuck you\") are not."
+
+msgid "Insults & profanity"
+msgstr "Insults & profanity"
+
+#, python-format
+msgid "Invitation : %(codes)s"
+msgstr "Invite: %(codes)s"
+
+msgid "Invitations Discord"
+msgstr "Discord invites"
+
+msgid "Journal"
+msgstr "Log"
+
+msgid "Journal vide"
+msgstr "Empty log"
+
+msgid "La configuration actuelle correspond exactement à ce préréglage."
+msgstr "The current configuration matches this preset exactly."
+
+msgid "Le bot est hors ligne : impossible de joindre Discord."
+msgstr "The bot is offline: cannot reach Discord."
+
+msgid "Le module Modération est inactif : l'action « Avertissement » sera ignorée."
+msgstr "The Moderation module is off: the \"Warning\" action will be ignored."
+
+msgid "Les bots et webhooks sont toujours ignorés. Les fils suivent l'exemption de leur salon parent."
+msgstr "Bots and webhooks are always ignored. Threads follow the exemption of their parent channel."
+
+msgid "Les codes sont vérifiés auprès de Discord puis mis en cache."
+msgstr "Codes are checked with Discord and then cached."
+
+msgid "Les entrées des dictionnaires sous ce seuil sont ignorées. Les mots personnalisés s'appliquent toujours."
+msgstr "Dictionary entries below this threshold are ignored. Custom words always apply."
+
+msgid "Les membres détectés apparaîtront ici."
+msgstr "Detected members will appear here."
+
+msgid "Les messages plus courts sont ignorés."
+msgstr "Shorter messages are ignored."
+
+msgid "Les messages retirés par l'AutoMod apparaîtront ici."
+msgstr "Messages removed by AutoMod will appear here."
+
+msgid "Les sous-domaines sont inclus ; un chemin est possible (discord.com/channels)."
+msgstr "Subdomains are included; a path is possible (discord.com/channels)."
+
+msgid "Les sous-domaines sont inclus. Un chemin est possible (discord.com/channels)."
+msgstr "Subdomains are included. A path is possible (discord.com/channels)."
+
+#, python-format
+msgid "Lien non autorisé : %(host)s"
+msgstr "Link not allowed: %(host)s"
+
+msgid "Liens"
+msgstr "Links"
+
+msgid "Listes intégrées et versionnées. Les arnaques ont leur propre filtre (onglet Filtres)."
+msgstr "Built-in, versioned lists. Scams have their own filter (Filters tab)."
+
+msgid "Longueur minimale (lettres)"
+msgstr "Minimum length (letters)"
+
+msgid "Légère"
+msgstr "Mild"
+
+msgid "Majuscules"
+msgstr "Capitals"
+
+msgid "Masquer les termes"
+msgstr "Hide terms"
+
+msgid "Membre"
+msgstr "Member"
+
+msgid "Membres les plus signalés"
+msgstr "Most flagged members"
+
+msgid "Membres signalés"
+msgstr "Flagged members"
+
+msgid "Mention @everyone / @here"
+msgstr "@everyone / @here mention"
+
+msgid "Mentions de masse"
+msgstr "Mass mentions"
+
+msgid "Mentions de membres et de rôles (répétitions comprises)."
+msgstr "Member and role mentions (repeats included)."
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Message (modifié)"
+msgstr "Message (edited)"
+
+msgid "Message bloqué par DiscordiaBot : il contient un terme interdit sur ce serveur."
+msgstr "Message blocked by DiscordiaBot: it contains a term banned on this server."
+
+msgid "Message d'avertissement"
+msgstr "Warning message"
+
+#, python-format
+msgid "Message répété %(n)s fois en %(s)s s"
+msgstr "Message repeated %(n)s times in %(s)s s"
+
+msgid "Message à tester"
+msgstr "Message to test"
+
+msgid "Messages maximum"
+msgstr "Maximum messages"
+
+msgid "Messages supprimés"
+msgstr "Deleted messages"
+
+msgid "Messages écrits majoritairement en majuscules."
+msgstr "Messages written mostly in capitals."
+
+msgid "Mettre à jour la règle"
+msgstr "Update the rule"
+
+msgid "Mode"
+msgstr "Mode"
+
+msgid "Module désactivé : aucune action sur Discord."
+msgstr "Module disabled: no action on Discord."
+
+msgid "Mot autorisé"
+msgstr "Allowed word"
+
+msgid "Mot autorisé (« mot* » pour inclure les suites)"
+msgstr "Allowed word (\"word*\" to include endings)"
+
+msgid "Mot entier"
+msgstr "Whole word"
+
+msgid "Mot ou expression"
+msgstr "Word or phrase"
+
+msgid "Mot à ajouter"
+msgstr "Word to add"
+
+msgid "Mots autorisés"
+msgstr "Allowed words"
+
+msgid "Mots interdits"
+msgstr "Banned words"
+
+msgid "Mots personnalisés"
+msgstr "Custom words"
+
+#, python-format
+msgid "Mots personnalisés enregistrés (%(words)s, %(allowed)s)."
+msgstr "Custom words saved (%(words)s, %(allowed)s)."
+
+msgid "Moyenne"
+msgstr "Medium"
+
+msgid "Même contenu répété ce nombre de fois…"
+msgstr "Same content repeated this many times…"
+
+msgid "Même contenu répété."
+msgstr "Same content repeated."
+
+msgid "N'importe où"
+msgstr "Anywhere"
+
+msgid "Nombre d'emojis"
+msgstr "Number of emojis"
+
+msgid "Nombre de fichiers joints."
+msgstr "Number of attached files."
+
+msgid "Nombre de mentions"
+msgstr "Number of mentions"
+
+msgid "Nombre de messages déclenchant le filtre…"
+msgstr "Number of messages triggering the filter…"
+
+msgid "Nombre de ||spoilers|| (0 = ignorer)."
+msgstr "Number of ||spoilers|| (0 = ignore)."
+
+msgid "Non synchronisé"
+msgstr "Not synced"
+
+msgid "Ouvrir le journal"
+msgstr "Open the log"
+
+msgid "Par exemple : c0nn4rd, c.o.n.n.a.r.d, cooonnard, c o n n a r d"
+msgstr "For example: c0nn4rd, c.o.n.n.a.r.d, cooonnard, c o n n a r d"
+
+msgid "Parmi les lettres du message."
+msgstr "Among the letters of the message."
+
+msgid "Permission « Gérer le serveur » manquante pour le bot."
+msgstr "The bot is missing the \"Manage Server\" permission."
+
+msgid "Personnalisé"
+msgstr "Custom"
+
+#, python-format
+msgid "Personnalisé, à partir du préréglage « %(title)s »."
+msgstr "Custom, based on the \"%(title)s\" preset."
+
+#, python-format
+msgid "Phrase d'arnaque : « %(term)s »"
+msgstr "Scam phrase: \"%(term)s\""
+
+msgid "Phrases d'arnaque"
+msgstr "Scam phrases"
+
+msgid ""
+"Phrases typiques des arnaques (Nitro gratuit, cadeaux Steam, airdrops, faux signalements) et domaines "
+"sosies de Discord et Steam. Utilisé par le filtre « Arnaques & hameçonnage »."
+msgstr ""
+"Typical scam phrases (free Nitro, Steam gifts, airdrops, fake reports) and lookalike Discord and Steam "
+"domains. Used by the \"Scams & phishing\" filter."
+
+msgid "Pièces jointes"
+msgstr "Attachments"
+
+msgid "Pièces jointes / spoilers en masse"
+msgstr "Mass attachments / spoilers"
+
+msgid "Pièces jointes simulées"
+msgstr "Simulated attachments"
+
+msgid "Pour les membres non exemptés."
+msgstr "For non-exempt members."
+
+msgid "Pour tester l'anti-spam et les doublons (1 à 20)."
+msgstr "To test anti-spam and duplicates (1 to 20)."
+
+msgid "Pourcentage de majuscules"
+msgstr "Percentage of capitals"
+
+msgid ""
+"Priment sur les dictionnaires : un mot autorisé identique à une entrée la désactive ; sinon il est retiré "
+"du message avant l'analyse."
+msgstr ""
+"Take precedence over dictionaries: an allowed word identical to an entry disables it; otherwise it is "
+"removed from the message before analysis."
+
+msgid "Propos haineux & discriminatoires"
+msgstr "Hateful & discriminatory speech"
+
+msgid "Propos sexuels explicites anglais, sollicitations et sites pornographiques connus."
+msgstr "Explicit English sexual language, solicitation and known pornographic sites."
+
+msgid "Propos sexuels explicites, sollicitations et liens vers du contenu pornographique."
+msgstr "Explicit sexual language, solicitation and links to pornographic content."
+
+msgid "Protection"
+msgstr "Protection"
+
+msgid "Protection active"
+msgstr "Protection on"
+
+msgid "Protection inactive"
+msgstr "Protection off"
+
+msgid "Préréglage en place"
+msgstr "Preset in place"
+
+msgid "Préréglage inconnu."
+msgstr "Unknown preset."
+
+#, python-format
+msgid "Préréglage « %(title)s » appliqué."
+msgstr "Preset \"%(title)s\" applied."
+
+#, python-format
+msgid "Préréglage « %(title)s » en place."
+msgstr "Preset \"%(title)s\" in place."
+
+msgid "Préréglage « gaming » ajouté aux domaines autorisés."
+msgstr "\"Gaming\" preset added to the allowed domains."
+
+msgid "Rechercher un terme"
+msgstr "Search for a term"
+
+msgid "Rechercher un terme…"
+msgstr "Search for a term…"
+
+msgid "Recommandé"
+msgstr "Recommended"
+
+msgid "Retirer"
+msgstr "Remove"
+
+msgid "Rien à signaler sur les 7 derniers jours."
+msgstr "Nothing to report over the last 7 days."
+
+msgid "Règle active"
+msgstr "Rule on"
+
+msgid "Règle désactivée"
+msgstr "Rule off"
+
+msgid "Règle native désactivée (conservée sur Discord)."
+msgstr "Native rule disabled (kept on Discord)."
+
+msgid "Règle native réactivée."
+msgstr "Native rule re-enabled."
+
+#, python-format
+msgid "Règle native synchronisée : %(n)s mot-clé bloqué avant l'envoi."
+msgid_plural "Règle native synchronisée : %(n)s mots-clés bloqués avant l'envoi."
+msgstr[0] "Native rule synced: %(n)s keyword blocked before sending."
+msgstr[1] "Native rule synced: %(n)s keywords blocked before sending."
+
+#, python-format
+msgid "Règle « %(brand)s – mots interdits »"
+msgstr "\"%(brand)s – banned words\" rule"
+
+msgid "Règles natives supprimées de Discord."
+msgstr "Native rules deleted from Discord."
+
+msgid "Réactiver la règle"
+msgstr "Re-enable the rule"
+
+msgid "Réglage"
+msgstr "Setting"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages généraux de l'AutoMod enregistrés."
+msgstr "General AutoMod settings saved."
+
+msgid "Réinitialiser les critères"
+msgstr "Reset the criteria"
+
+msgid "Résultat"
+msgstr "Result"
+
+msgid "Rôle à ajouter"
+msgstr "Role to add"
+
+msgid "Rôles et salons ignorés par tous les filtres"
+msgstr "Roles and channels ignored by every filter"
+
+msgid "Rôles exemptés"
+msgstr "Exempt roles"
+
+msgid "S'ajoutent aux dictionnaires, avec leur propre gravité."
+msgstr "Added to the dictionaries, each with its own severity."
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon à ajouter"
+msgstr "Channel to add"
+
+msgid "Salon 📸│clips-et-screenshots exempté du filtre des liens."
+msgstr "Channel 📸│clips-et-screenshots exempted from the link filter."
+
+msgid "Salons exemptés"
+msgstr "Exempt channels"
+
+#, python-format
+msgid "Sanction automatique : %(n)s avertissement"
+msgid_plural "Sanction automatique : %(n)s avertissements"
+msgstr[0] "Automatic sanction: %(n)s warning"
+msgstr[1] "Automatic sanction: %(n)s warnings"
+
+msgid "Sanctions appliquées"
+msgstr "Sanctions applied"
+
+msgid ""
+"Scunthorpe, analyse, bassin, classe, assassin, cocktail, salopette, Pakistan, Niger, connexion, contenu, "
+"second… Toujours actives."
+msgstr "Scunthorpe, assassin, class, classic, cocktail, Pakistan, Niger, analysis, second… Always active."
+
+msgid "Seuil de gravité"
+msgstr "Severity threshold"
+
+msgid "Seuil de gravité des dictionnaires"
+msgstr "Dictionary severity threshold"
+
+msgid "Signes combinés sur un même caractère."
+msgstr "Combining marks on a single character."
+
+msgid "Spam / flood"
+msgstr "Spam / flood"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Strict"
+msgstr "Strict"
+
+msgid "Suggestion"
+msgstr "Suggestion"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Supprimer la règle"
+msgstr "Delete the rule"
+
+msgid "Supprimer le message"
+msgstr "Delete the message"
+
+msgid "Supprimer les règles natives de Discord ?"
+msgstr "Delete the native rules from Discord?"
+
+msgid "Synchronisation depuis le tableau de bord DiscordiaBot"
+msgstr "Sync from the DiscordiaBot dashboard"
+
+msgid "Tableau de bord DiscordiaBot"
+msgstr "DiscordiaBot dashboard"
+
+msgid "Terme"
+msgstr "Term"
+
+msgid "Terme du dictionnaire"
+msgstr "Dictionary term"
+
+#, python-format
+msgid "Terme « %(term)s »"
+msgstr "Term \"%(term)s\""
+
+msgid "Termes de gravité 3 des dictionnaires actifs et mots personnalisés (≤ 1000 mots-clés)."
+msgstr "Severity 3 terms from the active dictionaries and custom words (≤ 1000 keywords)."
+
+msgid "Termes masqués par défaut. Décochez une entrée pour la désactiver sur ce serveur."
+msgstr "Terms are hidden by default. Untick an entry to disable it on this server."
+
+msgid "Tester le message"
+msgstr "Test the message"
+
+msgid "Testeur"
+msgstr "Tester"
+
+msgid "Texte"
+msgstr "Text"
+
+#, python-format
+msgid "Texte zalgo (%(n)s accents empilés)"
+msgstr "Zalgo text (%(n)s stacked accents)"
+
+msgid "Tolérance zéro : liens filtrés, sanctions dès la gravité 1, expulsion des arnaqueurs."
+msgstr "Zero tolerance: links filtered, sanctions from severity 1, scammers kicked."
+
+msgid "Tous les dictionnaires. Sanctions graduées selon la gravité, arnaques sanctionnées 1 jour."
+msgstr "All dictionaries. Graduated sanctions by severity, scams punished with a 1-day timeout."
+
+msgid "Tous les filtres"
+msgstr "All filters"
+
+msgid "Toutes les catégories"
+msgstr "All categories"
+
+msgid "Trop d'emojis dans un message, ou texte « zalgo » (accents empilés)."
+msgstr "Too many emojis in a message, or \"zalgo\" text (stacked accents)."
+
+msgid "Trop de fichiers joints ou de balises spoiler ||…|| dans un message."
+msgstr "Too many attached files or spoiler tags ||…|| in a message."
+
+msgid "Trop de mentions de membres/rôles, ou @everyone/@here non autorisé."
+msgstr "Too many member/role mentions, or unauthorized @everyone/@here."
+
+msgid "Trop de messages en peu de temps, ou le même message répété."
+msgstr "Too many messages in a short time, or the same message repeated."
+
+msgid "Un mot par ligne. « mot;3 » fixe la gravité ; « mot* » = début de mot ; « *mot* » = n'importe où."
+msgstr "One word per line. \"word;3\" sets the severity; \"word*\" = word start; \"*word*\" = anywhere."
+
+msgid "Variantes"
+msgstr "Variants"
+
+msgid "Voir les changements"
+msgstr "See the changes"
+
+msgid "Voir les termes et désactiver ceux qui gênent sur ce serveur"
+msgstr "See the terms and turn off those that get in the way on this server"
+
+msgid "Vos mots personnalisés, la liste blanche, les domaines autorisés et les exemptions ne sont pas modifiés."
+msgstr "Your custom words, the allowlist, the allowed domains and the exemptions are not modified."
+
+msgid "Vue d'ensemble"
+msgstr "Overview"
+
+msgid "Vérifie quels filtres actifs se déclencheraient, sans rien envoyer sur Discord (exemptions ignorées)."
+msgstr "Checks which active filters would trigger, without sending anything to Discord (exemptions ignored)."
+
+msgid "actif"
+msgstr "on"
+
+msgid "actions"
+msgstr "actions"
+
+msgid "aucune"
+msgstr "none"
+
+msgid "aucune (journal seulement)"
+msgstr "none (log only)"
+
+msgid "aucune action"
+msgstr "no action"
+
+msgid "averti dans le salon"
+msgstr "warned in the channel"
+
+msgid "avertissement ignoré (module Modération inactif)"
+msgstr "warning ignored (Moderation module off)"
+
+#, python-format
+msgid "avertissement n° %(n)s"
+msgstr "warning no. %(n)s"
+
+msgid "ce message contient un mot interdit"
+msgstr "this message contains a banned word"
+
+msgid "dictionnaire"
+msgstr "dictionary"
+
+msgid "dlscord, discorcl, steamcommunlty… et marque + appât (discord-nitro.xyz)."
+msgstr "dlscord, discorcl, steamcommunlty… and brand + bait (discord-nitro.xyz)."
+
+msgid "durée d'exclusion"
+msgstr "timeout duration"
+
+msgid "début de mot"
+msgstr "word start"
+
+#, python-format
+msgid "exclusion de %(d)s"
+msgstr "timeout of %(d)s"
+
+#, python-format
+msgid "exclusion impossible (%(err)s)"
+msgstr "timeout failed (%(err)s)"
+
+msgid "exemple.com"
+msgstr "example.com"
+
+msgid "expulsion"
+msgstr "kick"
+
+#, python-format
+msgid "expulsion impossible (%(err)s)"
+msgstr "kick failed (%(err)s)"
+
+#, python-format
+msgid "faux domaine %(brand)s"
+msgstr "fake %(brand)s domain"
+
+msgid "free nitro ici : https://dlscord-gift.com/claim"
+msgstr "free nitro here: https://dlscord-gift.com/claim"
+
+msgid "il m'a niqué ma ranked, on s'est fait défoncer"
+msgstr "what a shitty teammate, we got destroyed"
+
+msgid "inactif"
+msgstr "inactive"
+
+msgid "journal seulement"
+msgstr "log only"
+
+msgid "k y s"
+msgstr "k y s"
+
+msgid "le contenu sexuel explicite est interdit ici"
+msgstr "explicit sexual content is not allowed here"
+
+msgid "le harcèlement et les incitations à se faire du mal sont interdits"
+msgstr "harassment and encouraging self-harm are not allowed"
+
+msgid "les insultes ne sont pas tolérées ici"
+msgstr "insults are not tolerated here"
+
+msgid "les invitations vers d'autres serveurs sont interdites"
+msgstr "invites to other servers are not allowed"
+
+msgid "les liens ne sont pas autorisés ici"
+msgstr "links are not allowed here"
+
+msgid "les propos haineux ou discriminatoires sont interdits"
+msgstr "hateful or discriminatory speech is not allowed"
+
+msgid "mentions"
+msgstr "mentions"
+
+msgid "merci de ne pas abuser des majuscules"
+msgstr "please do not overuse capitals"
+
+msgid "merci de ne pas spammer"
+msgstr "please do not spam"
+
+msgid "message d'arnaque détecté : ne clique sur aucun lien"
+msgstr "scam message detected: do not click any link"
+
+msgid "message déjà supprimé"
+msgstr "message already deleted"
+
+msgid "message supprimé"
+msgstr "message deleted"
+
+msgid "n'importe où"
+msgstr "anywhere"
+
+#, python-format
+msgid "palier de %(n)s avertissement : %(label)s"
+msgid_plural "palier de %(n)s avertissements : %(label)s"
+msgstr[0] "threshold of %(n)s warning: %(label)s"
+msgstr[1] "threshold of %(n)s warnings: %(label)s"
+
+#, python-format
+msgid "palier de %(n)s avertissement : sanction échouée (%(err)s)"
+msgid_plural "palier de %(n)s avertissements : sanction échouée (%(err)s)"
+msgstr[0] "threshold of %(n)s warning: sanction failed (%(err)s)"
+msgstr[1] "threshold of %(n)s warnings: sanction failed (%(err)s)"
+
+#, python-format
+msgid "palier de %(n)s avertissement atteint mais membre exempté"
+msgid_plural "palier de %(n)s avertissements atteint mais membre exempté"
+msgstr[0] "threshold of %(n)s warning reached but member exempt"
+msgstr[1] "threshold of %(n)s warnings reached but member exempt"
+
+#, python-format
+msgid "palier de %(n)s avertissement atteint mais mon rôle est trop bas"
+msgid_plural "palier de %(n)s avertissements atteint mais mon rôle est trop bas"
+msgstr[0] "threshold of %(n)s warning reached but my role is too low"
+msgstr[1] "threshold of %(n)s warnings reached but my role is too low"
+
+msgid "personnalisé"
+msgstr "custom"
+
+msgid "quelle classe ce clip, analyse parfaite"
+msgstr "what a classic clip, perfect analysis"
+
+#, python-format
+msgid "sosie de %(brand)s"
+msgstr "%(brand)s lookalike"
+
+msgid "suppression impossible"
+msgstr "deletion failed"
+
+msgid "t'es vraiment un c0nn4rd"
+msgstr "you're such a d1ckhead"
+
+msgid "trop d'emojis ou de caractères parasites"
+msgstr "too many emojis or stray characters"
+
+msgid "trop de mentions dans un seul message"
+msgstr "too many mentions in a single message"
+
+msgid "trop de pièces jointes ou de spoilers dans un seul message"
+msgstr "too many attachments or spoilers in a single message"
+
+msgid ""
+"tryhard de merde;1\n"
+"va te faire voir;2"
+msgstr ""
+"lame tryhard;1\n"
+"go away;2"
+
+msgid "va sur steamcommunlty.ru/trade"
+msgstr "go to steamcommunlty.ru/trade"
+
+msgid "« Nitro gratuit », « free steam gift », faux signalements…"
+msgstr "\"Free Nitro\", \"free steam gift\", fake reports…"
+
+msgid "À partir de quand agir, et avec quelle action"
+msgstr "When to act, and with which action"
+
+msgid "…en secondes"
+msgstr "…in seconds"
+
+#, python-brace-format
+msgid "⚠️ {user}, ton message a été retiré : {rule}. Merci de respecter le règlement 🙏"
+msgstr "⚠️ {user}, your message was removed: {rule}. Please respect the rules 🙏"
+
+#, python-format
+msgid "🤖 AutoMod : %(titles)s"
+msgstr "🤖 AutoMod: %(titles)s"
+

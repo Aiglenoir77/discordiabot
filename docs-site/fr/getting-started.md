@@ -1,8 +1,5 @@
 # Installation
 
-!!! warning "Le code n'est pas encore public"
-    Le code source sera publié sur [GitHub](https://github.com/Aiglenoir77/discordiabot). Cette page décrit l'installation telle qu'elle se fera, pour que vous puissiez la préparer.
-
 ## Ce qu'il vous faut
 
 - une machine allumée en permanence : un petit serveur, un NAS ou un VPS ;
@@ -13,8 +10,6 @@ Une installation gère un seul serveur Discord.
 
 ## 1. Créer l'application Discord
 
-Cette étape est possible dès maintenant.
-
 1. Ouvrez le [portail développeur](https://discord.com/developers/applications) et créez une application.
 2. Dans **Bot**, activez les intents **Server Members** et **Message Content**.
 3. Générez le jeton et gardez-le dans un gestionnaire de mots de passe.
@@ -23,7 +18,12 @@ Cette étape est possible dès maintenant.
 !!! danger "Le jeton est un mot de passe"
     Qui le possède contrôle votre bot. Ne le collez ni dans un salon, ni dans une capture, ni dans un ticket GitHub.
 
-## 2. Renseigner la configuration
+## 2. Récupérer le code et renseigner la configuration
+
+```bash
+git clone https://github.com/Aiglenoir77/discordiabot
+cd discordiabot
+```
 
 Trois valeurs suffisent pour commencer :
 

@@ -1,0 +1,91 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Dernier patch') }}{% endblock %}
+{% block head %}<style>
+  .pt-grid { --min: 300px; align-items: start; }
+  .pt-c { display: grid; gap: 12px; align-content: start; }
+  .pt-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pt-h h3 { margin: 0; font-size: 17px; color: #fff; letter-spacing: -.01em; }
+  .pt-h .cnt { font-size: 12px; color: var(--hx-muted); font-weight: 600; white-space: nowrap; }
+  .df-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .df-l li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 10px; background: rgba(255, 255, 255, .03); border-left: 3px solid var(--hx-remake); font-size: 13px; --dc: var(--hx-muted); }
+  .df-l li.up { border-left-color: var(--ui-ok); background: linear-gradient(90deg, rgba(47, 196, 122, .12), rgba(255, 255, 255, .02) 65%); --dc: var(--ui-ok); }
+  .df-l li.dn { border-left-color: var(--ui-ko); background: linear-gradient(90deg, rgba(255, 107, 122, .12), rgba(255, 255, 255, .02) 65%); --dc: var(--ui-ko); }
+  .df-l .ar { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--dc); background: color-mix(in srgb, var(--dc) 16%, transparent); font-size: 12px; }
+  .df-l .lb { min-width: 0; color: var(--hx-text); overflow-wrap: anywhere; }
+  .df-l .vl { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--hx-muted); }
+  .df-l .vl b { color: var(--dc); font-weight: 800; } .df-l .vl .ic { font-size: 11px; opacity: .8; }
+  .pt-leg { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--hx-muted); }
+  .pt-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .pt-mine { margin-top: 10px; font-size: 12.5px; color: #e8c46a; display: flex; align-items: center; gap: 6px; }
+  .pt-l { color: inherit; text-decoration: none; } .pt-l:hover { text-decoration: underline; } .pt-l:focus-visible, .pt-f:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 4px; }
+  .pt-f { font-size: 12.5px; justify-self: start; }
+  .pt-new { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pt-new .ui-tag { font-size: 13px; padding: 5px 12px; }
+  @media (max-width: 640px) { .pt-grid { --min: 100%; } .df-l li { grid-template-columns: 24px minmax(0, 1fr); } .df-l .vl { grid-column: 2; } }
+</style>{% endblock %}
+{% macro dlist(diffs) %}<ul class="df-l">{% for d in diffs %}<li class="{{ d.dir }}"><span class="ar" aria-hidden="true">{% if d.dir == 'up' %}<span class="ic ic-up"></span>{% elif d.dir == 'dn' %}<span class="ic ic-down"></span>{% else %}<span class="ic ic-spark"></span>{% endif %}</span><span class="lb">{{ d.label }}</span>{% if d.new %}<span class="vl num">{{ d.old }} <span class="ic ic-arrow" aria-hidden="true"></span> <b>{{ d.new }}{% if d.unit %} {{ d.unit }}{% endif %}</b></span>{% endif %}</li>{% endfor %}</ul>{% endmacro %}
+{% set rail_left_title = _('Sommaire et légende') %}{% set rail_right_title = _('Vos champions') %}
+{% block top %}{% set p = pt.patch if (pt is defined and pt) else None %}
+{% set sm = p.summary if p else None %}
+<header class="lx-head" style="--ha: rgba(79,168,255,.18)">
+  <div class="lx-head-in">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-wrench" aria-hidden="true"></span>{{ _('Notes de patch') }}</span>
+      <h1 class="lx-in" style="--i:1">{% if p %}<em>{{ _('Patch %(short)s', short=p.short) }}</em>{% else %}{{ _('Dernier patch') }}{% endif %}</h1>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('Résumé calculé en comparant les données Data Dragon de deux versions successives.') }}{% if p and p.url %} <a href="{{ p.url }}" rel="noopener">{{ _('Notes officielles') if p.notes_ok else _('Liste des patchs officiels') }}</a>.{% endif %}</p>
+    </div>
+    {% if sm %}<div class="lx-hero-tiles">
+      <div class="lx-tile lx-in" style="--i:3;--c:var(--hx-blue)"><span class="ic ic-shield" aria-hidden="true"></span><b class="num">{{ sm.champions.changed|length }}</b><span>{{ _('champion%(s)s modifié%(s)s', s='s' if sm.champions.changed|length > 1) }}</span></div>
+      <div class="lx-tile lx-in" style="--i:4;--c:var(--hx-gold)"><span class="ic ic-wrench" aria-hidden="true"></span><b class="num">{{ sm['items'].changed|length }}</b><span>{{ _('objet%(s)s modifié%(s)s', s='s' if sm['items'].changed|length > 1) }}</span></div>
+      {% if p.yours %}<div class="lx-tile lx-in" style="--i:5;--c:#e8c46a"><span class="ic ic-star" aria-hidden="true"></span><b class="num">{{ p.yours|length }}</b><span>{{ _('de vos champions') }}</span></div>{% endif %}
+    </div>{% endif %}
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}{% set p = pt.patch if (pt is defined and pt) else None %}
+{% set sm = p.summary if p else None %}
+{% if p and sm %}{% set ch = sm.champions %}{% set it = sm['items'] %}
+<nav class="lx-rc" aria-label="{{ _('Sommaire du patch') }}"><h2>{{ _('Sommaire') }}</h2><div class="lx-chips">{% if p.yours %}<a class="lx-c" href="#h-y">{{ _('Vos champions') }}</a>{% endif %}<a class="lx-c" href="#h-c">{{ _('Champions modifiés') }}</a><a class="lx-c" href="#h-i">{{ _('Objets') }}</a>{% if p.url %}<a class="lx-c" href="{{ p.url }}" rel="noopener">{{ _('Notes officielles') }}</a>{% endif %}</div></nav>
+<section class="lx-rc"><h2>{{ _('Légende') }}</h2><p class="pt-leg" style="margin:0" aria-label="{{ _('Légende') }}"><span><i style="background:var(--ui-ok)"></i>{{ _('Buff : valeur favorable') }}</span><span><i style="background:var(--ui-ko)"></i>{{ _('Nerf : valeur défavorable') }}</span><span><i style="background:var(--hx-remake)"></i>{{ _('Modification neutre') }}</span></p>
+</section>{% endif %}{% endblock %}
+{% block rail_right %}{% set p = pt.patch if (pt is defined and pt) else None %}
+{% set sm = p.summary if p else None %}
+{% if p and sm %}{% set ch = sm.champions %}{% set it = sm['items'] %}
+{% if p.yours %}<section class="lx-rc"><h2>{{ _('Vos champions') }} <span class="sub">{{ _('%(yours)s concerné%(s)s', yours=p.yours|length, s='s' if p.yours|length > 1) }}</span></h2><ul class="lp-list" style="margin:0">{% for c in p.yours %}<li style="display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0"><a href="#h-y" style="color:var(--hx-gold-hi);text-decoration:none"><b>{{ c.name }}</b></a><span class="muted num">{{ _('%(diffs)s chang.', diffs=c.diffs|length) }}</span></li>{% endfor %}</ul></section>{% endif %}
+{% if ch.new %}<section class="lx-rc" aria-labelledby="h-n"><h2 id="h-n">{{ _('Nouveaux champions') }}</h2><div class="pt-new">{% for n in ch.new %}<span class="ui-tag gold"><span class="ic ic-spark" aria-hidden="true"></span>{{ n }}</span>{% endfor %}</div></section>{% endif %}
+{% endif %}{% endblock %}
+{% block content %}
+{% set p = pt.patch if (pt is defined and pt) else None %}
+{% set sm = p.summary if p else None %}
+{% if p %}
+{% if sm %}
+{% set ch = sm.champions %}{% set it = sm['items'] %}
+{% if p.yours %}
+<section class="lx-blk" aria-labelledby="h-y">
+  <div class="lx-sh"><h2 id="h-y">{{ _('Vos champions') }} <small class="muted" style="font-size:13px;font-weight:500">{{ _('· %(yours)s concerné%(s)s', yours=p.yours|length, s='s' if p.yours|length > 1) }}</small></h2><span class="sub">{{ _('joués souvent par la communauté') }}</span></div>
+  <div class="lx-grid pt-grid">{% for c in p.yours %}<article class="lx-card pt-c" style="border-color:rgba(232,196,106,.4)">
+    <div class="pt-h"><h3>{% if c.url is defined and c.url %}<a class="pt-l" href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h3><span class="cnt num">{{ _('%(diffs)s changement%(s)s', diffs=c.diffs|length, s='s' if c.diffs|length > 1) }}</span></div>
+    {{ dlist(c.diffs) }}
+    <span class="pt-mine"><span class="ic ic-star" aria-hidden="true"></span>{{ _('%(who)s %(valeur)s souvent', who=c.who|join(', ') if c.who|length < 3 else (ngettext('%(names)s et %(n)s autre', '%(names)s et %(n)s autres', c.who|length - 2, n=c.who|length - 2, names=c.who[:2]|join(', '))), valeur=_('le joue') if c.who|length == 1 else _('le jouent')) }}</span>
+  </article>{% endfor %}</div>
+</section>
+{% endif %}
+<section class="lx-blk" aria-labelledby="h-c">
+  <div class="lx-sh"><h2 id="h-c">{{ _('Champions modifiés') }} <small class="muted" style="font-size:13px;font-weight:500">· {{ ch.changed|length }}</small></h2></div>
+  {% if ch.changed %}<div class="lx-grid pt-grid">{% for c in ch.changed %}<article class="lx-card flat pt-c"><div class="pt-h"><h3>{% if c.url is defined and c.url %}<a class="pt-l" href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</h3><span class="cnt num">{{ c.diffs|length }}</span></div>{{ dlist(c.diffs) }}{% if c.url is defined and c.url %}<a class="pt-f" href="{{ c.url }}">{{ _('Voir la fiche de %(name)s', name=c.name) }}</a>{% endif %}</article>{% endfor %}</div>
+  {% else %}<div class="lx-empty"><span class="ic ic-shield" aria-hidden="true"></span><p>{{ _('Aucun changement de statistiques détecté.') }}</p></div>{% endif %}
+</section>
+<section class="lx-blk" aria-labelledby="h-i">
+  <div class="lx-sh"><h2 id="h-i">{{ _('Objets') }} <small class="muted" style="font-size:13px;font-weight:500">{{ _('· %(changed)s modifié%(s)s', changed=it.changed|length, s='s' if it.changed|length > 1) }}{% if it.new %} {{ _('· %(new)s nouveau%(x)s', new=it.new|length, x='x' if it.new|length > 1) }}{% endif %}</small></h2></div>
+  {% if it.new %}<p class="pt-new" style="margin:0 0 12px"><b style="align-self:center">{{ _('Nouveaux :') }}</b>{% for n in it.new %}<span class="ui-tag gold">{{ n }}</span>{% endfor %}</p>{% endif %}
+  {% if it.changed %}<div class="lx-grid pt-grid">{% for c in it.changed %}<article class="lx-card flat pt-c"><div class="pt-h"><h3>{{ c.name }}</h3><span class="cnt num">{{ c.diffs|length }}</span></div>{{ dlist(c.diffs) }}</article>{% endfor %}</div>
+  {% elif not it.new %}<div class="lx-empty"><span class="ic ic-wrench" aria-hidden="true"></span><p>{{ _('Aucun objet modifié (coût ou statistiques).') }}</p></div>{% endif %}
+</section>
+{% else %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-wrench" aria-hidden="true"></span><h3>{{ _('Résumé indisponible') }}</h3><p>{{ _('Le résumé du patch %(short)s sera calculé au prochain patch.', short=p.short) }}</p></div>
+{% endif %}
+{% else %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-wrench" aria-hidden="true"></span><h3>{{ _('Aucun patch suivi pour l\'instant') }}</h3><p>{{ _('Le bot mémorise la version courante au démarrage et annonce la suivante.') }}</p></div>
+{% endif %}
+{% endblock %}

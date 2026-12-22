@@ -1,0 +1,120 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Ligue interne') }}{% endblock %}
+{% block head %}<style>
+  .pd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; margin-top: 18px; }
+  .pd-c { position: relative; display: grid; justify-items: center; gap: 10px; text-align: center; padding: 22px 16px 20px; border-radius: 18px; border: 1px solid var(--hx-line); background: linear-gradient(170deg, rgba(23, 35, 53, .92), rgba(13, 21, 34, .94)); overflow: hidden; --pc: #c9d3dc; --rb: #131d2d; }
+  .pd-c::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--pc); }
+  .pd-c::after { content: ""; position: absolute; left: 50%; top: -40px; width: 180px; height: 120px; transform: translateX(-50%); background: radial-gradient(ellipse, var(--pc), transparent 70%); opacity: .16; pointer-events: none; }
+  .pd-c.p1 { --pc: #f0cd78; padding-top: 34px; padding-bottom: 28px; border-color: rgba(240, 205, 120, .45); box-shadow: 0 24px 46px -30px rgba(240, 205, 120, .5); }
+  .pd-c.p2 { --pc: #c9d3dc; order: -1; } .pd-c.p3 { --pc: #d99a6e; }
+  .pd-pos { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; font-size: 15px; color: #10161e; background: linear-gradient(145deg, #fff, var(--pc)); font-variant-numeric: tabular-nums; }
+  .pd-c.p1 .pd-pos { width: 40px; height: 40px; font-size: 17px; }
+  .pd-c .av.lg { border-color: var(--pc); }
+  .pd-n { font-size: 17px; font-weight: 800; color: #fff; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pd-n a { color: inherit; text-decoration: none; } .pd-n a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .pd-elo { font-size: clamp(30px, 4vw, 42px); font-weight: 800; line-height: 1; color: var(--pc); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .pd-elo small { display: block; margin-top: 4px; color: var(--hx-muted); font-size: 12px; font-weight: 600; letter-spacing: 0; }
+  .pd-st { display: flex; align-items: center; gap: 12px; color: var(--hx-muted); font-size: 12.5px; }
+  .lg-list { display: grid; gap: 8px; margin-top: 12px; }
+  .lg-row { display: grid; grid-template-columns: 34px minmax(0, 1.3fr) 82px 84px minmax(120px, 1fr); gap: 12px; align-items: center; padding: 10px 14px 10px 10px; min-height: 60px; border-radius: 14px; border: 1px solid var(--hx-line); background: linear-gradient(90deg, rgba(23, 35, 53, .75), rgba(15, 24, 38, .75)); }
+  .lg-row .pos { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-weight: 800; font-size: 14px; color: var(--hx-muted); background: rgba(255, 255, 255, .05); font-variant-numeric: tabular-nums; }
+  .lg-row .elo { font-weight: 800; color: var(--hx-gold-hi); font-size: 17px; text-align: right; }
+  .lg-row .wl { text-align: right; color: var(--hx-muted); font-size: 13px; }
+  .mt-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .mt { display: grid; gap: 10px; padding: 14px 16px; }
+  .mt-sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
+  .mt .side { display: grid; gap: 4px; align-content: start; min-width: 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .025); border: 1px solid transparent; }
+  .mt .side.win { background: linear-gradient(180deg, rgba(79, 168, 255, .1), rgba(255, 255, 255, .02)); border-color: rgba(79, 168, 255, .35); }
+  .mt .side.loss { opacity: .85; }
+  .mt .lbl { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; }
+  .mt .side.win .lbl { color: var(--bz-win); } .mt .side.loss .lbl { color: var(--bz-loss); }
+  .mt .vs { align-self: center; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--hx-line); color: var(--hx-muted); font-size: 10px; font-weight: 800; }
+  .mt .row { display: flex; justify-content: space-between; gap: 8px; align-items: center; min-height: 30px; }
+  .mt-ft { font-size: 12px; color: var(--hx-muted); }
+  .ss { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .ss .tr { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(240, 205, 120, .4); background: rgba(240, 205, 120, .08); color: #f0cd78; font-size: 22px; flex: none; }
+  .ss small.k { display: block; color: var(--hx-muted); font-size: 12px; margin-bottom: 2px; }
+  @media (max-width: 900px) { .pd { grid-template-columns: minmax(0, 1fr); } .pd-c.p2 { order: 0; } }
+  @media (max-width: 640px) {
+    .lg-row { grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "pos who elo" "pos wr wr"; gap: 6px 10px; padding: 10px; }
+    .lg-row .pos { grid-area: pos; align-self: start; } .lg-row .whoc { grid-area: who; } .lg-row .elo { grid-area: elo; } .lg-row .wl { display: none; } .lg-row .wrc { grid-area: wr; }
+    .mt-sides { grid-template-columns: minmax(0, 1fr); } .mt .vs { justify-self: center; }
+  }
+</style>{% endblock %}
+{% set rail_left_title = _('Sommaire') %}{% set rail_right_title = _('Saisons') %}
+{% block top %}<header class="lx-head" style="--ha: rgba(232,184,74,.15)">
+  <div class="lx-head-in solo">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-trophy" aria-hidden="true"></span>{{ _('Parties personnalisées 5v5 · saison %(label)s', label=label) }}</span>
+      <h1 class="lx-in" style="--i:1">{{ _('Ligue interne') }} <em>{{ guild_name }}</em></h1>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('Elo calculé sur les parties personnalisées enregistrées sur Discord. Nouvelle saison chaque 1er du mois.') }}</p>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}
+<nav class="lx-rc" aria-label="{{ _('Sommaire de la ligue') }}"><h2>{{ _('Sommaire') }}</h2><div class="lx-chips"><a class="lx-c" href="#h-cl">{{ _('Classement') }}</a><a class="lx-c" href="#h-mt">{{ _('Derniers matchs') }}</a><a class="lx-c" href="#h-ss">{{ _('Champions de saison') }}</a></div></nav>
+{% if standings %}<section class="lx-rc"><h2>{{ _('Saison en cours') }}</h2><p class="muted" style="margin:0;font-size:13px;line-height:1.5">{{ _('%(standings)s joueur%(s)s classé%(s)s', standings=standings|length, s='s' if standings|length > 1) }}{% if matches %} {{ _('· %(matches)s match%(s)s récent%(s)s', matches=matches|length, s='s' if matches|length > 1) }}{% endif %}.</p></section>{% endif %}
+{% endblock %}
+{% block rail_right %}
+<section class="lx-rc" aria-labelledby="h-ss">
+  <h2 id="h-ss">{{ _('Champions de saison') }} <span class="sub">{{ _('meilleur Elo') }}</span></h2>
+  {% if seasons %}
+  <div class="lx-grid" style="--min: 100%">{% for s in seasons %}<article class="lx-card flat ss"><span>{{ '' }}<small class="k">{{ _('Saison %(label)s', label=s.label) }}</small>{% if s.top %}{{ m.who(s.top[0].p, _('%(rating)s Elo', rating=s.top[0].rating), 'sm') }}{% endif %}</span><span class="tr" aria-hidden="true"><span class="ic ic-crown"></span></span></article>{% endfor %}</div>
+  {% else %}<div class="lx-empty"><span class="ic ic-crown" aria-hidden="true"></span><p>{{ _('La première saison n\'est pas encore terminée.') }}</p></div>{% endif %}
+</section>
+{% endblock %}
+{% block content %}
+
+<section class="lx-blk" aria-labelledby="h-cl">
+  <div class="lx-sh"><h2 id="h-cl">{{ _('Classement') }}</h2><span class="sub">{{ _('%(standings)s joueur%(s)s cette saison', standings=standings|length, s='s' if standings|length > 1) }}</span></div>
+  {% if standings %}
+  <div class="pd">
+    {% for r in standings[:3] %}
+    <article class="pd-c p{{ r.pos }} lx-in" style="--i:{{ loop.index0 }}">
+      <span class="pd-pos">{{ r.pos }}</span>
+      {{ m.lvav(r.p, 'lg') }}
+      <span class="pd-n">{% if r.p.url %}<a href="{{ r.p.url }}">{{ r.p.name }}</a>{% else %}{{ r.p.name }}{% endif %}</span>
+      <span class="pd-elo num">{{ r.rating }}<small>{{ _('Elo') }}</small></span>
+      <span class="pd-st"><span class="num">{{ _('%(wins)s V · %(losses)s D', wins=r.wins, losses=r.losses) }}</span>{{ m.ring(r.winrate|round(0)|int, '44px') }}</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% if standings|length > 3 %}
+  <div class="lg-list">
+    {% for r in standings[3:] %}
+    <div class="lg-row lx-in" style="--i:{{ loop.index0 if loop.index0 < 8 else 8 }}">
+      <span class="pos num">{{ r.pos }}</span>
+      <span class="whoc">{{ m.who(r.p, None, 'sm') }}</span>
+      <span class="elo num">{{ r.rating }}</span>
+      <span class="wl num">{{ r.wins }} / {{ r.losses }}</span>
+      <span class="wrc">{{ m.wrline(r.winrate|round(0)|int) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="lx-empty"><span class="ic ic-trophy" aria-hidden="true"></span><h3>{{ _('Aucun match cette saison') }}</h3><p>{{ _('Le classement apparaîtra après la première partie personnalisée enregistrée.') }}</p></div>
+  {% endif %}
+</section>
+
+<section class="lx-blk" aria-labelledby="h-mt">
+  <div class="lx-sh"><h2 id="h-mt">{{ _('Derniers matchs') }}</h2><span class="sub">{{ _('%(matches)s récent%(s)s', matches=matches|length, s='s' if matches|length > 1) }}</span></div>
+  {% if matches %}
+  <div class="mt-grid">{% for x in matches %}
+    <article class="lx-card flat mt">
+      <div class="mt-sides">
+        {% for t in ['blue', 'red'] %}
+        <div class="side {{ 'win' if x.winner == t else 'loss' }}"><span class="lbl">{% if x.winner == t %}<span class="ic ic-crown" aria-hidden="true"></span>{% endif %}{{ _('Équipe bleue') if t == 'blue' else _('Équipe rouge') }} · {{ _('victoire') if x.winner == t else _('défaite') }}</span>
+          {% for q in x[t] %}<div class="row">{{ m.who(q.p, None, 'xs') }}{% if q.delta is not none %}<span class="num {{ 'pos' if q.delta >= 0 else 'neg' }}">{{ '+' if q.delta >= 0 }}{{ q.delta }}</span>{% endif %}</div>{% endfor %}
+        </div>
+        {% if loop.first %}<span class="vs" aria-hidden="true">VS</span>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="mt-ft">{{ _('Partie n° %(id)s · %(when)s', id=x.id, when=x.when) }}</div>
+    </article>{% endfor %}</div>
+  {% else %}<div class="lx-empty"><span class="ic ic-swords" aria-hidden="true"></span><p>{{ _('Aucun match enregistré pour l\'instant.') }}</p></div>{% endif %}
+</section>
+
+{% endblock %}

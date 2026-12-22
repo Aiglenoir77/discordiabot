@@ -1,0 +1,679 @@
+# Catalogue de traduction DiscordiaBot (domaine giveaways), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: giveaways 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(label)s : doit être compris entre %(lo)s et %(hi)s."
+msgstr ""
+
+#, python-format
+msgid "%(label)s : nombre invalide."
+msgstr ""
+
+#, python-format
+msgid "%(n)s jour"
+msgid_plural "%(n)s jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(n)s participant"
+msgid_plural "%(n)s participants"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "(terminé le %(date)s)"
+msgstr ""
+
+#, python-format
+msgid "**#%(id)s** %(prize)s — fin <t:%(ts)s:R> · %(entries)s · <#%(channel)s>"
+msgstr ""
+
+msgid "0 = aucune condition."
+msgstr ""
+
+msgid "Annuler ce giveaway sans tirage ?"
+msgstr ""
+
+msgid "Annuler le giveaway"
+msgstr ""
+
+msgid "Annuler le tirage"
+msgstr ""
+
+msgid "Annuler un giveaway en cours (sans tirage)"
+msgstr ""
+
+#, python-format
+msgid "Annuler « %(prize)s » sans tirage ?"
+msgstr ""
+
+msgid "Annulé"
+msgstr ""
+
+msgid "Aucun gagnant"
+msgstr ""
+
+msgid "Aucun giveaway en cours"
+msgstr ""
+
+msgid "Aucun giveaway en cours."
+msgstr ""
+
+msgid "Aucun giveaway terminé pour l'instant"
+msgstr ""
+
+msgid "Aucun participant 😕"
+msgstr ""
+
+msgid "Aucune"
+msgstr ""
+
+#, python-format
+msgid "Bonus %(role)s +1 entrée"
+msgstr ""
+
+msgid "Bot hors ligne"
+msgstr ""
+
+msgid "Ce giveaway est terminé : impossible de se retirer."
+msgstr ""
+
+msgid "Ce giveaway n'est plus en cours."
+msgstr ""
+
+msgid "Ce giveaway n'existe plus."
+msgstr ""
+
+msgid "Ce giveaway ne fonctionne que sur le serveur."
+msgstr ""
+
+msgid "Ce que les membres peuvent gagner, et où le giveaway est publié."
+msgstr ""
+
+msgid "Ce qui est à gagner"
+msgstr ""
+
+msgid "Chance approx."
+msgstr ""
+
+msgid "Choisis un salon."
+msgstr ""
+
+msgid "Clique sur **🎉 Participer** pour tenter ta chance !"
+msgstr ""
+
+msgid "Commandes Discord"
+msgstr ""
+
+#, python-format
+msgid "Compte de plus de %(num)s jour"
+msgid_plural "Compte de plus de %(num)s jours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid ""
+"Concours avec bouton « Participer », conditions (rôle, niveau, âge du compte), tirage au sort et fin "
+"automatique."
+msgstr ""
+
+msgid "Conditions"
+msgstr ""
+
+msgid "Créé le"
+msgstr ""
+
+msgid "Ctrl/Cmd + clic pour en choisir plusieurs."
+msgstr ""
+
+#, python-format
+msgid "Date de fin invalide : « %(value)s »."
+msgstr ""
+
+#, python-format
+msgid "Date de fin trop lointaine : maximum %(days)s jours."
+msgstr ""
+
+msgid "Description (optionnelle)"
+msgstr ""
+
+msgid "Durée"
+msgstr ""
+
+msgid "Durée trop courte : minimum 1 minute."
+msgstr ""
+
+msgid "Durée, ex. 1h30m, 2d, 1w"
+msgstr ""
+
+msgid "En cours"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Entrées"
+msgstr ""
+
+msgid "Erreur d'annonce"
+msgstr ""
+
+msgid "Ex. 30m, 1h30m, 2d, 1w. Prioritaire sur la date de fin."
+msgstr ""
+
+msgid "Facultatives : qui peut participer, et qui obtient des entrées en plus."
+msgstr ""
+
+msgid "Fin"
+msgstr ""
+
+msgid "Fin prévue"
+msgstr ""
+
+msgid "Gagnants"
+msgstr ""
+
+msgid "Gagnants prévus"
+msgstr ""
+
+msgid "Giveaway"
+msgstr ""
+
+#, python-format
+msgid "Giveaway #%(id)s"
+msgstr ""
+
+msgid "Giveaway introuvable."
+msgstr ""
+
+#, python-format
+msgid "Giveaway « %(prize)s » lancé."
+msgstr ""
+
+msgid "Giveaways"
+msgstr ""
+
+msgid "Gérer les giveaways"
+msgstr ""
+
+#, python-format
+msgid "Heure locale (%(tz)s)."
+msgstr ""
+
+msgid "Historique"
+msgstr ""
+
+msgid "Ids des rôles séparés par des espaces (bot hors ligne)"
+msgstr ""
+
+msgid "Indique une durée (ex. 1h30m, 2d) ou une date de fin."
+msgstr ""
+
+msgid "Inscrit le"
+msgstr ""
+
+msgid "L'équipe du serveur"
+msgstr ""
+
+msgid "La date de fin doit être dans le futur (au moins 1 minute)."
+msgstr ""
+
+#, python-format
+msgid "La description dépasse %(max)s caractères."
+msgstr ""
+
+msgid "Lance un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la fin."
+msgstr ""
+
+msgid "Lancer le giveaway"
+msgstr ""
+
+msgid "Lancer un giveaway"
+msgstr ""
+
+msgid "Le bot est hors ligne : impossible de publier le giveaway."
+msgstr ""
+
+msgid "Le bot est hors ligne : impossible de terminer le giveaway maintenant."
+msgstr ""
+
+msgid "Le bot est hors ligne : la publication sera impossible tant qu'il n'est pas connecté."
+msgstr ""
+
+msgid "Le bot est hors ligne : relance impossible."
+msgstr ""
+
+msgid "Le giveaway n'a pas été lancé :"
+msgstr ""
+
+msgid "Le lot"
+msgstr ""
+
+msgid "Le module Giveaways est désactivé."
+msgstr ""
+
+#, python-format
+msgid "Le prix dépasse %(max)s caractères."
+msgstr ""
+
+msgid "Le prix est obligatoire."
+msgstr ""
+
+msgid "Les bots ne peuvent pas participer."
+msgstr ""
+
+msgid "Les giveaways sont momentanément désactivés. Réessaie plus tard."
+msgstr ""
+
+msgid ""
+"Les giveaways terminés ou annulés apparaissent ici, avec leurs gagnants et la possibilité de relancer le "
+"tirage."
+msgstr ""
+
+msgid "Les membres participent avec le bouton du message publié sur Discord."
+msgstr ""
+
+msgid "Lister les giveaways en cours"
+msgstr ""
+
+msgid "Membre"
+msgstr ""
+
+msgid "Niveau minimum"
+msgstr ""
+
+msgid "Niveau minimum (module Niveaux)"
+msgstr ""
+
+#, python-format
+msgid "Niveau ≥ %(n)s"
+msgstr ""
+
+msgid "Nombre de gagnants"
+msgstr ""
+
+msgid "Nombre de gagnants à tirer"
+msgstr ""
+
+msgid "Nombre de nouveaux gagnants"
+msgstr ""
+
+msgid "Nouveau giveaway"
+msgstr ""
+
+#, python-format
+msgid "Nouveau tirage : %(winners)s."
+msgstr ""
+
+#, python-format
+msgid "Nouveau tirage pour « %(prize)s » : %(winners)s."
+msgstr ""
+
+msgid "Nouveaux gagnants"
+msgstr ""
+
+msgid "Numéro du giveaway"
+msgstr ""
+
+msgid "Numéro du giveaway (voir /giveaway list)"
+msgstr ""
+
+msgid "On ne peut relancer le tirage que d'un giveaway terminé."
+msgstr ""
+
+msgid "Organisé par"
+msgstr ""
+
+msgid "Participants"
+msgstr ""
+
+#, python-format
+msgid "Participants (%(n)s)"
+msgstr ""
+
+msgid "Participer"
+msgstr ""
+
+msgid "Personne n'a encore participé"
+msgstr ""
+
+msgid "Plus aucun participant disponible pour un nouveau tirage."
+msgstr ""
+
+msgid "Prix"
+msgstr ""
+
+msgid "Prix *"
+msgstr ""
+
+msgid "Proposé à la création d'un giveaway."
+msgstr ""
+
+#, python-format
+msgid "Publication impossible : %(error)s"
+msgstr ""
+
+msgid "Relancer le tirage"
+msgstr ""
+
+msgid "Retirer de l'historique"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages enregistrés."
+msgstr ""
+
+msgid "Réservées à la permission « Gérer le serveur »."
+msgstr ""
+
+msgid "Rôle nécessaire pour participer"
+msgstr ""
+
+msgid "Rôle requis"
+msgstr ""
+
+#, python-format
+msgid "Rôle requis %(role)s"
+msgstr ""
+
+msgid "Rôle requis invalide."
+msgstr ""
+
+msgid "Rôles bonus (+1 entrée chacun, ex. booster)"
+msgstr ""
+
+msgid "Salon"
+msgstr ""
+
+msgid "Salon *"
+msgstr ""
+
+msgid "Salon de publication (par défaut : ici)"
+msgstr ""
+
+msgid "Salon introuvable : annonce impossible."
+msgstr ""
+
+msgid "Salon introuvable."
+msgstr ""
+
+msgid "Salon invalide."
+msgstr ""
+
+msgid "Salon par défaut"
+msgstr ""
+
+msgid "Salon proposé par défaut"
+msgstr ""
+
+msgid "Se retirer"
+msgstr ""
+
+msgid "Statut"
+msgstr ""
+
+#, python-format
+msgid "Supprimer « %(prize)s » de l'historique ?"
+msgstr ""
+
+msgid "Termine ou annule d'abord ce giveaway avant de le supprimer de l'historique."
+msgstr ""
+
+msgid "Terminer maintenant et tirer les gagnants ?"
+msgstr ""
+
+msgid "Terminer un giveaway maintenant et tirer les gagnants"
+msgstr ""
+
+#, python-format
+msgid "Terminer « %(prize)s » maintenant et tirer les gagnants ?"
+msgstr ""
+
+msgid "Terminé"
+msgstr ""
+
+msgid "Tirer de nouveaux gagnants ?"
+msgstr ""
+
+msgid "Tirer de nouveaux gagnants pour un giveaway terminé"
+msgstr ""
+
+msgid "Tirer les gagnants"
+msgstr ""
+
+msgid "Tirer maintenant"
+msgstr ""
+
+#, python-format
+msgid "Tirer un nouveau gagnant pour « %(prize)s » ?"
+msgstr ""
+
+#, python-format
+msgid "Tu as **%(n)s entrées** grâce à tes rôles bonus ✨"
+msgstr ""
+
+msgid "Tu ne participais pas à ce giveaway."
+msgstr ""
+
+msgid "Une durée relative ou une date de fin précise."
+msgstr ""
+
+#, python-format
+msgid "Utilisateur %(id)s"
+msgstr ""
+
+#, python-format
+msgid "[message](%(url)s)"
+msgstr ""
+
+msgid "cancel"
+msgstr ""
+
+msgid "durée"
+msgstr ""
+
+msgid "end"
+msgstr ""
+
+#, python-format
+msgid "erreur Discord %(status)s : %(text)s"
+msgstr ""
+
+msgid "gagnant"
+msgstr ""
+
+msgid "gagnants"
+msgstr ""
+
+msgid "giveaway"
+msgstr ""
+
+msgid "id"
+msgstr ""
+
+msgid "list"
+msgstr ""
+
+msgid "nombre"
+msgstr ""
+
+#, python-format
+msgid "n° %(id)s"
+msgstr ""
+
+msgid "permissions insuffisantes dans le salon (voir, envoyer des messages, intégrer des liens)"
+msgstr ""
+
+msgid "prix"
+msgstr ""
+
+msgid "reroll"
+msgstr ""
+
+#, python-format
+msgid "rôle requis %(role)s"
+msgstr ""
+
+msgid "rôle_requis"
+msgstr ""
+
+msgid "salon"
+msgstr ""
+
+msgid "start"
+msgstr ""
+
+msgid "tableau de bord"
+msgstr ""
+
+#, python-format
+msgid "« %(prize)s » annulé."
+msgstr ""
+
+#, python-format
+msgid "« %(prize)s » supprimé de l'historique."
+msgstr ""
+
+#, python-format
+msgid "« %(prize)s » terminé : %(n)s gagnant tiré."
+msgid_plural "« %(prize)s » terminé : %(n)s gagnants tirés."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "« %(prize)s » terminé : aucun participant."
+msgstr ""
+
+msgid "Âge minimum du compte"
+msgstr ""
+
+msgid "Âge minimum du compte (jours)"
+msgstr ""
+
+msgid "… ou date et heure de fin"
+msgstr ""
+
+msgid "← Tous les giveaways"
+msgstr ""
+
+msgid "⌛ Ce giveaway est terminé : les participations sont closes."
+msgstr ""
+
+#, python-format
+msgid "⏳ Compte de plus de %(n)s jour"
+msgid_plural "⏳ Compte de plus de %(n)s jours"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "⏳ Ton compte Discord doit avoir au moins **%(min)s** pour participer (il a %(age)s)."
+msgstr ""
+
+#, python-format
+msgid ""
+"✅ Giveaway **#%(id)s** lancé dans <#%(channel)s> (fin <t:%(ts)s:R>). Conditions avancées (niveau, âge du "
+"compte, rôles bonus) : depuis le tableau de bord."
+msgstr ""
+
+msgid "✅ Tu participes déjà à ce giveaway. Veux-tu te retirer ?"
+msgstr ""
+
+#, python-format
+msgid "✨ Bonus : <@&%(id)s> = +1 entrée"
+msgstr ""
+
+msgid "❌ Ce giveaway a été annulé."
+msgstr ""
+
+msgid "❌ Giveaway annulé"
+msgstr ""
+
+#, python-format
+msgid "🎁 %(prize)s — annulé"
+msgstr ""
+
+#, python-format
+msgid "🎁 %(prize)s — terminé"
+msgstr ""
+
+msgid "🎁 Giveaway lancé"
+msgstr ""
+
+msgid "🎁 Giveaways en cours"
+msgstr ""
+
+#, python-format
+msgid "🎉 Félicitations %(mentions)s ! Tu remportes **%(prize)s** !"
+msgstr ""
+
+#, python-format
+msgid "🎉 Félicitations %(mentions)s ! Vous remportez **%(prize)s** !"
+msgstr ""
+
+#, python-format
+msgid "🎉 Participation enregistrée pour **%(prize)s** ! Bonne chance !"
+msgstr ""
+
+msgid "🏆 Gagnant"
+msgid_plural "🏆 Gagnants"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "🏆 Giveaway terminé"
+msgstr ""
+
+#, python-format
+msgid ""
+"📈 Il faut être au moins niveau **%(min)s** pour participer (tu es niveau %(level)s). Continue à discuter "
+"sur le serveur !"
+msgstr ""
+
+#, python-format
+msgid "📈 Niveau minimum : %(n)s"
+msgstr ""
+
+msgid "🔁 Giveaway : nouveau tirage"
+msgstr ""
+
+#, python-format
+msgid "🔁 Nouveau tirage pour **%(prize)s** ! Félicitations %(mentions)s, tu es le nouveau gagnant ! 🎉"
+msgstr ""
+
+#, python-format
+msgid "🔁 Nouveau tirage pour **%(prize)s** ! Félicitations %(mentions)s, vous êtes les nouveaux gagnants ! 🎉"
+msgstr ""
+
+#, python-format
+msgid "🔒 Il te faut le rôle %(role)s pour participer à ce giveaway."
+msgstr ""
+
+#, python-format
+msgid "🔒 Rôle requis : <@&%(id)s>"
+msgstr ""
+
+#, python-format
+msgid "😕 Le giveaway **%(prize)s** est terminé, mais personne n'a participé : aucun gagnant cette fois-ci."
+msgstr ""
+
+#, python-format
+msgid "😕 Plus aucun participant disponible pour relancer le tirage de **%(prize)s**."
+msgstr ""
+
+#, python-format
+msgid "🚪 Tu ne participes plus au giveaway **%(prize)s**."
+msgstr ""
+

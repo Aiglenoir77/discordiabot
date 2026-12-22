@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Droits minimaux : lecture du dépôt uniquement. Aucun secret n'est utilisé.
+permissions:
+  contents: read
+
+# Un nouveau push annule les runs précédents de la même branche / PR.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  tests:
+    name: tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.14 = version utilisée en production (voir platform/.venv) ; actions/setup-python@v5 la fournit.
+        # Si elle venait à manquer sur les runners, retirer 3.14 et garder 3.13 (minimum supporté : 3.12).
+        python: ["3.14"]
+    defaults:
+      run:
+        working-directory: platform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            platform/requirements.txt
+            platform/requirements-dev.txt
+
+      # Aucune dépendance système : les tests de la musique simulent ffmpeg et libopus, et PyNaCl / davey
+      # (voix Discord) sont installés depuis des wheels binaires.
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      # RBOT_DDRAGON_DIR est positionné par tests/conftest.py (dossier temporaire) ; pas de .env, pas de secret,
+      # pas de réseau Discord/Riot : tout est simulé.
+      - name: Tests
+        run: python -m pytest -q -p no:cacheprovider
+
+      - name: Catalogues de traduction à jour et complets
+        run: python scripts/i18n.py check --require en
+
+      - name: Aucun texte français oublié dans les modules traduits
+        run: python scripts/i18n.py lint
+
+  lint:
+    name: lint (erreurs réelles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # Jeu de règles volontairement minimal : erreurs de syntaxe (E9), comparaisons/assertions fautives (F63, F7)
+      # et noms indéfinis (F82). Pas de style : la CI ne doit pas échouer sur des avertissements cosmétiques.
+      - name: Ruff
+        run: |
+          python -m pip install "ruff==0.17.8"
+          ruff check --isolated --select E9,F63,F7,F82 platform/rbot platform/tests platform/scripts
+
+  audit:
+    name: audit des dépendances (informatif)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true   # ne bloque jamais la CI : des CVE peuvent apparaître sans changement de code
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: pip-audit
+        run: |
+          python -m pip install pip-audit
+          pip-audit -r platform/requirements.txt
+
+  secrets:
+    name: détection de secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1   # contenu courant seulement, pas l'historique
+
+      # Binaire officiel épinglé, vérifié par somme de contrôle.
+      - name: gitleaks
+        run: |
+          v=8.28.0
+          cd "$RUNNER_TEMP"
+          curl -sSL -O "https://github.com/gitleaks/gitleaks/releases/download/v${v}/gitleaks_${v}_linux_x64.tar.gz"
+          curl -sSL -o gl.sum "https://github.com/gitleaks/gitleaks/releases/download/v${v}/gitleaks_${v}_checksums.txt"
+          grep "gitleaks_${v}_linux_x64.tar.gz" gl.sum | sha256sum -c -
+          tar -xzf "gitleaks_${v}_linux_x64.tar.gz" gitleaks
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gitleaks" dir . --no-banner --redact
+
+  docs:
+    name: documentation Zensical (informatif)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true   # nouveau contrôle : à rendre bloquant après quelques exécutions réussies
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # strict = true dans zensical*.toml : tout avertissement (lien cassé, page absente) fait échouer la construction.
+      - name: Construire le site
+        run: |
+          python -m pip install -r requirements-docs.txt
+          zensical build
+          zensical build -f zensical.en.toml
+
+  docker:
+    name: image Docker (construction et démarrage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Suit docs/docker.md à la lettre, sans DISCORD_TOKEN : seul le tableau de bord démarre. Mot de passe jetable.
+      - name: Construire et démarrer
+        run: |
+          cp platform/.env.example .env
+          sed -i "s/^DASHBOARD_PASSWORD=.*/DASHBOARD_PASSWORD=$(openssl rand -hex 16)/; s/^GUILD_ID=.*/GUILD_ID=100000000000000001/" .env
+          docker compose up -d --build --wait --wait-timeout 120
+          docker image ls discordiabot:local
+
+      - name: Vérifier l'application
+        run: |
+          curl -fsS http://127.0.0.1:8790/health
+          curl -fsS -o /dev/null -w "connexion : %{http_code}\n" http://127.0.0.1:8790/login
+          test "$(docker compose exec -T discordiabot id -u)" = 10001
+          docker compose exec -T discordiabot ffmpeg -version | head -1
+          docker compose exec -T discordiabot python -c "import ctypes.util, discord; discord.opus.load_opus(ctypes.util.find_library(\"opus\") or \"libopus.so.0\"); print(\"opus :\", discord.opus.is_loaded())"
+
+      - name: Sauvegarder, restaurer, redémarrer
+        run: |
+          docker compose exec -T discordiabot python scripts/backup.py --dest /data/backups
+          f=$(docker compose exec -T discordiabot sh -c "ls -1 /data/backups/*.db.gz | tail -1" | tr -d "\r")
+          time docker compose stop
+          docker compose run --rm -T discordiabot python scripts/restore.py "$f" --yes
+          docker compose up -d --wait --wait-timeout 120
+          curl -fsS http://127.0.0.1:8790/health
+
+      - name: Journaux
+        if: always()
+        run: docker compose logs --no-color --tail 200; docker compose down -v

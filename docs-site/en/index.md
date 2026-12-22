@@ -13,7 +13,7 @@ hide:
   <p class="dx-lead">DiscordiaBot brings moderation, engagement, support and statistics together in one bot. You set everything up in a web dashboard, and the data stays with you.</p>
   <p class="dx-actions">
     <a class="dx-btn dx-btn-main" href="modules/">See the features</a>
-    <a class="dx-btn" href="getting-started/">Prepare the installation</a>
+    <a class="dx-btn" href="getting-started/">Install DiscordiaBot</a>
   </p>
   <figure class="dx-window">
     <a href="assets/screens/home.webp"><img src="assets/screens/home.webp" width="2040" height="1275" alt="Dashboard home: member count, active modules and one card per module with its switch"></a>
@@ -95,17 +95,17 @@ hide:
     <div><h3>A single file</h3><p>Everything fits in one SQLite database that you back up and restore with two included scripts.</p></div>
     <div><h3>The right to leave</h3><p>Members export or erase their data with <code>/donnees exporter</code> and <code>/donnees effacer</code>.</p></div>
     <div><h3>Measured access</h3><p>You choose which role opens which module. The dashboard records who changed what.</p></div>
-    <div><h3>Open code</h3><p>AGPL-3.0 licence: you will be able to read, change and share the code, and write your own modules.</p></div>
+    <div><h3>Open code</h3><p>AGPL-3.0 licence: you can read, change and share the code, and write your own modules.</p></div>
   </div>
   <p><a href="privacy/">Privacy in detail</a></p>
 </section>
 
 <section class="dx-end">
-  <h2>The code is coming soon</h2>
-  <p>This site presents DiscordiaBot before its source code opens. The installation is already documented, so you can prepare it.</p>
+  <h2>Install it on your machine</h2>
+  <p>The source code is public. The guide takes you from the Discord application to the first start, with Docker or Python.</p>
   <p class="dx-actions">
-    <a class="dx-btn dx-btn-main" href="getting-started/">Prepare the installation</a>
-    <a class="dx-btn" href="https://github.com/Aiglenoir77/discordiabot">Follow the project on GitHub</a>
+    <a class="dx-btn dx-btn-main" href="getting-started/">Install DiscordiaBot</a>
+    <a class="dx-btn" href="https://github.com/Aiglenoir77/discordiabot">See the code on GitHub</a>
   </p>
   <p class="dx-legal">DiscordiaBot is an independent project. It is not affiliated with, endorsed or sponsored by Discord Inc. or Riot Games, Inc. <a href="privacy/#non-affiliation">Full notice</a></p>
 </section>

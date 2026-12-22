@@ -1,0 +1,3 @@
+{% set bk = v.bank if v is defined and v.bank is defined and v.bank else (v.tips if v is defined and v.tips is defined and v.tips else none) %}
+{% if bk %}<div id="hx-tipbank" hidden>{% for k, h in bk.items() %}<div data-k="{{ k }}">{{ h|safe }}</div>{% endfor %}</div>{% endif %}
+{% include "lol/public_tipscript.html" %}

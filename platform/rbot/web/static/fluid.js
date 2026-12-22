@@ -1,0 +1,240 @@
+/* DiscordiaBot : interactions « Fluid Functionalism » en JS vanilla.
+   - Survol fluide : une seule surface par conteneur [data-fluid-hover], qui glisse
+     (transform) entre les éléments cliquables ; s'éteint dans le vide ; fondu à
+     l'entrée du pointeur (pas de glissement depuis l'ancienne position).
+   - Spotlight : variables --mx/--my sur .spotlight (effet Aceternity).
+   - Compteurs [data-ticker] (effet Magic UI « number ticker »).
+   - Thème clair/sombre mémorisé.
+*/
+(() => {
+  "use strict";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse = matchMedia("(pointer: coarse)").matches;
+
+  /* --- Thème ------------------------------------------------------------- */
+  const root = document.documentElement;
+  const stored = (() => { try { return localStorage.getItem("rbot-theme"); } catch { return null; } })();
+  root.dataset.theme = stored || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  window.rbotToggleTheme = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("rbot-theme", root.dataset.theme); } catch {}
+  };
+
+  /* --- Survol fluide ------------------------------------------------------ */
+  const ITEM_SELECTOR = "a[href], button:not(.fluid-skip), [data-hover-item], tr[data-href], label.check";
+
+  function setupFluidHover(container) {
+    if (coarse || container.dataset.fluidReady) return;
+    container.dataset.fluidReady = "1";
+    const hl = document.createElement("div");
+    hl.className = "fluid-highlight";
+    hl.setAttribute("aria-hidden", "true");
+    container.prepend(hl);
+    const SEAM = 4;
+    let current = null;
+    let visible = false;
+    let frame = 0;
+
+    const itemFrom = (target) => {
+      const el = target.closest(ITEM_SELECTOR);
+      if (!el || !container.contains(el)) return null;
+      // Remonter à l'enfant direct (ligne) quand l'élément est dans une ligne de tableau
+      const row = el.closest("tr");
+      const item = row && container.contains(row) ? row : el;
+      if (item.matches(".active, [aria-current='page'], [aria-selected='true'], [disabled]")) return "skip";
+      return item;
+    };
+
+    const place = (el, slide) => {
+      // offsetTop/offsetLeft ignorent les transforms ; on remonte jusqu'au conteneur
+      let x = 0, y = 0, n = el;
+      while (n && n !== container) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; if (n && !container.contains(n)) break; }
+      if (n !== container) { const a = el.getBoundingClientRect(), b = container.getBoundingClientRect(); x = a.left - b.left; y = a.top - b.top; }
+      hl.classList.toggle("no-slide", !slide);
+      hl.style.width = Math.round(el.offsetWidth) + "px";
+      hl.style.height = Math.round(el.offsetHeight) + "px";
+      hl.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      const r = getComputedStyle(el.tagName === "TR" ? el.firstElementChild || el : el).borderRadius;
+      if (r && r !== "0px") hl.style.borderRadius = r;
+    };
+
+    const show = (el) => {
+      if (el === current && visible) return;
+      const slide = visible && !reduced;
+      current = el;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        place(el, slide);
+        if (!visible) { hl.getBoundingClientRect(); }
+        hl.style.opacity = "1";
+        visible = true;
+      });
+    };
+    const hide = () => {
+      cancelAnimationFrame(frame);
+      hl.style.opacity = "0";
+      visible = false;
+      current = null;
+    };
+
+    container.addEventListener("pointermove", (e) => {
+      const el = itemFrom(e.target);
+      if (el === "skip") return hide();
+      if (el) return show(el);
+      // Seam de 4px : on garde l'élément allumé s'il est tout proche
+      if (current) {
+        const r = current.getBoundingClientRect();
+        if (e.clientX >= r.left - SEAM && e.clientX <= r.right + SEAM && e.clientY >= r.top - SEAM && e.clientY <= r.bottom + SEAM) return;
+      }
+      hide();
+    });
+    container.addEventListener("pointerleave", hide);
+    // Clavier : même rendu que la souris
+    container.addEventListener("focusin", (e) => {
+      const el = itemFrom(e.target);
+      if (el && el !== "skip" && e.target.matches(":focus-visible")) show(el);
+    });
+    container.addEventListener("focusout", (e) => { if (!container.contains(e.relatedTarget)) hide(); });
+  }
+
+  /* Bouton qui ouvre un onglet : <button data-goto-tab="nouveau"> */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-goto-tab]");
+    if (!b) return;
+    const t = document.querySelector(`[data-tab="${CSS.escape(b.dataset.gotoTab)}"]`);
+    if (t) { e.preventDefault(); t.click(); t.scrollIntoView({ block: "nearest" }); }
+  });
+
+  /* Lignes de tableau cliquables : <tr data-href="..."> */
+  document.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-href]");
+    if (tr && !e.target.closest("a, button, input, select, textarea, label")) location.href = tr.dataset.href;
+  });
+
+  /* Téléphone : le menu défile en ligne, la page ouverte doit y être visible */
+  const activeLink = document.querySelector(".sidebar nav a.active");
+  if (activeLink) { const bar = activeLink.closest("nav"); bar.scrollLeft = activeLink.offsetLeft - (bar.clientWidth - activeLink.offsetWidth) / 2; }
+
+  /* --- Compteurs animés -------------------------------------------------------- */
+  function setupTicker(el) {
+    const target = parseFloat(String(el.dataset.ticker).replace(",", "."));
+    if (!isFinite(target)) return;
+    const decimals = (String(el.dataset.ticker).split(/[.,]/)[1] || "").length;
+    const fmt = (v) => v.toLocaleString(document.documentElement.lang || "fr", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    if (reduced) { el.textContent = fmt(target); return; }
+    const start = performance.now(), dur = 900;
+    const ease = (t) => 1 - Math.pow(1 - t, 4);
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      el.textContent = fmt(target * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    el.textContent = fmt(0);
+    requestAnimationFrame(step);
+  }
+
+  /* --- Onglets ---------------------------------------------------------------
+     <div class="tabs" data-tabs="niveaux">
+       <button type="button" class="tab" data-tab="reglages"><span class="lbl">Réglages</span></button> …
+     </div>
+     <section data-tab-panel="reglages">…</section>
+     L'onglet actif est mémorisé dans l'URL (#reglages) ; #id d'un bloc ouvre l'onglet qui le contient ; un indicateur glisse (ressort moderate). */
+  function setupTabs(bar) {
+    if (bar.dataset.tabsReady) return;
+    bar.dataset.tabsReady = "1";
+    const tabs = [...bar.querySelectorAll("[data-tab]")];
+    if (!tabs.length) return;
+    const ind = document.createElement("span");
+    ind.className = "tab-indicator"; ind.setAttribute("aria-hidden", "true");
+    bar.prepend(ind);
+    bar.setAttribute("role", "tablist");
+    const panels = (id) => document.querySelectorAll(`[data-tab-panel="${CSS.escape(id)}"]`);
+    let first = true;
+    const select = (id, push) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.classList.toggle("active", on);
+        t.setAttribute("role", "tab");
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panels(t.dataset.tab).forEach((p) => { p.hidden = !on; p.setAttribute("role", "tabpanel"); });
+        if (on) {
+          if (first || reduced) ind.style.transition = "none";
+          ind.style.width = t.offsetWidth + "px";
+          ind.style.transform = `translateX(${t.offsetLeft}px)`;
+          if (first || reduced) { ind.getBoundingClientRect(); ind.style.transition = ""; }
+        }
+      });
+      first = false;
+      if (push) history.replaceState(null, "", "#" + id);
+    };
+    tabs.forEach((t) => {
+      t.addEventListener("click", () => select(t.dataset.tab, true));
+      t.addEventListener("keydown", (e) => {
+        const i = tabs.indexOf(t);
+        const next = e.key === "ArrowRight" ? tabs[(i + 1) % tabs.length] : e.key === "ArrowLeft" ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
+        if (next) { e.preventDefault(); next.focus(); select(next.dataset.tab, true); }
+      });
+    });
+    /* L'adresse peut viser un onglet (#membres) ou un bloc placé dans un onglet (#ligue) : l'onglet s'ouvre,
+       les blocs repliés qui le contiennent aussi, puis la page défile jusqu'à lui. */
+    const open = (hash) => {
+      let id = hash;
+      try { id = decodeURIComponent(hash); } catch (e) { /* adresse mal codée : gardée telle quelle */ }
+      if (tabs.some((t) => t.dataset.tab === id)) { select(id, false); return true; }
+      const el = id && document.getElementById(id);
+      if (!el) return false;
+      for (let p = el.closest("[data-tab-panel]"); p; p = p.parentElement.closest("[data-tab-panel]")) {
+        if (!tabs.some((t) => t.dataset.tab === p.dataset.tabPanel)) continue;
+        select(p.dataset.tabPanel, false);
+        for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+        requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+        return true;
+      }
+      return false;
+    };
+    addEventListener("hashchange", () => open(location.hash.slice(1)));
+    if (!open(location.hash.slice(1))) select(bar.dataset.default || tabs[0].dataset.tab, false);
+    addEventListener("resize", () => { const a = bar.querySelector(".tab.active"); if (a) { ind.style.width = a.offsetWidth + "px"; ind.style.transform = `translateX(${a.offsetLeft}px)`; } });
+  }
+
+  function init(scope = document) {
+    scope.querySelectorAll("[data-tabs]").forEach(setupTabs);
+    scope.querySelectorAll("[data-fluid-hover]").forEach(setupFluidHover);
+    // Survol fluide par défaut sur les tableaux dont les lignes contiennent des liens
+    // (la surface est placée dans le conteneur du tableau, jamais dans <tbody>)
+    scope.querySelectorAll("table").forEach((table) => {
+      const box = table.closest(".table-wrap") || table.parentElement;
+      if (box && !box.hasAttribute("data-fluid-hover") && table.querySelector("tbody tr[data-href], tbody tr a[href], tbody tr button")) {
+        box.setAttribute("data-fluid-hover", "");
+        setupFluidHover(box);
+      }
+    });
+    // taste-skill : un seul compteur animé par page, dans le héros ; les autres affichent leur valeur.
+    const tickers = [...scope.querySelectorAll("[data-ticker]")];
+    const heroTicker = tickers.find((el) => el.closest(".hero"));
+    tickers.forEach((el) => {
+      if (el === heroTicker) setupTicker(el);
+      else if (!el.textContent.trim()) el.textContent = Number(el.dataset.ticker).toLocaleString(document.documentElement.lang || "fr");
+    });
+  }
+
+  /* --- Image absente : l'initiale prend sa place --------------------------- */
+  function useInitial(img) {
+    const ph = document.createElement("span");
+    ph.className = `ph ${img.className}`.trim();
+    ph.setAttribute("aria-hidden", "true");
+    ph.textContent = img.dataset.initial;
+    img.replaceWith(ph);
+  }
+  document.addEventListener("error", (e) => {
+    if (e.target instanceof HTMLImageElement && e.target.dataset.initial) useInitial(e.target);
+  }, true);
+  document.querySelectorAll("img[data-initial]").forEach((img) => {
+    if (img.complete && !img.naturalWidth && img.currentSrc) useInitial(img);
+  });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => init());
+  else init();
+  window.rbotFluidInit = init;
+})();

@@ -1,0 +1,9 @@
+{# Formules officielles de croissance par niveau, en JavaScript : SOURCE UNIQUE partagée par le calculateur de la fiche
+   (onglet Statistiques) et le comparateur (/champions/comparer). Miroir exact de champdata.growth / stat_value /
+   round_half_up / fr_num (testé). Inclure une fois par page, avant le script qui s'en sert. #}
+<script>window.LXCalc=window.LXCalc||(function(){
+function g(n){var k=n-1;return k*(0.7025+0.0175*k)}
+function val(s,b,p,n){return s.m==="as"?b*(1+p*g(n)/100):(s.m==="flat"?b:b+p*g(n))}
+function rh(x,d){var f=Math.pow(10,d);return Math.floor(x*f+0.5+1e-9)/f}
+function fr(x,d){var t=rh(x,d).toFixed(d);if(t.indexOf(".")>-1)t=t.replace(/0+$/,"").replace(/\.$/,"");if(t==="-0"||t==="")t="0";return t.replace(".",{{ decimal_symbol()|tojson }})}
+return{g:g,val:val,rh:rh,fr:fr}})();</script>

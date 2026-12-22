@@ -1,0 +1,86 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Clash') }}{% endblock %}
+{% block head %}<style>
+  .cd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; justify-self: end; width: 100%; max-width: 420px; }
+  .cd > div { display: grid; justify-items: center; gap: 2px; padding: 16px 8px 12px; border-radius: 16px; border: 1px solid rgba(200, 170, 110, .3); background: linear-gradient(165deg, rgba(25, 38, 58, .9), rgba(13, 21, 34, .92)); }
+  .cd b { font-size: clamp(32px, 5vw, 46px); line-height: 1; font-weight: 800; letter-spacing: -.02em; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; }
+  .cd span { font-size: 12px; font-weight: 600; color: var(--hx-muted); }
+  .cd-cap { grid-column: 1 / -1; text-align: right; color: var(--hx-muted); font-size: 12.5px; }
+  .we { display: grid; gap: 16px; padding: 20px 22px; border-radius: 18px; }
+  .we-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .we-h h3 { margin: 0; font-size: 22px; color: #fff; letter-spacing: -.01em; }
+  .tl { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; padding-top: 22px; }
+  .tl::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 2px; background: linear-gradient(90deg, #4fa8ff, #c8aa6e 60%, rgba(200, 170, 110, .2)); border-radius: 2px; }
+  .tl-n { position: relative; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--hx-line); background: rgba(255, 255, 255, .03); }
+  .tl-n::before { content: ""; position: absolute; left: 14px; top: -20px; width: 14px; height: 14px; border-radius: 50%; background: var(--hx-night); border: 3px solid var(--nc, var(--hx-gold)); }
+  .tl-n.reg { --nc: var(--hx-blue); } .tl-n.go { --nc: var(--hx-gold); background: linear-gradient(180deg, rgba(200, 170, 110, .1), rgba(255, 255, 255, .02)); border-color: rgba(200, 170, 110, .35); }
+  .tl-n small { color: var(--hx-muted); font-size: 12px; font-weight: 600; } .tl-n b { color: #fff; font-size: 15px; line-height: 1.25; } .tl-n em { font-style: normal; color: var(--hx-muted); font-size: 12.5px; }
+  .tl-n .in { color: var(--hx-gold); font-weight: 700; font-size: 12.5px; }
+  .tm-grid { --min: 280px; align-items: start; }
+  .tm { display: grid; gap: 12px; }
+  .tm h3 { margin: 0; font-size: 17px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tm h3 .ui-tag { font-size: 12px; }
+  .tm ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .tm li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 10px; background: rgba(255, 255, 255, .03); font-size: 13px; }
+  .tm li .ui-tag { font-size: 11px; }
+  .ms { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 900px) { .cd { justify-self: stretch; max-width: none; } }
+  @media (max-width: 760px) { .tl { grid-auto-flow: row; padding: 0 0 0 26px; gap: 12px; } .tl::before { left: 9px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, #4fa8ff, #c8aa6e); } .tl-n::before { left: -25px; top: 14px; } .we { padding: 16px 14px; } .cd-cap { text-align: left; } }
+</style>{% endblock %}
+{% set rail_left_title = _('Week-ends Clash') %}{% set rail_right_title = _('Équipes et inscriptions') %}
+{% block top %}{% set first = cl.weekends[0] if (cl is defined and cl and cl.weekends) else None %}
+<header class="lx-head" style="--ha: rgba(200,170,110,.18)">
+  <div class="lx-head-in">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-trophy" aria-hidden="true"></span>{{ _('Clash') }}</span>
+      <h1 class="lx-in" style="--i:1">{{ _('Tournois') }} <em>{{ _('Clash') }}</em></h1>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('Prochains week-ends et équipes des membres de %(guild_name)s (heure de Paris).', guild_name=guild_name) }}</p>
+    </div>
+    {% if first %}
+    <div class="cd lx-in" style="--i:3" role="timer" aria-label="{{ _('Premier match de %(name)s %(valeur)s', name=first.name, valeur=_('passé') if first.start_in.past else _('dans %(d)s jours %(h)s heures %(m)s minutes', d=first.start_in.d, h=first.start_in.h, m=first.start_in.m)) }}">
+      <div><b class="num">{{ first.start_in.d }}</b><span>{{ _('jour%(s)s', s='s' if first.start_in.d != 1) }}</span></div>
+      <div><b class="num">{{ first.start_in.h }}</b><span>{{ _('heure%(s)s', s='s' if first.start_in.h != 1) }}</span></div>
+      <div><b class="num">{{ first.start_in.m }}</b><span>{{ _('minute%(s)s', s='s' if first.start_in.m != 1) }}</span></div>
+      <span class="cd-cap">{{ _('avant le premier match · %(start)s', start=first.start) }}</span>
+    </div>
+    {% endif %}
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}{% set first = cl.weekends[0] if (cl is defined and cl and cl.weekends) else None %}
+{% if first %}<nav class="lx-rc" aria-label="{{ _('Sommaire Clash') }}"><h2>{{ _('Week-ends') }}</h2><div class="lx-chips">{% for w in cl.weekends %}<a class="lx-c" href="#h-we{{ loop.index }}">{{ w.name }}</a>{% endfor %}<a class="lx-c" href="#h-tm">{{ _('Équipes') }}</a><a class="lx-c" href="#h-ms">{{ _('Pas encore inscrits') }}</a></div></nav>
+<section class="lx-rc"><h2>{{ _('Prochain départ') }}</h2><p class="muted" style="margin:0;font-size:13px;line-height:1.5">{{ _('%(name)s : premier match %(start)s. Fin des inscriptions %(reg)s.', name=first.name, start=first.start, reg=first.reg) }}</p></section>{% endif %}{% endblock %}
+{% block rail_right %}{% set first = cl.weekends[0] if (cl is defined and cl and cl.weekends) else None %}
+{% if first %}{% set w = first %}
+  <section class="lx-rc" aria-labelledby="h-tm">
+    <h2 id="h-tm">{{ _('Équipes de la communauté') }}</h2>
+    {% if w.teams %}<div class="lx-grid tm-grid" style="--min:100%">{% for t in w.teams %}<article class="lx-card tm"><h3>{{ t.name or _('Équipe') }}{% if t.abbr %}<span class="ui-tag gold">{{ t.abbr }}</span>{% endif %}</h3>
+      <ul>{% for mb in t.members %}<li><span>{{ mb.name }}</span>{% if mb.role %}<span class="ui-tag">{{ mb.role }}</span>{% endif %}</li>{% endfor %}</ul></article>{% endfor %}</div>
+    {% else %}<div class="lx-empty"><span class="ic ic-trophy" aria-hidden="true"></span><p>{{ _('Personne de la communauté n\'est inscrit pour l\'instant.') if w.checked else _('Les inscriptions sont vérifiées dans les 3 jours précédant le tournoi.') }}</p></div>{% endif %}
+  </section>
+  <section class="lx-rc" aria-labelledby="h-ms">
+    <h2 id="h-ms">{{ _('Pas encore inscrits') }}</h2>
+    {% if w.missing and w.checked %}<div class="ms">{% for n in w.missing %}<span class="ui-tag ko" style="font-size:13px;padding:5px 12px">{{ n }}</span>{% endfor %}</div>
+    {% else %}<div class="lx-empty"><span class="ic ic-check" aria-hidden="true"></span><p>{{ _('Tout le monde est inscrit.') if w.checked else _('Vérification à venir.') }}</p></div>{% endif %}
+  </section>
+{% endif %}{% endblock %}
+{% block content %}
+{% set first = cl.weekends[0] if (cl is defined and cl and cl.weekends) else None %}
+{% if first %}
+{% for w in cl.weekends %}
+<section class="lx-blk" aria-labelledby="h-we{{ loop.index }}">
+  <div class="lx-card flat we">
+    <div class="we-h"><h3 id="h-we{{ loop.index }}">{{ w.name }} <small class="muted" style="font-size:13px;font-weight:500">{{ _('· premier match %(start)s', start=w.start) }}</small></h3>
+      <span class="ui-tag gold"><span class="ic ic-clock" aria-hidden="true"></span>{{ _('Fin des inscriptions :') }} <b style="margin-left:3px">{{ w.reg }}</b></span></div>
+    <div class="tl">
+      <div class="tl-n reg"><small>{{ _('Inscriptions') }}</small><b>{{ _('Fin des inscriptions') }}</b><em>{{ w.reg }}</em>{% if not w.reg_in.past %}<span class="in">{{ _('dans %(d)s j %(h)s h', d=w.reg_in.d, h=w.reg_in.h) }}</span>{% endif %}</div>
+      {% for d in w.days %}<div class="tl-n go"><small>{{ _('Jour %(v)s', v=d.n) }}</small><b>{{ _('Début %(start)s', start=d.start) }}</b><em>{{ _('inscriptions jusqu\'au %(reg)s', reg=d.reg) }}</em>{% if not d.start_in.past %}<span class="in">{{ _('dans %(d)s j %(h)s h', d=d.start_in.d, h=d.start_in.h) }}</span>{% endif %}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-trophy" aria-hidden="true"></span><h3>{{ _('Aucun tournoi à venir') }}</h3><p>{{ _('Les prochains week-ends Clash apparaîtront ici dès qu\'ils sont annoncés par Riot.') }}</p></div>
+{% endif %}
+{% endblock %}

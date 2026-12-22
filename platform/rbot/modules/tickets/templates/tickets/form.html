@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ panel.title or _('Nouveau panneau') }} · {{ module.title }}{% endblock %}
+{% block content %}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  #tk-cats { display: flex; flex-direction: column; gap: 12px; }
+  .tk-cat { border-radius: var(--radius); background: var(--surface-3); box-shadow: var(--shadow-surface-2); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .tk-cat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tk-cat-head strong { font-size: var(--fs-subtitle); }
+  .tk-tools { display: flex; gap: 4px; }
+  .tk-tools .btn { width: 32px; padding: 0; }
+  .tk-sub { font-size: var(--fs-body); font-variation-settings: var(--w-semibold); }
+  .tk-roles { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; }
+  .tk-q { display: grid; grid-template-columns: 1.3fr 1.3fr auto auto auto; gap: 8px; align-items: end; }
+  .tk-q label.check { font-size: var(--fs-caption); min-height: var(--control-h); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; }
+  .back { display: inline-block; margin-bottom: 16px; }
+  .flash ul { margin: 4px 0 0; padding-left: 18px; }
+  /* Aperçu Discord : couleurs Discord autorisées dans .dc-preview */
+  .dc-preview .dc-embed h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+  .dc-preview .dc-embed p { margin: 0; white-space: pre-wrap; }
+  .dc-preview .tk-comps { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+  .dc-preview .tk-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dc-preview .tk-btn { border-radius: 4px; padding: 5px 14px; font-size: 14px; font-variation-settings: var(--w-semibold); color: #fff; background: #5865f2; }
+  .dc-preview .tk-select { background: #1e1f22; border-radius: 4px; padding: 8px 12px; color: #949ba4; display: flex; justify-content: space-between; }
+  .dc-preview .tk-select-list { background: #2b2d31; border-radius: 4px; padding: 4px 12px; font-size: 14px; }
+  .dc-preview .tk-select-list small { color: #949ba4; display: block; }
+  @media (max-width: 900px) { .tk-q { grid-template-columns: 1fr 1fr; } }
+</style>
+{{ ui.module_header(module, enabled) }}
+<a class="back" href="/modules/{{ module.name }}">{{ _('← Tickets de support') }}</a>
+
+{% if errors %}
+<div class="flash error"><span><strong>{{ _('Le panneau n\'a pas été enregistré :') }}</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>
+{% endif %}
+
+{% if not core.connected %}<div class="flash info"><span>{{ _('Bot hors ligne : la publication est indisponible.') }}</span></div>{% endif %}
+
+<form method="post" action="/modules/{{ module.name }}/panels/{{ panel.id if panel.id else 'new' }}" id="tk-form">
+  <input type="hidden" name="categories_json" id="tk-json" value="{{ categories_json }}">
+  <div class="tabs" data-tabs="tk-form">
+    <button type="button" class="tab" data-tab="panneau"><span class="lbl">{{ _('Panneau') }}</span></button>
+    <button type="button" class="tab" data-tab="categories"><span class="lbl">{{ _('Catégories') }}</span><span class="tab-n" id="tk-count"></span></button>
+  </div>
+
+  <section class="card" data-tab-panel="panneau">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Publication') }}</h3><p>{{ _('Le salon où les membres trouvent le panneau.') }}</p></div>
+      <div class="section-body">
+        {{ ui.channel_select("channel_id", channels, panel.channel_id, _('Salon de publication')) }}
+        {{ ui.checkbox("enabled", panel.enabled, _('Panneau actif (ouverture de tickets possible)')) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Message') }}</h3><p>{{ _('Embed affiché au-dessus des boutons. Markdown Discord accepté.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("title", panel.title, _('Titre de l\'embed')) }}
+          {{ ui.input("color", panel.color, _('Couleur'), type="color") }}
+        </div>
+        {{ ui.textarea("description", panel.description, _('Description'), rows=4) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Style') }}</h3><p>{{ _('Un bouton par catégorie, ou un menu déroulant.') }}</p></div>
+      <div class="section-body">
+        <label>{{ _('Style') }}
+          <select name="style" id="tk-style">
+            {% for k, v in styles.items() %}<option value="{{ k }}" {{ 'selected' if panel.style == k }}>{{ v }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" data-tab-panel="categories">
+    <div class="card-head">
+      <div><h2>{{ _('Catégories de tickets') }}</h2>
+        <small class="muted">{{ _('Chaque catégorie devient un bouton (ou une option du menu). Choisis une catégorie Discord') }} <strong>{{ _('existante') }}</strong> {{ _('où créer les salons, et les rôles staff qui verront les tickets.') }}</small></div>
+      <button type="button" class="btn" id="tk-add">{{ _('Ajouter une catégorie') }}</button>
+    </div>
+    <p class="muted"><small>{{ _('Modèle de nom :') }} <code>{number}</code> <code>{username}</code> <code>{user_id}</code> <code>{category}</code>. {{ _('Message d\'accueil :') }} <code>{user}</code> <code>{username}</code> <code>{category}</code> <code>{number}</code>.</small></p>
+    {% if not dcategories %}<div class="flash info"><span>{{ _('Bot hors ligne : saisis les ids de catégorie Discord et de rôles (séparés par des virgules).') }}</span></div>{% endif %}
+    <div id="tk-cats"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>{{ _('Aperçu') }}</h2>{% if link %}<a href="{{ link }}" target="_blank" rel="noopener">{{ _('Voir le message sur Discord ↗') }}</a>{% endif %}</div>
+    <div class="dc-preview">
+      <div class="dc-embed" id="pv-embed"><h3 id="pv-title"></h3><p id="pv-desc"></p></div>
+      <div class="tk-comps" id="pv-comps"></div>
+    </div>
+  </section>
+
+  <div class="form-footer">
+    {% if panel.id %}
+    <button class="btn" name="action" value="publish" {{ 'disabled' if not core.connected }}>{{ _('Enregistrer et mettre à jour le panneau') if panel.message_id else _('Enregistrer et publier') }}</button>
+    {% endif %}
+    <button class="btn primary" name="action" value="save">{{ _('Enregistrer le panneau') }}</button>
+  </div>
+</form>
+
+{% if panel.id %}
+<section class="card">
+  <div class="section">
+    <div class="section-head"><h3>{{ _('Suppression') }}</h3><p>{{ _('Les tickets existants sont conservés.') }}</p></div>
+    <div class="section-body">
+      <form method="post" action="/modules/{{ module.name }}/panels/{{ panel.id }}/delete" class="actions" data-confirm="{{ _('Supprimer ce panneau ? Les tickets existants sont conservés.') }}" onsubmit="return confirm(this.dataset.confirm);">
+        {% if panel.message_id %}{{ ui.checkbox("delete_message", true, _('Supprimer aussi le message Discord')) }}{% endif %}
+        <button class="btn danger">{{ _('Supprimer le panneau') }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<script>
+(function () {
+  const TXT = {{ {'rolesIds': _('Rôles staff (ids)'), 'roles': _('Rôles staff'), 'dcatId': _('Catégorie Discord (id)'), 'dcat': _('Catégorie Discord des tickets'), 'choose': _('— choisir —'), 'unknown': _('Inconnue'), 'question': _('Question'), 'qExample': _('Ex. : Quel est ton pseudo en jeu ?'), 'hint': _('Indication'), 'required': _('Obligatoire'), 'long': _('Réponse longue'), 'qDel': _('Supprimer la question'), 'newCat': _('Nouvelle catégorie'), 'up': _('Monter'), 'down': _('Descendre'), 'del': _('Supprimer'), 'catDel': _('Supprimer la catégorie'), 'label': _('Libellé'), 'emoji': _('Emoji'), 'descMenu': _('Description (menu déroulant)'), 'nameTpl': _('Modèle de nom du salon'), 'welcome': _('Message d\'accueil'), 'emptyDefault': _('Vide = message par défaut.'), 'qOpen': _('Questions à l\'ouverture'), 'qAdd': _('Ajouter une question'), 'noCat': _('Aucune catégorie : ajoute-en au moins une.'), 'selPh': _('Choisis le type de demande…')}|tojson }};
+  const ROLES = {{ roles|tojson }};
+  const DCATS = {{ dcategories|tojson }};
+  const MAX_CATS = {{ max_categories }}, MAX_Q = {{ max_questions }};
+  const DEFAULT_TEMPLATE = {{ default_template|tojson }}, DEFAULT_WELCOME = {{ default_welcome|tojson }};
+  const form = document.getElementById("tk-form");
+  const hidden = document.getElementById("tk-json");
+  const box = document.getElementById("tk-cats");
+  const F = n => form.elements.namedItem(n);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  let cats;
+  try { cats = JSON.parse(hidden.value || "[]"); } catch (e) { cats = []; }
+  if (!Array.isArray(cats)) cats = [];
+
+  function blank() {
+    return { id: null, label: "", emoji: "", description: "", staff_role_ids: [], discord_category_id: "",
+             name_template: DEFAULT_TEMPLATE, welcome_message: "", questions: [] };
+  }
+  function save() { hidden.value = JSON.stringify(cats); preview(); }
+
+  function rolesHtml(c, i) {
+    const sel = new Set((c.staff_role_ids || []).map(String));
+    if (!ROLES.length) return `<label>${TXT.rolesIds}<input data-f="staff_text" value="${esc([...sel].join(", "))}" placeholder="123456789012345678"></label>`;
+    return `<div><span class="tk-sub">${TXT.roles}</span><div class="tk-roles">` + ROLES.map(r =>
+      `<label class="check"><input type="checkbox" data-f="staff" value="${esc(r.id)}" ${sel.has(r.id) ? "checked" : ""}> @${esc(r.name)}</label>`).join("") + `</div></div>`;
+  }
+  function dcatHtml(c) {
+    if (!DCATS.length) return `<label>${TXT.dcatId}<input data-f="discord_category_id" value="${esc(c.discord_category_id)}"></label>`;
+    const known = DCATS.some(d => d.id === String(c.discord_category_id));
+    return `<label>${TXT.dcat}<select data-f="discord_category_id"><option value="">${TXT.choose}</option>` +
+      DCATS.map(d => `<option value="${esc(d.id)}" ${d.id === String(c.discord_category_id) ? "selected" : ""}>${esc(d.name)}</option>`).join("") +
+      (c.discord_category_id && !known ? `<option value="${esc(c.discord_category_id)}" selected>${TXT.unknown} (${esc(c.discord_category_id)})</option>` : "") +
+      `</select></label>`;
+  }
+  function questionHtml(q, j) {
+    return `<div class="tk-q" data-q="${j}">
+      <label>${TXT.question} ${j + 1}<input data-qf="label" value="${esc(q.label)}" maxlength="45" placeholder="${esc(TXT.qExample)}"></label>
+      <label>${TXT.hint}<input data-qf="placeholder" value="${esc(q.placeholder)}" maxlength="100"></label>
+      <label class="check"><input type="checkbox" data-qf="required" ${q.required !== false ? "checked" : ""}> ${TXT.required}</label>
+      <label class="check"><input type="checkbox" data-qf="long" ${q.long ? "checked" : ""}> ${TXT.long}</label>
+      <button type="button" class="btn small danger" data-act="qdel" title="${esc(TXT.qDel)}" aria-label="${esc(TXT.qDel)}">✕</button></div>`;
+  }
+  function render() {
+    box.innerHTML = cats.map((c, i) => `<div class="tk-cat" data-i="${i}">
+      <div class="tk-cat-head"><strong>${esc(c.emoji)} ${esc(c.label) || TXT.newCat}</strong>
+        <div class="tk-tools"><button type="button" class="btn small ghost" data-act="up" title="${esc(TXT.up)}" aria-label="${esc(TXT.up)}">↑</button>
+        <button type="button" class="btn small ghost" data-act="down" title="${esc(TXT.down)}" aria-label="${esc(TXT.down)}">↓</button>
+        <button type="button" class="btn small danger" data-act="del" title="${esc(TXT.del)}" aria-label="${esc(TXT.catDel)}">✕</button></div></div>
+      <div class="row">
+        <label>${TXT.label}<input data-f="label" value="${esc(c.label)}" maxlength="80" placeholder="Support"></label>
+        <label>${TXT.emoji}<input data-f="emoji" value="${esc(c.emoji)}" placeholder="🛠️"></label>
+        <label>${TXT.descMenu}<input data-f="description" value="${esc(c.description)}" maxlength="100"></label>
+      </div>
+      <div class="row">${dcatHtml(c)}
+        <label>${TXT.nameTpl}<input data-f="name_template" value="${esc(c.name_template)}" maxlength="100"></label></div>
+      ${rolesHtml(c, i)}
+      <label>${TXT.welcome}<textarea data-f="welcome_message" rows="3" placeholder="${esc(DEFAULT_WELCOME)}">${esc(c.welcome_message)}</textarea>
+        <small class="muted">${TXT.emptyDefault}</small></label>
+      <div><span class="tk-sub">${TXT.qOpen} (${(c.questions || []).length}/${MAX_Q})</span>
+        <div class="stack" style="gap:8px;margin-top:6px">${(c.questions || []).map(questionHtml).join("")}</div>
+        <button type="button" class="btn small" data-act="qadd" style="margin-top:8px" ${(c.questions || []).length >= MAX_Q ? "disabled" : ""}>${TXT.qAdd}</button></div>
+    </div>`).join("") || `<p class="muted">${TXT.noCat}</p>`;
+    document.getElementById("tk-count").textContent = `${cats.length}/${MAX_CATS}`;
+    document.getElementById("tk-add").disabled = cats.length >= MAX_CATS;
+    save();
+  }
+  box.addEventListener("input", onField);
+  box.addEventListener("change", onField);
+  function onField(e) {
+    const card = e.target.closest(".tk-cat"); if (!card) return;
+    const c = cats[+card.dataset.i]; const el = e.target;
+    if (el.dataset.f === "staff") {
+      c.staff_role_ids = [...card.querySelectorAll('input[data-f="staff"]:checked')].map(x => x.value);
+    } else if (el.dataset.f === "staff_text") {
+      c.staff_role_ids = el.value.split(/[\s,;]+/).filter(x => /^\d+$/.test(x));
+    } else if (el.dataset.f) {
+      c[el.dataset.f] = el.value;
+      if (el.dataset.f === "label" || el.dataset.f === "emoji") card.querySelector(".tk-cat-head strong").textContent = `${c.emoji} ${c.label}`.trim() || TXT.newCat;
+    } else if (el.dataset.qf) {
+      const q = c.questions[+el.closest(".tk-q").dataset.q];
+      q[el.dataset.qf] = el.type === "checkbox" ? el.checked : el.value;
+    }
+    save();
+  }
+  box.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-act]"); if (!btn) return;
+    const i = +btn.closest(".tk-cat").dataset.i, act = btn.dataset.act;
+    if (act === "del") cats.splice(i, 1);
+    if (act === "up" && i > 0) [cats[i - 1], cats[i]] = [cats[i], cats[i - 1]];
+    if (act === "down" && i < cats.length - 1) [cats[i + 1], cats[i]] = [cats[i], cats[i + 1]];
+    if (act === "qadd") { cats[i].questions = cats[i].questions || []; if (cats[i].questions.length < MAX_Q) cats[i].questions.push({label: "", placeholder: "", required: true, long: false}); }
+    if (act === "qdel") cats[i].questions.splice(+btn.closest(".tk-q").dataset.q, 1);
+    render();
+  });
+  document.getElementById("tk-add").addEventListener("click", () => { if (cats.length < MAX_CATS) { cats.push(blank()); render(); } });
+
+  function preview() {
+    document.getElementById("pv-embed").style.borderColor = F("color").value;
+    document.getElementById("pv-title").textContent = F("title").value;
+    document.getElementById("pv-desc").textContent = F("description").value;
+    const named = cats.filter(c => c.label || c.emoji);
+    let html = "";
+    if (F("style").value === "select") {
+      html = `<div class="tk-select"><span>${esc(TXT.selPh)}</span><span>▾</span></div><div class="tk-select-list">` +
+        named.map(c => `<div>${esc(c.emoji)} ${esc(c.label)}${c.description ? `<small>${esc(c.description)}</small>` : ""}</div>`).join("") + `</div>`;
+    } else {
+      for (let i = 0; i < named.length; i += 5)
+        html += `<div class="tk-row">` + named.slice(i, i + 5).map(c => `<span class="tk-btn">${esc(c.emoji)} ${esc(c.label)}</span>`).join("") + `</div>`;
+    }
+    document.getElementById("pv-comps").innerHTML = html;
+  }
+  form.addEventListener("input", e => { if (!box.contains(e.target)) preview(); });
+  form.addEventListener("change", e => { if (!box.contains(e.target)) preview(); });
+  if (!cats.length) cats.push(blank());
+  render();
+})();
+</script>
+{% endblock %}

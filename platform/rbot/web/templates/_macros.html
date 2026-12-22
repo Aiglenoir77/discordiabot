@@ -1,0 +1,101 @@
+{# Composants de formulaire communs. Usage : {% import "_macros.html" as ui %} #}
+
+{# En-tête de page de module avec bouton activer/désactiver #}
+{% macro module_header(module, enabled) %}
+<header class="page-head">
+  <div style="display:flex;gap:14px;align-items:flex-start">
+    <span class="module-icon" style="width:44px;height:44px;font-size:22px;border-radius:12px">{{ module.icon }}</span>
+    <div>
+      <h1>{{ module.title }}</h1>
+      <p class="muted">{{ module.description }}</p>
+    </div>
+  </div>
+  <form method="post" action="/modules/{{ module.name }}/toggle" class="actions">
+    <span class="badge {{ 'ok' if enabled else '' }}">{{ _('Actif') if enabled else _('Inactif') }}</span>
+    <button class="switch {{ 'on' if enabled }}" role="switch" aria-checked="{{ 'true' if enabled else 'false' }}" aria-label="{{ _('Désactiver le module') if enabled else _('Activer le module') }}" title="{{ _('Désactiver le module') if enabled else _('Activer le module') }}"><span></span></button>
+  </form>
+</header>
+{% if module.external %}<div class="flash info"><span>{{ _("Module tiers non audité : il s'exécute dans le processus du bot avec tous ses droits. N'activez que du code en qui vous avez confiance.") }}</span></div>{% endif %}
+{% if not enabled %}<div class="flash info"><span>{{ _("Ce module est désactivé : réglages conservés, aucune action sur Discord.") }}</span></div>{% endif %}
+{% endmacro %}
+
+{# Les cinq onglets communs à toutes les pages de jeu. Chaque page fournit les panneaux data-tab-panel
+   apercu, membres, suivi, competition et reglages. #}
+{% macro game_tabs(name, members=none, todo=0) %}
+<div class="tabs" data-tabs="{{ name }}">
+  <button type="button" class="tab" data-tab="apercu"><span class="lbl">{{ _("Vue d'ensemble") }}</span></button>
+  <button type="button" class="tab" data-tab="membres"><span class="lbl">{{ _("Membres") }}</span>{% if members is not none %}<span class="tab-n">{{ members }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="suivi"><span class="lbl">{{ _("Suivi & annonces") }}</span></button>
+  <button type="button" class="tab" data-tab="competition"><span class="lbl">{{ _("Compétition") }}</span>{% if todo %}<span class="tab-n">{{ todo }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
+</div>
+{% endmacro %}
+
+{# Lignes « titre + aide à gauche, commande à droite » (cartes d'état et de réglages) #}
+{% macro toggle_row(name, checked, title, hint="") %}
+<label class="set-row"><span class="tx"><b>{{ title }}</b>{% if hint %}<small>{{ hint }}</small>{% endif %}</span><input type="checkbox" class="toggle" name="{{ name }}" {{ 'checked' if checked }}></label>
+{% endmacro %}
+{% macro channel_row(name, channels, selected, title, hint="") %}
+<div class="set-row"><label class="tx" for="f-{{ name }}"><b>{{ title }}</b>{% if hint %}<small>{{ hint }}</small>{% endif %}</label>{{ _channel_field(name, channels, selected, True, 'id="f-' ~ name ~ '" class="ctl"') }}</div>
+{% endmacro %}
+{% macro link_row(title, hint, href, action) %}
+<div class="set-row"><span class="tx"><b>{{ title }}</b>{% if hint %}<small>{{ hint }}</small>{% endif %}</span><a class="btn small" href="{{ href }}" aria-label="{{ action }} : {{ title }}">{{ action }}</a></div>
+{% endmacro %}
+{# state : ok, warn, error ou off. Usage : {% call ui.status_row('ok', titre) %}…{% endcall %} #}
+{% macro status_row(state, title) %}
+<div class="set-row"><span class="state {{ state }}" role="img" aria-label="{{ {'ok': _('En ordre'), 'warn': _('À compléter'), 'error': _('En erreur')}.get(state, _('Inactif')) }}"></span>{{ caller() }}</div>
+{% endmacro %}
+{% macro fold_title(title, hint="") %}<span class="tx"><b>{{ title }}</b>{% if hint %}<small>{{ hint }}</small>{% endif %}</span>{% endmacro %}
+
+{# Liste des salons textuels ; repli sur saisie d'id si le bot est hors ligne #}
+{% macro channel_select(name, channels, selected, label=none, allow_empty=True) %}
+<label>{{ label if label is not none else _("Salon") }}
+  {{ _channel_field(name, channels, selected, allow_empty) }}
+</label>
+{% endmacro %}
+
+{% macro _channel_field(name, channels, selected, allow_empty=True, attrs="") %}
+  {% if channels %}
+  <select name="{{ name }}" {{ attrs|safe }}>
+    {% if allow_empty %}<option value="">{{ _("— aucun —") }}</option>{% endif %}
+    {% for c in channels %}
+      <option value="{{ c.id }}" {{ 'selected' if c.id == (selected|string) }}>#{{ c.name }}{% if c.category %} ({{ c.category }}){% endif %}</option>
+    {% endfor %}
+  </select>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected or '' }}" placeholder="{{ _('Id du salon (bot hors ligne)') }}" {{ attrs|safe }}>
+  {% endif %}
+{% endmacro %}
+
+{% macro role_select(name, roles, selected, label=none, allow_empty=True) %}
+<label>{{ label if label is not none else _("Rôle") }}
+  {% if roles %}
+  <select name="{{ name }}">
+    {% if allow_empty %}<option value="">{{ _("— aucun —") }}</option>{% endif %}
+    {% for r in roles %}
+      <option value="{{ r.id }}" {{ 'selected' if r.id == (selected|string) }}>@{{ r.name }}</option>
+    {% endfor %}
+  </select>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected or '' }}" placeholder="{{ _('Id du rôle (bot hors ligne)') }}">
+  {% endif %}
+</label>
+{% endmacro %}
+
+{% macro checkbox(name, checked, label) %}
+<label class="check"><input type="checkbox" name="{{ name }}" {{ 'checked' if checked }}> {{ label }}</label>
+{% endmacro %}
+
+{% macro textarea(name, value, label, rows=5, hint="") %}
+<label>{{ label }}
+  <textarea name="{{ name }}" rows="{{ rows }}">{{ value or '' }}</textarea>
+  {% if hint %}<small class="muted">{{ hint }}</small>{% endif %}
+</label>
+{% endmacro %}
+
+{% macro input(name, value, label, type="text", hint="") %}
+<label>{{ label }}
+  <input type="{{ type }}" name="{{ name }}" value="{{ value if value is not none else '' }}">
+  {% if hint %}<small class="muted">{{ hint }}</small>{% endif %}
+</label>
+{% endmacro %}

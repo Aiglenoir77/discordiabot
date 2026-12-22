@@ -1,0 +1,585 @@
+# Catalogue de traduction DiscordiaBot (domaine tempvoice), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: tempvoice 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(channel)s (`%(name)s`) créé par %(member)s."
+msgstr "%(channel)s (`%(name)s`) created by %(member)s."
+
+#, python-format
+msgid "%(name)s possède déjà un salon temporaire."
+msgstr "%(name)s already owns a temporary channel."
+
+msgid "0 = débit par défaut ; plafonné par le niveau de boost"
+msgstr "0 = default bitrate; capped by the boost level"
+
+msgid "0 = illimité"
+msgstr "0 = unlimited"
+
+msgid "0 = illimité, max 99"
+msgstr "0 = unlimited, max 99"
+
+msgid "0 = immédiat"
+msgstr "0 = immediate"
+
+msgid "Action inconnue."
+msgstr "Unknown action."
+
+msgid "Action possible uniquement sur le serveur."
+msgstr "This action is only possible on the server."
+
+msgid "Associer le salon"
+msgstr "Link the channel"
+
+msgid "Associer un salon existant"
+msgstr "Link an existing channel"
+
+msgid "Aucun hub pour l'instant"
+msgstr "No hub yet"
+
+msgid "Aucun salon temporaire actif"
+msgstr "No active temporary channel"
+
+msgid "Catégorie"
+msgstr "Category"
+
+msgid "Catégorie des salons créés"
+msgstr "Category of created channels"
+
+msgid "Catégorie introuvable."
+msgstr "Category not found."
+
+msgid "Ce membre est déjà propriétaire."
+msgstr "This member is already the owner."
+
+msgid "Ce membre n'est pas dans le salon."
+msgstr "This member is not in the channel."
+
+msgid "Ce qui se passe quand le propriétaire part, et l'outil de gestion dans le salon."
+msgstr "What happens when the owner leaves, and the management tool in the channel."
+
+msgid "Ce salon est déjà un hub."
+msgstr "This channel is already a hub."
+
+msgid "Ce salon est un salon temporaire."
+msgstr "This channel is a temporary channel."
+
+msgid "Ce salon n'est pas (ou plus) un salon vocal temporaire."
+msgstr "This channel is not (or no longer) a temporary voice channel."
+
+msgid "Ce salon n'existe plus."
+msgstr "This channel no longer exists."
+
+msgid ""
+"Crée un hub ci-dessous, ou associe un salon vocal existant : il suffira de le rejoindre pour obtenir son "
+"propre salon."
+msgstr "Create a hub below, or link an existing voice channel: joining it is enough to get your own channel."
+
+msgid "Créer le hub"
+msgstr "Create the hub"
+
+msgid "Créer un hub"
+msgstr "Create a hub"
+
+msgid "Créé le"
+msgstr "Created on"
+
+msgid "Cycle de vie"
+msgstr "Lifecycle"
+
+msgid "Discord a refusé l'action, réessaie plus tard."
+msgstr "Discord refused the action, try again later."
+
+#, python-format
+msgid "Discord a refusé la création du salon (%(status)s)."
+msgstr "Discord refused to create the channel (%(status)s)."
+
+msgid "Discord a refusé la création du salon."
+msgstr "Discord refused to create the channel."
+
+msgid "Discord a refusé la suppression du salon."
+msgstr "Discord refused to delete the channel."
+
+msgid "Discord limite les renommages (2 toutes les 10 minutes) : réessaie plus tard."
+msgstr "Discord limits renames (2 every 10 minutes): try again later."
+
+msgid "Débit (kbit/s)"
+msgstr "Bitrate (kbit/s)"
+
+msgid "Délai avant suppression d'un salon vide et limite de création."
+msgstr "Delay before an empty channel is deleted, and creation limit."
+
+msgid "Délai entre deux créations par membre (s)"
+msgstr "Delay between two creations per member (s)"
+
+msgid "Déverrouiller ton salon"
+msgstr "Unlock your channel"
+
+msgid "Enregistrer le hub"
+msgstr "Save the hub"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+msgid "Expulser un membre de ton salon"
+msgstr "Kick a member from your channel"
+
+#, python-format
+msgid "Expulsé du vocal temporaire par %(user)s"
+msgstr "Kicked from the temporary voice channel by %(user)s"
+
+#, python-format
+msgid "Expulsé par %(user)s"
+msgstr "Kicked by %(user)s"
+
+msgid "Fermer (supprimer) ce salon temporaire ?"
+msgstr "Close (delete) this temporary channel?"
+
+msgid "Fermer le salon"
+msgstr "Close the channel"
+
+msgid "Garde-fous contre la multiplication des salons."
+msgstr "Safeguards against channel proliferation."
+
+msgid "Gérer ton salon vocal temporaire"
+msgstr "Manage your temporary voice channel"
+
+msgid "Hub créé : rejoignez-le pour créer un vocal temporaire."
+msgstr "Hub created: join it to create a temporary voice channel."
+
+msgid "Hub de vocaux temporaires (tableau de bord)"
+msgstr "Temporary voice hub (dashboard)"
+
+msgid "Hub de vocaux temporaires supprimé (tableau de bord)"
+msgstr "Temporary voice hub deleted (dashboard)"
+
+msgid "Hub enregistré."
+msgstr "Hub saved."
+
+msgid "Hub introuvable."
+msgstr "Hub not found."
+
+msgid "Hub supprimé (salon Discord supprimé)."
+msgstr "Hub deleted (Discord channel deleted)."
+
+msgid "Hub supprimé."
+msgstr "Hub deleted."
+
+msgid "Hubs"
+msgstr "Hubs"
+
+#, python-format
+msgid "Id de catégorie (vide = %(label)s)"
+msgstr "Category ID (empty = %(label)s)"
+
+msgid "Id du salon vocal (bot hors ligne)"
+msgstr "Voice channel ID (bot offline)"
+
+msgid "Identifiant de salon invalide."
+msgstr "Invalid channel id."
+
+msgid "Impossible d'expulser le propriétaire du salon."
+msgstr "Cannot kick the channel owner."
+
+msgid "Impossible de transférer la propriété à un bot."
+msgstr "Cannot transfer ownership to a bot."
+
+msgid "Indique un nombre entre 0 et 99."
+msgstr "Enter a number between 0 and 99."
+
+msgid "Introuvable"
+msgstr "Not found"
+
+msgid "Le bot crée le salon vocal dans la catégorie choisie (il hérite de ses permissions)."
+msgstr "The bot creates the voice channel in the chosen category (it inherits its permissions)."
+
+msgid "Le bot est hors ligne : action impossible pour le moment."
+msgstr "The bot is offline: action not possible right now."
+
+msgid "Le bot est hors ligne : impossible de créer un salon pour le moment."
+msgstr "The bot is offline: cannot create a channel right now."
+
+msgid "Le module Vocaux temporaires est désactivé."
+msgstr "The Temporary voice channels module is disabled."
+
+msgid "Le nombre maximal de salons temporaires est atteint, réessaie plus tard."
+msgstr "The maximum number of temporary channels is reached, try again later."
+
+msgid "Le propriétaire est toujours présent : impossible de réclamer le salon."
+msgstr "The owner is still present: cannot claim the channel."
+
+msgid "Les salons créés par les membres via un hub apparaissent ici tant qu'ils sont occupés."
+msgstr "Channels created by members through a hub appear here while they are occupied."
+
+msgid "Limite de places"
+msgstr "Seat limit"
+
+#, python-format
+msgid "Limite modifiée par %(user)s"
+msgstr "Limit changed by %(user)s"
+
+msgid "Limiter le nombre de places (0 = illimité)"
+msgstr "Limit the number of seats (0 = unlimited)"
+
+msgid "Limites"
+msgstr "Limits"
+
+msgid "Membre à expulser"
+msgstr "Member to kick"
+
+msgid "Membres"
+msgstr "Members"
+
+msgid "Modèle de nom"
+msgstr "Name template"
+
+msgid "Nom du hub"
+msgstr "Hub name"
+
+msgid "Nom invalide."
+msgstr "Invalid name."
+
+msgid "Nombre de places (0 = illimité, max 99)"
+msgstr "Number of seats (0 = unlimited, max 99)"
+
+msgid "Nombre de places, de 0 (illimité) à 99"
+msgstr "Number of seats, from 0 (unlimited) to 99"
+
+msgid "Nouveau nom"
+msgstr "New name"
+
+msgid "Nouveau nom du salon"
+msgstr "New channel name"
+
+msgid "Nouveau propriétaire"
+msgstr "New owner"
+
+msgid "Nouveau propriétaire (présent dans le salon)"
+msgstr "New owner (present in the channel)"
+
+#, python-format
+msgid "Patiente encore %(secs)s s avant de créer un nouveau salon."
+msgstr "Wait another %(secs)s s before creating a new channel."
+
+msgid "Permission refusée : impossible de supprimer le salon."
+msgstr "Permission denied: cannot delete the channel."
+
+msgid "Permission refusée : le bot doit pouvoir gérer ce salon et déplacer les membres."
+msgstr "Permission denied: the bot must be able to manage this channel and move members."
+
+msgid "Permission refusée : le bot doit pouvoir gérer les salons."
+msgstr "Permission denied: the bot must be able to manage channels."
+
+msgid "Personne d'autre n'est dans le salon."
+msgstr "Nobody else is in the channel."
+
+msgid "Places par défaut"
+msgstr "Default seats"
+
+msgid "Propriétaire"
+msgstr "Owner"
+
+#, python-format
+msgid ""
+"Propriétaire : %(owner)s\n"
+"\n"
+"🔒 verrouiller · 👁️ masquer · ✏️ renommer · 👥 limite de places\n"
+"👢 expulser · 👑 transférer la propriété · 🎙️ réclamer (si le propriétaire est parti)\n"
+"\n"
+"Commandes équivalentes : `/voice rename|limit|lock|unlock|kick|transfer|claim`.\n"
+"Le salon est supprimé automatiquement dès qu'il est vide."
+msgstr ""
+"Owner: %(owner)s\n"
+"\n"
+"🔒 lock · 👁️ hide · ✏️ rename · 👥 seat limit\n"
+"👢 kick · 👑 transfer ownership · 🎙️ claim (if the owner has left)\n"
+"\n"
+"Equivalent commands: `/voice rename|limit|lock|unlock|kick|transfer|claim`.\n"
+"The channel is deleted automatically as soon as it is empty."
+
+msgid "Propriété et panneau"
+msgstr "Ownership and panel"
+
+msgid "Publier le panneau de contrôle (boutons) dans le chat du salon"
+msgstr "Post the control panel (buttons) in the channel chat"
+
+msgid "Qui expulser ?"
+msgstr "Who should be kicked?"
+
+msgid "Rejoins d'abord ton salon vocal temporaire."
+msgstr "Join your temporary voice channel first."
+
+msgid "Rejoins le salon pour le réclamer."
+msgstr "Join the channel to claim it."
+
+msgid "Renommer le salon"
+msgstr "Rename the channel"
+
+msgid "Renommer ton salon vocal temporaire"
+msgstr "Rename your temporary voice channel"
+
+#, python-format
+msgid "Renommé par %(user)s"
+msgstr "Renamed by %(user)s"
+
+msgid "Réclamer le salon si son propriétaire est parti"
+msgstr "Claim the channel if its owner has left"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon associé comme hub."
+msgstr "Channel linked as a hub."
+
+msgid "Salon introuvable"
+msgstr "Channel not found"
+
+msgid "Salon présent"
+msgstr "Channel present"
+
+msgid "Salon temporaire fermé."
+msgstr "Temporary channel closed."
+
+msgid "Salon temporaire inconnu."
+msgstr "Unknown temporary channel."
+
+msgid "Salon vocal"
+msgstr "Voice channel"
+
+msgid "Salon vocal introuvable."
+msgstr "Voice channel not found."
+
+msgid "Salons actifs"
+msgstr "Active channels"
+
+msgid "Salons possédés par membre"
+msgstr "Channels owned per member"
+
+msgid "Salons temporaires au total"
+msgstr "Total temporary channels"
+
+msgid "Salons « ➕ Créer une Squad » : un vocal temporaire par membre, supprimé quand il est vide."
+msgstr "Channels like \"➕ Create a Squad\": one temporary voice channel per member, deleted when empty."
+
+msgid "Seul le propriétaire du salon (ou un modérateur) peut faire cela."
+msgstr "Only the channel owner (or a moderator) can do this."
+
+msgid "Statut inconnu (bot hors ligne)"
+msgstr "Unknown status (bot offline)"
+
+msgid "Suppression d'un salon vide après (s)"
+msgstr "Delete an empty channel after (s)"
+
+msgid "Supprimer aussi le salon Discord"
+msgstr "Also delete the Discord channel"
+
+msgid "Supprimer ce hub ? (le salon Discord est conservé)"
+msgstr "Delete this hub? (the Discord channel is kept)"
+
+msgid "Supprimer ce hub ET son salon Discord ?"
+msgstr "Delete this hub AND its Discord channel?"
+
+msgid "Supprimer le hub"
+msgstr "Delete the hub"
+
+msgid "Transforme un salon vocal déjà présent en hub."
+msgstr "Turns an existing voice channel into a hub."
+
+msgid "Transférer la propriété au membre présent le plus ancien quand le propriétaire part"
+msgstr "Transfer ownership to the longest-present member when the owner leaves"
+
+msgid "Transférer la propriété de ton salon"
+msgstr "Transfer ownership of your channel"
+
+msgid "Tu es déjà propriétaire de ce salon."
+msgstr "You already own this channel."
+
+msgid "Tu ne peux pas te cibler toi-même."
+msgstr "You cannot target yourself."
+
+msgid "Tu possèdes déjà un salon temporaire."
+msgstr "You already own a temporary channel."
+
+msgid "Tu possèdes déjà un salon vocal temporaire."
+msgstr "You already own a temporary voice channel."
+
+#, python-format
+msgid ""
+"Un <strong>hub</strong> est un salon vocal (ex. « %(name)s »). Quand un membre le rejoint, le bot crée un "
+"vocal temporaire, l'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via un"
+" panneau de boutons ou les commandes <code>/voice</code>. Le salon est supprimé quand il est vide ; le bot "
+"ne supprime que les salons temporaires qu'il a lui-même créés."
+msgstr ""
+"A <strong>hub</strong> is a voice channel (e.g. \"%(name)s\"). When a member joins it, the bot creates a "
+"temporary voice channel, moves them in and gives them control of it (rename, limit, lock, kick…) through a "
+"button panel or the <code>/voice</code> commands. The channel is deleted when it is empty; the bot only "
+"deletes temporary channels it created itself."
+
+msgid "Une erreur est survenue."
+msgstr "An error occurred."
+
+msgid "Verrouiller ton salon (plus personne ne peut entrer)"
+msgstr "Lock your channel (nobody else can enter)"
+
+msgid "Vocal temporaire"
+msgstr "Temporary voice channel"
+
+#, python-format
+msgid "Vocal temporaire : %(reason)s"
+msgstr "Temporary voice channel: %(reason)s"
+
+msgid "Vocal temporaire : panneau de contrôle"
+msgstr "Temporary voice channel: control panel"
+
+msgid "Vocal temporaire : propriétaire"
+msgstr "Temporary voice channel: owner"
+
+msgid "Vocal temporaire : transfert"
+msgstr "Temporary voice channel: transfer"
+
+#, python-format
+msgid "Vocal temporaire de %(member)s"
+msgstr "%(member)s's temporary voice channel"
+
+msgid "Vocaux temporaires"
+msgstr "Temporary voice channels"
+
+#, python-format
+msgid "Vocaux temporaires : %(reason)s"
+msgstr "Temporary voice channels: %(reason)s"
+
+#, python-format
+msgid "`%(name)s` supprimé (%(reason)s)."
+msgstr "`%(name)s` deleted (%(reason)s)."
+
+msgid "créateur introuvable"
+msgstr "creator not found"
+
+msgid "fermé depuis le tableau de bord"
+msgstr "closed from the dashboard"
+
+msgid "membre"
+msgstr "member"
+
+msgid "nom"
+msgstr "name"
+
+#, python-format
+msgid "n° %(n)s"
+msgstr "No. %(n)s"
+
+msgid "places"
+msgstr "seats"
+
+msgid "salon vide"
+msgstr "empty channel"
+
+msgid "salon vide au démarrage du bot"
+msgstr "empty channel at bot startup"
+
+#, python-brace-format
+msgid "{username}, {count} (numéro), {game} (jeu en cours, sinon « Squad »)"
+msgstr "{username}, {count} (number), {game} (current game, otherwise \"Squad\")"
+
+msgid "À qui transférer la propriété ?"
+msgstr "Who should receive ownership?"
+
+msgid "— aucune —"
+msgstr "— none —"
+
+msgid "— celle du hub —"
+msgstr "— the hub's —"
+
+msgid "✏️ Renommer"
+msgstr "✏️ Rename"
+
+#, python-format
+msgid "✏️ Salon renommé en **%(name)s**."
+msgstr "✏️ Channel renamed to **%(name)s**."
+
+msgid "🎙️ Réclamer"
+msgstr "🎙️ Claim"
+
+msgid "🎙️ Tu es maintenant propriétaire du salon."
+msgstr "🎙️ You are now the owner of the channel."
+
+msgid "🎛️ Panneau de contrôle du salon"
+msgstr "🎛️ Channel control panel"
+
+msgid "👁️ Afficher"
+msgstr "👁️ Show"
+
+msgid "👁️ Masquer"
+msgstr "👁️ Hide"
+
+msgid "👁️ Salon visible."
+msgstr "👁️ Channel visible."
+
+#, python-format
+msgid "👑 %(member)s est maintenant propriétaire du salon."
+msgstr "👑 %(member)s is now the owner of the channel."
+
+#, python-format
+msgid "👑 %(name)s est maintenant propriétaire du salon."
+msgstr "👑 %(name)s is now the owner of the channel."
+
+msgid "👑 Transférer"
+msgstr "👑 Transfer"
+
+#, python-format
+msgid "👢 %(name)s a été expulsé du salon."
+msgstr "👢 %(name)s was kicked from the channel."
+
+msgid "👢 Expulser"
+msgstr "👢 Kick"
+
+msgid "👥 Limite"
+msgstr "👥 Limit"
+
+#, python-format
+msgid "👥 Limite fixée à %(n)s place(s)."
+msgstr "👥 Limit set to %(n)s seat(s)."
+
+msgid "👥 Places illimitées."
+msgstr "👥 Unlimited seats."
+
+msgid "🔊 Vocal temporaire créé"
+msgstr "🔊 Temporary voice channel created"
+
+msgid "🔒 Salon verrouillé."
+msgstr "🔒 Channel locked."
+
+msgid "🔒 Verrouiller"
+msgstr "🔒 Lock"
+
+msgid "🔓 Déverrouiller"
+msgstr "🔓 Unlock"
+
+msgid "🔓 Salon déverrouillé."
+msgstr "🔓 Channel unlocked."
+
+msgid "🗑️ Vocal temporaire supprimé"
+msgstr "🗑️ Temporary voice channel deleted"
+
+msgid "🙈 Salon masqué."
+msgstr "🙈 Channel hidden."
+

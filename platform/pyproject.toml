@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discordiabot"
+description = "DiscordiaBot : application communautaire open source pour Discord (bot, tableau de bord web, modules)."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "AGPL-3.0-or-later"
+dynamic = ["version", "dependencies"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "httpx"]
+
+[project.scripts]
+discordiabot = "rbot.main:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "rbot.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["rbot*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.html", "*.css", "*.js", "*.svg", "*.json", "*.po", "*.mo", "*.png", "*.ico", "*.txt", "*.ttf", "*.woff2"]

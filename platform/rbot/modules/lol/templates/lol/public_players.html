@@ -1,0 +1,239 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Joueurs') }}{% endblock %}
+{% block head %}<style>
+  /* --- annuaire des joueurs : mêmes composants que la liste des champions (puces, segmenté, cartes / tableau dense) --- */
+  .dr-i[hidden] { display: none !important; }
+  .dr-fg { border: 0; padding: 0; margin: 0; min-width: 0; } .dr-fg + .dr-fg { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hx-line); }
+  .dr-fg > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 12.5px; font-weight: 700; color: var(--hx-text); }
+  .dr-fg > summary::-webkit-details-marker { display: none; } .dr-fg > summary::marker { content: ""; }
+  .dr-fg > summary::before { content: "\25B8"; color: var(--hx-muted); font-size: 11px; width: 10px; } .dr-fg[open] > summary::before { content: "\25BE"; }
+  .dr-fg > summary:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 6px; }
+  .dr-fg .lx-chips { margin-top: 6px; }
+  a.dr-ch { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
+  a.dr-ch[aria-current="true"] { background: rgba(200, 170, 110, .22); border-color: var(--hx-gold); color: #fff; }
+  a.dr-ch small { font-size: 11px; color: var(--hx-muted); font-weight: 600; } a.dr-ch[aria-current="true"] small { color: #d9cfae; }
+  .dr-seg { display: inline-flex; margin: 0; border: 1px solid var(--hx-line); border-radius: 999px; overflow: hidden; background: rgba(23, 35, 53, .7); }
+  .dr-seg a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; color: var(--hx-text); text-decoration: none; font-size: 13px; font-weight: 700; border-right: 1px solid var(--hx-line); }
+  .dr-seg a:last-child { border-right: 0; } .dr-seg a:hover { color: #fff; } .dr-seg a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: -2px; }
+  .dr-seg a[aria-current="true"] { background: rgba(200, 170, 110, .22); color: #fff; box-shadow: inset 0 -2px 0 var(--hx-gold); }
+  .dr-sel { min-height: 44px; padding: 0 12px; border: 1px solid var(--hx-line); border-radius: 12px; background: var(--hx-panel-2); color: var(--hx-text); font: inherit; font-size: 14px; }
+  .dr-sel:focus-visible, .dr-q input[type=search]:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-color: var(--hx-gold); }
+  .dr-go { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hx-gold); background: rgba(200, 170, 110, .16); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .bz-js .dr-bar[data-client] .dr-go { display: none; }
+  .dr-reset { display: inline-block; margin-top: 12px; font-size: 12.5px; } .dr-reset[hidden] { display: none; }
+  .dr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 4px 0 14px; }
+  .dr-q { position: relative; flex: 1 1 240px; min-width: 0; max-width: 420px; }
+  .dr-q input[type=search] { width: 100%; height: 46px; padding: 0 14px 0 46px !important; border: 1px solid var(--hx-line); border-radius: 999px; background: var(--hx-panel-2); color: var(--hx-gold-hi); font: inherit; font-size: 15px; }
+  .dr-q .ic { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; font-size: 16px; line-height: 1; color: var(--hx-muted); pointer-events: none; }
+  .dr-bar .dr-srt { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; font-size: 12.5px; color: var(--hx-muted); white-space: nowrap; } .dr-srt .dr-sel { width: auto; margin: 0; }
+  .dr-n { margin: 0 0 0 auto; font-size: 14px; color: var(--hx-muted); } .dr-n b { color: var(--hx-gold-hi); font-size: 18px; font-variant-numeric: tabular-nums; }
+  .dr-none { display: none; } .dr-none.on { display: grid; }
+  .dr-none .lx-btn { margin-top: 10px; }
+  /* héros : compteurs */
+  .dr-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; max-width: 640px; }
+  .dr-kpis li { padding: 10px 12px; border: 1px solid var(--hx-line); border-radius: 14px; background: rgba(11, 18, 29, .6); }
+  .dr-kpis b { display: block; font-size: 24px; line-height: 1.1; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; }
+  .dr-kpis span { font-size: 12px; color: #b4bfd0; }
+  .dr-kpis li.live b { color: #ff9b94; }
+  /* grille de cartes */
+  .dr-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .dr-card { position: relative; display: grid; gap: 10px; height: 100%; padding: 12px 14px 12px; border-radius: 14px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); transition: border-color .2s var(--ui-ease), transform .2s var(--ui-ease); }
+  .dr-card.live { border-color: rgba(237, 69, 69, .55); }
+  .dr-top { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .dr-top .av { width: 52px; height: 52px; }
+  .dr-id { min-width: 0; display: grid; }
+  .dr-id b { font-size: 16px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dr-id b a { color: #fff; text-decoration: none; } .dr-id b a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .dr-id b a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; } .dr-id b a:focus-visible::after { outline: 2px solid var(--hx-blue); outline-offset: -2px; }
+  .dr-id small { color: #b4bfd0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dr-rk { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; }
+  .dr-rk .bz-em { grid-row: 1 / span 2; }
+  .dr-rk b { font-size: 14px; color: #fff; } .dr-rk span { font-size: 12px; color: #b4bfd0; }
+  .dr-rk .nc b { color: #b4bfd0; }
+  .dr-bds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .dr-bd { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--hx-line); color: #cfd7e4; text-decoration: none; background: rgba(255, 255, 255, .03); }
+  .dr-bd.ok { color: #9ff0c4; border-color: rgba(47, 196, 122, .55); background: rgba(47, 196, 122, .12); }
+  .dr-bd.live { color: #ffb3ae; border-color: rgba(237, 69, 69, .6); background: rgba(237, 69, 69, .16); position: relative; z-index: 2; letter-spacing: .04em; }
+  .dr-bd.live i { width: 7px; height: 7px; border-radius: 50%; background: #ff6b63; animation: bz-pulse 2s ease-in-out infinite; }
+  a.dr-bd.live:hover { border-color: #ff8f88; color: #fff; } a.dr-bd.live:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .dr-ch2 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .dr-ch2 .main { display: flex; align-items: center; gap: 8px; min-width: 0; margin-right: 6px; }
+  .dr-ch2 .main .av { width: 36px; height: 36px; } .dr-ch2 .main span { min-width: 0; display: grid; font-size: 12px; color: #b4bfd0; line-height: 1.35; }
+  .dr-ch2 .main span b { font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dr-ch2 a.av, .dr-card a.av { position: relative; z-index: 2; } .dr-ch2 .av.sm { width: 28px; height: 28px; }
+  .dr-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12px; color: #b4bfd0; }
+  .dr-ft .lx-pas { margin-right: 2px; } .dr-ft .gap { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .dr-lk { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; font-weight: 600; } .dr-lk a { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 28px; }
+  .dr-acc { font-size: 12px; color: #b4bfd0; position: relative; z-index: 2; } .dr-acc summary { cursor: pointer; min-height: 24px; display: inline-flex; align-items: center; color: var(--hx-gold-hi); font-weight: 600; }
+  .dr-acc summary:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 6px; }
+  .dr-acc ul { margin: 4px 0 0; padding: 0 0 0 16px; } .dr-acc li { overflow-wrap: anywhere; }
+  .dr-lvl { font-size: 11.5px; color: #b4bfd0; font-variant-numeric: tabular-nums; }
+  @media (hover: hover) and (pointer: fine) { .dr-card:hover { border-color: #3a4c6d; transform: translateY(-2px); } .dr-card.live:hover { border-color: #ff7a72; } }
+  /* tableau dense */
+  .dr-scroll { overflow-x: auto; border: 1px solid var(--hx-line); border-radius: 14px; background: var(--ui-deep); }
+  table.dr-t { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .dr-t th, .dr-t td { padding: 6px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .dr-t th:first-child, .dr-t td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #0f1826; }
+  .dr-t th.l, .dr-t td.l { text-align: left; }
+  .dr-t thead th { position: sticky; top: 0; background: #131f31; font-size: 12px; color: var(--hx-muted); font-weight: 700; }
+  .dr-t thead th:first-child { z-index: 2; background: #131f31; }
+  .dr-t th a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: inherit; text-decoration: none; }
+  .dr-t th[aria-sort="ascending"] a::after { content: "\25B2"; font-size: 9px; } .dr-t th[aria-sort="descending"] a::after { content: "\25BC"; font-size: 9px; }
+  .dr-t th[aria-sort="ascending"], .dr-t th[aria-sort="descending"] { color: var(--hx-gold-hi); }
+  .dr-t th a:focus-visible, .dr-t td a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .dr-t td a.nm, .dr-t td span.nm { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: #fff; font-weight: 700; text-decoration: none; }
+  .dr-t td .av { width: 32px; height: 32px; } .dr-t td .rk { display: inline-flex; align-items: center; gap: 8px; } .dr-t td .rk .bz-em { width: 26px; height: 28px; font-size: 12px; }
+  .dr-t tbody tr { cursor: pointer; } .dr-t tbody tr:hover td { background: rgba(255, 255, 255, .04); } .dr-t tbody tr:hover td:first-child { background: #16233a; }
+  .dr-t .mu { color: var(--hx-muted); } .dr-t .lv { color: #ffb3ae; font-weight: 800; font-size: 11px; letter-spacing: .04em; margin-left: 6px; }
+  /* rails */
+  .dr-rows { display: grid; gap: 4px; }
+  .dr-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 44px; padding: 3px 4px; border-radius: 10px; color: var(--hx-text); text-decoration: none; }
+  .dr-row .av { width: 32px; height: 32px; } .dr-row b { display: block; font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dr-row small, .dr-row em { font-size: 12px; font-style: normal; color: #b4bfd0; white-space: nowrap; }
+  .dr-row:hover { background: rgba(255, 255, 255, .05); } .dr-row:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 1px; }
+  .dr-histo { display: block; width: 100%; height: auto; max-width: 340px; }
+  .dr-hist-note { margin: 6px 0 0; font-size: 12px; color: #b4bfd0; }
+  .dr-pg { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 4px; font-size: 13px; color: var(--hx-muted); }
+  .dr-pg a.lx-c { min-height: 44px; }
+  @media (prefers-reduced-motion: reduce) { .dr-card { transition: none; transform: none !important; } .dr-bd.live i { animation: none; } }
+  @media (pointer: coarse) { a.dr-ch { min-height: 44px; } }
+  @media (max-width: 640px) { .dr-grid { grid-template-columns: minmax(0, 1fr); } .dr-n { margin-left: 0; width: 100%; } .dr-q { max-width: none; } .dr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>{% endblock %}
+{% set rail_left_title = _('Filtres') %}{% set rail_right_title = _('Autour de la communauté') %}
+{% macro attrs(r) %}{{ _('data-dr-i data-n="%(nrm)s" data-r="%(key)s" data-p="%(poste_key)s" data-l="%(valeur)s" data-a="%(last)s" data-s-nom="%(nrm)s" data-s-rang="%(pts)s" data-s-lp="%(lp)s" data-s-winrate="%(wr)s" data-s-parties="%(games)s" data-s-activite="%(last2)s" data-s-niveau="%(level)s"', nrm=r.nrm, key=r.solo.key, poste_key=r.poste_key, valeur=1 if r.live else 0, last=r.last|int if r.last else 0, pts=r.solo.pts if r.solo.pts is not none else '', lp=r.solo.lp if (r.solo.ranked and r.solo.lp is not none) else '', wr=r.wr if r.wr is not none else '', games=r.games, last2=r.last|int if r.last else '', level=r.level or '') }}{% if not r.on %} {{ _('hidden') }}{% endif %}{% endmacro %}
+{% macro rankline(x, label='') %}{% if x.ranked %}{{ x.label }}{% if x.lp is not none %} · {{ x.lp }} LP{% endif %}{% else %}{{ _('Non classé') }}{% endif %}{% endmacro %}
+{% block top %}{% set D = dr if (dr is defined and dr) else None %}
+<header class="lx-head" style="--ha: rgba(200,170,110,.16)">
+  <div class="lx-head-in solo" style="padding-block: 16px">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-users" aria-hidden="true"></span>{{ _('Communauté') }}</span>
+      <h1 class="lx-in" style="--i:1">{{ _('Tous les') }} <em>{{ _('joueurs') }}</em></h1>
+      {% if D %}<ul class="dr-kpis lx-in" style="--i:2" aria-label="{{ _('Chiffres de la communauté') }}">
+        <li><b>{{ D.total }}</b><span>{{ _('membre%(s)s', s='s' if D.total > 1) }}</span></li>
+        <li><b>{{ D.ranked_n }}</b><span>{{ _('classé%(s)s', s='s' if D.ranked_n > 1) }}</span></li>
+        <li class="live"><b>{{ D.live_n }}</b><span>{{ _('en partie') }}</span></li>
+        <li><b>{{ D.games_total }}</b><span>{{ _('partie%(s)s suivie%(s)s', s='s' if D.games_total > 1) }}</span></li>
+      </ul>{% endif %}
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}{% set D = dr if (dr is defined and dr) else None %}{% if D %}{% set st = D.st %}{% set href = D.href %}
+<section class="lx-rc" aria-label="{{ _('Filtres des joueurs') }}"><h2>{{ _('Filtres') }} <span class="sub">{{ D.n }} / {{ D.total }}</span></h2>
+  <details class="dr-fg" open><summary>{{ _('Rang solo') }}</summary><div class="lx-chips" role="group" aria-label="{{ _('Rang solo') }}">{% for key, lab, ab, col, tiers in D.ranks %}<a class="lx-c dr-ch" href="{{ href(rang='' if st.rang == key else key) }}" data-k="rang" data-v="{{ key }}" {% if st.rang == key %}aria-current="true"{% endif %}>{{ lab }}</a>{% endfor %}<a class="lx-c dr-ch" href="{{ href(rang='' if st.rang == 'nc' else 'nc') }}" data-k="rang" data-v="nc" {% if st.rang == 'nc' %}aria-current="true"{% endif %}>{{ _('Non classé') }}</a></div></details>
+  <details class="dr-fg" open><summary>{{ _('Poste') }}</summary><div class="lx-chips" role="group" aria-label="{{ _('Poste') }}">{% for key, lab in D.postes %}<a class="lx-c dr-ch" href="{{ href(poste='' if st.poste == key else key) }}" data-k="poste" data-v="{{ key }}" {% if st.poste == key %}aria-current="true"{% endif %}>{{ lab }}</a>{% endfor %}</div></details>
+  <details class="dr-fg" open><summary>{{ _('Activité') }}</summary><div class="lx-chips" role="group" aria-label="{{ _('Activité') }}">{% for key, lab in D.statuts %}<a class="lx-c dr-ch" href="{{ href(statut='' if st.statut == key else key) }}" data-k="statut" data-v="{{ key }}" {% if st.statut == key %}aria-current="true"{% endif %}>{{ lab }}</a>{% endfor %}</div></details>
+  <a class="dr-reset" href="{{ href(q='', rang='', poste='', statut='') }}" data-k="reset" data-v="" {% if not D.active %}hidden{% endif %}>{{ _('Réinitialiser les filtres') }}</a>
+</section>
+<section class="lx-rc"><h2>{{ _('Voir aussi') }}</h2><nav class="lx-chips" aria-label="{{ _('Voir aussi') }}"><a class="lx-c" href="{{ base }}">{{ _('Classement') }}</a><a class="lx-c" href="{{ base }}/live">{{ _('En direct') }}</a><a class="lx-c" href="{{ base }}/soirees">{{ _('Soirées') }}</a><a class="lx-c" href="{{ base }}/semaine">{{ _('Semaine') }}</a><a class="lx-c" href="{{ base }}/ligue">{{ _('Ligue') }}</a></nav></section>
+{% endif %}{% endblock %}
+{% block rail_right %}{% set D = dr if (dr is defined and dr) else None %}{% if D %}
+<section class="lx-rc"><h2>{{ _('En partie maintenant') }} <span class="sub">{{ D.live|length }}</span></h2>
+  {% if D.live %}<div class="dr-rows">{% for r in D.live[:6] %}{% if r.url %}<a class="dr-row" href="{{ r.url }}">{% else %}<span class="dr-row">{% endif %}{{ m.av({'icon': r.icon, 'letter': r.letter}, 'round') }}<span style="min-width:0"><b>{{ r.name }}</b></span><small>{{ _('EN DIRECT') }}</small>{% if r.url %}</a>{% else %}</span>{% endif %}{% endfor %}</div><p class="dr-hist-note"><a href="{{ base }}/live">{{ _('Voir les parties en direct') }}</a></p>
+  {% else %}<p class="muted" style="margin:0;font-size:13px">{{ _('Personne n\'est en partie pour le moment.') }}</p>{% endif %}</section>
+<section class="lx-rc"><h2>{{ _('Plus actifs cette semaine') }}</h2>
+  {% if D.week %}<div class="dr-rows">{% for r in D.week %}{% if r.url %}<a class="dr-row" href="{{ r.url }}">{% else %}<span class="dr-row">{% endif %}{{ m.av({'icon': r.icon, 'letter': r.letter}, 'round') }}<span style="min-width:0"><b>{{ r.name }}</b></span><em>{{ _('%(week_games)s partie%(s)s', week_games=r.week_games, s='s' if r.week_games > 1) }}</em>{% if r.url %}</a>{% else %}</span>{% endif %}{% endfor %}</div>
+  {% else %}<p class="muted" style="margin:0;font-size:13px">{{ _('Aucune partie suivie ces 7 derniers jours.') }}</p>{% endif %}</section>
+<section class="lx-rc"><h2>{{ _('Nouveaux membres') }}</h2>
+  {% if D.newest %}<div class="dr-rows">{% for r in D.newest %}{% if r.url %}<a class="dr-row" href="{{ r.url }}">{% else %}<span class="dr-row">{% endif %}{{ m.av({'icon': r.icon, 'letter': r.letter}, 'round') }}<span style="min-width:0"><b>{{ r.name }}</b></span><em>{{ r.since }}</em>{% if r.url %}</a>{% else %}</span>{% endif %}{% endfor %}</div>
+  {% else %}<p class="muted" style="margin:0;font-size:13px">{{ _('Aucun membre récent.') }}</p>{% endif %}</section>
+<section class="lx-rc"><h2>{{ _('Répartition des rangs') }} <span class="sub">{{ _('solo') }}</span></h2>{{ D.histo.svg|safe }}<p class="dr-hist-note">{{ _('Rang solo de chaque membre ; « – » : non classés.') }}</p></section>
+{% endif %}{% endblock %}
+{% block content %}{% set D = dr if (dr is defined and dr) else None %}
+{% if not D %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-users" aria-hidden="true"></span><h3>{{ _('Annuaire en cours de mise à jour') }}</h3><p>{{ _('Rechargez la page dans quelques instants.') }}</p></div>
+{% else %}{% set st = D.st %}{% set href = D.href %}
+<div data-dr data-now="{{ D.now }}" data-st='{{ st|tojson|forceescape }}'>
+<h2 class="sr-only" id="dr-h">{{ _('Liste des joueurs') }}</h2>
+<form class="dr-bar" id="dr-form" method="get" action="{{ base }}/joueurs" role="search" aria-label="{{ _('Rechercher et trier les joueurs') }}" {% if D.client %}data-client{% endif %}>
+  <label class="dr-q"><span class="sr-only">{{ _('Rechercher un joueur') }}</span><span class="ic ic-search" aria-hidden="true"></span><input type="search" name="q" value="{{ st.q }}" data-dr-q maxlength="40" placeholder="{{ _('Rechercher un joueur') }}" autocomplete="off" enterkeyhint="search"></label>
+  {% for k in ('rang', 'poste', 'statut', 'ordre') %}{% if st[k] %}<input type="hidden" name="{{ k }}" value="{{ st[k] }}" data-dr-h="{{ k }}">{% endif %}{% endfor %}{% if st.vue != 'grille' %}<input type="hidden" name="vue" value="{{ st.vue }}" data-dr-h="vue">{% endif %}
+  <label class="dr-srt">{{ _('Trier par') }} <select class="dr-sel" name="tri" data-dr-sel="tri">{% for k, v in D.sorts.items() %}<option value="{{ k }}" {% if st.tri == k %}selected{% endif %}>{{ v[0] }}</option>{% endfor %}</select></label>
+  <button class="dr-go" type="submit">{{ _('Appliquer') }}</button>
+  <nav class="dr-seg" aria-label="{{ _('Affichage') }}"><a href="{{ href(vue='grille') }}" data-k="vue" data-v="grille" {% if st.vue == 'grille' %}aria-current="true"{% endif %}>{{ _('Grille') }}</a><a href="{{ href(vue='tableau') }}" data-k="vue" data-v="tableau" {% if st.vue == 'tableau' %}aria-current="true"{% endif %}>{{ _('Tableau') }}</a></nav>
+  <p class="dr-n" role="status" aria-live="polite"><b data-dr-n>{{ D.n }}</b> {{ _('joueur') }}<span data-dr-s>{{ 's' if D.n > 1 }}</span></p>
+</form>
+{% if D.total == 0 %}
+<div class="lx-empty"><span class="ic ic-users" aria-hidden="true"></span><h3>{{ _('Aucun joueur pour le moment') }}</h3><p>{{ _('Les membres qui lient leur compte Riot apparaîtront ici.') }}</p></div>
+{% else %}
+{% if st.vue == 'tableau' %}
+{% set cols = (('nom', _('Joueur'), 'l'), ('rang', _('Rang solo'), 'l'), ('lp', 'LP', ''), ('flex', _('Flex'), 'l'), ('winrate', _('Winrate'), ''), ('parties', _('Parties'), ''), ('niveau', _('Niveau'), ''), ('activite', _('Dernière partie'), '')) %}
+<div class="dr-scroll" tabindex="0" role="region" aria-label="{{ _('Tableau des joueurs, défilement horizontal') }}"><table class="dr-t">
+  <thead><tr>{% for k, lab, al in cols %}<th scope="col" class="{{ al }}" {% if k != 'flex' %}data-dr-th="{{ k }}" aria-sort="{{ ('descending' if D.desc else 'ascending') if st.tri == k else 'none' }}"{% endif %}>{% if k == 'flex' %}{{ lab }}{% else %}<a href="{{ href(tri=k, ordre=(('asc' if D.desc else 'desc') if st.tri == k else '')) }}" data-k="tri" data-v="{{ k }}">{{ lab }}</a>{% endif %}</th>{% endfor %}</tr></thead>
+  <tbody data-dr-list>{% for r in D.rows %}<tr class="dr-i" {{ attrs(r) }} {% if r.url %}data-href="{{ r.url }}"{% endif %}>
+    <td>{% if r.url %}<a class="nm" href="{{ r.url }}">{% else %}<span class="nm">{% endif %}{{ m.av({'icon': r.icon, 'letter': r.letter}, 'round') }}<span>{{ r.name }}</span>{% if r.live %}<span class="lv">{{ _('EN DIRECT') }}</span>{% endif %}{% if r.url %}</a>{% else %}</span>{% endif %}</td>
+    <td class="l"><span class="rk">{{ m.emblem(tier_class, r.solo.tier, r.solo.label) }}<span>{{ r.solo.label }}</span></span></td>
+    <td>{% if r.solo.ranked %}{{ r.solo.lp }}{% else %}<span class="mu">—</span>{% endif %}</td>
+    <td class="l">{% if r.flex.ranked %}{{ r.flex.label }}{% if r.flex.lp is not none %} · {{ r.flex.lp }} LP{% endif %}{% else %}<span class="mu">—</span>{% endif %}</td>
+    <td>{% if r.wr is not none %}<span class="{{ 'up' if r.wr >= 55 else ('dn' if r.wr < 45) }}">{{ r.wr }} %</span>{% else %}<span class="mu">—</span>{% endif %}</td>
+    <td>{{ r.games }}</td><td>{% if r.level %}{{ r.level }}{% else %}<span class="mu">—</span>{% endif %}</td>
+    <td>{% if r.ago %}{{ r.ago }}{% else %}<span class="mu">{{ _('jamais') }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<ul class="dr-grid" data-dr-list>{% for r in D.rows %}<li class="dr-i" {{ attrs(r) }}>
+  <article class="dr-card{{ ' live' if r.live }}">
+    <div class="dr-top">
+      {{ m.av({'icon': r.icon, 'letter': r.letter}, 'round') }}
+      <span class="dr-id"><b>{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</b><small>{{ r.riot_id }}{% if r.level %} {{ _('· niv. %(level)s', level=r.level) }}{% endif %}</small></span>
+      {% if r.wr is not none %}{{ m.ring(r.wr, '46px') }}{% endif %}
+    </div>
+    <div class="dr-rk">{{ m.emblem(tier_class, r.solo.tier, r.solo.label) }}<b>{{ r.solo.label }}{% if r.solo.ranked and r.solo.lp is not none %} · {{ r.solo.lp }} LP{% endif %}</b><span>{{ _('Flex :') }} {% if r.flex.ranked %}{{ r.flex.label }}{% if r.flex.lp is not none %} · {{ r.flex.lp }} LP{% endif %}{% else %}{{ _('non classé') }}{% endif %}</span></div>
+    <div class="dr-bds">
+      {% if r.live %}<a class="dr-bd live" href="{{ base }}/live"><i aria-hidden="true"></i>{{ _('EN DIRECT') }}</a>{% endif %}
+      {% if r.solo.ranked %}<span class="dr-bd ok">{{ _('Classé') }}</span>{% else %}<span class="dr-bd">{{ _('Non classé') }}</span>{% endif %}
+      {% if r.poste %}<span class="dr-bd">{{ r.poste }}</span>{% endif %}
+    </div>
+    {% if r.champs %}<div class="dr-ch2"><span class="main">{{ m.av(r.champs[0], 'round', true) }}<span><b>{{ r.champs[0].name }}</b>{{ _('%(games)s partie%(s)s', games=r.champs[0].games, s='s' if r.champs[0].games > 1) }}</span></span>{% for c in r.champs[1:] %}{{ m.av(c, 'sm round', true) }}{% endfor %}</div>{% endif %}
+    <div class="dr-ft">{% if r.form %}{{ m.pas(r.form, 'sm') }}{% endif %}<span>{% if r.ago %}{{ r.ago }}{% else %}{{ _('Aucune partie suivie') }}{% endif %}</span><span class="gap">{{ _('%(games)s partie%(s)s suivie%(s)s', games=r.games, s='s' if r.games > 1) }}</span></div>
+    {% if r.n_accounts > 1 %}<details class="dr-acc"><summary>{{ _('%(n_accounts)s comptes liés', n_accounts=r.n_accounts) }}</summary><ul>{% for a in r.others %}<li>{{ a }}</li>{% endfor %}</ul></details>{% endif %}
+    {% if r.url %}<div class="dr-lk"><a href="{{ r.url }}">{{ _('Fiche') }}</a><a href="{{ r.analysis }}">{{ _('Analyse') }}</a>{% if r.live %}<a href="{{ base }}/live">{{ _('En direct') }}</a>{% endif %}</div>{% endif %}
+  </article></li>{% endfor %}</ul>
+{% endif %}
+<div class="lx-empty dr-none{{ ' on' if D.n == 0 }}" data-dr-none role="status"><span class="ic ic-compass" aria-hidden="true"></span><h3>{{ _('Aucun joueur ne correspond') }}</h3><p>{{ _('Aucun membre ne répond à ces filtres. Essayez un autre rang, un autre poste ou une autre orthographe.') }}</p><a class="lx-btn ghost" href="{{ href(q='', rang='', poste='', statut='') }}" data-k="reset" data-v="">{{ _('Réinitialiser les filtres') }}</a></div>
+{% if not D.client and D.pages > 1 %}<nav class="dr-pg" aria-label="{{ _('Pages') }}">{% if D.page > 1 %}<a class="lx-c" href="{{ href(page=(D.page - 1)|string) }}" rel="prev">{{ _('Précédente') }}</a>{% endif %}<span>{{ _('Page %(page)s sur %(pages)s', page=D.page, pages=D.pages) }}</span>{% if D.page < D.pages %}<a class="lx-c" href="{{ href(page=(D.page + 1)|string) }}" rel="next">{{ _('Suivante') }}</a>{% endif %}</nav>{% endif %}
+{% endif %}
+</div>
+{% if D.client and D.total %}<script>(function(){var f=document.getElementById("dr-form"),root=document.querySelector("[data-dr]");if(!f||!root||f.__dr)return;f.__dr=1;
+var DEF={q:"",rang:"",poste:"",statut:"",tri:"rang",ordre:"",vue:"grille"},ORD=["q","rang","poste","statut","tri","ordre","vue"],DESC={nom:0,rang:1,lp:1,winrate:1,parties:1,activite:1,niveau:1},NOW=+root.getAttribute("data-now")||0,S;
+try{S=JSON.parse(root.getAttribute("data-st"))}catch(e){return}
+var list=root.querySelector("[data-dr-list]");if(!list)return;
+var items=[].slice.call(list.querySelectorAll("[data-dr-i]")),nEl=root.querySelector("[data-dr-n]"),sEl=root.querySelector("[data-dr-s]"),none=root.querySelector("[data-dr-none]"),qi=f.querySelector("[data-dr-q]");
+function norm(s){s=String(s).toLowerCase();try{s=s.normalize("NFD").replace(/[̀-ͯ]/g,"")}catch(e){}return s.replace(/[^a-z0-9]/g,"")}
+function desc(s){return s.ordre?s.ordre==="desc":!!DESC[s.tri]}
+function qs(s,ch){var t={},k;for(k in s)t[k]=s[k];for(k in ch)t[k]=ch[k];if(ch.tri!==undefined&&ch.ordre===undefined)t.ordre="";if(t.ordre===(DESC[t.tri]?"desc":"asc"))t.ordre="";
+ var p=[];ORD.forEach(function(k){if(t[k]&&t[k]!==DEF[k])p.push(k+"="+encodeURIComponent(t[k]).replace(/%20/g,"+"))});return p.length?"?"+p.join("&"):"?"}
+function change(a){var k=a.getAttribute("data-k"),v=a.getAttribute("data-v"),c={};
+ if(k==="reset")return{q:"",rang:"",poste:"",statut:""};
+ if(k==="tri"){c.tri=v;if(S.tri===v)c.ordre=desc(S)?"asc":"desc";return c}
+ c[k]=(k==="vue"||S[k]!==v)?v:"";return c}
+function ok(it,s){var q=norm(s.q);if(q&&it.getAttribute("data-n").indexOf(q)<0)return false;
+ if(s.rang&&it.getAttribute("data-r")!==s.rang)return false;
+ if(s.poste&&it.getAttribute("data-p")!==s.poste)return false;
+ var a=+it.getAttribute("data-a"),st=s.statut;
+ if(st==="live"&&it.getAttribute("data-l")!=="1")return false;
+ if(st==="actif"&&!(a&&NOW-a<=604800))return false;
+ if(st==="inactif"&&a&&NOW-a<=2592000)return false;return true}
+function sv(it,t){var v=it.getAttribute("data-s-"+t);if(v===""||v===null)return null;return t==="nom"?v:parseFloat(v)}
+function apply(){var s=S,n=0,d=desc(s),t=s.tri;
+ var rows=items.map(function(it){var on=ok(it,s);it.hidden=!on;if(on)n++;return it});
+ rows.sort(function(a,b){var x=sv(a,t),y=sv(b,t);if(x===null&&y!==null)return 1;if(y===null&&x!==null)return-1;if(x!==y&&x!==null){var c=x<y?-1:1;return d?-c:c}var an=a.getAttribute("data-n"),bn=b.getAttribute("data-n");return an<bn?-1:an>bn?1:0});
+ var fr=document.createDocumentFragment();rows.forEach(function(it){fr.appendChild(it)});list.appendChild(fr);
+ nEl.textContent=n;sEl.textContent=n>1?"s":"";none.classList.toggle("on",n===0);
+ [].forEach.call(document.querySelectorAll("a[data-k]"),function(a){var k=a.getAttribute("data-k"),c=change(a);a.setAttribute("href",qs(S,c));
+  if(k==="reset"){if(a.classList.contains("dr-reset"))a.hidden=!(S.q||S.rang||S.poste||S.statut);return}
+  if(k==="tri")return;if(S[k]===a.getAttribute("data-v"))a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+ [].forEach.call(document.querySelectorAll("[data-dr-th]"),function(th){th.setAttribute("aria-sort",S.tri===th.getAttribute("data-dr-th")?(d?"descending":"ascending"):"none")});
+ [].forEach.call(document.querySelectorAll("[data-dr-sel]"),function(e){e.value=S[e.getAttribute("data-dr-sel")]});
+ [].forEach.call(f.querySelectorAll("[data-dr-h]"),function(e){var k=e.getAttribute("data-dr-h");e.disabled=!S[k]||S[k]===DEF[k];if(!e.disabled)e.value=S[k]});
+ if(qi&&qi.value!==S.q&&document.activeElement!==qi)qi.value=S.q;
+ try{history.replaceState(history.state,"",location.pathname+qs(S,{})+location.hash)}catch(e){}}
+f.addEventListener("submit",function(e){e.preventDefault();S.q=qi.value.replace(/\s+/g," ").trim().slice(0,40);apply()});
+if(qi)qi.addEventListener("input",function(){S.q=qi.value.replace(/\s+/g," ").trim().slice(0,40);apply()});
+[].forEach.call(document.querySelectorAll("[data-dr-sel]"),function(e){e.addEventListener("change",function(){var k=e.getAttribute("data-dr-sel");S[k]=e.value;if(k==="tri")S.ordre="";apply()})});
+list.addEventListener("click",function(e){var tr=e.target.closest&&e.target.closest("tr[data-href]");if(tr&&!e.target.closest("a")&&!e.defaultPrevented)location.href=tr.getAttribute("data-href")});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-k]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var k=a.getAttribute("data-k");if(k==="vue")return;if(!document.body.contains(a)||!root.contains(a)&&!a.closest(".lx-rail"))return;e.preventDefault();var c=change(a);for(var x in c)S[x]=c[x];apply()});
+apply()})();</script>{% endif %}
+{% endif %}
+{% endblock %}

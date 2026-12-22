@@ -1,0 +1,1099 @@
+# Catalogue de traduction DiscordiaBot (domaine sessions), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: sessions 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(going)s/%(slots)s · %(left)s place libre"
+msgid_plural "%(going)s/%(slots)s · %(left)s places libres"
+msgstr[0] "%(going)s/%(slots)s · %(left)s spot left"
+msgstr[1] "%(going)s/%(slots)s · %(left)s spots left"
+
+#, python-format
+msgid "%(going)s/%(slots)s · complet"
+msgstr "%(going)s/%(slots)s · full"
+
+#, python-format
+msgid "%(n)s absent"
+msgid_plural "%(n)s absents"
+msgstr[0] "%(n)s absent"
+msgstr[1] "%(n)s absent"
+
+#, python-format
+msgid "%(n)s en attente"
+msgstr "%(n)s waiting"
+
+#, python-format
+msgid "%(n)s min"
+msgstr "%(n)s min"
+
+#, python-format
+msgid "%(wd)s %(day)s %(month)s à %(time)s"
+msgstr "%(wd)s %(month)s %(day)s at %(time)s"
+
+#, python-format
+msgid "**%(game)s** · <t:%(start)s:f> (%(state)s) · %(places)s"
+msgstr "**%(game)s** · <t:%(start)s:f> (%(state)s) · %(places)s"
+
+#, python-format
+msgid "**%(game)s** · <t:%(start)s:f> · %(tag)s"
+msgstr "**%(game)s** · <t:%(start)s:f> · %(tag)s"
+
+msgid "/session annuler"
+msgstr "/session cancel"
+
+msgid "/session créer"
+msgstr "/session create"
+
+msgid "/session liste"
+msgstr "/session list"
+
+msgid "/session moi"
+msgstr "/session me"
+
+msgid "1 h avant"
+msgstr "1 h before"
+
+msgid "15 min avant"
+msgstr "15 min before"
+
+#, python-format
+msgid "<@&%(role)s> · nouvelle session **%(game)s**"
+msgstr "<@&%(role)s> · new session **%(game)s**"
+
+msgid "Ajoute la session à l'onglet Événements du serveur ; l'heure et l'annulation restent synchronisées."
+msgstr "Adds the session to the server's Events tab; time changes and cancellation stay in sync."
+
+msgid "Ajoute les jeux de la communauté : ils sont proposés en autocomplétion dans"
+msgstr "Add your community's games: they are suggested as autocomplete in"
+
+msgid "Ajouter ou modifier un jeu"
+msgstr "Add or edit a game"
+
+#, python-format
+msgid "Annonce de « %(game)s » republiée."
+msgstr "Announcement for \"%(game)s\" reposted."
+
+msgid "Annonces"
+msgstr "Announcements"
+
+msgid "Annule d'abord cette session avant de la retirer de l'historique."
+msgstr "Cancel this session first before removing it from the history."
+
+msgid "Annuler cette session ? Les inscrits seront prévenus en MP."
+msgstr "Cancel this session? Signed-up members will be notified by DM."
+
+msgid "Annuler cette session ? Les inscrits sont prévenus en MP."
+msgstr "Cancel this session? Signed-up members will be notified by DM."
+
+msgid "Annuler la session"
+msgstr "Cancel the session"
+
+msgid "Annuler une session (organisateur ou modérateur)"
+msgstr "Cancel a session (organizer or moderator)"
+
+msgid "Annulée"
+msgstr "Cancelled"
+
+msgid "Annulée le"
+msgstr "Cancelled on"
+
+msgid "Arrêter aussi les prochaines occurrences (hebdo)"
+msgstr "Also stop the next occurrences (weekly)"
+
+msgid "Arrêter aussi les semaines suivantes"
+msgstr "Also stop the following weeks"
+
+msgid "Au-delà des places, les inscrits passent en liste d'attente et sont promus automatiquement."
+msgstr "Beyond the available spots, sign-ups go on the waitlist and are promoted automatically."
+
+msgid "Aucune session prévue"
+msgstr "No sessions scheduled"
+
+msgid "Aucune session prévue. Lance-toi avec `/session créer`."
+msgstr "No sessions scheduled. Get started with `/session create`."
+
+msgid "Bordure de l'annonce"
+msgstr "Announcement border"
+
+msgid "Bot hors ligne"
+msgstr "Bot offline"
+
+msgid "C'est noté : tu ne viens pas."
+msgstr "Noted: you're not coming."
+
+msgid "Calendrier"
+msgstr "Calendar"
+
+msgid "Catalogue vide"
+msgstr "Empty catalog"
+
+msgid "Catégorie des vocaux"
+msgstr "Voice channel category"
+
+msgid "Cette date est déjà passée : choisis un moment à venir."
+msgstr "That date has already passed: pick a time in the future."
+
+msgid "Cette session est déjà terminée ou annulée."
+msgstr "This session is already finished or cancelled."
+
+msgid "Cette session est terminée ou annulée."
+msgstr "This session is finished or cancelled."
+
+msgid "Cette session n'existe plus."
+msgstr "This session no longer exists."
+
+msgid "Choisis un jeu du catalogue ou écris son nom. La couleur et la vignette du catalogue habillent l'annonce."
+msgstr "Pick a game from the catalog or type its name. The catalog's color and thumbnail style the announcement."
+
+msgid "Choix inconnu."
+msgstr "Unknown choice."
+
+msgid "Commandes Discord"
+msgstr "Discord commands"
+
+msgid "Couleur"
+msgstr "Color"
+
+msgid "Couleur du jeu"
+msgstr "Game color"
+
+msgid "Couleur invalide (format #RRGGBB)."
+msgstr "Invalid colour (format #RRGGBB)."
+
+msgid "Créer un salon vocal au début de la session"
+msgstr "Create a voice channel when the session starts"
+
+msgid "Créer un événement Discord pour chaque session"
+msgstr "Create a Discord event for each session"
+
+msgid "Dans le fil ou le salon, avec mention"
+msgstr "In the thread or channel, with a mention"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Date et durée"
+msgstr "Date and duration"
+
+msgid "Date invalide (jour ou mois inexistant)."
+msgstr "Invalid date (day or month does not exist)."
+
+#, python-format
+msgid ""
+"Date non comprise (« %(raw)s »). Exemples : « ce soir 21h », « samedi 21h », « 05/12 21h », « dans 2h », « "
+"tous les vendredis 21h »."
+msgstr ""
+"Date not understood (\"%(raw)s\"). The date phrase must be written in French. Examples: \"ce soir 21h\", "
+"\"samedi 21h\", \"05/12 21h\", \"dans 2h\", \"tous les vendredis 21h\"."
+
+msgid "Date non comprise."
+msgstr "Date not understood."
+
+msgid "Date trop lointaine : une session se planifie au plus un an à l'avance."
+msgstr "Date too far away: a session can be scheduled at most one year ahead."
+
+msgid "Demande la permission « Gérer les événements » au bot."
+msgstr "Requires the \"Manage Events\" permission for the bot."
+
+msgid "Description (optionnelle)"
+msgstr "Description (optional)"
+
+msgid "Description trop longue (1000 caractères maximum)."
+msgstr "Description too long (1000 characters maximum)."
+
+msgid "Discord · vocal créé au début de la session"
+msgstr "Discord · voice channel created when the session starts"
+
+msgid "Durée estimée"
+msgstr "Estimated duration"
+
+msgid "Durée estimée entre 15 min et 12 h."
+msgstr "Estimated duration between 15 min and 12 h."
+
+msgid "Durée estimée par défaut"
+msgstr "Default estimated duration"
+
+msgid "Durée estimée, ex. 2h ou 1h30"
+msgstr "Estimated duration, e.g. 2h or 1h30"
+
+msgid "Durée non comprise (ex. 2h, 1h30, 45 min)."
+msgstr "Duration not understood (e.g. 2h, 1h30, 45 min)."
+
+msgid "Durée trop courte : au moins une minute."
+msgstr "Duration too short: at least one minute."
+
+msgid "Début"
+msgstr "Start"
+
+msgid "Démarrage"
+msgstr "Start"
+
+msgid "Détails (mode, rang, niveau…)"
+msgstr "Details (mode, rank, level…)"
+
+msgid "En cours"
+msgstr "Running"
+
+#, python-format
+msgid "En français, heure de %(tz)s. « tous les vendredis 21h » crée une session hebdomadaire."
+msgstr "Written in French, %(tz)s time. \"tous les vendredis 21h\" creates a weekly session."
+
+msgid "Enregistrer le jeu"
+msgstr "Save the game"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+msgid "Envoyés aux inscrits avant le début. Les membres en liste d'attente ne sont pas prévenus."
+msgstr "Sent to signed-up members before the start. Members on the waitlist are not notified."
+
+msgid "Ex. 2h, 1h30, 45 min. La session passe à « terminée » ensuite."
+msgstr "E.g. 2h, 1h30, 45 min. The session is then marked as finished."
+
+msgid "Ex. ce soir 21h, demain 20:30, 05/12 21h, samedi 21h, dans 2h."
+msgstr "E.g. ce soir 21h, demain 20:30, 05/12 21h, samedi 21h, dans 2h."
+
+msgid "Ex. ce soir 21h, demain 20:30, samedi 21h, dans 2h, tous les vendredis 21h"
+msgstr "E.g. ce soir 21h, demain 20:30, samedi 21h, dans 2h, tous les vendredis 21h"
+
+msgid "Ex. samedi 21h, demain 20:30, dans 2h."
+msgstr "E.g. samedi 21h, demain 20:30, dans 2h."
+
+msgid "Fermer les inscriptions grise les boutons ✅ et ❔ ; les désistements restent possibles."
+msgstr "Closing sign-ups greys out the ✅ and ❔ buttons; withdrawals stay possible."
+
+msgid "Fil"
+msgstr "Thread"
+
+msgid "Garder la session"
+msgstr "Keep the session"
+
+msgid "Gérer la session"
+msgstr "Manage the session"
+
+msgid "Heure invalide."
+msgstr "Invalid time."
+
+msgid "Historique"
+msgstr "History"
+
+msgid "Id de la catégorie (bot hors ligne)"
+msgstr "Category ID (bot offline)"
+
+msgid "Indique le jeu."
+msgstr "Enter the game."
+
+msgid "Indique une date, par exemple « samedi 21h » ou « dans 2h »."
+msgstr "Enter a date, for example \"samedi 21h\" or \"dans 2h\" (in French)."
+
+#, python-format
+msgid "Inscriptions : %(url)s"
+msgstr "Sign-ups: %(url)s"
+
+msgid "Inscriptions fermées"
+msgstr "Sign-ups closed"
+
+msgid "Inscriptions fermées."
+msgstr "Sign-ups closed."
+
+msgid "Inscriptions rouvertes."
+msgstr "Sign-ups reopened."
+
+msgid "Inscris-toi avec les boutons ci-dessous."
+msgstr "Sign up with the buttons below."
+
+msgid "Inscrit"
+msgstr "Going"
+
+msgid "Inscrits"
+msgstr "Going"
+
+msgid "Je ne viens pas"
+msgstr "I'm not coming"
+
+msgid "Je viens"
+msgstr "I'm coming"
+
+msgid "Jeu"
+msgstr "Game"
+
+msgid "Jeu (liste ou texte libre)"
+msgstr "Game (list or free text)"
+
+msgid "Jeu *"
+msgstr "Game *"
+
+msgid "Jeu introuvable."
+msgstr "Game not found."
+
+#, python-format
+msgid "Jeu « %(name)s » ajouté."
+msgstr "Game \"%(name)s\" added."
+
+#, python-format
+msgid "Jeu « %(name)s » mis à jour."
+msgstr "Game \"%(name)s\" updated."
+
+#, python-format
+msgid "Jeu « %(name)s » retiré du catalogue."
+msgstr "Game \"%(name)s\" removed from the catalog."
+
+msgid "Jeux"
+msgstr "Games"
+
+msgid "L'équipe"
+msgstr "The team"
+
+msgid "L'équipe du serveur"
+msgstr "The server team"
+
+msgid "La date de début doit être à venir."
+msgstr "The start date must be in the future."
+
+msgid "La nouvelle date doit être à venir."
+msgstr "The new date must be in the future."
+
+msgid "La session n'a pas été publiée :"
+msgstr "The session was not published:"
+
+msgid "La vignette doit être une adresse http(s)."
+msgstr "The thumbnail must be an http(s) address."
+
+#, python-format
+msgid "Le %(date)s n'est pas un %(day)s."
+msgstr "%(date)s is not a %(day)s."
+
+msgid "Le bot est hors ligne : impossible de publier la session."
+msgstr "The bot is offline: the session cannot be published."
+
+msgid "Le bot est hors ligne : publication, rappels et vocaux reprendront à sa reconnexion."
+msgstr "The bot is offline: publishing, reminders and voice channels will resume when it reconnects."
+
+msgid "Le bot est hors ligne : republication impossible."
+msgstr "The bot is offline: reposting is not possible."
+
+msgid "Le jeu"
+msgstr "The game"
+
+msgid "Le module Sessions de jeu est désactivé."
+msgstr "The Game sessions module is disabled."
+
+msgid "Les 30 dernières sessions terminées ou annulées."
+msgstr "The last 30 finished or cancelled sessions."
+
+msgid "Les bots ne participent pas aux sessions."
+msgstr "Bots do not take part in sessions."
+
+msgid "Les inscriptions sont fermées : les boutons ✅ et ❔ sont grisés."
+msgstr "Sign-ups are closed: the ✅ and ❔ buttons are greyed out."
+
+msgid "Les inscrits sont prévenus en message privé."
+msgstr "Signed-up members are notified by private message."
+
+msgid "Les membres planifient avec"
+msgstr "Members schedule with"
+
+msgid "Les prochaines sessions de jeu"
+msgstr "Upcoming game sessions"
+
+msgid "Les sessions de jeu sont momentanément désactivées."
+msgstr "Game sessions are temporarily disabled."
+
+msgid "Liste d'attente"
+msgstr "Waitlist"
+
+#, python-format
+msgid "Membre …%(id)s"
+msgstr "Member …%(id)s"
+
+msgid "Mes prochaines sessions"
+msgstr "My upcoming sessions"
+
+msgid "Mode, rang, niveau attendu, micro obligatoire…"
+msgstr "Mode, rank, expected level, mic required…"
+
+msgid "Modifier l'heure"
+msgstr "Change the time"
+
+msgid "Ne vient pas"
+msgstr "Not coming"
+
+msgid "Nom *"
+msgstr "Name *"
+
+msgid "Nom du jeu manquant."
+msgstr "Game name missing."
+
+msgid "Nom du jeu trop long (80 caractères maximum)."
+msgstr "Game name too long (80 characters maximum)."
+
+#, python-format
+msgid "Nombre de places entre %(min)s et %(max)s."
+msgstr "Number of spots between %(min)s and %(max)s."
+
+msgid "Nombre de places, organisateur compris"
+msgstr "Number of spots, organizer included"
+
+msgid "Nouvelle date"
+msgstr "New date"
+
+msgid "Nouvelle heure"
+msgstr "New time"
+
+msgid "Nouvelle session"
+msgstr "New session"
+
+msgid "Organisateur"
+msgstr "Organizer"
+
+msgid "Oui, annuler la session"
+msgstr "Yes, cancel the session"
+
+msgid "Ouvertes à tous les membres (rôle requis ci-dessus pour créer)."
+msgstr "Open to all members (role required above to create)."
+
+msgid "Ouvrir l'annonce sur Discord"
+msgstr "Open the announcement on Discord"
+
+msgid "Ouvrir un fil de discussion sous chaque annonce"
+msgstr "Open a discussion thread under each announcement"
+
+msgid "Par"
+msgstr "By"
+
+msgid "Par message privé"
+msgstr "By private message"
+
+msgid "Participants"
+msgstr "Participants"
+
+msgid "Personne"
+msgstr "Nobody"
+
+msgid "Personne pour l'instant"
+msgstr "Nobody yet"
+
+msgid "Peut-être"
+msgstr "Maybe"
+
+msgid "Places"
+msgstr "Spots"
+
+msgid "Places (2 à 50) *"
+msgstr "Spots (2 to 50) *"
+
+msgid "Places et annonce"
+msgstr "Spots and announcement"
+
+msgid "Places proposées par défaut"
+msgstr "Default number of spots"
+
+msgid "Planifier des parties : annonce à inscription, liste d'attente, rappels, vocal et événement automatiques."
+msgstr "Schedule games: sign-up announcement, waitlist, reminders, and automatic voice channel and event."
+
+msgid "Planifier une session"
+msgstr "Schedule a session"
+
+msgid "Planifier une session de jeu"
+msgstr "Schedule a game session"
+
+msgid "Prochaines sessions"
+msgstr "Upcoming sessions"
+
+msgid "Précise l'heure, par exemple « samedi 21h »."
+msgstr "Specify the time, for example \"samedi 21h\" (in French)."
+
+msgid "Prévue"
+msgstr "Scheduled"
+
+msgid "Prévues et en cours, dans l'ordre chronologique."
+msgstr "Scheduled and in progress, in chronological order."
+
+#, python-format
+msgid "Publication impossible : %(error)s"
+msgstr "Publishing failed: %(error)s"
+
+msgid "Publier la session"
+msgstr "Publish the session"
+
+msgid "Quand"
+msgstr "When"
+
+msgid "Quand *"
+msgstr "When *"
+
+msgid "Raison"
+msgstr "Reason"
+
+msgid "Rappels"
+msgstr "Reminders"
+
+#, python-format
+msgid "Rendez-vous dans %(voice)s."
+msgstr "Meet in %(voice)s."
+
+msgid "Republie l'annonce en bas du salon (l'ancienne est supprimée, les inscriptions sont conservées)."
+msgstr "Reposts the announcement at the bottom of the channel (the old one is deleted, sign-ups are kept)."
+
+msgid "Republier l'annonce"
+msgstr "Repost the announcement"
+
+msgid "Retirer de l'historique"
+msgstr "Remove from history"
+
+msgid "Retirer du catalogue"
+msgstr "Remove from catalog"
+
+#, python-format
+msgid "Retirer « %(game)s » de l'historique ?"
+msgstr "Remove \"%(game)s\" from the history?"
+
+#, python-format
+msgid "Retirer « %(name)s » du catalogue ?"
+msgstr "Remove \"%(name)s\" from the catalog?"
+
+msgid "Revenir à cette semaine"
+msgstr "Back to this week"
+
+msgid "Rouvrir les inscriptions"
+msgstr "Reopen sign-ups"
+
+msgid "Récurrence"
+msgstr "Recurrence"
+
+#, python-format
+msgid "Récurrence : %(rule)s."
+msgstr "Recurrence: %(rule)s."
+
+msgid "Récurrence non comprise : écris par exemple « tous les vendredis 21h »."
+msgstr "Recurrence not understood: write for example \"tous les vendredis 21h\" (in French)."
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Répéter chaque semaine"
+msgstr "Repeat every week"
+
+msgid "Rôle invalide."
+msgstr "Invalid role."
+
+msgid "Rôle requis pour créer"
+msgstr "Role required to create"
+
+msgid "Rôle à mentionner"
+msgstr "Role to mention"
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon d'annonce"
+msgstr "Announcement channel"
+
+msgid "Salon d'annonce introuvable : vérifie les réglages."
+msgstr "Announcement channel not found: check the settings."
+
+msgid "Salon invalide."
+msgstr "Invalid channel."
+
+msgid "Salon où les sessions sont publiées et qui peut en créer."
+msgstr "Channel where sessions are published, and who can create them."
+
+msgid "Salon, catégorie ou rôle invalide."
+msgstr "Invalid channel, category or role."
+
+#, python-format
+msgid "Semaine du %(day)s %(month)s"
+msgstr "Week of %(month)s %(day)s"
+
+msgid "Semaine précédente"
+msgstr "Previous week"
+
+msgid "Semaine suivante"
+msgstr "Next week"
+
+msgid "Session"
+msgstr "Session"
+
+#, python-format
+msgid "Session #%(id)s · durée estimée %(duration)s"
+msgstr "Session #%(id)s · estimated duration %(duration)s"
+
+msgid "Session conservée."
+msgstr "Session kept."
+
+#, python-format
+msgid "Session de jeu #%(id)s"
+msgstr "Game session #%(id)s"
+
+#, python-format
+msgid "Session de jeu #%(id)s terminée, vocal vide"
+msgstr "Game session #%(id)s finished, voice channel empty"
+
+msgid "Session introuvable ou terminée."
+msgstr "Session not found or finished."
+
+msgid "Session introuvable."
+msgstr "Session not found."
+
+#, python-format
+msgid "Session « %(game)s » publiée pour le %(date)s."
+msgstr "Session \"%(game)s\" published for %(date)s."
+
+msgid "Session à annuler"
+msgstr "Session to cancel"
+
+msgid "Sessions de jeu"
+msgstr "Game sessions"
+
+msgid "Sessions de jeu planifiées"
+msgstr "Scheduled game sessions"
+
+msgid "Seule une session prévue ou en cours peut être republiée."
+msgstr "Only a scheduled or in-progress session can be reposted."
+
+msgid "Seule une session prévue peut changer d'heure."
+msgstr "Only a scheduled session can change time."
+
+msgid "Statut"
+msgstr "Status"
+
+msgid "Supprimer l'annonce actuelle et la publier à nouveau ?"
+msgstr "Delete the current announcement and post it again?"
+
+msgid "Ta place est libérée."
+msgstr "Your spot has been freed."
+
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+msgid "Terminée"
+msgstr "Finished"
+
+msgid "Terminée le"
+msgstr "Finished on"
+
+msgid "Toutes les sessions"
+msgstr "All sessions"
+
+msgid "Tu es déjà inscrit à cette session."
+msgstr "You're already signed up for this session."
+
+msgid "Tu es déjà noté « peut-être »."
+msgstr "You are already marked as \"maybe\"."
+
+msgid "Tu es déjà sur la liste d'attente : tu seras prévenu si une place se libère."
+msgstr "You're already on the waitlist: you'll be notified if a spot opens up."
+
+msgid "Tu n'es inscrit à aucune session à venir."
+msgstr "You're not signed up for any upcoming session."
+
+msgid "Un nom déjà présent met le jeu à jour. La vignette est une image publique (https) affichée dans l'annonce."
+msgstr "An existing name updates that game. The thumbnail is a public (https) image shown in the announcement."
+
+msgid "Utilisée si l'organisateur ne précise rien."
+msgstr "Used if the organizer does not specify anything."
+
+msgid "Utilisée si le champ Quand est vide."
+msgstr "Used if the When field is empty."
+
+msgid "Verrouiller les inscriptions"
+msgstr "Lock sign-ups"
+
+msgid "Vignette"
+msgstr "Thumbnail"
+
+msgid "Vignette (URL, optionnelle)"
+msgstr "Thumbnail (URL, optional)"
+
+msgid "Vocal"
+msgstr "Voice"
+
+msgid "Vocal automatique"
+msgstr "Automatic voice channel"
+
+#, python-format
+msgid "[annonce](%(link)s)"
+msgstr "[announcement](%(link)s)"
+
+msgid "annonce non publiée"
+msgstr "announcement not published"
+
+msgid "annuler"
+msgstr "cancel"
+
+msgid "annulée"
+msgstr "cancelled"
+
+msgctxt "session : mois abrégé"
+msgid "août"
+msgstr "Aug"
+
+msgctxt "session : mois abrégé"
+msgid "avr."
+msgstr "Apr"
+
+msgid "créer"
+msgstr "create"
+
+msgid "créé par le module, supprimé quand il se vide"
+msgstr "created by the module, deleted when it empties"
+
+#, python-format
+msgid "dans %(n)s min"
+msgstr "in %(n)s min"
+
+msgid "dans 1 h"
+msgstr "in 1 h"
+
+msgid "description"
+msgstr "description"
+
+msgctxt "session : jour abrégé"
+msgid "dim."
+msgstr "Sun"
+
+msgid "durée"
+msgstr "duration"
+
+msgid "durée estimée écoulée"
+msgstr "estimated duration elapsed"
+
+msgctxt "session : mois abrégé"
+msgid "déc."
+msgstr "Dec"
+
+msgid "en cours"
+msgstr "in progress"
+
+msgid "en retard (bot hors ligne)"
+msgstr "late (bot offline)"
+
+#, python-format
+msgid "erreur Discord %(status)s : %(text)s"
+msgstr "Discord error %(status)s: %(text)s"
+
+msgctxt "session : mois abrégé"
+msgid "févr."
+msgstr "Feb"
+
+msgid "hebdomadaire"
+msgstr "weekly"
+
+msgid "heure de fin dépassée pendant une coupure du bot"
+msgstr "end time passed while the bot was offline"
+
+msgid "inscriptions fermées"
+msgstr "sign-ups closed"
+
+msgctxt "session : mois abrégé"
+msgid "janv."
+msgstr "Jan"
+
+msgid "jeu"
+msgstr "game"
+
+msgctxt "session : jour abrégé"
+msgid "jeu."
+msgstr "Thu"
+
+msgctxt "session : mois abrégé"
+msgid "juil."
+msgstr "Jul"
+
+msgctxt "session : mois abrégé"
+msgid "juin"
+msgstr "Jun"
+
+msgid "liste"
+msgstr "list"
+
+msgctxt "session : jour abrégé"
+msgid "lun."
+msgstr "Mon"
+
+msgctxt "session : mois abrégé"
+msgid "mai"
+msgstr "May"
+
+msgctxt "session : jour abrégé"
+msgid "mar."
+msgstr "Tue"
+
+msgctxt "session : mois abrégé"
+msgid "mars"
+msgstr "Mar"
+
+msgctxt "session : jour abrégé"
+msgid "mer."
+msgstr "Wed"
+
+msgid "moi"
+msgstr "me"
+
+msgctxt "session : mois abrégé"
+msgid "nov."
+msgstr "Nov"
+
+#, python-format
+msgid "n° %(id)s"
+msgstr "no. %(id)s"
+
+msgctxt "session : mois abrégé"
+msgid "oct."
+msgstr "Oct"
+
+msgid "organisateur"
+msgstr "organizer"
+
+msgid "ouvert sous l'annonce"
+msgstr "opened under the announcement"
+
+msgid "permissions insuffisantes (voir le salon, envoyer des messages, intégrer des liens)"
+msgstr "insufficient permissions (view the channel, send messages, embed links)"
+
+msgid "places"
+msgstr "seats"
+
+msgid "quand"
+msgstr "when"
+
+msgid "rôle"
+msgstr "role"
+
+msgctxt "session : jour abrégé"
+msgid "sam."
+msgstr "Sat"
+
+msgid "samedi 21h, demain 20:30, dans 2h…"
+msgstr "samedi 21h, demain 20:30, dans 2h…"
+
+msgctxt "session : mois abrégé"
+msgid "sept."
+msgstr "Sep"
+
+msgid "session"
+msgstr "session"
+
+msgid "sur Discord, ou depuis l'onglet Nouvelle session."
+msgstr "on Discord, or from the New session tab."
+
+msgid "synchronisé avec l'onglet Événements"
+msgstr "synced with the Events tab"
+
+msgid "série"
+msgstr "series"
+
+msgid "tableau de bord"
+msgstr "dashboard"
+
+msgid "terminée"
+msgstr "finished"
+
+#, python-format
+msgid "tous les dimanches à %(time)s"
+msgstr "every Sunday at %(time)s"
+
+#, python-format
+msgid "tous les jeudis à %(time)s"
+msgstr "every Thursday at %(time)s"
+
+#, python-format
+msgid "tous les lundis à %(time)s"
+msgstr "every Monday at %(time)s"
+
+#, python-format
+msgid "tous les mardis à %(time)s"
+msgstr "every Tuesday at %(time)s"
+
+#, python-format
+msgid "tous les mercredis à %(time)s"
+msgstr "every Wednesday at %(time)s"
+
+#, python-format
+msgid "tous les samedis à %(time)s"
+msgstr "every Saturday at %(time)s"
+
+#, python-format
+msgid "tous les vendredis à %(time)s"
+msgstr "every Friday at %(time)s"
+
+msgctxt "session : jour abrégé"
+msgid "ven."
+msgstr "Fri"
+
+msgid "vocal vide"
+msgstr "voice channel empty"
+
+#, python-format
+msgid "« %(game)s » annulée."
+msgstr "\"%(game)s\" cancelled."
+
+#, python-format
+msgid "« %(game)s » déplacée au %(date)s."
+msgstr "\"%(game)s\" moved to %(date)s."
+
+#, python-format
+msgid "« %(game)s » retirée de l'historique."
+msgstr "\"%(game)s\" removed from the history."
+
+msgid ""
+"À l'heure, un salon « 🎮│jeu · organisateur » limité au nombre de places est créé, puis supprimé quand il se"
+" vide."
+msgstr ""
+"At start time, a \"🎮│game · organizer\" channel limited to the number of spots is created, then deleted "
+"when it empties."
+
+msgid "Événement"
+msgstr "Event"
+
+msgid "Événement Discord"
+msgstr "Discord event"
+
+msgid "à l'heure"
+msgstr "on time"
+
+msgid "— sans catégorie —"
+msgstr "— no category —"
+
+#, python-format
+msgid "… et %(n)s autre(s)"
+msgstr "… and %(n)s more"
+
+msgid "… ou date précise"
+msgstr "… or an exact date"
+
+#, python-format
+msgid "⏰ **%(game)s** commence %(label)s (<t:%(ts)s:t>)."
+msgstr "⏰ **%(game)s** starts %(label)s (<t:%(ts)s:t>)."
+
+#, python-format
+msgid "⏰ Rappel : ta session **%(game)s** commence <t:%(ts)s:R> (<t:%(ts)s:t>)."
+msgstr "⏰ Reminder: your session **%(game)s** starts <t:%(ts)s:R> (<t:%(ts)s:t>)."
+
+msgid ""
+"⏳ C'est complet : tu es sur la liste d'attente. Tu passeras inscrit automatiquement (en MP) si une place se"
+" libère."
+msgstr "⏳ It's full: you're on the waitlist. You'll be signed up automatically (by DM) if a spot opens up."
+
+#, python-format
+msgid "⏳ Liste d'attente (%(n)s)"
+msgstr "⏳ Waitlist (%(n)s)"
+
+#, python-format
+msgid "⚙️ Gérer la session **%(game)s** (#%(id)s)"
+msgstr "⚙️ Manage session **%(game)s** (#%(id)s)"
+
+msgid "⚙️ Réservé à l'organisateur et aux modérateurs."
+msgstr "⚙️ Reserved for the organizer and moderators."
+
+msgid "✅ Inscription confirmée, à tout à l'heure."
+msgstr "✅ Sign-up confirmed, see you soon."
+
+#, python-format
+msgid "✅ Inscrits (%(n)s)"
+msgstr "✅ Going (%(n)s)"
+
+#, python-format
+msgid ""
+"✅ Session **%(game)s** publiée dans <#%(channel)s> pour le <t:%(ts)s:F> (<t:%(ts)s:R>). Tu es inscrit "
+"d'office ; ⚙️ sous l'annonce pour la gérer."
+msgstr ""
+"✅ Session **%(game)s** published in <#%(channel)s> for <t:%(ts)s:F> (<t:%(ts)s:R>). You're signed up "
+"automatically; use ⚙️ under the announcement to manage it."
+
+msgid "❌ Il te faut le rôle requis pour créer une session."
+msgstr "❌ You need the required role to create a session."
+
+#, python-format
+msgid "❌ La session **%(game)s** du <t:%(start)s:F> est annulée."
+msgstr "❌ The session **%(game)s** on <t:%(start)s:F> has been cancelled."
+
+#, python-format
+msgid "❌ La session **%(game)s** est annulée."
+msgstr "❌ The session **%(game)s** has been cancelled."
+
+msgid "❌ Mentionner @everyone n'est pas permis."
+msgstr "❌ Mentioning @everyone is not allowed."
+
+msgid "❌ Noté : tu ne viens pas."
+msgstr "❌ Noted: you're not coming."
+
+msgid "❌ Session annulée"
+msgstr "❌ Session cancelled"
+
+msgid "❌ Session introuvable."
+msgstr "❌ Session not found."
+
+msgid "❌ Seuls l'organisateur et les modérateurs peuvent l'annuler."
+msgstr "❌ Only the organizer and moderators can cancel it."
+
+msgid "❔ Noté : peut-être."
+msgstr "❔ Noted: maybe."
+
+#, python-format
+msgid "❔ Peut-être (%(n)s)"
+msgstr "❔ Maybe (%(n)s)"
+
+#, python-format
+msgid "⬆️ <@%(uid)s> passe de la liste d'attente aux inscrits."
+msgstr "⬆️ <@%(uid)s> moves from the waitlist to the signed-up members."
+
+#, python-format
+msgid "🎉 Une place s'est libérée : tu es inscrit à la session **%(game)s** du <t:%(start)s:F> (<t:%(start)s:R>)."
+msgstr "🎉 A spot opened up: you are signed up for the session **%(game)s** on <t:%(start)s:F> (<t:%(start)s:R>)."
+
+#, python-format
+msgid "🎮 C'est l'heure : **%(game)s** commence."
+msgstr "🎮 It's time: **%(game)s** is starting."
+
+msgid "🎮 Session commencée"
+msgstr "🎮 Session started"
+
+msgid "🏁 Session terminée"
+msgstr "🏁 Session finished"
+
+msgid "📅 Mes sessions"
+msgstr "📅 My sessions"
+
+msgid "📅 Prochaines sessions"
+msgstr "📅 Upcoming sessions"
+
+msgid "📅 Session planifiée"
+msgstr "📅 Session scheduled"
+
+msgid "🔁 Occurrence suivante planifiée"
+msgstr "🔁 Next occurrence scheduled"
+
+msgid "🔒 Les inscriptions sont fermées pour cette session."
+msgstr "🔒 Sign-ups are closed for this session."
+
+#, python-format
+msgid "🕒 La session **%(game)s** change d'heure : <t:%(ts)s:F> (<t:%(ts)s:R>)."
+msgstr "🕒 The session **%(game)s** has a new time: <t:%(ts)s:F> (<t:%(ts)s:R>)."
+
+#, python-format
+msgid "🕒 Nouvel horaire pour **%(game)s** : <t:%(ts)s:F> (<t:%(ts)s:R>)."
+msgstr "🕒 New time for **%(game)s**: <t:%(ts)s:F> (<t:%(ts)s:R>)."
+
+msgid "🕒 Session déplacée"
+msgstr "🕒 Session moved"
+
+msgid "🟢 en cours"
+msgstr "🟢 in progress"
+

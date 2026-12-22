@@ -1,8 +1,5 @@
 # Installation
 
-!!! warning "The code is not public yet"
-    The source code will be published on [GitHub](https://github.com/Aiglenoir77/discordiabot). This page describes the installation as it will work, so you can prepare it.
-
 ## What you need
 
 - a machine that is always on: a small server, a NAS or a VPS;
@@ -13,8 +10,6 @@ One installation manages one Discord server.
 
 ## 1. Create the Discord application
 
-You can do this step now.
-
 1. Open the [developer portal](https://discord.com/developers/applications) and create an application.
 2. Under **Bot**, turn on the **Server Members** and **Message Content** intents.
 3. Generate the token and keep it in a password manager.
@@ -23,7 +18,12 @@ You can do this step now.
 !!! danger "The token is a password"
     Whoever holds it controls your bot. Never paste it in a channel, a screenshot or a GitHub issue.
 
-## 2. Fill in the configuration
+## 2. Get the code and fill in the configuration
+
+```bash
+git clone https://github.com/Aiglenoir77/discordiabot
+cd discordiabot
+```
 
 Three values are enough to start:
 
