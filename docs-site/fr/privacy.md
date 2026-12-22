@@ -30,7 +30,9 @@ Informez vos membres, indiquez un contact et traitez les demandes que les comman
 
 ## Ce site
 
-Ce site n'utilise ni cookie, ni mesure d'audience, ni ressource chargée depuis un autre domaine. Votre navigateur garde en local le choix du thème clair ou sombre. Il est hébergé par GitHub Pages, qui peut enregistrer les adresses IP des visiteurs pour sa sécurité.
+Ce site ne dépose pas de cookie. Il mesure son audience avec Matomo, un outil open source installé sur le serveur du projet (`matomo.eagleblack.fr`). Votre navigateur lui envoie l'adresse et le titre des pages ouvertes, le site d'où vous venez, les liens externes et les téléchargements cliqués, l'heure de la visite et des informations techniques comme la taille de l'écran. Comme pour toute connexion, ce serveur reçoit aussi votre adresse IP et le nom de votre navigateur. Un bloqueur de publicités peut empêcher cette mesure sans gêner la lecture. Le bot et son tableau de bord ne contiennent pas cet outil.
+
+Votre navigateur garde en local le choix du thème clair ou sombre. Il est hébergé par GitHub Pages, qui peut enregistrer les adresses IP des visiteurs pour sa sécurité.
 
 ## Non-affiliation { #non-affiliation }
 
