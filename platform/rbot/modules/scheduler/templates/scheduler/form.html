@@ -3,8 +3,6 @@
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
 <style>
-  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
-  .table-wrap { width: 0; min-width: calc(100% + 16px); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 16px; align-items: start; }
   .split > aside { position: sticky; top: 16px; }
   @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
@@ -27,7 +25,9 @@
   [hidden] { display: none !important; }
 </style>
 
-{% call ui.sub_header(module, _('Modifier le message') if v.id else _('Nouveau message'), v.title if v.id else _('Annonce texte ou embed, envoyée une fois ou de façon récurrente.')) %}{% if v.id %}<span class="badge {{ 'ok' if v.enabled else '' }}">{{ _('Actif') if v.enabled else _('Inactif') }}</span>{% endif %}{% endcall %}
+{% call ui.sub_header(module, _('Modifier le message') if v.id else _('Nouveau message'), v.title if v.id else _('Annonce texte ou embed, envoyée une fois ou de façon récurrente.')) %}{% if v.id %}<span class="badge {{ 'ok' if v.enabled else '' }}">{{ _('Actif') if v.enabled else _('Inactif') }}</span>
+  <form method="post" action="/modules/scheduler/{{ v.id }}/duplicate"><button class="btn ghost">{{ _("Dupliquer") }}</button></form>
+  <form method="post" action="/modules/scheduler/{{ v.id }}/delete" data-confirm="{{ _('Supprimer définitivement « %(title)s » ?', title=v.title) }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn ghost danger">{{ _("Supprimer") }}</button></form>{% endif %}{% endcall %}
 {% if not enabled %}<div class="flash info"><span>{{ _('Le module est désactivé : le message sera enregistré mais pas envoyé.') }}</span></div>{% endif %}
 
 {% if errors %}
@@ -80,7 +80,7 @@
         </div>
       </div>
       <div class="section">
-        <div class="section-head"><h3>{{ _('Planification') }}</h3><p>{{ _("Heures exprimées à l'heure de Paris.") }}</p></div>
+        <div class="section-head"><h3>{{ _('Planification') }}</h3><p>{{ _("Fuseau horaire : %(tz)s.", tz=core.settings.timezone) }}</p></div>
         <div class="section-body">
           <label>{{ _('Fréquence') }}
             <select name="schedule_type" id="schedule_type">
@@ -90,11 +90,11 @@
             </select>
           </label>
           <div data-types="once interval">
-            <label><span data-types="once">{{ _("Date et heure d'envoi (heure de Paris)") }}</span><span data-types="interval">{{ _("Premier envoi (facultatif, heure de Paris)") }}</span>
+            <label><span data-types="once">{{ _("Date et heure d'envoi") }}</span><span data-types="interval">{{ _("Premier envoi (facultatif)") }}</span>
               <input type="datetime-local" name="run_at" value="{{ v.run_at or '' }}">
             </label>
           </div>
-          <div data-types="daily weekly monthly">{{ ui.input("time_of_day", v.time_of_day, _("Heure d'envoi (heure de Paris)"), type="time") }}</div>
+          <div data-types="daily weekly monthly">{{ ui.input("time_of_day", v.time_of_day, _("Heure d'envoi"), type="time") }}</div>
           <div data-types="weekly" class="stack" style="gap:8px">
             <span class="caption muted">{{ _("Jours") }}</span>
             <div class="sched-days">

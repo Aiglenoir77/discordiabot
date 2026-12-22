@@ -96,6 +96,9 @@ msgstr "Announcements"
 msgid "Annule d'abord cette session avant de la retirer de l'historique."
 msgstr "Cancel this session first before removing it from the history."
 
+msgid "Annuler"
+msgstr "Cancel"
+
 msgid "Annuler cette session ? Les inscrits seront prévenus en MP."
 msgstr "Cancel this session? Signed-up members will be notified by DM."
 
@@ -123,6 +126,9 @@ msgstr "Also stop the following weeks"
 msgid "Au-delà des places, les inscrits passent en liste d'attente et sont promus automatiquement."
 msgstr "Beyond the available spots, sign-ups go on the waitlist and are promoted automatically."
 
+msgid "Aucune session passée"
+msgstr "No past sessions"
+
 msgid "Aucune session prévue"
 msgstr "No sessions scheduled"
 
@@ -137,9 +143,6 @@ msgstr "Bot offline"
 
 msgid "C'est noté : tu ne viens pas."
 msgstr "Noted: you're not coming."
-
-msgid "Calendrier"
-msgstr "Calendar"
 
 msgid "Catalogue vide"
 msgstr "Empty catalog"
@@ -361,6 +364,9 @@ msgstr "Game \"%(name)s\" removed from the catalog."
 msgid "Jeux"
 msgstr "Games"
 
+msgid "L'annonce est publiée tout de suite, avec ses boutons d'inscription."
+msgstr "The announcement is posted right away, with its sign-up buttons."
+
 msgid "L'équipe"
 msgstr "The team"
 
@@ -419,6 +425,9 @@ msgstr "Upcoming game sessions"
 msgid "Les sessions de jeu sont momentanément désactivées."
 msgstr "Game sessions are temporarily disabled."
 
+msgid "Les sessions terminées ou annulées seront listées ici."
+msgstr "Finished or cancelled sessions will be listed here."
+
 msgid "Liste d'attente"
 msgstr "Waitlist"
 
@@ -432,8 +441,15 @@ msgstr "My upcoming sessions"
 msgid "Mode, rang, niveau attendu, micro obligatoire…"
 msgstr "Mode, rank, expected level, mic required…"
 
+msgid "Modifier"
+msgstr "Edit"
+
 msgid "Modifier l'heure"
 msgstr "Change the time"
+
+#, python-format
+msgid "Modifier « %(name)s »"
+msgstr "Edit \"%(name)s\""
 
 msgid "Ne vient pas"
 msgstr "Not coming"
@@ -510,9 +526,6 @@ msgstr "Default number of spots"
 
 msgid "Planifier des parties : annonce à inscription, liste d'attente, rappels, vocal et événement automatiques."
 msgstr "Schedule games: sign-up announcement, waitlist, reminders, and automatic voice channel and event."
-
-msgid "Planifier une session"
-msgstr "Schedule a session"
 
 msgid "Planifier une session de jeu"
 msgstr "Schedule a game session"
@@ -671,6 +684,9 @@ msgstr "Session \"%(game)s\" published for %(date)s."
 
 msgid "Session à annuler"
 msgstr "Session to cancel"
+
+msgid "Sessions"
+msgstr "Sessions"
 
 msgid "Sessions de jeu"
 msgstr "Game sessions"
@@ -901,8 +917,8 @@ msgstr "Sep"
 msgid "session"
 msgstr "session"
 
-msgid "sur Discord, ou depuis l'onglet Nouvelle session."
-msgstr "on Discord, or from the New session tab."
+msgid "sur Discord, ou depuis cette page."
+msgstr "on Discord, or from this page."
 
 msgid "synchronisé avec l'onglet Événements"
 msgstr "synced with the Events tab"

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Nouvelle session') }} · {{ module.title }}{% endblock %}
+{% block content %}
+<style>.flash ul { margin: 4px 0 0; padding-left: 18px; }</style>
+{{ ui.sub_header(module, _('Nouvelle session'), _("L'annonce est publiée tout de suite, avec ses boutons d'inscription."), enabled) }}
+{% if not core.connected %}<div class="flash info"><span>{{ _('Le bot est hors ligne : publication, rappels et vocaux reprendront à sa reconnexion.') }}</span></div>{% endif %}
+
+<form method="post" action="/modules/sessions/create">
+  {% if errors %}<div class="flash error"><span><strong>{{ _('La session n\'a pas été publiée :') }}</strong><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>{% endif %}
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Le jeu') }}</h3><p>{{ _('Choisis un jeu du catalogue ou écris son nom. La couleur et la vignette du catalogue habillent l\'annonce.') }}</p></div>
+      <div class="section-body">
+        <label>{{ _('Jeu *') }}
+          <input name="game" value="{{ v.game or '' }}" list="games-list" autocomplete="off" required maxlength="80">
+          <datalist id="games-list">{% for g in games %}<option value="{{ g.name }}">{% endfor %}</datalist>
+        </label>
+        {{ ui.textarea("description", v.description, _('Description (optionnelle)'), rows=3, hint=_('Mode, rang, niveau attendu, micro obligatoire…')) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Date et durée') }}</h3><p>{{ _('En français, heure de %(tz)s. « tous les vendredis 21h » crée une session hebdomadaire.', tz=core.settings.timezone) }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("when", v.when, _('Quand *'), hint=_('Ex. ce soir 21h, demain 20:30, 05/12 21h, samedi 21h, dans 2h.')) }}
+          {{ ui.input("when_at", v.when_at, _('… ou date précise'), type="datetime-local", hint=_('Utilisée si le champ Quand est vide.')) }}
+        </div>
+        <div class="row">
+          {{ ui.input("duration", v.duration, _('Durée estimée'), hint=_('Ex. 2h, 1h30, 45 min. La session passe à « terminée » ensuite.')) }}
+          <div>{{ ui.checkbox("weekly", v.weekly, _('Répéter chaque semaine')) }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Places et annonce') }}</h3><p>{{ _('Au-delà des places, les inscrits passent en liste d\'attente et sont promus automatiquement.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("slots", v.slots, _('Places (2 à 50) *'), type="number") }}
+          {{ ui.role_select("role_id", roles, v.role_id, label=_('Rôle à mentionner')) }}
+        </div>
+        {{ ui.channel_select("channel_id", channels, v.channel_id, label=_('Salon d\'annonce')) }}
+      </div>
+    </div>
+  </section>
+  <div class="form-footer">
+    <a class="btn ghost" href="/modules/sessions">{{ _('Annuler') }}</a>
+    <button class="btn primary" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Publier la session') }}</button>
+  </div>
+</form>
+{% endblock %}

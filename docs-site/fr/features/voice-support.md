@@ -3,8 +3,8 @@
 ## Sessions de jeu
 
 <figure class="dx-window" markdown="span">
-[![Le calendrier de la semaine et les places restantes.](../assets/screens/sessions.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/sessions.webp)
-<figcaption>Le calendrier de la semaine et les places restantes.</figcaption>
+[![Les prochaines sessions et leurs places restantes, puis la semaine.](../assets/screens/sessions.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/sessions.webp)
+<figcaption>Les prochaines sessions et leurs places restantes, puis la semaine.</figcaption>
 </figure>
 
 `/session créer` accepte une date écrite naturellement : « ce soir 21h », « samedi 21h », « dans 2h » ou « tous les vendredis 21h » pour une session hebdomadaire.
@@ -18,7 +18,7 @@ La session peut aussi créer un événement Discord et ouvrir un fil de discussi
 
 ### Créer une session
 
-`/session créer jeu:Valorant quand:demain 20:30 places:5`, ou l'onglet **Nouvelle session**. Formes acceptées : « ce soir 21h », « demain 20:30 », « 05/12 21h », « samedi 21h », « dans 2h », « tous les vendredis 21h ».
+`/session créer jeu:Valorant quand:demain 20:30 places:5`, ou le bouton **Créer une session** du tableau de bord. Formes acceptées : « ce soir 21h », « demain 20:30 », « 05/12 21h », « samedi 21h », « dans 2h », « tous les vendredis 21h ».
 
 | Réglage | Ce qu'il fait | Défaut |
 |---|---|---|
@@ -31,7 +31,7 @@ La session peut aussi créer un événement Discord et ouvrir un fil de discussi
 | Événement Discord | Visible en haut du serveur. Demande **Gérer les événements** | Coupé |
 | Rôle requis | Réserve la création de sessions à un rôle | Aucun |
 
-L'onglet **Jeux** contient douze jeux courants ; ajoutez les vôtres avec leur emoji et leur nombre de places. La liste d'attente ne reçoit pas de rappel, tant que la personne n'a pas obtenu de place. `/session annuler` accepte aussi d'arrêter toute une série.
+L'onglet **Jeux** contient douze jeux courants ; ajoutez les vôtres avec leur couleur et leur vignette. **Historique** garde les 30 dernières sessions. La liste d'attente ne reçoit pas de rappel, tant que la personne n'a pas obtenu de place. `/session annuler` accepte aussi d'arrêter toute une série.
 
 ## Vocaux temporaires
 
@@ -62,12 +62,13 @@ Si le propriétaire est parti, un membre présent reprend le salon avec `/voice 
 ## Tickets de support
 
 <figure class="dx-window" markdown="span">
-[![Les tickets ouverts, l'attente et la prise en charge.](../assets/screens/tickets.webp){ loading=lazy width=1664 height=875 }](../assets/screens/tickets.webp)
-<figcaption>Les tickets ouverts, l'attente et la prise en charge.</figcaption>
+[![Les tickets à prendre en charge d'abord, puis ceux déjà suivis.](../assets/screens/tickets.webp){ loading=lazy width=1664 height=1274 }](../assets/screens/tickets.webp)
+<figcaption>Les tickets à prendre en charge d'abord, puis ceux déjà suivis.</figcaption>
 </figure>
 
 Publiez un panneau avec une ou plusieurs catégories. Un clic ouvre un salon privé entre le membre et l'équipe concernée. Un membre de l'équipe prend le ticket en charge, puis le ferme avec `/ticket fermer`.
 
+- **Tableau de bord** : les tickets à prendre en charge d'abord, le plus ancien en tête, avec un lien vers le salon et la fermeture en un clic.
 - **Transcription HTML** conservée à la fermeture, et envoyée à l'auteur si vous le souhaitez.
 - **Suivi** du délai de prise en charge et de la durée moyenne.
 - **Limites** par membre et par catégorie, pour éviter les doublons.

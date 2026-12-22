@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any
 
 from fastapi import APIRouter, HTTPException, Request
@@ -57,6 +58,14 @@ def message_link(guild_id: int, panel: dict[str, Any]) -> str:
     return f"https://discord.com/channels/{guild_id}/{panel['channel_id']}/{panel['message_id']}"
 
 
+def age_seconds(stamp: str | None) -> float | None:
+    """Ancienneté d'un horodatage UTC de la base ; ``None`` s'il est illisible."""
+    try:
+        return max(0.0, (datetime.now(timezone.utc) - datetime.fromisoformat(stamp or "").replace(tzinfo=timezone.utc)).total_seconds())
+    except ValueError:
+        return None
+
+
 def build_router(module: "TicketsModule") -> APIRouter:
     router = APIRouter()
     base = f"/modules/{module.name}"
@@ -87,11 +96,15 @@ def build_router(module: "TicketsModule") -> APIRouter:
         stats = await module.repo.stats()
         stats["avg_claim"] = format_duration(stats["avg_claim_seconds"])
         stats["avg_resolve"] = format_duration(stats["avg_resolve_seconds"])
+        opened = sorted(await module.repo.list_tickets(status="open"), key=lambda t: t["opened_at"] or "")
+        for t in opened:
+            t["age"] = format_duration(age_seconds(t["opened_at"]))
         return render(
             request, "tickets/index.html", module=module, enabled=await module.is_enabled(),
             panels=panels, styles=STYLES, stats=stats, config=await module.get_config(),
             channels=core.text_channels(), close_modes=CLOSE_MODES,
-            recent=await module.repo.list_tickets(status="open", limit=10), fmt=format_number,
+            waiting=[t for t in opened if not t["claimed_by_name"]], claimed=[t for t in opened if t["claimed_by_name"]],
+            fmt=format_number, guild_id=core.settings.guild_id,
         )
 
     @router.post("/settings")
@@ -109,7 +122,7 @@ def build_router(module: "TicketsModule") -> APIRouter:
         )
         await get_core(request).db.audit("tickets_settings", json.dumps(cfg))
         flash(request, _("Réglages des tickets enregistrés."))
-        return redirect(base)
+        return redirect(f"{base}#reglages")
 
     # --- panneaux ------------------------------------------------------------------------------
     @router.get("/panels/new")
@@ -138,7 +151,7 @@ def build_router(module: "TicketsModule") -> APIRouter:
         panel = await module.repo.get_panel(panel_id)
         if panel is None:
             flash(request, _("Panneau introuvable."), "error")
-            return redirect(base)
+            return redirect(f"{base}#panneaux")
         return await _render_form(request, panel, await module.repo.categories(panel_id))
 
     @router.post("/panels/{panel_id:int}")
@@ -148,7 +161,7 @@ def build_router(module: "TicketsModule") -> APIRouter:
         old = await module.repo.get_panel(panel_id)
         if old is None:
             flash(request, _("Panneau introuvable."), "error")
-            return redirect(base)
+            return redirect(f"{base}#panneaux")
         form = await request.form()
         panel, categories = panel_from_form(form)
         errors = validate_panel(panel, categories)
@@ -179,7 +192,7 @@ def build_router(module: "TicketsModule") -> APIRouter:
             flash(request, await module.publish(panel_id))
         except PublishError as exc:
             flash(request, str(exc), "error")
-        return redirect(f"{base}/panels/{panel_id}" if await module.repo.get_panel(panel_id) else base)
+        return redirect(f"{base}/panels/{panel_id}" if await module.repo.get_panel(panel_id) else f"{base}#panneaux")
 
     @router.post("/panels/{panel_id:int}/delete")
     async def delete_panel(request: Request, panel_id: int):
@@ -190,7 +203,7 @@ def build_router(module: "TicketsModule") -> APIRouter:
             flash(request, _("Panneau « %(title)s » supprimé (l'historique des tickets est conservé).", title=panel["title"]))
         for w in warnings:
             flash(request, w, "error" if panel is None else "info")
-        return redirect(base)
+        return redirect(f"{base}#panneaux")
 
     # --- tickets -------------------------------------------------------------------------------
     @router.get("/tickets")
@@ -230,6 +243,6 @@ def build_router(module: "TicketsModule") -> APIRouter:
             flash(request, await module.close_from_web(ticket_id, str(form.get("reason") or "").strip()[:500]))
         except TicketError as exc:
             flash(request, str(exc), "error")
-        return redirect(f"{base}/tickets")
+        return redirect(base if form.get("from") == "index" else f"{base}/tickets")
 
     return router

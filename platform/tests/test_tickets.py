@@ -635,6 +635,35 @@ async def _get_cfg(c):
         await db.close()
 
 
+def test_web_open_tickets_waiting_first(client_factory):
+    with client_factory(["tickets"]) as c:
+        assert 'data-default="panneaux"' in c.get("/modules/tickets").text  # rien encore : on commence par le panneau
+
+        async def seed():
+            db = Database(c.core.db.path)
+            await db.connect()
+            try:
+                for number, name, who, age in ((1, "alice", "staff", 5), (2, "bruno", "", 1), (3, "chloe", "", 3)):
+                    await db.execute("INSERT INTO tickets(number, author_id, author_name, category_label, channel_id, claimed_by_name,"
+                                     " opened_at) VALUES (?, '42', ?, 'Support', '777', ?, datetime('now', ?))",
+                                     (number, name, who, f"-{age} hours"))
+            finally:
+                await db.close()
+
+        asyncio.run(seed())
+        page = c.get("/modules/tickets").text
+        assert "data-default" not in page
+        assert page.index("chloe") < page.index("bruno") < page.index("alice")  # en attente d'abord, le plus ancien en tête
+        assert "3 h 00" in page and "/777" in page
+        r = c.post("/modules/tickets/tickets/1/close", data={"from": "index"}, follow_redirects=False)
+        assert r.headers["location"] == "/modules/tickets"
+
+
+def test_age_of_unreadable_date_is_unknown():
+    from rbot.modules.tickets.web import age_seconds
+    assert age_seconds(None) is None and age_seconds("?") is None and age_seconds("2999-01-01 00:00:00") == 0
+
+
 def test_web_transcript_route(client_factory, tmp_path):
     with client_factory(["tickets"]) as c:
         async def seed():

@@ -18,7 +18,7 @@ The session can also create a Discord event and open a thread.
 
 ### Create a session
 
-Use `/session create`, or the **New session** tab. In a command, the date is written in French, or as an exact date: "ce soir 21h" (tonight at 9 pm), "demain 20:30" (tomorrow), "05/12 21h" (5 December), "samedi 21h" (Saturday), "dans 2h" (in 2 hours), "tous les vendredis 21h" (every Friday).
+Use `/session create`, or the **Create a session** button in the dashboard. In a command, the date is written in French, or as an exact date: "ce soir 21h" (tonight at 9 pm), "demain 20:30" (tomorrow), "05/12 21h" (5 December), "samedi 21h" (Saturday), "dans 2h" (in 2 hours), "tous les vendredis 21h" (every Friday).
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -31,7 +31,7 @@ Use `/session create`, or the **New session** tab. In a command, the date is wri
 | Discord event | Shown at the top of the server. Needs **Manage Events** | Off |
 | Required role | Reserves session creation for a role | None |
 
-The **Games** tab holds twelve common games; add your own with their emoji and number of slots. People on the waiting list get no reminder until they get a slot. `/session cancel` can also stop a whole series.
+The **Games** tab holds twelve common games; add your own with their colour and thumbnail. **History** keeps the last 30 sessions. People on the waiting list get no reminder until they get a slot. `/session cancel` can also stop a whole series.
 
 ## Temporary voice channels
 
@@ -62,12 +62,13 @@ If the owner has left, a member who is there takes over the channel with `/voice
 ## Support tickets
 
 <figure class="dx-window" markdown="span">
-[![Open tickets, waiting time and who handles them.](../assets/screens/tickets.webp){ loading=lazy width=1664 height=875 }](../assets/screens/tickets.webp)
+[![Open tickets, waiting time and who handles them.](../assets/screens/tickets.webp){ loading=lazy width=1664 height=1274 }](../assets/screens/tickets.webp)
 <figcaption>Open tickets, waiting time and who handles them.</figcaption>
 </figure>
 
 Publish a panel with one or more categories. A click opens a private channel between the member and the right team. A team member claims the ticket, then closes it with `/ticket close`.
 
+- **Dashboard**: tickets waiting for the team come first, oldest at the top, with a link to the channel and one-click closing.
 - **HTML transcript** kept on closing, and sent to the author if you want.
 - **Tracking** of the time to claim and the average duration.
 - **Limits** per member and per category, to avoid duplicates.

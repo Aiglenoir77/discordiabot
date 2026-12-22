@@ -26,7 +26,6 @@
   .ses-actions form { display: inline-flex; margin: 0; }
   .color-row { display: flex; gap: 8px; align-items: center; }
   .color-row input[type=color] { width: 44px; height: 36px; padding: 2px; flex: none; }
-  .flash ul { margin: 4px 0 0; padding-left: 18px; }
   @media (max-width: 900px) {
     .week { grid-template-columns: 1fr; }
     .day { min-height: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 0 8px; }
@@ -37,15 +36,44 @@
 </style>
 {% if not core.connected %}<div class="flash info"><span>{{ _('Le bot est hors ligne : publication, rappels et vocaux reprendront à sa reconnexion.') }}</span></div>{% endif %}
 
-<div class="tabs" data-tabs="sessions" {% if tab %}data-default="{{ tab }}"{% endif %}>
-  <button type="button" class="tab" data-tab="calendrier"><span class="lbl">{{ _('Calendrier') }}</span>{% if upcoming %}<span class="tab-n">{{ upcoming|length }}</span>{% endif %}</button>
-  <button type="button" class="tab" data-tab="nouvelle"><span class="lbl">{{ _('Nouvelle session') }}</span></button>
+<div class="tabs" data-tabs="sessions">
+  <button type="button" class="tab" data-tab="prevues"><span class="lbl">{{ _('Sessions') }}</span>{% if upcoming %}<span class="tab-n">{{ upcoming|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _('Historique') }}</span></button>
   <button type="button" class="tab" data-tab="jeux"><span class="lbl">{{ _('Jeux') }}</span><span class="tab-n">{{ games|length }}</span></button>
   <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
 </div>
 
-<div class="stack" data-tab-panel="calendrier">
+<div class="stack" data-tab-panel="prevues">
   <section class="card">
+    <div class="list-head"><div><h2>{{ _('Prochaines sessions') }}</h2><p>{{ _('Prévues et en cours, dans l\'ordre chronologique.') }}</p></div>
+      {% if upcoming %}<a class="btn primary" href="/modules/sessions/new">{{ _('Créer une session') }}</a>{% endif %}</div>
+    {% if upcoming %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{ _('Jeu') }}</th><th>{{ _('Quand') }}</th><th>{{ _('Statut') }}</th><th>{{ _('Places') }}</th><th>{{ _('Organisateur') }}</th></tr></thead>
+      <tbody>
+      {% for s in upcoming %}
+        <tr data-href="/modules/sessions/{{ s.id }}">
+          <td><span class="swatch" style="--c: {{ s.color }}"></span><a href="/modules/sessions/{{ s.id }}"><strong>{{ s.game }}</strong></a>
+            <small class="muted">{{ _('n° %(id)s', id=s.id) }}{% if s.recurrence_text %} · {{ s.recurrence_text }}{% endif %}{% if s.locked %} · {{ _('inscriptions fermées') }}{% endif %}</small></td>
+          <td>{{ s.start_label }}<small class="muted">{{ s.duration_text }}</small></td>
+          <td><span class="badge {{ s.badge }}">{{ s.status_text }}</span></td>
+          <td>{{ s.places }}{% if s.waiting %}<small class="muted">{{ _('%(n)s en attente', n=s.waiting) }}</small>{% endif %}</td>
+          <td>{{ s.organizer }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">{{ module_icon(module) }}</div>
+      <h3>{{ _('Aucune session prévue') }}</h3>
+      <p>{{ _('Les membres planifient avec') }} <code>{{ _('/session créer') }}</code> {{ _('sur Discord, ou depuis cette page.') }}</p>
+      <a class="btn primary" href="/modules/sessions/new">{{ _('Créer une session') }}</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card" id="calendrier">
     <div class="week-nav">
       <h2>{{ week_label }}</h2>
       <div class="actions" data-fluid-hover>
@@ -70,38 +98,11 @@
       {% endfor %}
     </div>
   </section>
+</div>
 
-  <section class="card">
-    <div class="list-head"><div><h2>{{ _('Prochaines sessions') }}</h2><p>{{ _('Prévues et en cours, dans l\'ordre chronologique.') }}</p></div></div>
-    {% if upcoming %}
-    <div class="table-wrap"><table>
-      <thead><tr><th>{{ _('Jeu') }}</th><th>{{ _('Quand') }}</th><th>{{ _('Statut') }}</th><th>{{ _('Places') }}</th><th>{{ _('Organisateur') }}</th></tr></thead>
-      <tbody>
-      {% for s in upcoming %}
-        <tr data-href="/modules/sessions/{{ s.id }}">
-          <td><span class="swatch" style="--c: {{ s.color }}"></span><a href="/modules/sessions/{{ s.id }}"><strong>{{ s.game }}</strong></a>
-            <small class="muted">{{ _('n° %(id)s', id=s.id) }}{% if s.recurrence_text %} · {{ s.recurrence_text }}{% endif %}{% if s.locked %} · {{ _('inscriptions fermées') }}{% endif %}</small></td>
-          <td>{{ s.start_label }}<small class="muted">{{ s.duration_text }}</small></td>
-          <td><span class="badge {{ s.badge }}">{{ s.status_text }}</span></td>
-          <td>{{ s.places }}{% if s.waiting %}<small class="muted">{{ _('%(n)s en attente', n=s.waiting) }}</small>{% endif %}</td>
-          <td>{{ s.organizer }}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table></div>
-    {% else %}
-    <div class="empty">
-      <div class="empty-icon">{{ module_icon(module) }}</div>
-      <h3>{{ _('Aucune session prévue') }}</h3>
-      <p>{{ _('Les membres planifient avec') }} <code>{{ _('/session créer') }}</code> {{ _("sur Discord, ou depuis l'onglet Nouvelle session.") }}</p>
-      <button type="button" class="btn primary" onclick="document.querySelector('[data-tab=nouvelle]').click()">{{ _('Planifier une session') }}</button>
-    </div>
-    {% endif %}
-  </section>
-
-  {% if past %}
-  <section class="card">
+<section class="card" data-tab-panel="historique">
     <div class="list-head"><div><h2>{{ _('Historique') }}</h2><p>{{ _('Les 30 dernières sessions terminées ou annulées.') }}</p></div></div>
+    {% if past %}
     <div class="table-wrap"><table>
       <thead><tr><th>{{ _('Jeu') }}</th><th>{{ _('Date') }}</th><th>{{ _('Statut') }}</th><th>{{ _('Inscrits') }}</th><th></th></tr></thead>
       <tbody>
@@ -119,67 +120,13 @@
       {% endfor %}
       </tbody>
     </table></div>
-  </section>
-  {% endif %}
-</div>
-
-<form method="post" action="/modules/sessions/create" data-tab-panel="nouvelle">
-  {% if errors %}<div class="flash error"><span><strong>{{ _('La session n\'a pas été publiée :') }}</strong><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>{% endif %}
-  <section class="card">
-    <div class="section">
-      <div class="section-head"><h3>{{ _('Le jeu') }}</h3><p>{{ _('Choisis un jeu du catalogue ou écris son nom. La couleur et la vignette du catalogue habillent l\'annonce.') }}</p></div>
-      <div class="section-body">
-        <label>{{ _('Jeu *') }}
-          <input name="game" value="{{ v.game or '' }}" list="games-list" autocomplete="off" required maxlength="80">
-          <datalist id="games-list">{% for g in games %}<option value="{{ g.name }}">{% endfor %}</datalist>
-        </label>
-        {{ ui.textarea("description", v.description, _('Description (optionnelle)'), rows=3, hint=_('Mode, rang, niveau attendu, micro obligatoire…')) }}
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-head"><h3>{{ _('Date et durée') }}</h3><p>{{ _('En français, heure de %(tz)s. « tous les vendredis 21h » crée une session hebdomadaire.', tz=core.settings.timezone) }}</p></div>
-      <div class="section-body">
-        <div class="row">
-          {{ ui.input("when", v.when, _('Quand *'), hint=_('Ex. ce soir 21h, demain 20:30, 05/12 21h, samedi 21h, dans 2h.')) }}
-          {{ ui.input("when_at", v.when_at, _('… ou date précise'), type="datetime-local", hint=_('Utilisée si le champ Quand est vide.')) }}
-        </div>
-        <div class="row">
-          {{ ui.input("duration", v.duration, _('Durée estimée'), hint=_('Ex. 2h, 1h30, 45 min. La session passe à « terminée » ensuite.')) }}
-          <div>{{ ui.checkbox("weekly", v.weekly, _('Répéter chaque semaine')) }}</div>
-        </div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-head"><h3>{{ _('Places et annonce') }}</h3><p>{{ _('Au-delà des places, les inscrits passent en liste d\'attente et sont promus automatiquement.') }}</p></div>
-      <div class="section-body">
-        <div class="row">
-          {{ ui.input("slots", v.slots, _('Places (2 à 50) *'), type="number") }}
-          {{ ui.role_select("role_id", roles, v.role_id, label=_('Rôle à mentionner')) }}
-        </div>
-        {{ ui.channel_select("channel_id", channels, v.channel_id, label=_('Salon d\'annonce')) }}
-      </div>
-    </div>
-  </section>
-  <div class="form-footer"><button class="btn primary" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Publier la session') }}</button></div>
-</form>
+    {% else %}
+    <div class="empty"><div class="empty-icon">{{ icon('clock') }}</div><h3>{{ _('Aucune session passée') }}</h3>
+      <p>{{ _('Les sessions terminées ou annulées seront listées ici.') }}</p></div>
+    {% endif %}
+</section>
 
 <div class="stack" data-tab-panel="jeux">
-  <form method="post" action="/modules/sessions/games" class="card">
-    <div class="section">
-      <div class="section-head"><h3>{{ _('Ajouter ou modifier un jeu') }}</h3><p>{{ _('Un nom déjà présent met le jeu à jour. La vignette est une image publique (https) affichée dans l\'annonce.') }}</p></div>
-      <div class="section-body">
-        <div class="row">
-          <label>{{ _('Nom *') }}<input name="name" required maxlength="80" list="games-list-edit">
-            <datalist id="games-list-edit">{% for g in games %}<option value="{{ g.name }}">{% endfor %}</datalist></label>
-          <label>{{ _('Couleur') }}
-            <span class="color-row"><input type="color" name="color" value="#6B97FF" aria-label="{{ _('Couleur du jeu') }}"><small class="muted">{{ _('Bordure de l\'annonce') }}</small></span>
-          </label>
-        </div>
-        {{ ui.input("image_url", "", _('Vignette (URL, optionnelle)'), type="url") }}
-        <div class="actions end"><button class="btn primary">{{ _('Enregistrer le jeu') }}</button></div>
-      </div>
-    </div>
-  </form>
   <section class="card">
     {% if games %}
     <div class="table-wrap"><table>
@@ -191,6 +138,7 @@
           <td><code>{{ g.color }}</code></td>
           <td>{% if g.image_url %}<img class="game-thumb" src="{{ g.image_url }}" alt="" loading="lazy">{% else %}<span class="muted">—</span>{% endif %}</td>
           <td><div class="ses-actions">
+            <button type="button" class="btn small ghost" data-edit-game data-name="{{ g.name }}" data-color="{{ g.color }}" data-image="{{ g.image_url or '' }}" aria-label="{{ _('Modifier « %(name)s »', name=g.name) }}">{{ _('Modifier') }}</button>
             <form method="post" action="/modules/sessions/games/{{ g.id }}/delete" data-confirm="{{ _('Retirer « %(name)s » du catalogue ?', name=g.name) }}" onsubmit="return confirm(this.dataset.confirm);">
               <button class="btn small ghost">{{ _('Retirer du catalogue') }}</button></form>
           </div></td>
@@ -203,6 +151,20 @@
       <p>{{ _('Ajoute les jeux de la communauté : ils sont proposés en autocomplétion dans') }} <code>{{ _('/session créer') }}</code>.</p></div>
     {% endif %}
   </section>
+  <details class="card fold" id="jeu"{% if not games %} open{% endif %}>
+    <summary>{{ ui.fold_title(_('Ajouter ou modifier un jeu'), _('Un nom déjà présent met le jeu à jour. La vignette est une image publique (https) affichée dans l\'annonce.')) }}</summary>
+    <form method="post" action="/modules/sessions/games" class="stack" id="game-form">
+    <div class="row">
+      <label>{{ _('Nom *') }}<input name="name" required maxlength="80" list="games-list-edit">
+        <datalist id="games-list-edit">{% for g in games %}<option value="{{ g.name }}">{% endfor %}</datalist></label>
+      <label>{{ _('Couleur') }}
+        <span class="color-row"><input type="color" name="color" value="#6B97FF" aria-label="{{ _('Couleur du jeu') }}"><small class="muted">{{ _('Bordure de l\'annonce') }}</small></span>
+      </label>
+    </div>
+    {{ ui.input("image_url", "", _('Vignette (URL, optionnelle)'), type="url") }}
+    <div class="actions end"><button class="btn primary">{{ _('Enregistrer le jeu') }}</button></div>
+    </form>
+  </details>
 </div>
 
 <form method="post" action="/modules/sessions/config" data-tab-panel="reglages">
@@ -263,4 +225,11 @@
   </section>
   <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
 </form>
+<script>
+document.querySelectorAll('[data-edit-game]').forEach((b) => b.addEventListener('click', () => {
+  const box = document.getElementById('jeu'), f = document.getElementById('game-form').elements;
+  f.name.value = b.dataset.name; f.color.value = b.dataset.color; f.image_url.value = b.dataset.image;
+  box.open = true; box.scrollIntoView({ block: 'nearest' }); f.image_url.focus();
+}));
+</script>
 {% endblock %}

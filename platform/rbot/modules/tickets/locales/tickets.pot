@@ -534,6 +534,9 @@ msgstr ""
 msgid "Ouvert"
 msgstr ""
 
+msgid "Ouvert depuis"
+msgstr ""
+
 msgid "Ouvert le"
 msgstr ""
 
@@ -552,6 +555,9 @@ msgid "Ouverture"
 msgstr ""
 
 msgid "Ouvrir la transcription"
+msgstr ""
+
+msgid "Ouvrir le salon"
 msgstr ""
 
 msgid "Ouvrir le ticket"
@@ -603,6 +609,9 @@ msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire et int
 msgstr ""
 
 msgid "Permissions et commandes."
+msgstr ""
+
+msgid "Personne de l'équipe ne s'en occupe encore. Le plus ancien en premier."
 msgstr ""
 
 msgid "Prendre en charge"
@@ -733,6 +742,9 @@ msgid "Style"
 msgstr ""
 
 msgid "Style de panneau inconnu."
+msgstr ""
+
+msgid "Suivis par un membre de l'équipe."
 msgstr ""
 
 msgid "Support"
@@ -885,9 +897,6 @@ msgstr ""
 msgid "ajouter"
 msgstr ""
 
-msgid "en attente"
-msgstr ""
-
 msgid "envoi dans le salon des transcriptions impossible"
 msgstr ""
 
@@ -979,6 +988,9 @@ msgid "« %(label)s »"
 msgstr ""
 
 msgid "À la fermeture"
+msgstr ""
+
+msgid "À prendre en charge"
 msgstr ""
 
 msgid "— choisir —"

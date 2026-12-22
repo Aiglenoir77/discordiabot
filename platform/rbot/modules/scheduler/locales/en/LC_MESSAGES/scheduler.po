@@ -102,9 +102,6 @@ msgstr "Choose the role to mention."
 msgid "Choisissez un salon."
 msgstr "Choose a channel."
 
-msgid "Clique sur un message pour le modifier."
-msgstr "Click a message to edit it."
-
 msgid "Cochez au moins un jour de la semaine."
 msgstr "Tick at least one day of the week."
 
@@ -126,8 +123,8 @@ msgstr "Create a message"
 msgid "Date"
 msgstr "Date"
 
-msgid "Date et heure d'envoi (heure de Paris)"
-msgstr "Send date and time (Paris time)"
+msgid "Date et heure d'envoi"
+msgstr "Date and time"
 
 msgid "Dernier envoi"
 msgstr "Last send"
@@ -179,11 +176,12 @@ msgstr "Send \"%(title)s\" now?"
 msgid "Fréquence"
 msgstr "Frequency"
 
-msgid "Heure d'envoi (heure de Paris)"
-msgstr "Send time (Paris time)"
+#, python-format
+msgid "Fuseau horaire : %(tz)s."
+msgstr "Time zone: %(tz)s."
 
-msgid "Heures exprimées à l'heure de Paris."
-msgstr "Times are expressed in Paris time."
+msgid "Heure d'envoi"
+msgstr "Time"
 
 msgid "Historique"
 msgstr "History"
@@ -291,6 +289,9 @@ msgstr "The module is disabled: the message will be saved but not sent."
 msgid "Le pied de l'embed ne doit pas dépasser 2048 caractères."
 msgstr "The embed footer must not exceed 2048 characters."
 
+msgid "Le prochain envoi en premier. Cliquez sur un message pour le modifier, le dupliquer ou le supprimer."
+msgstr "Next one first. Click a message to edit, duplicate or delete it."
+
 msgid "Le rôle à mentionner est invalide."
 msgstr "The role to mention is invalid."
 
@@ -358,8 +359,8 @@ msgstr "Footer"
 msgid "Planification"
 msgstr "Schedule"
 
-msgid "Premier envoi (facultatif, heure de Paris)"
-msgstr "First send (optional, Paris time)"
+msgid "Premier envoi (facultatif)"
+msgstr "First send (optional)"
 
 msgid "Prochain envoi"
 msgstr "Next send"

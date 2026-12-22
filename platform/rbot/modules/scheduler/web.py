@@ -183,9 +183,9 @@ def build_router(module: "SchedulerModule") -> APIRouter:
         if errors:
             for e in errors:
                 flash(request, e, "error")
-            return redirect(BASE)
+            return redirect(f"{BASE}#reglages")
         await module.update_config(**data)
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(f"{BASE}#reglages")
 
     return router
