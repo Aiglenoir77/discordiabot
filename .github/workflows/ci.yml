@@ -33,7 +33,7 @@ jobs:
       run:
         working-directory: platform
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -66,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -85,7 +85,7 @@ jobs:
     timeout-minutes: 10
     continue-on-error: true   # ne bloque jamais la CI : des CVE peuvent apparaître sans changement de code
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -101,7 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1   # contenu courant seulement, pas l'historique
 
@@ -123,7 +123,7 @@ jobs:
     timeout-minutes: 10
     continue-on-error: true   # nouveau contrôle : à rendre bloquant après quelques exécutions réussies
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -143,7 +143,7 @@ jobs:
     env:
       COMPOSE_FILE: compose.yaml:compose.build.yaml   # image construite ici, pas celle publiée
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Suit docs/docker.md à la lettre, sans DISCORD_TOKEN : seul le tableau de bord démarre. Mot de passe jetable.
       - name: Construire et démarrer
@@ -200,7 +200,7 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: docker/setup-qemu-action@v4
