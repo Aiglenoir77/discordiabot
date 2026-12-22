@@ -136,7 +136,7 @@ msgstr ""
 
 #, python-format
 msgid ""
-"Aujourd'hui : %(today)s (heure de Paris). Annonce automatique chaque jour à <strong>%(time)s</strong> ; si "
+"Aujourd'hui : %(today)s (fuseau %(tz)s). Annonce automatique chaque jour à <strong>%(time)s</strong> ; si "
 "le bot était hors ligne à cette heure, l'annonce est faite à son retour tant que c'est encore le même jour."
 " Les membres ayant quitté le serveur ne sont pas annoncés."
 msgstr ""
@@ -189,7 +189,7 @@ msgstr ""
 msgid "Fin de la journée d'anniversaire"
 msgstr ""
 
-msgid "Heure d'annonce (Paris)"
+msgid "Heure d'annonce"
 msgstr ""
 
 msgid "Heure d'annonce invalide (format HH:MM)."
@@ -328,7 +328,8 @@ msgstr ""
 msgid "Salon d'annonce"
 msgstr ""
 
-msgid "Salon et heure de l'annonce quotidienne (heure de Paris)."
+#, python-format
+msgid "Salon et heure de l'annonce quotidienne (fuseau %(tz)s)."
 msgstr ""
 
 msgid "Statut"

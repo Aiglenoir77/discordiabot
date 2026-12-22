@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import discord
 
 from . import evenings, logic
+from .clock import NAME as TZ
 from rbot.instance import instance_id
 from rbot.i18n import _, lazy_gettext, localize_number
 
@@ -27,7 +28,6 @@ NEWS_CHANNEL = instance_id("LOL_NEWS_CHANNEL")
 DDRAGON = "https://ddragon.leagueoflegends.com"
 NOTES_URL = "https://www.leagueoflegends.com/fr-fr/news/game-updates/patch-{x}-{y}-notes/"
 PATCH_LIST_URL = "https://www.leagueoflegends.com/fr-fr/news/tags/patch-notes/"
-TZ = "Europe/Paris"
 
 NEWS_DEFAULTS: dict[str, Any] = {
     "news_channel": NEWS_CHANNEL,
@@ -163,7 +163,7 @@ def enforce_limits(e: discord.Embed) -> discord.Embed:
 
 
 def when(ts: float, tz: str = TZ) -> str:
-    """« mardi 9 déc. à 10:00 » (heure de Paris), pour le web."""
+    """« mardi 9 déc. à 10:00 » (fuseau de l'instance), pour le web."""
     try:
         zone = ZoneInfo(tz)
     except Exception:  # noqa: BLE001
@@ -179,7 +179,7 @@ def ts_full(ts: float) -> str:
 # --- rotation gratuite --------------------------------------------------------------------------------------
 def rotation_week(now: float, hour: int = 10, tz: str = TZ) -> dict[str, Any]:
     """Rotation en vigueur à `now` : démarre le dernier mardi ; clé = semaine ISO de ce mardi ; `due` = mardi à `hour`
-    (heure de Paris) ; la publication est due de `due` à `due` + 24 h (rattrapage après redémarrage)."""
+    (fuseau de l'instance) ; la publication est due de `due` à `due` + 24 h (rattrapage après redémarrage)."""
     try:
         zone = ZoneInfo(tz)
     except Exception:  # noqa: BLE001

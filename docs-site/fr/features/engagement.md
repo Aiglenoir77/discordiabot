@@ -189,8 +189,8 @@ Le message accepte `{user}`, `{username}`, `{age}` et `{server}`. L'équipe peut
 ## Rôles en libre-service
 
 <figure class="dx-window" markdown="span">
-[![Un menu de rôles et son comportement.](../assets/screens/rolemenus.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/rolemenus.webp)
-<figcaption>Un menu de rôles et son comportement.</figcaption>
+[![Un menu de rôles : les choix proposés et l'aperçu du message.](../assets/screens/rolemenus.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/rolemenus.webp)
+<figcaption>Un menu de rôles : les choix proposés et l'aperçu du message.</figcaption>
 </figure>
 
 Les membres choisissent leurs rôles avec des boutons, une liste déroulante ou des réactions. Le mode unique n'en autorise qu'un à la fois, et un menu peut proposer jusqu'à 25 rôles.
@@ -198,9 +198,9 @@ Les membres choisissent leurs rôles avec des boutons, une liste déroulante ou 
 ### Créer un menu
 
 1. Placez le rôle du bot au-dessus de tous les rôles proposés.
-2. Créez un menu, choisissez son salon et sa présentation : **boutons**, **menu déroulant** ou **réactions**.
-3. Dans **Rôles proposés**, ajoutez les rôles, un emoji et une description.
-4. Choisissez un mode, puis publiez.
+2. Créez un menu. Dans l'onglet **Rôles proposés**, choisissez son salon et ajoutez les rôles, chacun avec un emoji.
+3. Dans **Message**, choisissez la présentation (**boutons**, **menu déroulant** ou **réactions**), le titre et le texte. L'aperçu suit vos changements.
+4. Dans **Règles**, choisissez un mode, puis publiez.
 
 | Mode | Comportement |
 |---|---|
@@ -212,4 +212,4 @@ Les membres choisissent leurs rôles avec des boutons, une liste déroulante ou 
 Un menu accepte 25 rôles, ou 20 avec des réactions. Vous pouvez limiter le nombre de rôles par membre et exiger un rôle pour s'en servir.
 
 !!! note "Après une modification"
-    Le message déjà publié ne change pas tout seul : cliquez sur **Mettre à jour**. En mode unique avec réactions, le bot a besoin de **Gérer les messages** pour retirer l'ancienne réaction.
+    Le message déjà publié ne change pas tout seul : cliquez sur **Mettre à jour le message**. En mode unique avec réactions, le bot a besoin de **Gérer les messages** pour retirer l'ancienne réaction.

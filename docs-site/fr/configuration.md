@@ -50,7 +50,7 @@ PUBLIC_SITE_URL=https://stats.example.org
 | `DEFAULT_LOCALE` | Langue de départ, `fr` ou `en`. | `fr` |
 | `SOURCE_URL` | Lien vers le code source, exigé par l'AGPL-3.0 pour une version modifiée. | dépôt du projet |
 
-`TZ_NAME` règle les heures des niveaux, anniversaires, messages programmés, giveaways, tickets et statistiques. Les statistiques horaires et bilans de soirée de League of Legends restent sur `Europe/Paris`.
+`TZ_NAME` règle les heures des niveaux, anniversaires, messages programmés, giveaways, tickets, statistiques et League of Legends (défis de la semaine, soirées, statistiques par heure). Un changement prend effet au redémarrage du bot.
 
 ## Tableau de bord
 

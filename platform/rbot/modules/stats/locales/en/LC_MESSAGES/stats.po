@@ -237,8 +237,9 @@ msgstr "Messages by day of the week and hour (%(period)s)"
 msgid "Messages sur la période"
 msgstr "Messages over the period"
 
-msgid "Messages, heure de Paris ; plus la case est intense, plus il y a d'activité"
-msgstr "Messages, Paris time; the more intense the cell, the more activity"
+#, python-format
+msgid "Messages, fuseau %(tz)s ; plus la case est intense, plus il y a d'activité"
+msgstr "Messages, %(tz)s time zone; the darker the cell, the more activity there is"
 
 msgid "Messages, vocal, arrivées et départs : tableau de bord graphique, export CSV et salons compteurs."
 msgstr "Messages, voice, joins and leaves: graphical dashboard, CSV export and counter channels."

@@ -336,7 +336,7 @@
       <div><span class="bz-sub" style="margin-top:0">{{ _('Par poste') }}</span>
         {% for r in an.roles %}<div class="an-b"><span>{{ r.label }}</span>{{ m.wrbar(r.winrate) }}<span class="num r">{{ r.games }} · {{ r.winrate }} %</span></div>
         {% else %}<p class="muted" style="margin:0">{{ _('Poste inconnu pour ces parties.') }}</p>{% endfor %}</div>
-      <div><span class="bz-sub" style="margin-top:0">{{ _('Par heure') }} <small class="muted" style="text-transform:none;letter-spacing:0">{{ _('(heure de Paris, bleu ≥ 50 %%)') }}</small></span>
+      <div><span class="bz-sub" style="margin-top:0">{{ _('Par heure') }} <small class="muted" style="text-transform:none;letter-spacing:0">{{ _('(fuseau %(tz)s, bleu ≥ 50 %%)', tz=core.settings.timezone) }}</small></span>
         <div class="an-hours">{% for h in an.hours %}<div title="{{ _('%(hour)s h : %(games)s partie%(s)s', hour=h.hour, games=h.games, s='s' if h.games > 1 else '') }}{% if h.games %}, {{ h.winrate }} %{% endif %}"><span class="{{ 'none' if not h.games else ('low' if h.winrate < 50) }}" style="height: {{ (100 * h.games / an.peak_hour)|round|int }}%"></span></div>{% endfor %}</div>
         <div class="an-hl">{% for h in an.hours %}<span>{{ h.hour }}</span>{% endfor %}</div></div>
     </div>

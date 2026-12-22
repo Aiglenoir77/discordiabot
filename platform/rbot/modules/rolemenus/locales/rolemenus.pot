@@ -78,17 +78,14 @@ msgid "Aperçu"
 msgstr ""
 
 msgid ""
-"Après une modification, clique sur <strong>Mettre à jour</strong> pour rafraîchir le message publié. Les "
-"boutons existants restent fonctionnels."
+"Après une modification, cliquez sur <strong>Mettre à jour le message</strong> pour rafraîchir le message "
+"publié. Les boutons existants restent fonctionnels."
 msgstr ""
 
 msgid "Aucun changement : tes rôles sont déjà à jour."
 msgstr ""
 
 msgid "Aucun menu pour le moment"
-msgstr ""
-
-msgid "Autres actions"
 msgstr ""
 
 msgid "Bleu"
@@ -109,9 +106,6 @@ msgstr ""
 msgid "Boutons"
 msgstr ""
 
-msgid "Boutons, menu déroulant ou réactions ; le mode unique ne laisse qu'un rôle à la fois."
-msgstr ""
-
 msgid "Ce menu de rôles n'est plus disponible."
 msgstr ""
 
@@ -130,10 +124,7 @@ msgstr ""
 msgid "Clique sur les boutons ci-dessous pour ajouter ou retirer un rôle."
 msgstr ""
 
-msgid "Clique sur un menu pour le modifier, puis publie-le dans un salon."
-msgstr ""
-
-msgid "Comportement"
+msgid "Cliquez sur un menu pour le modifier, le dupliquer ou le supprimer."
 msgstr ""
 
 msgid "Couleur"
@@ -142,10 +133,13 @@ msgstr ""
 msgid "Couleur du bouton"
 msgstr ""
 
-msgid "Crée un menu, ajoute des rôles (boutons, menu déroulant ou réactions), puis publie-le dans un salon."
+msgid "Coupé, le message reste en place mais ne donne plus de rôle."
 msgstr ""
 
 msgid "Créer un menu"
+msgstr ""
+
+msgid "Créez un menu, ajoutez des rôles (boutons, menu déroulant ou réactions), puis publiez-le dans un salon."
 msgstr ""
 
 msgid "Descendre"
@@ -154,13 +148,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-msgid "Description (menu déroulant)"
-msgstr ""
-
 msgid "Dupliquer"
-msgstr ""
-
-msgid "Dupliquer le menu"
 msgstr ""
 
 msgid "Embed publié au-dessus des boutons. Markdown Discord accepté."
@@ -211,9 +199,6 @@ msgstr ""
 msgid "La description dépasse %(max)s caractères."
 msgstr ""
 
-msgid "La suppression est définitive."
-msgstr ""
-
 msgid ""
 "Le bot a besoin de la permission <strong>Gérer les rôles</strong>, et son rôle doit être <strong>au-"
 "dessus</strong> des rôles proposés dans la liste des rôles du serveur."
@@ -231,7 +216,7 @@ msgstr ""
 msgid "Le message déjà publié n'est pas modifié tant que tu ne cliques pas sur « Mettre à jour »."
 msgstr ""
 
-msgid "Le message publié n'est pas modifié automatiquement."
+msgid "Le mode unique ne laisse qu'un rôle à la fois."
 msgstr ""
 
 #, python-format
@@ -239,9 +224,6 @@ msgid "Le nom du menu dépasse %(max)s caractères."
 msgstr ""
 
 msgid "Le nom du menu est obligatoire."
-msgstr ""
-
-msgid "Le nom reste interne ; le salon reçoit le message publié."
 msgstr ""
 
 #, python-format
@@ -256,9 +238,6 @@ msgid "Les rôles en libre-service sont momentanément désactivés. Réessaie p
 msgstr ""
 
 msgid "Libellé"
-msgstr ""
-
-msgid "Menu"
 msgstr ""
 
 msgid "Menu actif"
@@ -297,9 +276,6 @@ msgstr ""
 msgid "Menu « %(name)s » supprimé."
 msgstr ""
 
-msgid "Menus"
-msgstr ""
-
 msgid "Menus de rôles"
 msgstr ""
 
@@ -310,9 +286,6 @@ msgid "Message"
 msgstr ""
 
 msgid "Mettre à jour le message"
-msgstr ""
-
-msgid "Mises à jour"
 msgstr ""
 
 msgid "Mode"
@@ -340,9 +313,6 @@ msgstr ""
 msgid "Option %(i)s"
 msgstr ""
 
-msgid "Options"
-msgstr ""
-
 msgid ""
 "Permission refusée : le bot doit pouvoir voir le salon, y écrire, intégrer des liens et ajouter des "
 "réactions."
@@ -351,7 +321,7 @@ msgstr ""
 msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire, intégrer des liens."
 msgstr ""
 
-msgid "Permissions"
+msgid "Permissions du bot et mise à jour des messages publiés."
 msgstr ""
 
 msgid "Pour le style réactions, la liste « emoji → rôle » est ajoutée automatiquement."
@@ -373,10 +343,10 @@ msgstr ""
 msgid "Rouge"
 msgstr ""
 
-msgid "Réactions"
+msgid "Règles"
 msgstr ""
 
-msgid "Réglages"
+msgid "Réactions"
 msgstr ""
 
 msgid "Rôle"
@@ -394,6 +364,9 @@ msgid "Rôle requis (optionnel)"
 msgstr ""
 
 msgid "Rôle requis invalide."
+msgstr ""
+
+msgid "Rôles"
 msgstr ""
 
 msgid "Rôles en libre-service"
@@ -429,15 +402,6 @@ msgid ""
 msgstr ""
 
 msgid "Supprimer"
-msgstr ""
-
-msgid "Supprimer aussi le message Discord"
-msgstr ""
-
-msgid "Supprimer ce menu ?"
-msgstr ""
-
-msgid "Supprimer le menu"
 msgstr ""
 
 #, python-format
@@ -495,9 +459,6 @@ msgid "rôle"
 msgstr ""
 
 msgid "voir"
-msgstr ""
-
-msgid "À vérifier une fois dans les réglages du serveur."
 msgstr ""
 
 msgid "— choisir —"

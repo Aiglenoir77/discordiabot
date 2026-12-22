@@ -6,12 +6,6 @@
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
   /* Aperçu Discord : compléments de .dc-preview (socle) */
-  .dc-msg { display: flex; gap: 12px; align-items: flex-start; }
-  .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
-  .dc-main { flex: 1; min-width: 0; }
-  .dc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-  .dc-bot { background: var(--fluid-accent); color: #fff; font-size: 10px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
-  .dc-time { color: #949ba4; font-size: 12px; }
   .dc-preview .dc-embed { white-space: pre-wrap; overflow-wrap: anywhere; }
   .dc-embed-title { color: #f2f3f5; font-variation-settings: var(--w-semibold); white-space: normal; margin-bottom: 4px; }
   .dc-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; margin-top: 8px; border-radius: 3px; background: #4e5058; color: #fff; font-size: 14px; }
@@ -22,7 +16,7 @@
 <div class="tabs" data-tabs="rules">
   <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
   <button type="button" class="tab" data-tab="apercu"><span class="lbl">{{ _("Aperçu") }}</span></button>
-  <button type="button" class="tab" data-tab="validations"><span class="lbl">{{ _("Validations") }}</span> <span class="muted">{{ count }}</span></button>
+  <button type="button" class="tab" data-tab="validations"><span class="lbl">{{ _("Validations") }}</span><span class="tab-n">{{ count }}</span></button>
 </div>
 
 <div data-tab-panel="reglages">

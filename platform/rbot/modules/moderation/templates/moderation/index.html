@@ -17,7 +17,7 @@
 {{ ui.module_header(module, enabled) }}
 
 <div class="tabs" data-tabs="moderation" {% if filters.user or filters.action or page > 1 %}data-default="historique"{% endif %}>
-  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _('Historique') }}</span> <span class="muted">{{ total }}</span></button>
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _('Historique') }}</span><span class="tab-n">{{ total }}</span></button>
   <button type="button" class="tab" data-tab="ajouter"><span class="lbl">{{ _('Ajouter une entrée') }}</span></button>
   <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
 </div>

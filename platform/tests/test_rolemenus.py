@@ -621,3 +621,15 @@ def test_web_unknown_menu(client_factory):
         assert "Menu introuvable" in r.text
         r = c.post("/modules/rolemenus/42/duplicate", follow_redirects=True)
         assert "Menu introuvable" in r.text
+
+
+def test_web_form_layout(client_factory):
+    with client_factory(["rolemenus"]) as c:
+        new = c.get("/modules/rolemenus/new").text
+        for tab in ("roles", "message", "regles"):
+            assert f'data-tab="{tab}"' in new
+        assert "/duplicate" not in new and "/delete" not in new  # rien à dupliquer ni supprimer avant l'enregistrement
+        url = c.post("/modules/rolemenus/new", data=FORM, follow_redirects=False).headers["location"]
+        page = c.get(url).text
+        head = page[:page.index('data-tab="roles"')]
+        assert f"{url}/duplicate" in head and f"{url}/delete" in head

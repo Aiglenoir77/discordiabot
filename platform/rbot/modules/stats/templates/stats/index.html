@@ -80,7 +80,7 @@
     <div class="chart-box">{{ charts.messages }}</div></section>
   <section class="card"><h2>{{ _('Minutes de vocal par jour') }}</h2><small class="muted">{{ _('Temps cumulé des membres connectés') }}</small>
     <div class="chart-box">{{ charts.voice }}</div></section>
-  <section class="card st-wide"><h2>{{ _('Activité par jour et par heure') }}</h2><small class="muted">{{ _('Messages, heure de Paris ; plus la case est intense, plus il y a d\'activité') }}</small>
+  <section class="card st-wide"><h2>{{ _('Activité par jour et par heure') }}</h2><small class="muted">{{ _('Messages, fuseau %(tz)s ; plus la case est intense, plus il y a d\'activité', tz=core.settings.timezone) }}</small>
     <div class="chart-box">{{ charts.heatmap }}</div></section>
 </div>
 

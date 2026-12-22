@@ -1,6 +1,6 @@
-"""Résumé hebdomadaire de la communauté : calcul pur (semaine ISO Europe/Paris) puis couche « site ».
+"""Résumé hebdomadaire de la communauté : calcul pur (semaine ISO, fuseau de l'instance) puis couche « site ».
 
-Une « semaine » va du lundi 00:00 au dimanche 23:59 (heure de Paris), numérotée à la norme ISO (``AAAA-Www``). Une
+Une « semaine » va du lundi 00:00 au dimanche 23:59 (fuseau de l'instance), numérotée à la norme ISO (``AAAA-Www``). Une
 partie appartient à la semaine de sa fin. Tout vient de la base locale (parties, relevés quotidiens de rang, exploits
 déjà détectés) : aucun appel Riot. Les membres et comptes masqués sont exclus en amont par ``Site``.
 
@@ -14,15 +14,14 @@ import re
 import time
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Any, Callable, Iterable
-from zoneinfo import ZoneInfo
 
 from . import evenings, logic, progress
+from .clock import TZ
 from rbot.i18n import _, current_locale, lazy_gettext, localize_number, pgettext
 
 if TYPE_CHECKING:
     from .public import Site
 
-TZ = ZoneInfo("Europe/Paris")
 BASE = "/public/lol"
 TTL = 60.0                 # mémo court, comme les autres pages
 MIN_WEEK_GAMES = 3         # en dessous : pas de classement, aucune publication Discord
@@ -63,7 +62,7 @@ def monday_of(key: str) -> date:
 
 
 def week_bounds(key: str) -> tuple[float, float]:
-    """(lundi 00:00 inclus, lundi suivant 00:00 exclu) en horodatages ; heure de Paris, changements d'heure inclus."""
+    """(lundi 00:00 inclus, lundi suivant 00:00 exclu) en horodatages ; fuseau de l'instance, changements d'heure inclus."""
     mon = monday_of(key)
     return (datetime(mon.year, mon.month, mon.day, tzinfo=TZ).timestamp(),
             datetime((mon + timedelta(days=7)).year, (mon + timedelta(days=7)).month, (mon + timedelta(days=7)).day, tzinfo=TZ).timestamp())

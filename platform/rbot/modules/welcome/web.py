@@ -66,6 +66,7 @@ def build_router(module: "WelcomeModule") -> APIRouter:
             module=module, enabled=await module.is_enabled(), cfg=cfg,
             channels=core.text_channels(), roles=core.roles(),
             variables=VARIABLES, preview=preview,
+            samples={k: str(v) for k, v in SAMPLE_VALUES.items()},
         )
 
     async def _save(request: Request) -> None:

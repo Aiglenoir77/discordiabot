@@ -35,7 +35,7 @@
     <div>
       <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-trophy" aria-hidden="true"></span>{{ _('Clash') }}</span>
       <h1 class="lx-in" style="--i:1">{{ _('Tournois') }} <em>{{ _('Clash') }}</em></h1>
-      <p class="lx-lede lx-in" style="--i:2">{{ _('Prochains week-ends et équipes des membres de %(guild_name)s (heure de Paris).', guild_name=guild_name) }}</p>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('Prochains week-ends et équipes des membres de %(guild_name)s (fuseau %(tz)s).', guild_name=guild_name, tz=core.settings.timezone) }}</p>
     </div>
     {% if first %}
     <div class="cd lx-in" style="--i:3" role="timer" aria-label="{{ _('Premier match de %(name)s %(valeur)s', name=first.name, valeur=_('passé') if first.start_in.past else _('dans %(d)s jours %(h)s heures %(m)s minutes', d=first.start_in.d, h=first.start_in.h, m=first.start_in.m)) }}">

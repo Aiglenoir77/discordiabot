@@ -118,19 +118,21 @@ msgstr "<@%(uid)s> (%(name)s) wins %(amount)s net at %(game)s."
 msgid "<@%(winner)s> bat <@%(loser)s> et empoche %(amount)s."
 msgstr "<@%(winner)s> beats <@%(loser)s> and pockets %(amount)s."
 
+#, python-format
 msgid ""
-"<code>/daily</code> une fois par jour (heure de Paris). Chaque jour consécutif ajoute le bonus de série, "
+"<code>/daily</code> une fois par jour (fuseau %(tz)s). Chaque jour consécutif ajoute le bonus de série, "
 "jusqu'au plafond. Un jour manqué remet la série à 1."
 msgstr ""
-"<code>/daily</code> once a day (Paris time). Each consecutive day adds the streak bonus, up to the cap. A "
-"missed day resets the streak to 1."
+"<code>/daily</code> once a day (%(tz)s time zone). Each consecutive day adds the streak bonus, up to the "
+"cap. A missed day resets the streak to 1."
 
+#, python-format
 msgid ""
 "<code>/defi-du-jour</code> publie la question du jour avec quatre boutons. Une seule réponse par membre et "
-"par jour (heure de Paris)."
+"par jour (fuseau %(tz)s)."
 msgstr ""
 "<code>/daily-quiz</code> posts the question of the day with four buttons. One answer per member per day "
-"(Paris time)."
+"(%(tz)s time zone)."
 
 msgid ""
 "<code>/payer</code>. La taxe est prélevée en plus du montant envoyé. Les comptes Discord trop récents ne "

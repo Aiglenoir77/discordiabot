@@ -189,8 +189,8 @@ The message accepts `{user}`, `{username}`, `{age}` and `{server}`. The team can
 ## Self-service roles
 
 <figure class="dx-window" markdown="span">
-[![A role menu and its behaviour.](../assets/screens/rolemenus.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/rolemenus.webp)
-<figcaption>A role menu and its behaviour.</figcaption>
+[![A role menu: the roles offered and a preview of the message.](../assets/screens/rolemenus.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/rolemenus.webp)
+<figcaption>A role menu: the roles offered and a preview of the message.</figcaption>
 </figure>
 
 Members pick their roles with buttons, a dropdown or reactions. Single mode allows only one at a time, and a menu can offer up to 25 roles.
@@ -198,9 +198,9 @@ Members pick their roles with buttons, a dropdown or reactions. Single mode allo
 ### Create a menu
 
 1. Place the bot's role above every role offered.
-2. Create a menu, choose its channel and its style: **buttons**, **dropdown menu** or **reactions**.
-3. In **Offered roles**, add the roles, an emoji and a description.
-4. Choose a mode, then publish.
+2. Create a menu. In the **Offered roles** tab, choose its channel and add the roles, each with an emoji.
+3. In **Message**, choose the style (**buttons**, **dropdown menu** or **reactions**), the title and the text. The preview follows your changes.
+4. In **Rules**, choose a mode, then publish.
 
 | Mode | Behaviour |
 |---|---|
@@ -212,4 +212,4 @@ Members pick their roles with buttons, a dropdown or reactions. Single mode allo
 A menu accepts 25 roles, or 20 with reactions. You can limit the number of roles per member and require a role to use it.
 
 !!! note "After a change"
-    The published message does not change by itself: click **Update**. In single mode with reactions, the bot needs **Manage Messages** to remove the previous reaction.
+    The published message does not change by itself: click **Update the message**. In single mode with reactions, the bot needs **Manage Messages** to remove the previous reaction.

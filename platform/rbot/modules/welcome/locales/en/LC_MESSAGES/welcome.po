@@ -19,14 +19,17 @@ msgstr ""
 msgid "**{username}** a quitté {server}. Nous sommes maintenant {count}."
 msgstr "**{username}** has left {server}. We are now {count}."
 
-msgid "Afficher l'avatar du membre en vignette (embed)"
-msgstr "Show the member's avatar as a thumbnail (embed)"
+msgid "Afficher l'avatar du membre en vignette"
+msgstr "Show the member's avatar as a thumbnail"
 
 msgid "Aperçu"
 msgstr "Preview"
 
 msgid "Arrivée"
 msgstr "Arrival"
+
+msgid "Aucun salon choisi : ce message ne sera pas envoyé."
+msgstr "No channel chosen: this message will not be sent."
 
 msgid "Aujourd'hui"
 msgstr "Today"
@@ -44,9 +47,6 @@ msgstr "Bot offline: comma-separated ids."
 msgid "Bot hors ligne : le message de test est indisponible."
 msgstr "Bot offline: the test message is unavailable."
 
-msgid "Bot hors ligne : test indisponible"
-msgstr "Bot offline: test unavailable"
-
 msgid "Couleur de l'embed"
 msgstr "Embed colour"
 
@@ -56,26 +56,17 @@ msgstr "Ctrl/Cmd + click to pick several."
 msgid "Départ"
 msgstr "Departure"
 
-msgid "Désactivé"
-msgstr "Disabled"
-
 msgid "Embed (encadré)"
 msgstr "Embed (box)"
+
+msgid "Enregistrer et tester"
+msgstr "Save and test"
 
 msgid "Enregistrer les réglages"
 msgstr "Save settings"
 
-msgid "Envoyer un MP de bienvenue au nouveau membre"
-msgstr "Send a welcome DM to the new member"
-
-msgid "Envoyer un message de test"
-msgstr "Send a test message"
-
-msgid "Envoyer un message quand un membre quitte le serveur"
-msgstr "Send a message when a member leaves the server"
-
-msgid "Envoyer un message quand un membre rejoint le serveur"
-msgstr "Send a message when a member joins the server"
+msgid "Envoyer ce message"
+msgstr "Send this message"
 
 msgid "Envoyé au nouveau membre, sauf s'il a fermé ses messages privés."
 msgstr "Sent to the new member, unless they closed their DMs."
@@ -87,8 +78,8 @@ msgstr "Discord error: %(error)s"
 msgid "Format"
 msgstr "Format"
 
-msgid "Ignorer les bots (pas de message ni de rôle)"
-msgstr "Ignore bots (no message and no role)"
+msgid "Ignorer les bots"
+msgstr "Ignore bots"
 
 msgid "Impossible de récupérer le propriétaire du serveur."
 msgstr "Could not find the server owner."
@@ -101,6 +92,9 @@ msgstr "The bot is offline: the test cannot be sent right now."
 
 msgid "Le message d'arrivée est vide."
 msgstr "The arrival message is empty."
+
+msgid "Le test est publié dans le salon de bienvenue, comme si le propriétaire venait d'arriver."
+msgstr "The test is posted in the welcome channel, as if the owner had just joined."
 
 msgid "Message d'arrivée"
 msgstr "Arrival message"
@@ -121,11 +115,15 @@ msgstr "Direct message"
 msgid "Mon Serveur"
 msgstr "My Server"
 
+msgid "Ni message ni rôle quand un bot arrive ou part."
+msgstr "No message and no role when a bot joins or leaves."
+
 msgid "Permission refusée : le bot doit pouvoir écrire dans le salon de bienvenue."
 msgstr "Permission denied: the bot must be able to write in the welcome channel."
 
-msgid "Poste le message d'arrivée comme si le propriétaire venait d'arriver"
-msgstr "Posts the arrival message as if the owner had just arrived"
+#, python-brace-format
+msgid "Préférez {username} : Discord n'affiche plus la mention d'un membre parti."
+msgstr "Prefer {username}: Discord no longer displays the mention of a member who left."
 
 msgid "Publié quand un membre quitte le serveur."
 msgstr "Posted when a member leaves the server."
@@ -133,14 +131,8 @@ msgstr "Posted when a member leaves the server."
 msgid "Publié quand un membre rejoint le serveur."
 msgstr "Posted when a member joins the server."
 
-msgid "Réglages"
-msgstr "Settings"
-
 msgid "Réglages de bienvenue enregistrés."
 msgstr "Welcome settings saved."
-
-msgid "Réglages enregistrés, avec des valeurs d'exemple à la place des variables."
-msgstr "Saved settings, with sample values in place of the variables."
 
 msgid "Rôles automatiques"
 msgstr "Automatic roles"
@@ -177,20 +169,17 @@ msgstr "Server not found."
 msgid "Texte"
 msgstr "Text"
 
-msgid "Texte du MP"
-msgstr "DM text"
-
 msgid "Texte simple"
 msgstr "Plain text"
 
 msgid "Titre de l'embed"
 msgstr "Embed title"
 
-msgid "Utilisables dans tous les textes ci-dessus."
-msgstr "Usable in all the texts above."
-
 msgid "Variables"
 msgstr "Variables"
+
+msgid "coupé"
+msgstr "off"
 
 msgid "mention du membre (@pseudo)"
 msgstr "member mention (@name)"
@@ -203,13 +192,6 @@ msgstr "server name"
 
 msgid "nombre de membres du serveur"
 msgstr "number of server members"
-
-#, python-brace-format
-msgid "{user} n'a plus d'intérêt ici : préférer {username}."
-msgstr "{user} is not useful here: prefer {username}."
-
-msgid "« Envoyer un message de test » poste ce message comme si le propriétaire venait d'arriver."
-msgstr "\"Send a test message\" posts this message as if the owner had just arrived."
 
 #, python-brace-format
 msgid "👋 Bienvenue sur {server} !"

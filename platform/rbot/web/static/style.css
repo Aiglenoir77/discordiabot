@@ -485,6 +485,13 @@ h3 > .i, td > .i, .chip > .i, .check > .i { display: inline-block; width: 16px; 
 .dc-preview { background: #313338; color: #dbdee1; border-radius: var(--radius); padding: 12px 16px; font-size: 14px; line-height: 1.375; }
 .dc-preview .dc-name { color: #f2f3f5; font-variation-settings: var(--w-semibold); }
 .dc-preview .dc-embed { border-left: 4px solid var(--embed-color, var(--fluid-accent)); background: #2b2d31; border-radius: 4px; padding: 8px 12px; margin-top: 4px; max-width: 520px; }
+.dc-msg { display: flex; gap: 12px; align-items: flex-start; }
+.dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
+.dc-main { flex: 1; min-width: 0; }
+.dc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.dc-bot { background: var(--fluid-accent); color: #fff; font-size: 11px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
+.dc-time { color: #949ba4; font-size: 12px; }
+.dc-embed-title { color: #f2f3f5; font-variation-settings: var(--w-semibold); }
 
 /* .reveal : retiré (taste-skill : aucun bloc n'apparaît en fondu ; seule l'entrée du héros bouge). */
 @keyframes reveal-fade { from { opacity: 0; } }
@@ -510,7 +517,7 @@ h3 > .i, td > .i, .chip > .i, .check > .i { display: inline-block; width: 16px; 
   background: var(--foreground);
   transition: transform var(--m-slide) var(--ease-ui), width var(--m-slide) var(--ease-ui);
 }
-.tabs .tab .tab-n { opacity: .6; font-variant-numeric: tabular-nums; }
+.tabs .tab .tab-n { font-variation-settings: normal; font-variant-numeric: tabular-nums; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
 .kv dt { color: var(--muted-foreground); }
 .kv dd { margin: 0; }

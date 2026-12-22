@@ -1322,7 +1322,7 @@ msgid "(estimation)"
 msgstr ""
 
 #, python-format
-msgid "(heure de Paris, bleu ≥ 50 %%)"
+msgid "(fuseau %(tz)s, bleu ≥ 50 %%)"
 msgstr ""
 
 msgid "(kills + assists) / morts"
@@ -1520,7 +1520,8 @@ msgstr ""
 msgid "0 à 200 ; défaut 60 (un appel par adversaire, tâche de fond)"
 msgstr ""
 
-msgid "0 à 23, heure de Paris"
+#, python-format
+msgid "0 à 23, fuseau %(tz)s"
 msgstr ""
 
 msgid "0,5 : un joueur à 1200 repart à 1100."
@@ -2364,7 +2365,7 @@ msgid "Aucun « premier »"
 msgstr ""
 
 #, python-format
-msgid "Aucun écart net : il faut au moins 8 parties par %(noun)s et 10 points de winrate d'écart (heure de Paris)."
+msgid "Aucun écart net : il faut au moins 8 parties par %(noun)s et 10 points de winrate d'écart (fuseau %(tz)s)."
 msgstr ""
 
 msgid "Aucune"
@@ -3804,9 +3805,10 @@ msgstr ""
 msgid "Deux jours de jeu"
 msgstr ""
 
+#, python-format
 msgid ""
 "Deux parties de membres visibles font partie de la même soirée si la seconde commence moins de 90 minutes "
-"après la fin de la première (heure de Paris, minuit compris). Les membres masqués n'y figurent pas. Les "
+"après la fin de la première (fuseau %(tz)s, minuit compris). Les membres masqués n'y figurent pas. Les "
 "titres sont déduits de règles simples (nombre de parties, part de victoires), sans interprétation."
 msgstr ""
 
@@ -4936,10 +4938,11 @@ msgstr ""
 msgid "Jours"
 msgstr ""
 
-msgid "Jours différents avec au moins une partie (10 · 30 · 60)"
+#, python-format
+msgid "Jours dans le fuseau %(tz)s."
 msgstr ""
 
-msgid "Jours en heure de Paris."
+msgid "Jours différents avec au moins une partie (10 · 30 · 60)"
 msgstr ""
 
 msgid "Jours et heures"
@@ -5141,7 +5144,8 @@ msgstr ""
 msgid "La saison se calcule"
 msgstr ""
 
-msgid "La saison suit l'année civile, heure de Paris."
+#, python-format
+msgid "La saison suit l'année civile, fuseau %(tz)s."
 msgstr ""
 
 msgid "Lance /lol equipes sur Discord puis enregistre le résultat avec le bouton du message."
@@ -5877,8 +5881,8 @@ msgstr ""
 #, python-format
 msgid ""
 "Meilleur créneau : %(name)s, %(p)s de victoires (%(games)s) ; moins bon : %(name_2)s, %(p_2)s "
-"(%(games_2)s). L'écart coïncide avec le moment de jeu, il n'en prouve pas la cause (heure de Paris, "
-"créneaux de %(MIN_GROUP)s parties minimum)."
+"(%(games_2)s). L'écart coïncide avec le moment de jeu, il n'en prouve pas la cause (fuseau %(tz)s, créneaux"
+" de %(MIN_GROUP)s parties minimum)."
 msgstr ""
 
 #, python-format
@@ -7458,7 +7462,7 @@ msgid "Prochaines actus"
 msgstr ""
 
 #, python-format
-msgid "Prochains week-ends et équipes des membres de %(guild_name)s (heure de Paris)."
+msgid "Prochains week-ends et équipes des membres de %(guild_name)s (fuseau %(tz)s)."
 msgstr ""
 
 msgid "Profil"
@@ -9105,9 +9109,10 @@ msgstr ""
 msgid "Trois champions d'affilée"
 msgstr ""
 
+#, python-format
 msgid ""
 "Trois défis communs à tous les membres, tirés chaque lundi et calculés sur les parties suivies par le bot "
-"(lundi 00:00 → dimanche 24:00, heure de Paris)."
+"(lundi 00:00 → dimanche 24:00, fuseau %(tz)s)."
 msgstr ""
 
 msgid "Trop de requêtes vers Riot en ce moment : réessaie dans une minute."
@@ -10207,6 +10212,10 @@ msgstr ""
 msgid "fréquence · winrate"
 msgstr ""
 
+#, python-format
+msgid "fuseau %(tz)s"
+msgstr ""
+
 msgid "févr."
 msgstr ""
 
@@ -10218,9 +10227,6 @@ msgstr ""
 
 #, python-format
 msgid "hauteur = parties · bleu ≥ 50 %%"
-msgstr ""
-
-msgid "heure de Paris"
 msgstr ""
 
 #, python-format

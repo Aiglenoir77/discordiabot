@@ -51,7 +51,7 @@
     <div>
       <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-target" aria-hidden="true"></span>{{ _('Défis hebdomadaires') }}{% if ch is defined and ch and ch.week %} {{ _('· semaine du %(label)s', label=ch.week.label) }}{% endif %}</span>
       <h1 class="lx-in" style="--i:1">{{ _('Défis') }} <em>{{ guild_name }}</em></h1>
-      <p class="lx-lede lx-in" style="--i:2">{{ _('Trois défis communs à tous les membres, tirés chaque lundi et calculés sur les parties suivies par le bot (lundi 00:00 → dimanche 24:00, heure de Paris).') }}</p>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('Trois défis communs à tous les membres, tirés chaque lundi et calculés sur les parties suivies par le bot (lundi 00:00 → dimanche 24:00, fuseau %(tz)s).', tz=core.settings.timezone) }}</p>
     </div>
     {% if ch is defined and ch and ch.on and ch.week %}
     <div class="dh-aside lx-in" style="--i:3">

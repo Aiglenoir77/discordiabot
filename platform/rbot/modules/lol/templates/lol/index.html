@@ -294,7 +294,7 @@
     <details class="card fold">
       <summary>{{ ui.fold_title(_('Réglages avancés'), _('Heures, salons particuliers, types d\'exploits et paris')) }}</summary>
       <div class="section">
-        <div class="section-head"><h3>{{ _('Heures de publication') }}</h3><p>{{ _('0 à 23, heure de Paris') }}</p></div>
+        <div class="section-head"><h3>{{ _('Heures de publication') }}</h3><p>{{ _('0 à 23, fuseau %(tz)s', tz=core.settings.timezone) }}</p></div>
         <div class="section-body"><div class="row">
           {{ ui.input("weekly_hour", cfg.weekly_hour, _('Palmarès de la semaine'), type="number") }}
           {{ ui.input("weekly_recap_hour", cfg.weekly_recap_hour, _('Résumé hebdomadaire'), type="number") }}

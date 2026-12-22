@@ -73,7 +73,7 @@
   <a class="lx-btn ghost" href="{{ c.url }}">{{ _('Ouvrir la soirée') }} <span class="ic ic-arrow" aria-hidden="true"></span></a>
   {% else %}<p class="ev-note">{{ _('Aucune soirée pour le moment.') }}</p>{% endif %}</section>
 <section class="lx-rc"><h2>{{ _('Comment ça marche') }}</h2>
-  <p class="ev-note">{{ _('Deux parties de membres visibles font partie de la même soirée si la seconde commence moins de 90 minutes après la fin de la première (heure de Paris, minuit compris). Les membres masqués n\'y figurent pas. Les titres sont déduits de règles simples (nombre de parties, part de victoires), sans interprétation.') }}</p></section>
+  <p class="ev-note">{{ _('Deux parties de membres visibles font partie de la même soirée si la seconde commence moins de 90 minutes après la fin de la première (fuseau %(tz)s, minuit compris). Les membres masqués n\'y figurent pas. Les titres sont déduits de règles simples (nombre de parties, part de victoires), sans interprétation.', tz=core.settings.timezone) }}</p></section>
 {% endblock %}
 {% block content %}
 {% if sd.cards %}

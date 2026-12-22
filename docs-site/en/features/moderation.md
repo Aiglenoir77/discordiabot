@@ -163,11 +163,11 @@ One option removes the role if the member clicks a second time. To publish a new
 ## Welcome and departures
 
 <figure class="dx-window" markdown="span">
-[![Join and leave messages, with their variables.](../assets/screens/welcome.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/welcome.webp)
-<figcaption>Join and leave messages, with their variables.</figcaption>
+[![The join message and its preview.](../assets/screens/welcome.webp){ loading=lazy width=1664 height=1146 }](../assets/screens/welcome.webp)
+<figcaption>The join message and its preview.</figcaption>
 </figure>
 
-The join message can be plain text or a box with the member's avatar. You can add a direct message, a leave message and roles given on arrival. A button sends a test message.
+The join message can be plain text or a box with the member's avatar. You can add a direct message, a leave message and roles given on arrival. Each has its own tab, with a preview that follows your changes. **Save and test** posts a test message in the welcome channel.
 
 Available variables: `{user}` (mention), `{username}` (name), `{server}` (server) and `{count}` (number of members).
 
