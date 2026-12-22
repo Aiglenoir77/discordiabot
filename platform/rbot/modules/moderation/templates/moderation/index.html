@@ -10,9 +10,15 @@
   .md-filter .actions { flex-wrap: nowrap; }
   .md-steps td { padding-left: 0; }
   .md-steps th { padding-left: 0; }
-  .md-history { min-width: 760px; }
+  .md-history { min-width: 640px; }
+  .md-date { white-space: nowrap; }
+  .md-act { text-align: right; }
+  .md-warned { list-style: none; margin: 0; padding: 0; }
+  .md-warned li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 10px 0; }
+  .md-warned li + li { border-top: 1px solid var(--border); }
+  .md-warned .tx { display: grid; }
   .md-pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; }
-  @media (max-width: 720px) { .md-filter { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .md-filter { grid-template-columns: 1fr; } .md-warned li { grid-template-columns: minmax(0, 1fr) auto; } .md-warned li .tx { grid-column: 1 / -1; } }
 </style>
 {{ ui.module_header(module, enabled) }}
 
@@ -23,16 +29,25 @@
 </div>
 
 <div data-tab-panel="historique">
+  {% if warned and not (filters.user or filters.action or page > 1) %}
   <section class="card">
-    <h2>{{ _('30 derniers jours') }}</h2>
-    {% if stats %}
-    <div class="md-stats">
-      {% for label, n in stats %}<span class="badge">{{ label }} : <strong>{{ n }}</strong></span>{% endfor %}
-      <span class="muted">{{ _('%(n)s au total', n=stats_total) }}</span>
-    </div>
-    {% else %}
-    <p class="muted">{{ _('Aucune action de modération sur cette période.') }}</p>
-    {% endif %}
+    <div class="card-head"><div><h2>{{ _('Membres avertis') }}</h2><p>{{ _('Avertissements encore actifs, et prochaine sanction automatique.') }}</p></div></div>
+    <ul class="md-warned">
+      {% for w in warned %}
+      <li>
+        <span class="tx"><a href="/modules/moderation?user={{ w.user_id }}#historique">{{ w.user_name }}</a><small class="muted">{{ _('Dernier : %(date)s', date=w.ts_local) }}</small></span>
+        <span class="muted">{% if w.next %}{{ _('À %(n)s : %(action)s', n=w.next.warns, action=w.next.label) }}{% if w.next.duration %} ({{ w.next.duration }}){% endif %}{% else %}{{ _('Aucune sanction prévue') }}{% endif %}</span>
+        <span class="badge {{ 'error' if w.next and w.next.warns - w.n == 1 else 'info' }}">{% trans n=w.n %}{{ n }} avertissement{% pluralize %}{{ n }} avertissements{% endtrans %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if warned_total > warned|length %}<p class="muted">{% trans n=warned_total - warned|length %}Et {{ n }} autre membre.{% pluralize %}Et {{ n }} autres membres.{% endtrans %} <a href="/modules/moderation?action=warn#historique">{{ _('Voir les avertissements') }}</a></p>{% endif %}
+  </section>
+  {% endif %}
+  <section class="card">
+    <div class="card-head"><div><h2>{{ _('Historique') }}</h2>
+      <p>{% if stats %}{{ _('30 derniers jours : %(n)s au total', n=stats_total) }}{% else %}{{ _('Aucune action de modération ces 30 derniers jours.') }}{% endif %}</p></div></div>
+    {% if stats %}<div class="md-stats">{% for label, n in stats %}<span class="badge">{{ label }} : <strong>{{ n }}</strong></span>{% endfor %}</div>{% endif %}
 
     <form method="get" action="/modules/moderation#historique" class="md-filter">
       {{ ui.input("user", filters.user, _("Membre (id ou nom)")) }}
@@ -52,22 +67,20 @@
     {% if rows %}
     <div class="table-wrap">
       <table class="md-history">
-        <thead><tr><th>{{ _('N°') }}</th><th>{{ _('Date') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Action') }}</th><th>{{ _('Raison') }}</th><th>{{ _('Modérateur') }}</th><th>{{ _('Source') }}</th><th></th></tr></thead>
+        <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Action') }}</th><th>{{ _('Raison') }}</th><th>{{ _('Modérateur') }}</th><th></th></tr></thead>
         <tbody>
         {% for r in rows %}
           <tr>
-            <td class="muted">{{ r.id }}</td>
-            <td style="white-space:nowrap">{{ r.ts_local }}</td>
-            <td>{{ r.user_name }}<br><small class="muted">{{ r.user_id }}</small></td>
+            <td class="md-date">{{ r.ts_local }}<br><small class="muted">{{ _('n° %(id)s', id=r.id) }}</small></td>
+            <td><a href="/modules/moderation?user={{ r.user_id }}#historique">{{ r.user_name }}</a><br><small class="muted">{{ r.user_id }}</small></td>
             <td><span class="badge {{ 'error' if r.action in ('ban', 'kick') else ('info' if r.action in ('warn', 'timeout') else ('ok' if r.action in ('unban', 'untimeout') else '')) }}">{{ r.action_label }}</span>
               {% if r.duration_label %}<br><small class="muted">{{ r.duration_label }}</small>{% endif %}</td>
             <td>{{ r.reason or '—' }}</td>
-            <td>{{ r.moderator_name or '—' }}</td>
-            <td>{{ r.source_label }}</td>
-            <td style="text-align:right">
+            <td>{{ r.moderator_name or '—' }}<br><small class="muted">{{ r.source_label }}</small></td>
+            <td class="md-act">
               {% if r.action in ('warn', 'note') %}
                 {% if r.active %}
-                <form method="post" action="/modules/moderation/{{ r.id }}/revoke">
+                <form method="post" action="/modules/moderation/{{ r.id }}/revoke#historique">
                   <button class="btn small ghost danger" title="{{ _('Ne plus compter cette entrée') }}">{{ _('Révoquer') }}</button>
                 </form>
                 {% else %}<span class="badge">{{ _('Révoqué') }}</span>{% endif %}
@@ -89,14 +102,14 @@
     <div class="empty">
       <div class="empty-icon">{{ icon('shield') }}</div>
       <h3>{% if filters.user or filters.action %}{{ _('Aucune entrée pour ces filtres') }}{% else %}{{ _('Aucune entrée') }}{% endif %}</h3>
-      <p>{% if filters.user or filters.action %}{{ _('Réinitialise les filtres pour revoir tout l\'historique.') }}{% else %}{{ _('Les sanctions prises sur Discord ou ajoutées ici apparaîtront dans cet historique.') }}{% endif %}</p>
+      <p>{% if filters.user or filters.action %}{{ _('Réinitialisez les filtres pour revoir tout l\'historique.') }}{% else %}{{ _('Les sanctions prises sur Discord ou ajoutées ici apparaîtront dans cet historique.') }}{% endif %}</p>
     </div>
     {% endif %}
   </section>
 </div>
 
 <div data-tab-panel="ajouter" hidden>
-  <form method="post" action="/modules/moderation/add">
+  <form method="post" action="/modules/moderation/add#ajouter">
     <div class="card">
       <div class="section">
         <div class="section-head"><h3>{{ _('Membre') }}</h3><p>{{ _('Enregistré dans l\'historique uniquement : aucune sanction n\'est appliquée sur Discord.') }}</p></div>
@@ -126,7 +139,7 @@
 </div>
 
 <div data-tab-panel="reglages" hidden>
-  <form method="post" action="/modules/moderation/settings">
+  <form method="post" action="/modules/moderation/settings#reglages">
     <div class="card">
       <div class="section">
         <div class="section-head"><h3>{{ _('Message privé') }}</h3><p>{{ _('Prévenir le membre sanctionné. Variables : {server}, {action}, {reason}, {duration}.') }}</p></div>

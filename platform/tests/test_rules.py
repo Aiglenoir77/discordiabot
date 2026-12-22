@@ -192,3 +192,13 @@ def test_save_config(client):
 def test_publish_offline_flash(client):
     r = client.post("/modules/rules/publish", data={"text": "x", "channel_id": "1"}, follow_redirects=True)
     assert r.status_code == 200 and "hors ligne" in r.text
+
+
+def test_page_preview_and_missing_choices(client):
+    page = client.get("/modules/rules").text
+    for field in ("title", "text", "button_label"):
+        assert f'data-preview="{field}"' in page
+    assert "Il reste à choisir le salon du règlement et le rôle" in page and "Non publié" in page
+    client.post("/modules/rules", data={"channel_id": "5", "role_id": "6", "message_id": "7", "text": "x"})
+    page = client.get("/modules/rules").text
+    assert "Il reste à choisir" not in page and "/5/7" in page and "Mettre à jour le règlement" in page

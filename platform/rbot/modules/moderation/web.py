@@ -56,10 +56,17 @@ def build_router(module: "ModerationModule") -> APIRouter:
 
         cfg = await module.get_config()
         stats = await repo.stats(days=30)
+        steps = logic.safe_steps(cfg.get("escalation"))
+        warned, warned_total = await repo.warned_members(core.settings.guild_id)
+        for w in warned:
+            w["ts_local"] = _local_ts(w["ts"], tz)
+            step = logic.upcoming_step(w["n"], steps)
+            w["next"] = step and {"warns": step["warns"], "label": logic.ACTION_LABELS[step["action"]],
+                                  "duration": logic.format_duration(step["duration_seconds"]) if step["duration_seconds"] else ""}
         return render(
             request, "moderation/index.html",
             module=module, enabled=await module.is_enabled(), cfg=cfg,
-            steps=logic.safe_steps(cfg.get("escalation")),
+            steps=steps, warned=warned, warned_total=warned_total,
             escalation_actions=logic.ESCALATION_ACTIONS, action_labels=logic.ACTION_LABELS,
             roles=core.roles(), rows=rows, total=total, page=page, pages=pages, page_url=page_url,
             filters={"user": user, "action": action},
@@ -118,7 +125,7 @@ def build_router(module: "ModerationModule") -> APIRouter:
             flash(request, _("Type d'entrée invalide."), "error")
             return redirect(BASE)
         if not reason:
-            flash(request, _("Indique une raison."), "error")
+            flash(request, _("Indiquez une raison."), "error")
             return redirect(BASE)
         name = str(form.get("user_name") or "").strip()
         guild = core.guild()
@@ -146,6 +153,6 @@ def build_router(module: "ModerationModule") -> APIRouter:
                                   moderator=dashboard, reason=reason, infraction_id=iid, source="web")
             await core.emit_log(embed, "moderation")
         flash(request, msg)
-        return redirect(BASE)
+        return redirect(f"{BASE}#historique")
 
     return router

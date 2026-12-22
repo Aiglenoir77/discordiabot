@@ -38,8 +38,10 @@ msgid "%(member)s n'est pas exclu."
 msgstr ""
 
 #, python-format
-msgid "%(n)s au total"
-msgstr ""
+msgid "%(n)s avertissement"
+msgid_plural "%(n)s avertissements"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid "%(n)s dernier(s) jour(s)"
@@ -85,7 +87,8 @@ msgstr ""
 msgid "15 entrées les plus récentes ; historique complet sur le tableau de bord."
 msgstr ""
 
-msgid "30 derniers jours"
+#, python-format
+msgid "30 derniers jours : %(n)s au total"
 msgstr ""
 
 msgid "Action"
@@ -105,7 +108,7 @@ msgid ""
 "comptent pas). Vider le nombre pour supprimer un palier."
 msgstr ""
 
-msgid "Aucune action de modération sur cette période."
+msgid "Aucune action de modération ces 30 derniers jours."
 msgstr ""
 
 msgid "Aucune entrée"
@@ -124,6 +127,9 @@ msgstr ""
 msgid "Aucune raison précisée"
 msgstr ""
 
+msgid "Aucune sanction prévue"
+msgstr ""
+
 msgid "Automatique"
 msgstr ""
 
@@ -137,6 +143,9 @@ msgid "Avertissements"
 msgstr ""
 
 msgid "Avertissements actifs"
+msgstr ""
+
+msgid "Avertissements encore actifs, et prochaine sanction automatique."
 msgstr ""
 
 msgid "Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques."
@@ -179,6 +188,10 @@ msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
 msgstr ""
 
 msgid "Date"
+msgstr ""
+
+#, python-format
+msgid "Dernier : %(date)s"
 msgstr ""
 
 #, python-format
@@ -229,6 +242,12 @@ msgstr ""
 
 msgid "Envoyer un message privé au membre sanctionné"
 msgstr ""
+
+#, python-format
+msgid "Et %(n)s autre membre."
+msgid_plural "Et %(n)s autres membres."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Exclure temporairement un membre (28 jours max)"
 msgstr ""
@@ -282,7 +301,7 @@ msgstr ""
 msgid "Impossible de nettoyer ce type de salon."
 msgstr ""
 
-msgid "Indique une raison."
+msgid "Indiquez une raison."
 msgstr ""
 
 msgid "Je n'ai pas la permission d'exclure ce membre."
@@ -348,6 +367,9 @@ msgstr ""
 msgid "Membre à expulser"
 msgstr ""
 
+msgid "Membres avertis"
+msgstr ""
+
 msgid "Message privé"
 msgstr ""
 
@@ -388,9 +410,6 @@ msgid "Note"
 msgstr ""
 
 msgid "Note interne"
-msgstr ""
-
-msgid "N°"
 msgstr ""
 
 #, python-format
@@ -455,7 +474,7 @@ msgstr ""
 msgid "Régler le mode lent du salon (0 pour le désactiver)"
 msgstr ""
 
-msgid "Réinitialise les filtres pour revoir tout l'historique."
+msgid "Réinitialisez les filtres pour revoir tout l'historique."
 msgstr ""
 
 msgid "Révoquer"
@@ -481,9 +500,6 @@ msgid "Sanctions automatiques"
 msgstr ""
 
 msgid "Seuls les avertissements et les notes peuvent être révoqués."
-msgstr ""
-
-msgid "Source"
 msgstr ""
 
 #, python-format
@@ -538,6 +554,9 @@ msgstr ""
 msgid "Utilisateur à bannir (membre ou non)"
 msgstr ""
 
+msgid "Voir les avertissements"
+msgstr ""
+
 msgid "durée"
 msgstr ""
 
@@ -571,6 +590,10 @@ msgstr ""
 
 #, python-format
 msgid "~~%(label)s~~ (révoqué)"
+msgstr ""
+
+#, python-format
+msgid "À %(n)s : %(action)s"
 msgstr ""
 
 msgid "— toutes —"

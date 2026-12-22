@@ -375,3 +375,30 @@ def test_web_pagination(client):
     r = client.get("/modules/moderation", params={"page": 2})
     assert "Page 2 / 2" in r.text and "Précédent" in r.text
     assert "Avertissement : <strong>30</strong>" in r.text
+
+
+def test_upcoming_step():
+    steps = [{"warns": 3, "action": "timeout", "duration": "1h"}, {"warns": 5, "action": "kick"}]
+    assert logic.upcoming_step(1, steps)["warns"] == 3
+    assert logic.upcoming_step(3, steps)["action"] == "kick"
+    assert logic.upcoming_step(5, steps) is None
+
+
+def test_web_warned_members_first(client):
+    for uid, name, n in (("11", "Alice", 1), ("22", "Bob", 2)):
+        for _i in range(n):
+            client.post("/modules/moderation/add", data={"user_id": uid, "user_name": name, "kind": "warn", "reason": "x"},
+                        follow_redirects=False)
+    page = client.get("/modules/moderation").text
+    block = page[page.index("Membres avertis"):page.index("30 derniers jours")]
+    assert block.index("Bob") < block.index("Alice") and "2 avertissements" in block and "À 3 : " in block
+    # une entrée révoquée ne compte plus ; un filtre va droit à l'historique
+    client.post("/modules/moderation/1/revoke", follow_redirects=False)
+    page = client.get("/modules/moderation").text
+    assert "Alice" not in page[page.index("Membres avertis"):page.index("30 derniers jours")]
+    assert "Membres avertis" not in client.get("/modules/moderation", params={"user": "22"}).text
+
+
+def test_web_add_returns_to_history(client):
+    r = client.post("/modules/moderation/add", data={"user_id": "1", "kind": "note", "reason": "x"}, follow_redirects=False)
+    assert r.headers["location"].endswith("#historique")

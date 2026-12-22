@@ -81,11 +81,12 @@ For a word of your own, choose its severity and how to look for it: **whole word
 ## Sanctions and history
 
 <figure class="dx-window" markdown="span">
-[![The history: member, action, reason, moderator and source.](../assets/screens/moderation.webp){ loading=lazy width=1664 height=1241 }](../assets/screens/moderation.webp)
-<figcaption>The history: member, action, reason, moderator and source.</figcaption>
+[![Warned members with the next sanction, then the history.](../assets/screens/moderation.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/moderation.webp)
+<figcaption>Warned members with the next sanction, then the history.</figcaption>
 </figure>
 
-- **Full history**: filter by member or action, revoke a warning, add an internal note.
+- **Warned members**: the most warned first, with the next automatic sanction.
+- **Full history**: click a member to see only their record, filter by action, revoke a warning, add an internal note.
 - **Automatic sanctions**: at a given number of warnings, the bot times out, kicks or bans. Revoked warnings do not count.
 - **Direct message** to the member, from a template you can edit.
 - **Exempt roles**, which never receive an automatic sanction.
@@ -141,8 +142,8 @@ The log posts to the channel you choose: joins and leaves, edited or deleted mes
 ## Rules and acceptance
 
 <figure class="dx-window" markdown="span">
-[![Preview of the rules, as they will appear in Discord.](../assets/screens/rules.webp){ loading=lazy width=1664 height=840 }](../assets/screens/rules.webp)
-<figcaption>Preview of the rules, as they will appear in Discord.</figcaption>
+[![The rules and their preview, updated as you type.](../assets/screens/rules.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/rules.webp)
+<figcaption>The rules and their preview, updated as you type.</figcaption>
 </figure>
 
 Write the rules, choose the role, publish. The member clicks the button, gets the role and enters the server. An edit updates the message already posted. The **Acceptances** tab lists who accepted.
@@ -151,11 +152,11 @@ Write the rules, choose the role, publish. The member clicks the button, gets th
 
 1. Create a **Member** role and place it below the bot's role.
 2. In the server permissions, remove **@everyone**'s access to the channels you want to protect, and give it to the **Member** role. Keep the rules channel visible to everyone.
-3. Write the text, 4,096 characters at most, and check the **Preview** tab.
+3. Write the text, 4,096 characters at most, and check the preview beside it.
 4. Choose the channel, the role and the button label, 80 characters at most.
 5. Click **Publish the rules**, then test with an ordinary account.
 
-One option removes the role if the member clicks a second time. To publish a new message instead of editing the old one, clear the **published message ID** field.
+One option removes the role if the member clicks a second time. To publish a new message instead of editing the old one, clear the **Published message id** field, under **After the click, and published message**.
 
 !!! warning "Members already there"
     Give the role to current members before closing the channels, otherwise they lose access until they accept.

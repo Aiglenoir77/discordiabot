@@ -42,6 +42,8 @@ def build_router(module: "RulesModule") -> APIRouter:
             module=module, enabled=await module.is_enabled(), cfg=cfg,
             channels=core.text_channels(), roles=core.roles(),
             count=count, recent=recent,
+            link=(f"https://discord.com/channels/{core.settings.guild_id}/{cfg['channel_id']}/{cfg['message_id']}"
+                  if cfg["channel_id"] and cfg["message_id"] else ""),
         )
 
     async def _save(request: Request) -> list[str]:
