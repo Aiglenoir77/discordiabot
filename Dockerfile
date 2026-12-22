@@ -3,7 +3,7 @@
 FROM python:3.14-slim
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 \
-    DATA_DIR=/data RBOT_DDRAGON_DIR=/data/ddragon WEB_HOST=0.0.0.0 WEB_PORT=8790
+    DATA_DIR=/data INSTANCE_FILE=/data/instance.json RBOT_DDRAGON_DIR=/data/ddragon WEB_HOST=0.0.0.0 WEB_PORT=8790
 
 # ffmpeg + libopus : uniquement pour le module musique/vocal
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libopus0 \
@@ -15,6 +15,7 @@ WORKDIR /app/platform
 COPY platform/requirements.txt ./
 RUN pip install -r requirements.txt
 COPY platform/ ./
+COPY LICENSE THIRD_PARTY_NOTICES.md /app/
 
 USER discordia
 VOLUME /data

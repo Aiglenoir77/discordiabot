@@ -18,14 +18,30 @@ Une installation gère un seul serveur Discord.
 !!! danger "Le jeton est un mot de passe"
     Qui le possède contrôle votre bot. Ne le collez ni dans un salon, ni dans une capture, ni dans un ticket GitHub.
 
-## 2. Récupérer le code et renseigner la configuration
+## 2. Récupérer les fichiers et remplir la configuration
 
-```bash
-git clone https://github.com/Aiglenoir77/discordiabot
-cd discordiabot
-```
+=== "Docker"
 
-Trois valeurs suffisent pour commencer :
+    Deux fichiers suffisent, l'image est déjà construite :
+
+    ```bash
+    mkdir discordiabot && cd discordiabot
+    base=https://raw.githubusercontent.com/Aiglenoir77/discordiabot/main
+    curl -fsSLO $base/compose.yaml
+    curl -fsSL -o .env $base/platform/.env.example && chmod 600 .env
+    ```
+
+=== "Python"
+
+    Il faut Python 3.14 :
+
+    ```bash
+    git clone https://github.com/Aiglenoir77/discordiabot
+    cd discordiabot/platform
+    cp .env.example .env && chmod 600 .env
+    ```
+
+Ouvrez `.env`. Trois valeurs suffisent pour commencer :
 
 ```ini
 DISCORD_TOKEN=le-jeton-du-bot
@@ -37,27 +53,24 @@ Pour obtenir l'identifiant, activez le mode développeur dans Discord, puis fait
 
 ## 3. Démarrer
 
-### Avec Docker
+=== "Docker"
 
-```bash
-cp platform/.env.example .env      # puis renseignez les trois valeurs
-docker compose up -d --build
-curl -s http://127.0.0.1:8790/health
-```
+    ```bash
+    docker compose up -d
+    curl -s http://127.0.0.1:8790/health
+    ```
 
-La base, la clé secrète et les caches vivent dans le volume `discordiabot-data`. Le conteneur tourne sans privilèges, avec un système de fichiers en lecture seule.
+    La base, la clé secrète et les caches vivent dans le volume `discordiabot-data`. Le conteneur tourne sans privilèges, avec un système de fichiers en lecture seule. Ports, reverse proxy et passage d'une installation classique à Docker : [guide Docker](https://github.com/Aiglenoir77/discordiabot/blob/main/docs/docker.md).
 
-### Depuis les sources
+=== "Python"
 
-```bash
-cd platform
-cp .env.example .env && chmod 600 .env
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python -m rbot.main
-```
+    ```bash
+    python -m venv .venv && . .venv/bin/activate
+    pip install -r requirements.txt
+    python -m rbot.main
+    ```
 
-Un exemple d'unité systemd est fourni dans `deploy/systemd`.
+    Un exemple d'unité systemd est fourni dans `deploy/systemd`.
 
 ## 4. Premiers réglages
 
@@ -77,20 +90,39 @@ Pour ouvrir le tableau de bord hors de votre réseau, placez un reverse proxy HT
 
 La démo lance la vraie interface avec des données fictives. Elle ne demande ni jeton Discord ni clé Riot, et n'envoie rien sur Internet.
 
-```bash
-cd platform
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python -m rbot.demo                # puis ouvrez http://127.0.0.1:8790
-```
+=== "Docker"
+
+    ```bash
+    docker run --rm -p 127.0.0.1:8790:8790 ghcr.io/aiglenoir77/discordiabot python -m rbot.demo --host 0.0.0.0
+    ```
+
+=== "Python"
+
+    ```bash
+    git clone https://github.com/Aiglenoir77/discordiabot && cd discordiabot/platform
+    python -m venv .venv && . .venv/bin/activate
+    pip install -r requirements.txt
+    python -m rbot.demo
+    ```
+
+Ouvrez ensuite `http://127.0.0.1:8790`.
 
 Le mot de passe est `demo-discordia`. Les options `--host`, `--port` et `--dir` changent l'adresse, le port et le dossier de la base.
 
 ## Sauvegarder et mettre à jour
 
-```bash
-python scripts/backup.py                    # copie vérifiée de la base
-python scripts/restore.py <fichier> --yes   # restauration
-```
+=== "Docker"
+
+    ```bash
+    docker compose exec discordiabot python scripts/backup.py --dest /data/backups
+    docker compose pull && docker compose up -d      # mise à jour
+    ```
+
+=== "Python"
+
+    ```bash
+    python scripts/backup.py                    # copie vérifiée de la base
+    python scripts/restore.py <fichier> --yes   # restauration
+    ```
 
 La restauration conserve l'ancienne base. Sauvegardez avant chaque mise à jour.

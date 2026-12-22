@@ -26,7 +26,7 @@ La démo utilise une base neuve avec des données fictives et une fausse API Rio
 ## Installer
 
 Voir le [guide d'installation](https://aiglenoir77.github.io/discordiabot/getting-started/) : application Discord,
-`platform/.env.example`, Docker (`docker compose up -d --build`) ou `python -m rbot.main`. Construire le site de documentation :
+`platform/.env.example`, image Docker prête à l'emploi (`docker compose up -d`, voir [docs/docker.md](docs/docker.md)) ou `python -m rbot.main`. Construire le site de documentation :
 `pip install -r requirements-docs.txt && zensical build && zensical build -f zensical.en.toml`.
 
 ## Ouvrir le site public

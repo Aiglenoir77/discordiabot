@@ -26,7 +26,7 @@ The demo uses a brand-new database with fictional data and a fake Riot API; noth
 ## Install
 
 See the [installation guide](https://aiglenoir77.github.io/discordiabot/en/getting-started/): Discord application,
-`platform/.env.example`, Docker (`docker compose up -d --build`) or `python -m rbot.main`. Build the documentation site with
+`platform/.env.example`, ready-to-use Docker image (`docker compose up -d`, see [docs/docker.md](docs/docker.md)) or `python -m rbot.main`. Build the documentation site with
 `pip install -r requirements-docs.txt && zensical build && zensical build -f zensical.en.toml`.
 
 ## Going public

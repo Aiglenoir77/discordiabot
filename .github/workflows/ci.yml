@@ -3,9 +3,10 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
 
-# Droits minimaux : lecture du dépôt uniquement. Aucun secret n'est utilisé.
+# Droits minimaux : lecture du dépôt uniquement (seule la publication de l'image peut écrire, dans les paquets).
 permissions:
   contents: read
 
@@ -139,6 +140,8 @@ jobs:
     name: image Docker (construction et démarrage)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      COMPOSE_FILE: compose.yaml:compose.build.yaml   # image construite ici, pas celle publiée
     steps:
       - uses: actions/checkout@v4
 
@@ -146,7 +149,7 @@ jobs:
       - name: Construire et démarrer
         run: |
           cp platform/.env.example .env
-          sed -i "s/^DASHBOARD_PASSWORD=.*/DASHBOARD_PASSWORD=$(openssl rand -hex 16)/; s/^GUILD_ID=.*/GUILD_ID=100000000000000001/" .env
+          sed -i "s/^DASHBOARD_PASSWORD=.*/DASHBOARD_PASSWORD=$(openssl rand -hex 16)/; s/^GUILD_ID=.*/GUILD_ID=100000000000000001/; s/^PUBLIC_PORT=.*/PUBLIC_PORT=8791/" .env
           docker compose up -d --build --wait --wait-timeout 120
           docker image ls discordiabot:local
 
@@ -154,6 +157,8 @@ jobs:
         run: |
           curl -fsS http://127.0.0.1:8790/health
           curl -fsS -o /dev/null -w "connexion : %{http_code}\n" http://127.0.0.1:8790/login
+          curl -fsS http://127.0.0.1:8791/health
+          test "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8791/login)" = 404   # aucun tableau de bord ici
           test "$(docker compose exec -T discordiabot id -u)" = 10001
           docker compose exec -T discordiabot ffmpeg -version | head -1
           docker compose exec -T discordiabot python -c "import ctypes.util, discord; discord.opus.load_opus(ctypes.util.find_library(\"opus\") or \"libopus.so.0\"); print(\"opus :\", discord.opus.is_loaded())"
@@ -167,6 +172,60 @@ jobs:
           docker compose up -d --wait --wait-timeout 120
           curl -fsS http://127.0.0.1:8790/health
 
+      # Section « Passer d'une installation classique à Docker » de docs/docker.md : anciennes données possédées par root.
+      - name: Reprendre les données d'une installation classique
+        run: |
+          mkdir ancien && docker compose cp discordiabot:/data/. ancien/ && sudo chown -R root:root ancien && sudo chmod 700 ancien
+          before=$(sudo sha256sum ancien/.secret_key | cut -d" " -f1)
+          docker compose down -v
+          docker compose create
+          docker run --rm --user 0 -v "$PWD/ancien:/ancien:ro" -v discordiabot-data:/data discordiabot:local \
+            sh -c "cp -a /ancien/. /data/ && chown -R 10001 /data"
+          docker compose up -d --wait --wait-timeout 120
+          curl -fsS http://127.0.0.1:8790/ready || curl -fsS http://127.0.0.1:8790/health
+          test "$(docker compose exec -T discordiabot sha256sum /data/.secret_key | cut -d" " -f1)" = "$before"
+
       - name: Journaux
         if: always()
         run: docker compose logs --no-color --tail 200; docker compose down -v
+
+  publish:
+    name: publication de l'image
+    # Dépôt officiel, après fusion ou sur une étiquette vX.Y.Z, et seulement si tous les contrôles bloquants sont verts.
+    if: github.repository == 'Aiglenoir77/discordiabot' && github.event_name == 'push'
+    needs: [tests, lint, secrets, docker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # latest = dernière version de main ; sha-xxxxxxx pour figer une version ou revenir en arrière.
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/aiglenoir77/discordiabot
+          flavor: latest=false
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
+            type=semver,pattern={{version}}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
