@@ -1,5 +1,5 @@
 packaging>=24
-discord.py>=2.4
+discord.py>=2.7.1
 fastapi
 uvicorn[standard]
 jinja2
