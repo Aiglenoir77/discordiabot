@@ -11,5 +11,5 @@ python-multipart
 Pillow
 defusedxml
 PyNaCl>=1.6.2,<1.7  # correctifs sécurité (PYSEC-2026-1448, PYSEC-2026-3002) ; discord.py 2.7.1 déclare <1.6 (extra voice) : API SecretBox/Aead vérifiée avec 1.6.2
-davey>=0.1.7,<0.2  # 0.2.0 change l API DAVE : incompatible avec discord.py 2.7.1 (son muet)
+davey>=0.2.1,<0.3  # 0.2.0 change l API DAVE : incompatible avec discord.py 2.7.1 (son muet)
 mutagen
