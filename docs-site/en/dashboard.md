@@ -44,6 +44,17 @@ The server owner and administrators open every module. For everyone else, you li
 
 The **Log** tab records actions made from the dashboard, for 365 days by default.
 
+## Following sign-ins
+
+<figure class="dx-window" markdown="span">
+[![Sign-ins over the last 30 days, with refused attempts.](assets/screens/logins.webp){ loading=lazy width=1664 height=1275 }](assets/screens/logins.webp)
+<figcaption>Sign-ins over the last 30 days, with refused attempts.</figcaption>
+</figure>
+
+The **Sign-ins** page, for the owner and administrators only, shows who signed in, when and from which IP address, along with refused attempts and the reason. You can read it by date, by person or by address. Each row is erased automatically after 30 days.
+
+Behind a reverse proxy, set `TRUSTED_PROXY`: without it, every visit seems to come from the proxy.
+
 ## Language
 
 You choose the server language, English or French. Each visitor can change the language of their own interface, and the bot's private replies follow the member's Discord language.

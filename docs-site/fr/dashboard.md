@@ -44,6 +44,17 @@ Le propriétaire du serveur et les administrateurs ouvrent tous les modules. Pou
 
 L'onglet **Journal** garde la trace des actions faites depuis le tableau de bord, pendant 365 jours par défaut.
 
+## Suivre les connexions
+
+<figure class="dx-window" markdown="span">
+[![Les connexions des 30 derniers jours, avec les tentatives refusées.](assets/screens/logins.webp){ loading=lazy width=1664 height=1275 }](assets/screens/logins.webp)
+<figcaption>Les connexions des 30 derniers jours, avec les tentatives refusées.</figcaption>
+</figure>
+
+La page **Connexions**, réservée au propriétaire et aux administrateurs, montre qui s'est connecté, quand et depuis quelle adresse IP, ainsi que les tentatives refusées et leur raison. Elle se lit par date, par personne ou par adresse. Chaque ligne est effacée automatiquement au bout de 30 jours.
+
+Derrière un reverse proxy, renseignez `TRUSTED_PROXY` : sans lui, toutes les visites semblent venir du proxy.
+
 ## Langue
 
 Vous choisissez la langue du serveur, français ou anglais. Chaque visiteur peut changer celle de son interface, et les réponses privées du bot suivent la langue Discord du membre.

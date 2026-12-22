@@ -17,14 +17,17 @@
 | Anniversaires | identifiant, pseudo, jour et mois, année facultative | jusqu'à `/anniversaire supprimer` |
 | Sondages, giveaways, sessions, règlement | identifiant, votes, participations, inscriptions, acceptation du règlement | tant que le module est utilisé, ou jusqu'à `/donnees effacer` |
 | Tableau de bord | journal des actions, accès par rôle ou membre | 365 jours par défaut |
+| Connexions au tableau de bord | adresse IP, date, résultat ; identifiant et pseudo avec Discord | 30 jours |
 
 ## Droits des membres
 
 - `/donnees exporter` envoie un fichier JSON avec les données du membre dans tous les modules. Les identifiants techniques des comptes Riot n'y figurent pas.
-- `/donnees effacer` les efface après confirmation. Restent conservés les sanctions, les tickets, les mises de paris internes et les parties des autres joueurs.
+- `/donnees effacer` les efface après confirmation. Restent conservés les sanctions, les tickets, les connexions au tableau de bord (30 jours au plus), les mises de paris internes et les parties des autres joueurs.
 - Avec `PURGE_ON_LEAVE=1`, l'effacement est automatique quand un membre quitte le serveur.
 
 ## Si vous administrez le bot
+
+Le journal technique du serveur web et vos sauvegardes peuvent aussi contenir des adresses IP : leur durée dépend de votre machine.
 
 Informez vos membres, indiquez un contact et traitez les demandes que les commandes ne couvrent pas. Respectez aussi les conditions de Discord et de Riot Games. Cette page est un modèle à adapter, pas un avis juridique.
 
