@@ -124,6 +124,19 @@ class InfractionRepo:
         )
         return int(row["n"]) if row else 0
 
+    async def warned_members(self, guild_id: int | str, limit: int = 5) -> tuple[list[dict[str, Any]], int]:
+        """Membres ayant des avertissements actifs (les plus avertis d'abord) et leur nombre total."""
+        rows = await self.db.fetchall(
+            "SELECT user_id, COUNT(*) AS n, MAX(id) AS last_id FROM moderation_infractions"
+            " WHERE guild_id = ? AND action = 'warn' AND active = 1 GROUP BY user_id ORDER BY n DESC, last_id DESC",
+            (str(guild_id),),
+        )
+        top = rows[:limit]
+        for r in top:
+            last = await self.get(r["last_id"])
+            r["user_name"], r["ts"] = (last["user_name"] or r["user_id"], last["ts"]) if last else (r["user_id"], "")
+        return top, len(rows)
+
     async def stats(self, days: int = 30, now: datetime | None = None,
                     guild_id: Any = None) -> dict[str, int]:
         since = fmt_ts((now or utcnow()) - timedelta(days=days))

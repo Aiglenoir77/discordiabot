@@ -55,6 +55,9 @@ msgstr "80 characters at most."
 msgid "Aperçu"
 msgstr "Preview"
 
+msgid "Après le clic, et message publié"
+msgstr "After the click, and published message"
+
 msgid "Aucun message n'a encore été envoyé."
 msgstr "No message has been sent yet."
 
@@ -73,9 +76,6 @@ msgstr "Today"
 msgid "Bot hors ligne : la publication est indisponible."
 msgstr "Bot offline: publishing is unavailable."
 
-msgid "Bouton et confirmation"
-msgstr "Button and confirmation"
-
 msgid "Ce bouton ne fonctionne que sur le serveur."
 msgstr "This button only works on the server."
 
@@ -84,9 +84,6 @@ msgstr "Embed colour"
 
 msgid "Date (UTC)"
 msgstr "Date (UTC)"
-
-msgid "Embed publié dans le salon. Markdown Discord accepté."
-msgstr "Embed posted in the channel. Discord Markdown is supported."
 
 msgid "Enregistrer les réglages"
 msgstr "Save settings"
@@ -105,6 +102,15 @@ msgstr "Published message id"
 msgid "Id membre : %(id)s"
 msgstr "Member id: %(id)s"
 
+msgid "Il reste à choisir le rôle donné par le bouton."
+msgstr "You still need to choose the role given by the button."
+
+msgid "Il reste à choisir le salon du règlement et le rôle donné par le bouton."
+msgstr "You still need to choose the rules channel and the role given by the button."
+
+msgid "Il reste à choisir le salon du règlement."
+msgstr "You still need to choose the rules channel."
+
 msgid "Je n'ai pas la permission de te donner ce rôle. Préviens un administrateur."
 msgstr "I don't have permission to give you this role. Please tell an administrator."
 
@@ -114,11 +120,8 @@ msgstr "Accepting the rules is temporarily disabled. Please try again later."
 msgid "Le bot est hors ligne : impossible de publier le message pour le moment."
 msgstr "The bot is offline: the message cannot be published right now."
 
-msgid "Le bouton sous le message, et la réponse que seul le membre voit après avoir cliqué."
-msgstr "The button under the message, and the reply only the member sees after clicking."
-
-msgid "Le message existe déjà sur Discord."
-msgstr "The message already exists on Discord."
+msgid "Le message publié ne change qu'après « Mettre à jour le règlement »."
+msgstr "The published message only changes after \"Update the rules\"."
 
 #, python-format
 msgid "Le rôle **%(role)s** t'a été retiré."
@@ -171,17 +174,14 @@ msgstr "Where to publish the rules, and the role given when a member clicks the 
 msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire et intégrer des liens."
 msgstr "Permission denied: the bot must be able to see the channel, write in it and embed links."
 
-msgid "Publication"
-msgstr "Publishing"
-
 msgid "Publie le règlement avec un bouton « J'accepte » qui donne le rôle Membre."
 msgstr "Publishes the rules with an \"I accept\" button that gives the Member role."
 
-msgid "Publie le règlement depuis l'onglet Réglages : chaque clic sur le bouton apparaîtra ici."
-msgstr "Publish the rules from the Settings tab: every click on the button will show up here."
-
 msgid "Publier le règlement"
 msgstr "Publish the rules"
+
+msgid "Publiez le règlement : chaque clic sur le bouton apparaîtra ici."
+msgstr "Publish the rules: each click on the button will appear here."
 
 msgid "Publié"
 msgstr "Published"
@@ -189,11 +189,11 @@ msgstr "Published"
 msgid "Rempli automatiquement à la publication. Vider pour publier un nouveau message."
 msgstr "Filled in automatically when publishing. Clear it to publish a new message."
 
-msgid "Rendu des réglages enregistrés, tel qu'il apparaîtra dans Discord."
-msgstr "Preview of the saved settings, as it will appear in Discord."
+msgid "Retirer le rôle au second clic"
+msgstr "Remove the role on second click"
 
-msgid "Retirer le rôle si le membre reclique sur le bouton"
-msgstr "Remove the role if the member clicks the button again"
+msgid "Règlement"
+msgstr "Rules"
 
 msgid "Règlement & validation"
 msgstr "Rules & acceptance"
@@ -207,11 +207,11 @@ msgstr "Rules accepted"
 msgid "Règlement accepté, bienvenue !"
 msgstr "Rules accepted, welcome!"
 
-msgid "Réglages"
-msgstr "Settings"
-
 msgid "Réglages du règlement enregistrés."
 msgstr "Rules settings saved."
+
+msgid "Réponse au membre, retrait du rôle, identifiant du message."
+msgstr "Reply to the member, role removal, message id."
 
 msgid "Rôle donné à la validation"
 msgstr "Role given on acceptance"
@@ -224,6 +224,9 @@ msgstr "Rules channel not found: check the selected channel."
 
 msgid "Salon et rôle"
 msgstr "Channel and role"
+
+msgid "Seul le membre qui a cliqué le voit."
+msgstr "Only the member who clicked sees it."
 
 msgid "Texte du règlement"
 msgstr "Rules text"
@@ -240,8 +243,8 @@ msgstr "Something went wrong, please try again in a moment."
 msgid "Validations"
 msgstr "Acceptances"
 
-msgid "« Publier » crée le message ; ensuite le même bouton le met à jour."
-msgstr "\"Publish\" creates the message; afterwards the same button updates it."
+msgid "Voir le message sur Discord ↗"
+msgstr "View the message on Discord ↗"
 
 msgid "⛔ Règlement accepté"
 msgstr "⛔ Rules accepted"

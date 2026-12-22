@@ -40,8 +40,10 @@ msgid "%(member)s n'est pas exclu."
 msgstr "%(member)s is not timed out."
 
 #, python-format
-msgid "%(n)s au total"
-msgstr "%(n)s in total"
+msgid "%(n)s avertissement"
+msgid_plural "%(n)s avertissements"
+msgstr[0] "%(n)s warning"
+msgstr[1] "%(n)s warnings"
 
 #, python-format
 msgid "%(n)s dernier(s) jour(s)"
@@ -87,8 +89,9 @@ msgstr "(automatic)"
 msgid "15 entrées les plus récentes ; historique complet sur le tableau de bord."
 msgstr "15 most recent entries; full history on the dashboard."
 
-msgid "30 derniers jours"
-msgstr "Last 30 days"
+#, python-format
+msgid "30 derniers jours : %(n)s au total"
+msgstr "Last 30 days: %(n)s in total"
 
 msgid "Action"
 msgstr "Action"
@@ -109,8 +112,8 @@ msgstr ""
 "Applied when a member reaches exactly the given number of active warnings (revoked ones don't count). Clear"
 " the number to remove a tier."
 
-msgid "Aucune action de modération sur cette période."
-msgstr "No moderation action in this period."
+msgid "Aucune action de modération ces 30 derniers jours."
+msgstr "No moderation action in the last 30 days."
 
 msgid "Aucune entrée"
 msgstr "No entries"
@@ -128,6 +131,9 @@ msgstr "No reason"
 msgid "Aucune raison précisée"
 msgstr "No reason given"
 
+msgid "Aucune sanction prévue"
+msgstr "No sanction planned"
+
 msgid "Automatique"
 msgstr "Automatic"
 
@@ -142,6 +148,9 @@ msgstr "Warnings"
 
 msgid "Avertissements actifs"
 msgstr "Active warnings"
+
+msgid "Avertissements encore actifs, et prochaine sanction automatique."
+msgstr "Warnings still active, and the next automatic sanction."
 
 msgid "Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques."
 msgstr "Warnings, timeouts, kicks, bans, history and automatic sanctions."
@@ -184,6 +193,10 @@ msgstr "Ctrl/Cmd + click to select several."
 
 msgid "Date"
 msgstr "Date"
+
+#, python-format
+msgid "Dernier : %(date)s"
+msgstr "Latest: %(date)s"
 
 #, python-format
 msgid "Deux paliers pour %(warns)s avertissements."
@@ -233,6 +246,12 @@ msgstr "Entry not found."
 
 msgid "Envoyer un message privé au membre sanctionné"
 msgstr "Send a direct message to the sanctioned member"
+
+#, python-format
+msgid "Et %(n)s autre membre."
+msgid_plural "Et %(n)s autres membres."
+msgstr[0] "And %(n)s more member."
+msgstr[1] "And %(n)s more members."
 
 msgid "Exclure temporairement un membre (28 jours max)"
 msgstr "Temporarily time out a member (28 days max)"
@@ -286,8 +305,8 @@ msgstr "Cannot act on a bot."
 msgid "Impossible de nettoyer ce type de salon."
 msgstr "Cannot clear this type of channel."
 
-msgid "Indique une raison."
-msgstr "Give a reason."
+msgid "Indiquez une raison."
+msgstr "Enter a reason."
 
 msgid "Je n'ai pas la permission d'exclure ce membre."
 msgstr "I don't have permission to time out this member."
@@ -352,6 +371,9 @@ msgstr "Member to time out"
 msgid "Membre à expulser"
 msgstr "Member to kick"
 
+msgid "Membres avertis"
+msgstr "Warned members"
+
 msgid "Message privé"
 msgstr "Direct message"
 
@@ -393,9 +415,6 @@ msgstr "Note"
 
 msgid "Note interne"
 msgstr "Internal note"
-
-msgid "N°"
-msgstr "No."
 
 #, python-format
 msgid "Page %(p)s / %(n)s"
@@ -459,7 +478,7 @@ msgstr "Moderation settings saved."
 msgid "Régler le mode lent du salon (0 pour le désactiver)"
 msgstr "Set the channel slow mode (0 to disable it)"
 
-msgid "Réinitialise les filtres pour revoir tout l'historique."
+msgid "Réinitialisez les filtres pour revoir tout l'historique."
 msgstr "Reset the filters to see the whole history again."
 
 msgid "Révoquer"
@@ -486,9 +505,6 @@ msgstr "Automatic sanctions"
 
 msgid "Seuls les avertissements et les notes peuvent être révoqués."
 msgstr "Only warnings and notes can be revoked."
-
-msgid "Source"
-msgstr "Source"
 
 #, python-format
 msgid "Source : %(source)s"
@@ -545,6 +561,9 @@ msgstr "Unknown unit: \"%(unit)s\". %(examples)s"
 msgid "Utilisateur à bannir (membre ou non)"
 msgstr "User to ban (member or not)"
 
+msgid "Voir les avertissements"
+msgstr "See warnings"
+
 msgid "durée"
 msgstr "duration"
 
@@ -579,6 +598,10 @@ msgstr "delete_messages"
 #, python-format
 msgid "~~%(label)s~~ (révoqué)"
 msgstr "~~%(label)s~~ (revoked)"
+
+#, python-format
+msgid "À %(n)s : %(action)s"
+msgstr "At %(n)s: %(action)s"
 
 msgid "— toutes —"
 msgstr "— all —"

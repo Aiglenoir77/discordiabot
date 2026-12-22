@@ -81,11 +81,12 @@ Pour un mot à vous, choisissez sa gravité et la façon de le chercher : **mot 
 ## Sanctions et historique
 
 <figure class="dx-window" markdown="span">
-[![L'historique : membre, action, motif, modérateur et source.](../assets/screens/moderation.webp){ loading=lazy width=1664 height=1241 }](../assets/screens/moderation.webp)
-<figcaption>L'historique : membre, action, motif, modérateur et source.</figcaption>
+[![Les membres avertis et la prochaine sanction, puis l'historique.](../assets/screens/moderation.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/moderation.webp)
+<figcaption>Les membres avertis et la prochaine sanction, puis l'historique.</figcaption>
 </figure>
 
-- **Historique complet** : filtrez par membre ou par action, révoquez un avertissement, ajoutez une note interne.
+- **Membres avertis** : les plus avertis en tête, avec la prochaine sanction automatique.
+- **Historique complet** : cliquez sur un membre pour ne voir que son dossier, filtrez par action, révoquez un avertissement, ajoutez une note interne.
 - **Sanctions automatiques** : à un nombre d'avertissements donné, le bot exclut, expulse ou bannit. Les avertissements révoqués ne comptent pas.
 - **Message privé** au membre sanctionné, avec un modèle à personnaliser.
 - **Rôles exemptés**, qui ne reçoivent jamais de sanction automatique.
@@ -141,8 +142,8 @@ Le journal publie dans le salon de votre choix : arrivées et départs, message
 ## Règlement et validation
 
 <figure class="dx-window" markdown="span">
-[![L'aperçu du règlement, tel qu'il apparaîtra dans Discord.](../assets/screens/rules.webp){ loading=lazy width=1664 height=840 }](../assets/screens/rules.webp)
-<figcaption>L'aperçu du règlement, tel qu'il apparaîtra dans Discord.</figcaption>
+[![Le règlement et son aperçu, mis à jour pendant la saisie.](../assets/screens/rules.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/rules.webp)
+<figcaption>Le règlement et son aperçu, mis à jour pendant la saisie.</figcaption>
 </figure>
 
 Rédigez le règlement, choisissez le rôle, publiez. Le membre clique sur le bouton, reçoit le rôle et accède au serveur. Une modification met à jour le message déjà publié. L'onglet **Validations** liste les personnes qui ont accepté.
@@ -151,11 +152,11 @@ Rédigez le règlement, choisissez le rôle, publiez. Le membre clique sur le bo
 
 1. Créez un rôle **Membre** et placez-le sous celui du bot.
 2. Dans les permissions du serveur, retirez à **@everyone** l'accès aux salons à protéger, et donnez-le au rôle **Membre**. Gardez le salon du règlement visible de tous.
-3. Écrivez le texte, 4 096 caractères au plus, et contrôlez l'onglet **Aperçu**.
+3. Écrivez le texte, 4 096 caractères au plus, et contrôlez l'aperçu à côté.
 4. Choisissez le salon, le rôle et le texte du bouton, 80 caractères au plus.
 5. Cliquez sur **Publier le règlement**, puis testez avec un compte ordinaire.
 
-Une option retire le rôle si le membre clique une seconde fois. Pour publier un nouveau message au lieu de modifier l'ancien, videz le champ **identifiant du message publié**.
+Une option retire le rôle si le membre clique une seconde fois. Pour publier un nouveau message au lieu de modifier l'ancien, videz le champ **Id du message publié**, dans **Après le clic, et message publié**.
 
 !!! warning "Membres déjà présents"
     Donnez le rôle aux membres actuels avant de fermer les salons, sinon ils en perdent l'accès jusqu'à leur validation.

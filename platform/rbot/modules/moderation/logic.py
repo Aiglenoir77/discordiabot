@@ -204,6 +204,11 @@ def next_escalation(warn_count: int, steps: Iterable[dict[str, Any]] | None) -> 
     return max(matching, key=_severity) if matching else None
 
 
+def upcoming_step(warn_count: int, steps: Iterable[dict[str, Any]] | None) -> dict[str, Any] | None:
+    """Prochain palier au-dessus de ``warn_count`` avertissements actifs, ou None s'il n'y en a plus."""
+    return next((s for s in safe_steps(steps) if s["warns"] > warn_count), None)
+
+
 def render_dm(template: str | None, *, server: str, action: str, reason: str | None,
               duration: int | None = None) -> str:
     """Remplit le modèle de MP ({server}, {action}, {reason}, {duration}). Tolère les accolades libres."""

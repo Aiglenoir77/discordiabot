@@ -24,6 +24,7 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - `SECURITY.md`, Dependabot, exemple de service systemd durci, détection de secrets en CI.
 
 ### Modifié
+- Modération : membres avertis en tête avec la prochaine sanction automatique, historique plus court, dossier d'un membre en un clic. Règlement : aperçu en direct à côté du texte, état publié ou non, lien vers le message sur Discord.
 - Menus de rôles : trois onglets (rôles, message, règles) avec l'aperçu à côté, dupliquer et supprimer en haut de page. Bienvenue : un onglet par message, aperçu en direct, enregistrer et tester en un clic.
 - League of Legends, économie, anniversaires et statistiques suivent `TZ_NAME` et affichent ce fuseau au lieu de « heure de Paris ».
 - Tickets : les demandes à prendre en charge d'abord, la plus ancienne en tête, avec lien vers le salon et fermeture. Sessions : création sur sa propre page, liste avant la semaine, historique à part, jeux modifiables. Messages programmés : dupliquer et supprimer dans la page du message, fuseau de l'instance affiché au lieu de « heure de Paris ».

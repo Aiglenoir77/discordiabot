@@ -127,7 +127,7 @@ SHOTS: dict[str, tuple[str, str, str]] = {
     "rolemenus": ("/modules/rolemenus/1", "", ""),
     "alerts": ("/modules/alerts", "", ""),
     "welcome": ("/modules/welcome", "", ""),
-    "rules": ("/modules/rules", "apercu", ""),
+    "rules": ("/modules/rules", "", ""),
     "logs": ("/modules/logs", "evenements", ""),
     "music": ("/modules/music", "lecteur", ""),
     "birthdays": ("/modules/birthdays", "calendrier", ""),
@@ -319,7 +319,7 @@ async def fill(core, t: dict, now: float) -> None:
         "title": title, "description": desc, "color": 0x2DD4BF, "footer": {"text": t["guild"]},
         "fields": [{"name": "📍", "value": t["voice"][0], "inline": True}, {"name": "🕘", "value": "21:00", "inline": True}]}]})
     title, body, button = t["rules"]
-    await core.modules["rules"].update_config(channel_id=text[1], title=title, text=body, button_label=button)
+    await core.modules["rules"].update_config(channel_id=text[1], role_id=str(BASE_ID + 500), title=title, text=body, button_label=button)
     title, body = t["welcome"]
     welcome = core.modules["welcome"]  # texte de départ enregistré avant le choix de la langue : repris dans la bonne
     await welcome.update_config(join_channel_id=text[2], join_title=title, join_text=body,
