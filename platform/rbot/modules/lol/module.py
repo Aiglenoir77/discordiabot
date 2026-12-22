@@ -20,7 +20,7 @@ from fastapi import APIRouter
 from rbot.config import ROOT
 from rbot.modules.base import Module
 
-from . import card, detail, elo, embeds, logic, progress
+from . import card, clock, detail, elo, embeds, logic, progress
 from .challenges import CHALLENGE_DEFAULTS, CHALLENGE_SCHEMA, ChallengesMixin
 from .bets import BETS_DEFAULTS, BETS_SCHEMA, BetError, BetsMixin
 from .duo import DUO_DEFAULTS, DUO_SCHEMA, DuoError, DuoMixin
@@ -1415,9 +1415,9 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
 
     def _local(self, now: float) -> datetime:
         try:
-            tz = ZoneInfo(self.core.settings.timezone or "Europe/Paris")
+            tz = ZoneInfo(self.core.settings.timezone)
         except Exception:  # noqa: BLE001
-            tz = ZoneInfo("Europe/Paris")
+            tz = clock.TZ
         return datetime.fromtimestamp(now, tz)
 
     async def _daily(self, now: float, cfg: dict[str, Any]) -> None:

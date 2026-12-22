@@ -3,15 +3,14 @@
 {% block title %}{{ menu.name or _('Nouveau menu') }} · {{ module.title }}{% endblock %}
 {% block content %}
 <style>
-  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
-  .rm-opt { display: grid; grid-template-columns: 1.3fr 1fr .6fr 1.2fr .9fr auto; gap: 8px; align-items: end;
+  .rm-opt { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px 12px; align-items: end;
             padding: 12px; border-radius: var(--radius); background: var(--surface-3); box-shadow: var(--shadow-surface-2); }
   .rm-opt label { font-size: var(--fs-caption); }
-  .rm-opt .tools { display: flex; gap: 4px; }
+  .rm-opt .rm-wide { grid-column: 2 / -1; }
+  .rm-opt .tools { display: flex; gap: 4px; grid-column: 3; }
+  @media (max-width: 600px) { .rm-opt { grid-template-columns: 1fr 1fr; } .rm-opt .tools { grid-column: 1 / -1; } }
   .rm-opt .tools .btn { width: 32px; padding: 0; }
   #rm-options { display: flex; flex-direction: column; gap: 8px; }
-  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .card-head h2 { margin: 0; }
   /* Aperçu Discord : couleurs Discord autorisées dans .dc-preview */
   .dc-preview .dc-embed h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
   .dc-preview .dc-embed p { margin: 0; white-space: pre-wrap; }
@@ -26,9 +25,11 @@
   .dc-preview .rm-select-list small { color: #949ba4; display: block; }
   .dc-preview .rm-reac { background: #2b2d31; border: 1px solid #5865f2; border-radius: 8px; padding: 1px 8px; font-size: 14px; }
   .flash ul { margin: 4px 0 0; padding-left: 18px; }
-  @media (max-width: 900px) { .rm-opt { grid-template-columns: 1fr 1fr; } }
+  .split .section { grid-template-columns: 1fr; gap: 12px; }
 </style>
-{{ ui.sub_header(module, menu.name or _('Nouveau menu'), enabled=enabled) }}
+{% call ui.sub_header(module, menu.name or _('Nouveau menu'), enabled=enabled) %}{% if menu.id %}<span class="badge {{ 'ok' if menu.message_id else '' }}">{{ _("publié") if menu.message_id else _("non publié") }}</span>
+  <form method="post" action="/modules/{{ module.name }}/{{ menu.id }}/duplicate"><button class="btn ghost">{{ _("Dupliquer") }}</button></form>
+  <form method="post" action="/modules/{{ module.name }}/{{ menu.id }}/delete" data-confirm="{{ _('Supprimer le menu « %(name)s » et son message Discord ?', name=menu.name) if menu.message_id else _('Supprimer le menu « %(name)s » ?', name=menu.name) }}" onsubmit="return confirm(this.dataset.confirm);">{% if menu.message_id %}<input type="hidden" name="delete_message" value="on">{% endif %}<button class="btn ghost danger">{{ _("Supprimer") }}</button></form>{% endif %}{% endcall %}
 {% if errors %}
 <div class="flash error"><span><strong>{{ _("Le menu n'a pas été enregistré :") }}</strong>
   <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>
@@ -38,48 +39,40 @@
 
 <form method="post" action="/modules/{{ module.name }}/{{ menu.id if menu.id else 'new' }}" id="rm-form">
   <div class="tabs" data-tabs="rm-form">
-    <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
-    <button type="button" class="tab" data-tab="options"><span class="lbl">{{ _("Rôles proposés") }}</span><span class="tab-n" id="rm-count"></span></button>
+    <button type="button" class="tab" data-tab="roles"><span class="lbl">{{ _("Rôles proposés") }}</span><span class="tab-n" id="rm-count"></span></button>
+    <button type="button" class="tab" data-tab="message"><span class="lbl">{{ _("Message") }}</span></button>
+    <button type="button" class="tab" data-tab="regles"><span class="lbl">{{ _("Règles") }}</span></button>
+  </div>
+  <div class="split">
+  <div>
+  <div data-tab-panel="roles">
+    <section class="card">
+      <div class="row">
+        {{ ui.input("name", menu.name, _("Nom interne"), hint=_("Visible seulement dans le tableau de bord.")) }}
+        {{ ui.channel_select("channel_id", channels, menu.channel_id, _("Salon de publication")) }}
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div><h2>{{ _("Rôles proposés") }}</h2>
+          <p>{% trans max_options=max_options, max_reactions=max_reactions %}Jusqu'à {{ max_options }} options ({{ max_reactions }} pour les réactions). Emoji : 🎮 ou &lt;:nom:id&gt; pour un emoji du serveur.{% endtrans %}</p></div>
+        <button type="button" class="btn" id="rm-add">{{ _("Ajouter un rôle") }}</button>
+      </div>
+      <div id="rm-options">
+        {% for o in options %}{{ option_row(o) }}{% endfor %}
+      </div>
+    </section>
   </div>
 
-  <section class="card" data-tab-panel="reglages">
-    <div class="section">
-      <div class="section-head"><h3>{{ _('Menu') }}</h3><p>{{ _('Le nom reste interne ; le salon reçoit le message publié.') }}</p></div>
-      <div class="section-body">
-        <div class="row">
-          {{ ui.input("name", menu.name, _("Nom interne"), hint=_("Visible seulement dans le tableau de bord.")) }}
-          {{ ui.channel_select("channel_id", channels, menu.channel_id, _("Salon de publication")) }}
-        </div>
-        {{ ui.checkbox("enabled", menu.enabled, _("Menu actif")) }}
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-head"><h3>{{ _('Comportement') }}</h3><p>{{ _("Boutons, menu déroulant ou réactions ; le mode unique ne laisse qu'un rôle à la fois.") }}</p></div>
-      <div class="section-body">
-        <div class="row">
-          <label>{{ _('Style') }}
-            <select name="style" id="rm-style">
-              {% for k, v in styles.items() %}<option value="{{ k }}" {{ 'selected' if menu.style == k }}>{{ v }}</option>{% endfor %}
-            </select>
-          </label>
-          <label>{{ _('Mode') }}
-            <select name="mode" id="rm-mode">
-              {% for k, v in modes.items() %}<option value="{{ k }}" {{ 'selected' if menu.mode == k }}>{{ v }}</option>{% endfor %}
-            </select>
-          </label>
-        </div>
-        <div class="row">
-          <label>{{ _('Rôles max (menu déroulant)') }}
-            <input type="number" name="max_roles" min="0" max="{{ max_options }}" value="{{ menu.max_roles or 0 }}">
-            <small class="muted">{{ _("0 = illimité. Le mode unique impose 1.") }}</small>
-          </label>
-          {{ ui.role_select("required_role_id", roles, menu.required_role_id, _("Rôle requis (optionnel)")) }}
-        </div>
-      </div>
-    </div>
+  <section class="card" data-tab-panel="message">
     <div class="section">
       <div class="section-head"><h3>{{ _('Message') }}</h3><p>{{ _('Embed publié au-dessus des boutons. Markdown Discord accepté.') }}</p></div>
       <div class="section-body">
+        <label>{{ _('Style') }}
+          <select name="style" id="rm-style">
+            {% for k, v in styles.items() %}<option value="{{ k }}" {{ 'selected' if menu.style == k }}>{{ v }}</option>{% endfor %}
+          </select>
+        </label>
         <div class="row">
           {{ ui.input("title", menu.title, _("Titre de l'embed")) }}
           {{ ui.input("color", menu.color, _("Couleur"), type="color") }}
@@ -89,24 +82,36 @@
     </div>
   </section>
 
-  <section class="card" data-tab-panel="options">
-    <div class="card-head">
-      <div><h2>{{ _("Rôles proposés") }}</h2>
-        <small class="muted">{% trans max_options=max_options, max_reactions=max_reactions %}Jusqu'à {{ max_options }} options ({{ max_reactions }} pour les réactions). Emoji : 🎮 ou &lt;:nom:id&gt; pour un emoji du serveur.{% endtrans %}</small></div>
-      <button type="button" class="btn" id="rm-add">{{ _("Ajouter un rôle") }}</button>
-    </div>
-    <div id="rm-options">
-      {% for o in options %}{{ option_row(o) }}{% endfor %}
+  <section class="card" data-tab-panel="regles">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Règles') }}</h3><p>{{ _("Le mode unique ne laisse qu'un rôle à la fois.") }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("enabled", menu.enabled, _("Menu actif"), _("Coupé, le message reste en place mais ne donne plus de rôle.")) }}
+        <div class="row">
+          <label>{{ _('Mode') }}
+            <select name="mode" id="rm-mode">
+              {% for k, v in modes.items() %}<option value="{{ k }}" {{ 'selected' if menu.mode == k }}>{{ v }}</option>{% endfor %}
+            </select>
+          </label>
+          <label>{{ _('Rôles max (menu déroulant)') }}
+            <input type="number" name="max_roles" min="0" max="{{ max_options }}" value="{{ menu.max_roles or 0 }}">
+            <small class="muted">{{ _("0 = illimité. Le mode unique impose 1.") }}</small>
+          </label>
+        </div>
+        {{ ui.role_select("required_role_id", roles, menu.required_role_id, _("Rôle requis (optionnel)")) }}
+      </div>
     </div>
   </section>
+  </div>
 
-  <section class="card">
+  <aside class="card split-aside">
     <div class="card-head"><h2>{{ _("Aperçu") }}</h2>{% if link %}<a href="{{ link }}" target="_blank" rel="noopener">{{ _("Voir le message sur Discord ↗") }}</a>{% endif %}</div>
     <div class="dc-preview">
       <div class="dc-embed" id="pv-embed"><h3 id="pv-title"></h3><p id="pv-desc"></p></div>
       <div class="rm-comps" id="pv-comps"></div>
     </div>
-  </section>
+  </aside>
+  </div>
 
   <div class="form-footer">
     {% if menu.id %}
@@ -115,23 +120,6 @@
     <button class="btn primary" name="action" value="save">{{ _("Enregistrer le menu") }}</button>
   </div>
 </form>
-
-{% if menu.id %}
-<section class="card">
-  <div class="section">
-    <div class="section-head"><h3>{{ _('Autres actions') }}</h3><p>{{ _('La suppression est définitive.') }}</p></div>
-    <div class="section-body">
-      <div class="actions">
-        <form method="post" action="/modules/{{ module.name }}/{{ menu.id }}/duplicate"><button class="btn ghost">{{ _("Dupliquer le menu") }}</button></form>
-        <form method="post" action="/modules/{{ module.name }}/{{ menu.id }}/delete" class="actions" data-confirm="{{ _('Supprimer ce menu ?') }}" onsubmit="return confirm(this.dataset.confirm);">
-          {% if menu.message_id %}{{ ui.checkbox("delete_message", true, _("Supprimer aussi le message Discord")) }}{% endif %}
-          <button class="btn danger">{{ _("Supprimer le menu") }}</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-{% endif %}
 
 <template id="rm-row-template">{{ option_row({}) }}</template>
 
@@ -185,7 +173,10 @@
       html = `<div class="rm-row">` + opts.filter(o => o.emoji).map(o => `<span class="rm-reac">${emojiHtml(o.emoji)} 1</span>`).join("") + `</div>`;
     }
     comps.innerHTML = html;
-    rows().forEach(r => { const s = r.querySelector('[name="opt_button_style"]'); if (s) s.closest("label").style.display = style === "buttons" ? "" : "none"; });
+    rows().forEach(r => {
+      r.querySelector('[name="opt_button_style"]').closest("label").hidden = style !== "buttons";
+      r.querySelector('[name="opt_description"]').closest("label").hidden = style !== "select";
+    });
   }
   document.getElementById("rm-add").addEventListener("click", () => {
     box.appendChild(tpl.content.cloneNode(true)); render();
@@ -201,6 +192,8 @@
   });
   form.addEventListener("input", render);
   form.addEventListener("change", render);
+  // Le navigateur garde l'ancre à travers la redirection : on revient sur l'onglet ouvert.
+  form.addEventListener("submit", () => { form.action = form.getAttribute("action").split("#")[0] + location.hash; });
   if (!rows().length) box.appendChild(tpl.content.cloneNode(true));
   render();
 })();
@@ -221,9 +214,9 @@
     <input name="opt_role_id" value="{{ o.role_id or '' }}" placeholder="{{ _('Id du rôle (bot hors ligne)') }}">
     {% endif %}
   </label>
-  <label>{{ _('Libellé') }} <input name="opt_label" value="{{ o.label or '' }}" maxlength="80"></label>
+  <label class="rm-wide">{{ _('Libellé') }} <input name="opt_label" value="{{ o.label or '' }}" maxlength="80"></label>
   <label>{{ _('Emoji') }} <input name="opt_emoji" value="{{ o.emoji or '' }}" placeholder="🎮"></label>
-  <label>{{ _('Description (menu déroulant)') }} <input name="opt_description" value="{{ o.description or '' }}" maxlength="100"></label>
+  <label>{{ _('Description') }} <input name="opt_description" value="{{ o.description or '' }}" maxlength="100"></label>
   <label>{{ _('Couleur du bouton') }}
     <select name="opt_button_style">
       {% for k, v in button_styles.items() %}<option value="{{ k }}" {{ 'selected' if (o.button_style or 'secondary') == k }}>{{ v }}</option>{% endfor %}

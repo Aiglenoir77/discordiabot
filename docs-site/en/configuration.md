@@ -50,7 +50,7 @@ PUBLIC_SITE_URL=https://stats.example.org
 | `DEFAULT_LOCALE` | Starting language, `fr` or `en`. | `fr` |
 | `SOURCE_URL` | Link to the source code, required by the AGPL-3.0 for a modified version. | project repository |
 
-`TZ_NAME` sets the times for levels, birthdays, scheduled messages, giveaways, tickets and statistics. League of Legends hourly statistics and evening recaps stay on `Europe/Paris`.
+`TZ_NAME` sets the times for levels, birthdays, scheduled messages, giveaways, tickets, statistics and League of Legends (weekly challenges, evenings, hourly statistics). A change takes effect when the bot restarts.
 
 ## Dashboard
 

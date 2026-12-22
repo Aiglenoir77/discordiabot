@@ -45,7 +45,7 @@ def _mix(wr: float, games: int, peak: int) -> str:
 
 
 def heatmap_svg(matrix: Sequence[Sequence[dict[str, int]]], *, uid: str = "hm", title: str = lazy_gettext("Winrate par jour et par heure")) -> str:
-    """Carte de chaleur 7 jours × 24 heures (heure de Paris). Cases vides en gris, infobulle par case."""
+    """Carte de chaleur 7 jours × 24 heures (fuseau de l'instance). Cases vides en gris, infobulle par case."""
     if not matrix or not any(c["games"] for row in matrix for c in row):
         return ""
     peak = max(c["games"] for row in matrix for c in row)

@@ -118,7 +118,7 @@
     {% for q in st.queues %}<div class="brow"><span title="{{ q.label }}">{{ q.label }}</span>{{ meter(q.winrate) }}<span class="num r">{{ q.games }} · {{ q.winrate }} %</span></div>{% endfor %}</section>
 </div>
 
-<section class="hx-panel" id="st-heure"><h2>{{ _('Jour de la semaine et heure') }} <span class="sub">{{ _('heure de Paris') }}</span></h2>
+<section class="hx-panel" id="st-heure"><h2>{{ _('Jour de la semaine et heure') }} <span class="sub">{{ _('fuseau %(tz)s', tz=core.settings.timezone) }}</span></h2>
   {% if st.heat %}<div class="heat">{{ st.heat|safe }}</div>
   <div class="legend"><span><i style="background:#4fa8ff"></i>{{ _('Plus de victoires') }}</span><span><i style="background:#ff5d6c"></i>{{ _('Plus de défaites') }}</span><span>{{ _('Plus la case est vive, plus il y a de parties.') }}</span></div>
   {% else %}<p class="muted" style="margin:0">{{ _('Horodatages indisponibles.') }}</p>{% endif %}

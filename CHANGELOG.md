@@ -24,6 +24,8 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - `SECURITY.md`, Dependabot, exemple de service systemd durci, détection de secrets en CI.
 
 ### Modifié
+- Menus de rôles : trois onglets (rôles, message, règles) avec l'aperçu à côté, dupliquer et supprimer en haut de page. Bienvenue : un onglet par message, aperçu en direct, enregistrer et tester en un clic.
+- League of Legends, économie, anniversaires et statistiques suivent `TZ_NAME` et affichent ce fuseau au lieu de « heure de Paris ».
 - Tickets : les demandes à prendre en charge d'abord, la plus ancienne en tête, avec lien vers le salon et fermeture. Sessions : création sur sa propre page, liste avant la semaine, historique à part, jeux modifiables. Messages programmés : dupliquer et supprimer dans la page du message, fuseau de l'instance affiché au lieu de « heure de Paris ».
 - Tableau de bord unifié : même en-tête sur toutes les pages (icône, retour, état, actions), icônes au trait à la place des emojis, bouton principal toujours à droite, menu qui défile jusqu'à la page ouverte.
 - Statistiques : plus de catégorie réservée par son nom ; une catégorie est protégée si elle contient un salon listé dans `STATS_PROTECTED_CHANNELS`.

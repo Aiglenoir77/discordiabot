@@ -1383,8 +1383,8 @@ msgid "(estimation)"
 msgstr "(estimate)"
 
 #, python-format
-msgid "(heure de Paris, bleu ≥ 50 %%)"
-msgstr "(Paris time, blue ≥ 50 %%)"
+msgid "(fuseau %(tz)s, bleu ≥ 50 %%)"
+msgstr "(%(tz)s time zone, blue ≥ 50 %%)"
 
 msgid "(kills + assists) / morts"
 msgstr "(kills + assists) / deaths"
@@ -1593,8 +1593,9 @@ msgstr "0 to 200; default 30 (background task, remaining Riot budget only)"
 msgid "0 à 200 ; défaut 60 (un appel par adversaire, tâche de fond)"
 msgstr "0 to 200; default 60 (one call per opponent, background task)"
 
-msgid "0 à 23, heure de Paris"
-msgstr "0 to 23, Paris time"
+#, python-format
+msgid "0 à 23, fuseau %(tz)s"
+msgstr "0 to 23, %(tz)s time zone"
 
 msgid "0,5 : un joueur à 1200 repart à 1100."
 msgstr "0.5: a player at 1200 restarts at 1100."
@@ -2461,8 +2462,8 @@ msgid "Aucun « premier »"
 msgstr "No \"first\""
 
 #, python-format
-msgid "Aucun écart net : il faut au moins 8 parties par %(noun)s et 10 points de winrate d'écart (heure de Paris)."
-msgstr "No clear gap: at least 8 games per %(noun)s and a 10-point win rate gap are needed (Paris time)."
+msgid "Aucun écart net : il faut au moins 8 parties par %(noun)s et 10 points de winrate d'écart (fuseau %(tz)s)."
+msgstr "No clear gap: at least 8 games per %(noun)s and a 10-point win rate gap are needed (%(tz)s time zone)."
 
 msgid "Aucune"
 msgstr "None"
@@ -3952,14 +3953,15 @@ msgstr "Description unavailable."
 msgid "Deux jours de jeu"
 msgstr "Two days of play"
 
+#, python-format
 msgid ""
 "Deux parties de membres visibles font partie de la même soirée si la seconde commence moins de 90 minutes "
-"après la fin de la première (heure de Paris, minuit compris). Les membres masqués n'y figurent pas. Les "
+"après la fin de la première (fuseau %(tz)s, minuit compris). Les membres masqués n'y figurent pas. Les "
 "titres sont déduits de règles simples (nombre de parties, part de victoires), sans interprétation."
 msgstr ""
 "Two visible member games belong to the same evening if the second starts less than 90 minutes after the end"
-" of the first (Paris time, midnight included). Hidden members do not appear. Titles are derived from simple"
-" rules (number of games, share of wins), with no interpretation."
+" of the first (%(tz)s time zone, midnight included). Hidden members do not appear. Titles are derived from "
+"simple rules (number of games, share of wins), with no interpretation."
 
 msgid "Deux victoires éclair"
 msgstr "Two lightning wins"
@@ -5125,11 +5127,12 @@ msgstr "Event log"
 msgid "Jours"
 msgstr "Days"
 
+#, python-format
+msgid "Jours dans le fuseau %(tz)s."
+msgstr "Days in the %(tz)s time zone."
+
 msgid "Jours différents avec au moins une partie (10 · 30 · 60)"
 msgstr "Different days with at least one game (10 · 30 · 60)"
-
-msgid "Jours en heure de Paris."
-msgstr "Days in Paris time."
 
 msgid "Jours et heures"
 msgstr "Days and hours"
@@ -5334,8 +5337,9 @@ msgstr "The free rotation will be recorded from next Tuesday."
 msgid "La saison se calcule"
 msgstr "The season is computed"
 
-msgid "La saison suit l'année civile, heure de Paris."
-msgstr "The season follows the calendar year, Paris time."
+#, python-format
+msgid "La saison suit l'année civile, fuseau %(tz)s."
+msgstr "The season follows the calendar year, %(tz)s time zone."
 
 msgid "Lance /lol equipes sur Discord puis enregistre le résultat avec le bouton du message."
 msgstr "Run /lol equipes on Discord then record the result with the button on the message."
@@ -6109,12 +6113,12 @@ msgstr "Best champion: %(name)s, %(p)s wins over %(games)s, vs %(p_2)s across al
 #, python-format
 msgid ""
 "Meilleur créneau : %(name)s, %(p)s de victoires (%(games)s) ; moins bon : %(name_2)s, %(p_2)s "
-"(%(games_2)s). L'écart coïncide avec le moment de jeu, il n'en prouve pas la cause (heure de Paris, "
-"créneaux de %(MIN_GROUP)s parties minimum)."
+"(%(games_2)s). L'écart coïncide avec le moment de jeu, il n'en prouve pas la cause (fuseau %(tz)s, créneaux"
+" de %(MIN_GROUP)s parties minimum)."
 msgstr ""
 "Best time slot: %(name)s, %(p)s wins (%(games)s); worst: %(name_2)s, %(p_2)s (%(games_2)s). The gap "
-"coincides with the time of play, it does not prove the cause (Paris time, slots of at least %(MIN_GROUP)s "
-"games)."
+"coincides with the time of play, it does not prove the cause (%(tz)s time zone, slots of at least "
+"%(MIN_GROUP)s games)."
 
 #, python-format
 msgid "Meilleur joueur : %(name)s"
@@ -7715,8 +7719,8 @@ msgid "Prochaines actus"
 msgstr "Upcoming news"
 
 #, python-format
-msgid "Prochains week-ends et équipes des membres de %(guild_name)s (heure de Paris)."
-msgstr "Next weekends and teams of %(guild_name)s members (Paris time)."
+msgid "Prochains week-ends et équipes des membres de %(guild_name)s (fuseau %(tz)s)."
+msgstr "Next weekends and teams of %(guild_name)s members (%(tz)s time zone)."
 
 msgid "Profil"
 msgstr "Profile"
@@ -9377,12 +9381,13 @@ msgstr "Sort by"
 msgid "Trois champions d'affilée"
 msgstr "Three champions in a row"
 
+#, python-format
 msgid ""
 "Trois défis communs à tous les membres, tirés chaque lundi et calculés sur les parties suivies par le bot "
-"(lundi 00:00 → dimanche 24:00, heure de Paris)."
+"(lundi 00:00 → dimanche 24:00, fuseau %(tz)s)."
 msgstr ""
 "Three challenges common to all members, drawn every Monday and computed on the games tracked by the bot "
-"(Monday 00:00 → Sunday 24:00, Paris time)."
+"(Monday 00:00 → Sunday 24:00, %(tz)s time zone)."
 
 msgid "Trop de requêtes vers Riot en ce moment : réessaie dans une minute."
 msgstr "Too many requests to Riot right now: try again in a minute."
@@ -10537,6 +10542,10 @@ msgstr "vague wording unrelated to a fact"
 msgid "fréquence · winrate"
 msgstr "frequency · win rate"
 
+#, python-format
+msgid "fuseau %(tz)s"
+msgstr "%(tz)s time zone"
+
 msgid "févr."
 msgstr "Feb"
 
@@ -10549,9 +10558,6 @@ msgstr "top"
 #, python-format
 msgid "hauteur = parties · bleu ≥ 50 %%"
 msgstr "height = games · blue ≥ 50 %%"
-
-msgid "heure de Paris"
-msgstr "Paris time"
 
 #, python-format
 msgid "heure%(s)s"

@@ -138,13 +138,13 @@ msgstr "Today"
 
 #, python-format
 msgid ""
-"Aujourd'hui : %(today)s (heure de Paris). Annonce automatique chaque jour à <strong>%(time)s</strong> ; si "
+"Aujourd'hui : %(today)s (fuseau %(tz)s). Annonce automatique chaque jour à <strong>%(time)s</strong> ; si "
 "le bot était hors ligne à cette heure, l'annonce est faite à son retour tant que c'est encore le même jour."
 " Les membres ayant quitté le serveur ne sont pas annoncés."
 msgstr ""
-"Today: %(today)s (Paris time). Automatic announcement every day at <strong>%(time)s</strong>; if the bot "
-"was offline at that time, the announcement is made when it comes back as long as it is still the same day. "
-"Members who left the server are not announced."
+"Today: %(today)s (%(tz)s time zone). Automatic announcement every day at <strong>%(time)s</strong>; if the "
+"bot was offline at that time, the announcement is made when it comes back as long as it is still the same "
+"day. Members who left the server are not announced."
 
 msgid "Bot hors ligne"
 msgstr "Bot offline"
@@ -194,8 +194,8 @@ msgstr "Sent in addition to the public announcement."
 msgid "Fin de la journée d'anniversaire"
 msgstr "End of the birthday"
 
-msgid "Heure d'annonce (Paris)"
-msgstr "Announcement time (Paris)"
+msgid "Heure d'annonce"
+msgstr "Announcement time"
 
 msgid "Heure d'annonce invalide (format HH:MM)."
 msgstr "Invalid announcement time (format HH:MM)."
@@ -333,8 +333,9 @@ msgstr "Day role (optional)"
 msgid "Salon d'annonce"
 msgstr "Announcement channel"
 
-msgid "Salon et heure de l'annonce quotidienne (heure de Paris)."
-msgstr "Channel and time of the daily announcement (Paris time)."
+#, python-format
+msgid "Salon et heure de l'annonce quotidienne (fuseau %(tz)s)."
+msgstr "Channel and time of the daily announcement (%(tz)s time zone)."
 
 msgid "Statut"
 msgstr "Status"

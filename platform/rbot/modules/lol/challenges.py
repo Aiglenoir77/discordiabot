@@ -1,6 +1,6 @@
 """Défis hebdomadaires League of Legends, récompensés en monnaie virtuelle (mélangé à LolModule : ChallengesMixin).
 
-Partie pure (sans réseau ni base) : semaine (lundi 00:00 → lundi suivant 00:00, heure de Paris), catalogue de défis,
+Partie pure (sans réseau ni base) : semaine (lundi 00:00 → lundi suivant 00:00, fuseau de l'instance), catalogue de défis,
 tirage déterministe (graine = semaine ISO), progression d'un défi à partir des parties du membre, séries de semaines.
 Partie mixin : tables, évaluation, paiement unique via l'économie, annonces, récap, données des pages.
 """
@@ -16,12 +16,12 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from . import logic
+from .clock import NAME as TZ
 from .evenings import MONTHS_SHORT as MONTHS
 from rbot.i18n import _, lazy_gettext
 
 log = logging.getLogger("rbot.lol")
 
-TZ = "Europe/Paris"
 TIERS = ("easy", "medium", "hard")
 TIER_LABEL = {"easy": lazy_gettext("Facile"), "medium": lazy_gettext("Moyen"), "hard": lazy_gettext("Difficile")}
 TIER_EMOJI = {"easy": "🟢", "medium": "🟠", "hard": "🔴"}

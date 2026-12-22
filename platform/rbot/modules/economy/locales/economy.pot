@@ -116,14 +116,16 @@ msgstr ""
 msgid "<@%(winner)s> bat <@%(loser)s> et empoche %(amount)s."
 msgstr ""
 
+#, python-format
 msgid ""
-"<code>/daily</code> une fois par jour (heure de Paris). Chaque jour consécutif ajoute le bonus de série, "
+"<code>/daily</code> une fois par jour (fuseau %(tz)s). Chaque jour consécutif ajoute le bonus de série, "
 "jusqu'au plafond. Un jour manqué remet la série à 1."
 msgstr ""
 
+#, python-format
 msgid ""
 "<code>/defi-du-jour</code> publie la question du jour avec quatre boutons. Une seule réponse par membre et "
-"par jour (heure de Paris)."
+"par jour (fuseau %(tz)s)."
 msgstr ""
 
 msgid ""

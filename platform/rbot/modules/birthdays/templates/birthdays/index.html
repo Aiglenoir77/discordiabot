@@ -43,7 +43,7 @@
   <section class="card bd-today-card">
     <div>
       <h2>{{ _("Annonce du jour") }}</h2>
-      <p class="muted"><small>{% trans today=today_text, time=config.announce_time %}Aujourd'hui : {{ today }} (heure de Paris). Annonce automatique chaque jour à
+      <p class="muted"><small>{% trans today=today_text, time=config.announce_time, tz=core.settings.timezone %}Aujourd'hui : {{ today }} (fuseau {{ tz }}). Annonce automatique chaque jour à
         <strong>{{ time }}</strong> ; si le bot était hors ligne à cette heure, l'annonce est faite à son
         retour tant que c'est encore le même jour. Les membres ayant quitté le serveur ne sont pas annoncés.{% endtrans %}</small></p>
     </div>
@@ -152,11 +152,11 @@
 <form method="post" action="/modules/birthdays/config" data-tab-panel="reglages">
   <section class="card">
     <div class="section">
-      <div class="section-head"><h3>{{ _("Annonce") }}</h3><p>{{ _("Salon et heure de l'annonce quotidienne (heure de Paris).") }}</p></div>
+      <div class="section-head"><h3>{{ _("Annonce") }}</h3><p>{{ _("Salon et heure de l'annonce quotidienne (fuseau %(tz)s).", tz=core.settings.timezone) }}</p></div>
       <div class="section-body">
         <div class="row">
           {{ ui.channel_select("channel_id", channels, config.channel_id, _("Salon d'annonce")) }}
-          {{ ui.input("announce_time", config.announce_time, _("Heure d'annonce (Paris)"), type="time") }}
+          {{ ui.input("announce_time", config.announce_time, _("Heure d'annonce"), type="time") }}
         </div>
       </div>
     </div>

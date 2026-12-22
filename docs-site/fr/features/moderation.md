@@ -163,11 +163,11 @@ Une option retire le rôle si le membre clique une seconde fois. Pour publier un
 ## Bienvenue et départs
 
 <figure class="dx-window" markdown="span">
-[![Les messages d'arrivée et de départ, avec leurs variables.](../assets/screens/welcome.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/welcome.webp)
-<figcaption>Les messages d'arrivée et de départ, avec leurs variables.</figcaption>
+[![Le message d'arrivée et son aperçu.](../assets/screens/welcome.webp){ loading=lazy width=1664 height=1146 }](../assets/screens/welcome.webp)
+<figcaption>Le message d'arrivée et son aperçu.</figcaption>
 </figure>
 
-Le message d'arrivée peut être un texte simple ou un encadré avec l'avatar du membre. Vous pouvez ajouter un message privé, un message de départ et des rôles donnés à l'arrivée. Un bouton envoie un message de test.
+Le message d'arrivée peut être un texte simple ou un encadré avec l'avatar du membre. Vous pouvez ajouter un message privé, un message de départ et des rôles donnés à l'arrivée. Chacun a son onglet, avec un aperçu qui suit vos changements. **Enregistrer et tester** publie un message de test dans le salon de bienvenue.
 
 Variables disponibles : `{user}` (mention), `{username}` (nom), `{server}` (serveur) et `{count}` (nombre de membres).
 

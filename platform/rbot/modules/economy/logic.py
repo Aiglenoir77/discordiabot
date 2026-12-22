@@ -183,7 +183,7 @@ class DailyResult:
 
 def daily_claim(last_day: str | None, streak: int, now: float, cfg: dict[str, Any],
                 tz: ZoneInfo = PARIS) -> DailyResult:
-    """Calcule la récompense quotidienne. ``last_day`` = date ISO (heure de Paris) du dernier retrait."""
+    """Calcule la récompense quotidienne. ``last_day`` = date ISO (fuseau ``tz``) du dernier retrait."""
     today = paris_day(now, tz)
     nxt = next_day_ts(now, tz)
     last = date.fromisoformat(last_day) if last_day else None

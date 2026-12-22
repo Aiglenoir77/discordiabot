@@ -2,7 +2,7 @@
 records, soirées et récompenses de la saison.
 
 Fonctions pures (aucun réseau, aucune base, aucun puuid) : elles reçoivent des listes de dictionnaires simples et rendent des
-dictionnaires / SVG. La couche « site » (``gather`` / ``view``) est en bas du fichier. Fuseau : Europe/Paris.
+dictionnaires / SVG. La couche « site » (``gather`` / ``view``) est en bas du fichier. Fuseau : celui de l'instance.
 
 Saison : l'année civile (comme ``progress.season_start``) ; « suivi » = depuis le premier relevé ou la première partie.
 Les textes sont générés par règles, avec des effectifs minimaux, et ne concluent jamais à une cause (« corrélé »).
@@ -302,7 +302,7 @@ def best_week(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
 
 
 def slots(rows: Iterable[dict[str, Any]]) -> dict[str, Any]:
-    """Jours de la semaine et plages horaires (heure de Paris). Une différence n'est énoncée qu'avec MIN_SLOT parties par
+    """Jours de la semaine et plages horaires (fuseau de l'instance). Une différence n'est énoncée qu'avec MIN_SLOT parties par
     groupe et un écart d'au moins SLOT_GAP points : simple corrélation."""
     g = played(rows)
     days: dict[int, list[bool]] = defaultdict(list)

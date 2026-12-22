@@ -1,6 +1,6 @@
 """Récap hebdomadaire sur Discord : une seule publication par semaine, désactivé par défaut (``weekly_recap_enabled``).
 
-Le lundi, à partir de ``weekly_recap_hour`` (heure de Paris), la semaine ISO écoulée est annoncée dans le salon des récaps
+Le lundi, à partir de ``weekly_recap_hour`` (fuseau de l'instance), la semaine ISO écoulée est annoncée dans le salon des récaps
 (sinon celui des actus), une seule fois (``news_claim`` « weekly:AAAA-Www », persistant). Un redémarrage manqué est rattrapé
 pendant 24 h. Rien n'est publié si la semaine compte moins de ``weekly.MIN_WEEK_GAMES`` parties. Le bilan du coach IA est
 ajouté s'il est disponible (généré ici si l'IA est activée) ; indisponible ou rejeté, le récap part sans lui, jamais bloqué.

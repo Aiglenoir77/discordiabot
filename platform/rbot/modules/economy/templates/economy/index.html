@@ -147,7 +147,7 @@
       </div>
     </div>
     <div class="section">
-      <div class="section-head"><h3>{{ _('Récompense quotidienne') }}</h3><p>{{ _('<code>/daily</code> une fois par jour (heure de Paris). Chaque jour consécutif ajoute le bonus de série, jusqu\'au plafond. Un jour manqué remet la série à 1.') }}</p></div>
+      <div class="section-head"><h3>{{ _('Récompense quotidienne') }}</h3><p>{{ _('<code>/daily</code> une fois par jour (fuseau %(tz)s). Chaque jour consécutif ajoute le bonus de série, jusqu\'au plafond. Un jour manqué remet la série à 1.', tz=core.settings.timezone) }}</p></div>
       <div class="section-body">
         {{ ui.toggle_row("daily_enabled", cfg.daily.enabled, _("Activer /daily")) }}
         <div class="eco-row3">
@@ -329,7 +329,7 @@
   </section>
   <section class="card" id="defis">
     <div class="section">
-      <div class="section-head"><h3>{{ _('Défi du jour') }}</h3><p>{{ _('<code>/defi-du-jour</code> publie la question du jour avec quatre boutons. Une seule réponse par membre et par jour (heure de Paris).') }}</p></div>
+      <div class="section-head"><h3>{{ _('Défi du jour') }}</h3><p>{{ _('<code>/defi-du-jour</code> publie la question du jour avec quatre boutons. Une seule réponse par membre et par jour (fuseau %(tz)s).', tz=core.settings.timezone) }}</p></div>
       <div class="section-body">
         {{ ui.toggle_row("quiz_enabled", cfg.quiz.enabled, _("Activer le défi du jour")) }}
         <div class="row">

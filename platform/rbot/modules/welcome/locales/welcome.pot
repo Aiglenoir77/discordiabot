@@ -17,13 +17,16 @@ msgstr ""
 msgid "**{username}** a quitté {server}. Nous sommes maintenant {count}."
 msgstr ""
 
-msgid "Afficher l'avatar du membre en vignette (embed)"
+msgid "Afficher l'avatar du membre en vignette"
 msgstr ""
 
 msgid "Aperçu"
 msgstr ""
 
 msgid "Arrivée"
+msgstr ""
+
+msgid "Aucun salon choisi : ce message ne sera pas envoyé."
 msgstr ""
 
 msgid "Aujourd'hui"
@@ -42,9 +45,6 @@ msgstr ""
 msgid "Bot hors ligne : le message de test est indisponible."
 msgstr ""
 
-msgid "Bot hors ligne : test indisponible"
-msgstr ""
-
 msgid "Couleur de l'embed"
 msgstr ""
 
@@ -54,25 +54,16 @@ msgstr ""
 msgid "Départ"
 msgstr ""
 
-msgid "Désactivé"
+msgid "Embed (encadré)"
 msgstr ""
 
-msgid "Embed (encadré)"
+msgid "Enregistrer et tester"
 msgstr ""
 
 msgid "Enregistrer les réglages"
 msgstr ""
 
-msgid "Envoyer un MP de bienvenue au nouveau membre"
-msgstr ""
-
-msgid "Envoyer un message de test"
-msgstr ""
-
-msgid "Envoyer un message quand un membre quitte le serveur"
-msgstr ""
-
-msgid "Envoyer un message quand un membre rejoint le serveur"
+msgid "Envoyer ce message"
 msgstr ""
 
 msgid "Envoyé au nouveau membre, sauf s'il a fermé ses messages privés."
@@ -85,7 +76,7 @@ msgstr ""
 msgid "Format"
 msgstr ""
 
-msgid "Ignorer les bots (pas de message ni de rôle)"
+msgid "Ignorer les bots"
 msgstr ""
 
 msgid "Impossible de récupérer le propriétaire du serveur."
@@ -98,6 +89,9 @@ msgid "Le bot est hors ligne : impossible d'envoyer le test pour le moment."
 msgstr ""
 
 msgid "Le message d'arrivée est vide."
+msgstr ""
+
+msgid "Le test est publié dans le salon de bienvenue, comme si le propriétaire venait d'arriver."
 msgstr ""
 
 msgid "Message d'arrivée"
@@ -119,10 +113,14 @@ msgstr ""
 msgid "Mon Serveur"
 msgstr ""
 
+msgid "Ni message ni rôle quand un bot arrive ou part."
+msgstr ""
+
 msgid "Permission refusée : le bot doit pouvoir écrire dans le salon de bienvenue."
 msgstr ""
 
-msgid "Poste le message d'arrivée comme si le propriétaire venait d'arriver"
+#, python-brace-format
+msgid "Préférez {username} : Discord n'affiche plus la mention d'un membre parti."
 msgstr ""
 
 msgid "Publié quand un membre quitte le serveur."
@@ -131,13 +129,7 @@ msgstr ""
 msgid "Publié quand un membre rejoint le serveur."
 msgstr ""
 
-msgid "Réglages"
-msgstr ""
-
 msgid "Réglages de bienvenue enregistrés."
-msgstr ""
-
-msgid "Réglages enregistrés, avec des valeurs d'exemple à la place des variables."
 msgstr ""
 
 msgid "Rôles automatiques"
@@ -173,19 +165,16 @@ msgstr ""
 msgid "Texte"
 msgstr ""
 
-msgid "Texte du MP"
-msgstr ""
-
 msgid "Texte simple"
 msgstr ""
 
 msgid "Titre de l'embed"
 msgstr ""
 
-msgid "Utilisables dans tous les textes ci-dessus."
+msgid "Variables"
 msgstr ""
 
-msgid "Variables"
+msgid "coupé"
 msgstr ""
 
 msgid "mention du membre (@pseudo)"
@@ -198,13 +187,6 @@ msgid "nom du serveur"
 msgstr ""
 
 msgid "nombre de membres du serveur"
-msgstr ""
-
-#, python-brace-format
-msgid "{user} n'a plus d'intérêt ici : préférer {username}."
-msgstr ""
-
-msgid "« Envoyer un message de test » poste ce message comme si le propriétaire venait d'arriver."
 msgstr ""
 
 #, python-brace-format

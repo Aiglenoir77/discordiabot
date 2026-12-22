@@ -2,7 +2,7 @@
 
 Une soirée est une série de parties jouées par un ou plusieurs membres visibles dans une même plage de jeu : deux
 parties consécutives restent dans la même soirée tant que moins de ``GAP`` secondes (90 min) séparent la fin de l'une
-du début de la suivante. Le fuseau est Europe/Paris ; une soirée peut déborder minuit (elle porte la date de sa
+du début de la suivante. Le fuseau est celui de l'instance ; une soirée peut déborder minuit (elle porte la date de sa
 première partie). Aucun puuid ici : les membres sont désignés par leur identifiant interne (uid), converti en nom ou
 en slug par la couche d'affichage.
 
@@ -16,11 +16,11 @@ from __future__ import annotations
 import hashlib
 from datetime import datetime, timezone
 from typing import Any, Iterable
-from zoneinfo import ZoneInfo
+
+from .clock import TZ
 from rbot.i18n import _, lazy_gettext, localize_number
 
 GAP = 90 * 60  # écart maximal (s) entre la fin d'une partie et le début de la suivante
-TZ = ZoneInfo("Europe/Paris")
 MIN_RULE = 3  # effectif minimal d'un groupe pour qu'une comparaison soit énoncée
 TILT = 3  # défaites de suite signalées
 DAYS = (lazy_gettext("lundi"), lazy_gettext("mardi"), lazy_gettext("mercredi"), lazy_gettext("jeudi"),

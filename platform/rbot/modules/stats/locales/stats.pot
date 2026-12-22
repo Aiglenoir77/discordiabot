@@ -235,7 +235,8 @@ msgstr ""
 msgid "Messages sur la période"
 msgstr ""
 
-msgid "Messages, heure de Paris ; plus la case est intense, plus il y a d'activité"
+#, python-format
+msgid "Messages, fuseau %(tz)s ; plus la case est intense, plus il y a d'activité"
 msgstr ""
 
 msgid "Messages, vocal, arrivées et départs : tableau de bord graphique, export CSV et salons compteurs."

@@ -40,11 +40,6 @@
   dialog .actions { margin-top: 12px; }
   /* Aperçu Discord : compléments de .dc-preview (socle) */
   .dc-preview.dc-msg { display: flex; gap: 12px; align-items: flex-start; max-height: calc(100vh - 120px); overflow-y: auto; font-size: 16px; }
-  .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
-  .dc-main { flex: 1; min-width: 0; }
-  .dc-head { display: flex; align-items: center; gap: 6px; }
-  .dc-bot { background: var(--fluid-accent); color: #fff; font-size: 10px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
-  .dc-time { color: #949ba4; font-size: 12px; }
   .dc-content { overflow-wrap: anywhere; }
   .dc-preview a { color: #00a8fc; } .dc-preview a:hover { text-decoration: underline; }
   .dc-preview code { background: #2b2d31; padding: 0 0.2em; border-radius: 4px; font-size: 0.85em; color: #dbdee1; box-shadow: 0 0 0 1px #1e1f22; }
@@ -87,7 +82,7 @@
   <div>
     <div class="tabs" data-tabs="editeur">
       <button type="button" class="tab" data-tab="contenu"><span class="lbl">{{ _('Contenu') }}</span></button>
-      <button type="button" class="tab" data-tab="publication"><span class="lbl">{{ _('Publication') }}</span>{% if posts %} <span class="muted">{{ posts|length }}</span>{% endif %}</button>
+      <button type="button" class="tab" data-tab="publication"><span class="lbl">{{ _('Publication') }}</span>{% if posts %}<span class="tab-n">{{ posts|length }}</span>{% endif %}</button>
     </div>
 
     <div data-tab-panel="contenu">

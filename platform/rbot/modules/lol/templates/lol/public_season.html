@@ -173,7 +173,7 @@
       <a class="chip {{ 'on' if selected == '' }}" href="{{ u(compte='') }}" {{ 'aria-current=true' if selected == '' }}>{{ _('Principal') }}</a>
       {% for a in accounts %}<a class="chip {{ 'on' if selected == a.slug }}" href="{{ u(compte=a.slug) }}" {{ 'aria-current=true' if selected == a.slug }}>{{ a.riot_id }}</a>{% endfor %}
     </div>{% endif %}
-    <p class="sn-hint" style="margin:6px 0 0">{{ _('La saison suit l\'année civile, heure de Paris.') }}</p>
+    <p class="sn-hint" style="margin:6px 0 0">{{ _('La saison suit l\'année civile, fuseau %(tz)s.', tz=core.settings.timezone) }}</p>
   </div>
 </section>
 {% endblock %}
@@ -248,7 +248,7 @@
     {% if cal == 'winrate' %}<span class="sn-leg" aria-hidden="true">{{ _('Plus de défaites') }} {% for c in wr_colors %}<i style="background: {{ c }}"></i>{% endfor %} {{ _('Plus de victoires') }}</span>
     {% else %}<span class="sn-leg" aria-hidden="true">{{ _('Moins') }} <i style="background: {{ empty_cell }}"></i>{% for c in vol_colors %}<i style="background: {{ c }}"></i>{% endfor %} {{ _('Plus') }}</span>{% endif %}</div>
   <div class="sn-scroll" tabindex="0" role="region" aria-label="{{ _('Calendrier d\'activité, défilement horizontal') }}" data-end>{{ v.cal_svg_now|safe }}</div>
-  <p class="sn-hint" style="margin:8px 0 0">{% if cal == 'winrate' %}{{ _('Teinte : winrate du jour (bleu = victoires, rouge = défaites, ocre = équilibré) ; l\'opacité croît avec le nombre de parties.') }}{% else %}{{ _('Plus la case est claire, plus il y a de parties ce jour-là (1, 2, 3-4, 5 et plus).') }}{% endif %} {{ _('Jours en heure de Paris.') }}</p>
+  <p class="sn-hint" style="margin:8px 0 0">{% if cal == 'winrate' %}{{ _('Teinte : winrate du jour (bleu = victoires, rouge = défaites, ocre = équilibré) ; l\'opacité croît avec le nombre de parties.') }}{% else %}{{ _('Plus la case est claire, plus il y a de parties ce jour-là (1, 2, 3-4, 5 et plus).') }}{% endif %} {{ _('Jours dans le fuseau %(tz)s.', tz=core.settings.timezone) }}</p>
   {% else %}<div class="lx-empty"><span class="ic ic-calendar" aria-hidden="true"></span><h3>{{ _('Aucune partie sur cette période') }}</h3><p>{{ _('Le calendrier se remplit avec les parties suivies.') }}</p></div>{% endif %}
 </section>
 
@@ -283,7 +283,7 @@
     <div><span class="sn-sub">{{ title }}</span>
       <div class="sn-dist">{% for it in g['items'] %}<div><span class="nm">{{ it.label.split(' (')[0] }}</span>{% if it.n %}{{ m.wrbar(it.wr) }}{% else %}<span></span>{% endif %}<span class="vl num {{ 'na' if it.n < 8 }}">{% if it.n %}{{ it.wr }} % · {{ it.n }}{% else %}—{% endif %}</span></div>{% endfor %}</div>
       {% if g.best %}<p class="sn-p" style="margin:10px 0 0">{{ _('%(label)s : winrate de %(wr)s %% sur %(v)s parties, contre %(wr2)s %% pour %(label2)s (%(v2)s). C\'est une', label=g.best.label, wr=g.best.wr, v=g.best.n, wr2=g.worst.wr, label2=g.worst.label, v2=g.worst.n) }} <b>{{ _('corrélation') }}</b> {{ _('observée, qui n\'établit aucune cause.') }}</p>
-      {% else %}<p class="sn-hint" style="margin:10px 0 0">{{ _('Aucun écart net : il faut au moins 8 parties par %(noun)s et 10 points de winrate d\'écart (heure de Paris).', noun=noun) }}</p>{% endif %}</div>
+      {% else %}<p class="sn-hint" style="margin:10px 0 0">{{ _('Aucun écart net : il faut au moins 8 parties par %(noun)s et 10 points de winrate d\'écart (fuseau %(tz)s).', noun=noun, tz=core.settings.timezone) }}</p>{% endif %}</div>
     {% endfor %}
   </div>
   {% else %}<div class="lx-empty"><span class="ic ic-flame" aria-hidden="true"></span><h3>{{ _('Pas encore assez de parties') }}</h3><p>{{ _('Séries, semaines et créneaux apparaissent dès 5 parties sur la période.') }}</p></div>{% endif %}

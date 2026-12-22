@@ -19,9 +19,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from itertools import combinations
 from typing import Any, Iterable
-from zoneinfo import ZoneInfo
 
 from . import fine as fine_mod
+from .clock import TZ
 from rbot.i18n import _, lazy_gettext
 
 ROLES = ("TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY")
@@ -33,7 +33,6 @@ MIN_GAMES = 5          # minimum de parties pour un classement ou un champion «
 MIN_DUO = 3            # minimum de parties pour un duo
 MIN_MATCHUP = 2        # minimum de parties pour une confrontation
 MIN_DUEL = 3           # minimum de parties pour un duel direct ou une synergie (adversaires, coéquipiers)
-TZ = ZoneInfo("Europe/Paris")
 #: bottes (repli quand Data Dragon n'est pas chargé) ; avec Data Dragon : tout objet construit à partir de 1001
 BOOTS = frozenset({1001, 3005, 3006, 3009, 3010, 3013, 3020, 3047, 3111, 3117, 3158, 2422, 3170, 3171, 3172, 3173,
                    3174, 3175, 3176, 3177})
@@ -213,7 +212,7 @@ def by_queue(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def by_hour(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
-    """24 entrées (0 à 23 h, heure de Paris), parties à zéro incluses."""
+    """24 entrées (0 à 23 h, fuseau de l'instance), parties à zéro incluses."""
     g = group(rows, lambda r: r["hour"])
     return [{"hour": h, **wl(g.get(h, []))} for h in range(24)]
 
@@ -306,7 +305,7 @@ def champion_performance(rows: Iterable[dict[str, Any]], min_games: int = MIN_GA
 
 # --- page champion -------------------------------------------------------------------------------------------
 def weekly(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Winrate par semaine (lundi de la semaine, heure de Paris), ordre chronologique."""
+    """Winrate par semaine (lundi de la semaine, fuseau de l'instance), ordre chronologique."""
     g: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in rows:
         if not r["end_ts"]:

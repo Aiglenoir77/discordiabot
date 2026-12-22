@@ -25,6 +25,7 @@ from collections import defaultdict
 from statistics import median
 from typing import Any, Iterable
 
+from . import clock
 from . import fine as fine_mod
 from rbot.i18n import _, lazy_gettext, localize_number
 
@@ -140,7 +141,7 @@ def _time(rs: list[dict[str, Any]]) -> list[dict[str, Any]]:
         nw, _ww, pw = _wr(ok[worst])
         if not _net(nb, nw, pb - pw):
             continue
-        text = (_("Meilleur créneau : %(name)s, %(p)s de victoires (%(games)s) ; moins bon : %(name_2)s, %(p_2)s (%(games_2)s). L'écart coïncide avec le moment de jeu, il n'en prouve pas la cause (heure de Paris, créneaux de %(MIN_GROUP)s parties minimum).", name=name(best), p=_p(pb), games=_games(nb), name_2=name(worst), p_2=_p(pw), games_2=_games(nw), MIN_GROUP=MIN_GROUP))
+        text = (_("Meilleur créneau : %(name)s, %(p)s de victoires (%(games)s) ; moins bon : %(name_2)s, %(p_2)s (%(games_2)s). L'écart coïncide avec le moment de jeu, il n'en prouve pas la cause (fuseau %(tz)s, créneaux de %(MIN_GROUP)s parties minimum).", name=name(best), p=_p(pb), games=_games(nb), name_2=name(worst), p_2=_p(pw), games_2=_games(nw), MIN_GROUP=MIN_GROUP, tz=clock.NAME))
         out.append(_obs(f"slot_{key}", text, nb + nw, pb, pw, pb - pw, min(nb, nw)))
     return out
 

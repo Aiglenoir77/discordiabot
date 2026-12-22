@@ -157,3 +157,16 @@ def test_save_config(client):
 def test_send_test_offline_flash(client):
     r = client.post("/modules/welcome/test", data={"join_text": "x"}, follow_redirects=True)
     assert r.status_code == 200 and "hors ligne" in r.text
+
+
+def test_page_one_tab_per_message(client):
+    page = client.get("/modules/welcome").text
+    for tab in ("arrivee", "depart", "prive", "roles"):
+        assert f'data-tab="{tab}"' in page
+    assert page.count('id="wl-form"') == 1  # un seul formulaire : changer d'onglet ne perd rien
+    assert 'formaction="/modules/welcome/test"' in page
+
+
+def test_page_warns_when_channel_missing(client):
+    client.post("/modules/welcome", data={"join_enabled": "on", "join_text": "Salut {user}"})
+    assert "Aucun salon choisi" in client.get("/modules/welcome").text
