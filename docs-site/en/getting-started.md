@@ -63,7 +63,7 @@ A sample systemd unit is included in `deploy/systemd`.
 
 1. Open `http://127.0.0.1:8790` and sign in.
 2. Open **Setup** in the menu. The home page suggests it as long as a step is left to do.
-3. Follow the five steps: the bot on Discord, dashboard sign-in, language and log, extensions, your team.
+3. Follow the five steps: the bot on Discord, dashboard sign-in, your community (name, language and log), extensions, your team.
 
 ![Setup page: the steps and their status](assets/screens/setup.webp){ width=1664 height=1275 loading=lazy }
 

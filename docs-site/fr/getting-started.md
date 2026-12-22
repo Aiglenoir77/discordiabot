@@ -63,7 +63,7 @@ Un exemple d'unité systemd est fourni dans `deploy/systemd`.
 
 1. Ouvrez `http://127.0.0.1:8790` et connectez-vous.
 2. Ouvrez **Configuration** dans le menu. L'accueil vous la propose tant qu'une étape reste à faire.
-3. Suivez les cinq étapes : le bot sur Discord, la connexion au tableau de bord, la langue et le journal, les extensions, votre équipe.
+3. Suivez les cinq étapes : le bot sur Discord, la connexion au tableau de bord, votre communauté (nom, langue et journal), les extensions, votre équipe.
 
 ![Page Configuration : les étapes et leur état](assets/screens/setup.webp){ width=1664 height=1275 loading=lazy }
 
