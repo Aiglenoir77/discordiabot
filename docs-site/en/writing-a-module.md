@@ -17,6 +17,7 @@ class MyModule(Module):
     description = "One sentence for the Extensions page."
     icon = "🎮"
     group = "Jeux"                     # section, by its internal name: Serveur, Communauté, Jeux (games), Contenu, Vocal & support, Analyse, or yours
+    bot_permissions = ("manage_roles",)   # Discord permissions it needs, checked by the Setup page (discord.py names)
     version = "1.0.0"                  # semver
     requires_core = ">=1,<2"           # range compatible with rbot.__version__
     default_config = {"message": "Hi {user}!"}

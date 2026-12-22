@@ -34,7 +34,7 @@ Technical settings are read from the environment or the `.env` file. Everything 
 | `TRUSTED_PROXY` | Address of the reverse proxy whose `X-Forwarded-*` headers are accepted. | empty |
 
 !!! tip "\"redirect_uri\" error with Discord"
-    Declare exactly `PUBLIC_URL` followed by `/auth/callback` under **OAuth2 > Redirects** in the developer portal. The expected address is shown on the dashboard's Access page.
+    Declare exactly `PUBLIC_URL` followed by `/auth/callback` under **OAuth2 > Redirects** in the developer portal. The address to copy is shown on the dashboard's **Setup** page, which also checks that Discord knows it.
 
 ## Public site
 

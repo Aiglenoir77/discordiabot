@@ -17,6 +17,7 @@ class MonModule(Module):
     description = "Une phrase pour la page Extensions."
     icon = "🎮"
     group = "Jeux"                     # rubrique : Serveur, Communauté, Jeux, Contenu, Vocal & support, Analyse, ou la vôtre
+    bot_permissions = ("manage_roles",)   # permissions Discord utiles, vérifiées par la page Configuration (noms discord.py)
     version = "1.0.0"                  # semver
     requires_core = ">=1,<2"           # plage compatible avec rbot.__version__
     default_config = {"message": "Salut {user} !"}

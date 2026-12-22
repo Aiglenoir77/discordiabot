@@ -62,9 +62,14 @@ Un exemple d'unité systemd est fourni dans `deploy/systemd`.
 ## 4. Premiers réglages
 
 1. Ouvrez `http://127.0.0.1:8790` et connectez-vous.
-2. Activez le journal et choisissez son salon.
-3. Placez le rôle du bot au-dessus des rôles qu'il doit donner.
-4. Activez ensuite les modules un par un.
+2. Ouvrez **Configuration** dans le menu. L'accueil vous la propose tant qu'une étape reste à faire.
+3. Suivez les cinq étapes : le bot sur Discord, la connexion au tableau de bord, la langue et le journal, les extensions, votre équipe.
+
+![Page Configuration : les étapes et leur état](assets/screens/setup.webp){ width=1664 height=1275 loading=lazy }
+
+Chaque point est vérifié en direct. La page signale par exemple une permission manquante, un rôle du bot placé trop bas ou un salon de journal où le bot ne peut pas écrire. Rechargez-la après une correction.
+
+Si Discord refuse le jeton ou les intents, le tableau de bord reste ouvert avec le mot de passe de secours et la page explique quoi corriger.
 
 Pour ouvrir le tableau de bord hors de votre réseau, placez un reverse proxy HTTPS devant lui et renseignez `PUBLIC_URL` et `TRUSTED_PROXY`.
 

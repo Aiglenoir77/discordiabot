@@ -34,7 +34,7 @@ Les réglages techniques sont lus dans l'environnement ou dans le fichier `.env`
 | `TRUSTED_PROXY` | Adresse du reverse proxy dont les en-têtes `X-Forwarded-*` sont acceptés. | vide |
 
 !!! tip "Erreur « redirect_uri » avec Discord"
-    Déclarez exactement `PUBLIC_URL` suivi de `/auth/callback` dans **OAuth2 > Redirects** du portail développeur. L'adresse attendue s'affiche dans la page Accès du tableau de bord.
+    Déclarez exactement `PUBLIC_URL` suivi de `/auth/callback` dans **OAuth2 > Redirects** du portail développeur. L'adresse à copier s'affiche dans la page **Configuration** du tableau de bord, qui vérifie aussi que Discord la connaît.
 
 ## Site public
 

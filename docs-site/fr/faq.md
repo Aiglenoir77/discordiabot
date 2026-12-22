@@ -34,7 +34,7 @@ Vérifiez que le bot a été invité avec le scope `applications.commands` et qu
 
 ### La connexion avec Discord affiche « redirect_uri »
 
-L'adresse déclarée dans le portail développeur doit être identique à `PUBLIC_URL` suivi de `/auth/callback`, protocole et port compris. Voir [Configuration](configuration.md#tableau-de-bord).
+L'adresse déclarée dans le portail développeur doit être identique à `PUBLIC_URL` suivi de `/auth/callback`, protocole et port compris. Connectez-vous avec le mot de passe de secours, puis ouvrez **Configuration** : la page affiche l'adresse exacte à copier. Voir [Configuration](configuration.md#tableau-de-bord).
 
 ### Les alertes Twitch ne partent pas
 

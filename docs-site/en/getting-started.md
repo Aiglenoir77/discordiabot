@@ -62,9 +62,14 @@ A sample systemd unit is included in `deploy/systemd`.
 ## 4. First settings
 
 1. Open `http://127.0.0.1:8790` and sign in.
-2. Turn on the log and choose its channel.
-3. Place the bot's role above the roles it must give.
-4. Then turn on the modules one by one.
+2. Open **Setup** in the menu. The home page suggests it as long as a step is left to do.
+3. Follow the five steps: the bot on Discord, dashboard sign-in, language and log, extensions, your team.
+
+![Setup page: the steps and their status](assets/screens/setup.webp){ width=1664 height=1275 loading=lazy }
+
+Every point is checked live. For example, the page reports a missing permission, a bot role placed too low, or a log channel where the bot cannot write. Reload it after a fix.
+
+If Discord rejects the token or the intents, the dashboard stays open with the backup password and the page explains what to fix.
 
 To open the dashboard outside your network, put an HTTPS reverse proxy in front of it and set `PUBLIC_URL` and `TRUSTED_PROXY`.
 

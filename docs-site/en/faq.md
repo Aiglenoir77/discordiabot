@@ -38,7 +38,7 @@ Command names are the same on every server and some are French. Discord shows th
 
 ### Discord login shows "redirect_uri"
 
-The address declared in the developer portal must be identical to `PUBLIC_URL` followed by `/auth/callback`, including protocol and port. See [Configuration](configuration.md#dashboard).
+The address declared in the developer portal must be identical to `PUBLIC_URL` followed by `/auth/callback`, including protocol and port. Sign in with the backup password, then open **Setup**: the page shows the exact address to copy. See [Configuration](configuration.md#dashboard).
 
 ### Twitch alerts are not sent
 
