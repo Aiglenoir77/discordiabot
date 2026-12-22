@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Modération') }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .md-stats { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 16px; }
+  .md-filter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+  .md-filter .actions { flex-wrap: nowrap; }
+  .md-steps td { padding-left: 0; }
+  .md-steps th { padding-left: 0; }
+  .md-history { min-width: 760px; }
+  .md-pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; }
+  .btn.ghost.danger { color: var(--destructive); background: transparent; }
+  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
+  @media (max-width: 720px) { .md-filter { grid-template-columns: 1fr; } }
+</style>
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="moderation" {% if filters.user or filters.action or page > 1 %}data-default="historique"{% endif %}>
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _('Historique') }}</span> <span class="muted">{{ total }}</span></button>
+  <button type="button" class="tab" data-tab="ajouter"><span class="lbl">{{ _('Ajouter une entrée') }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+</div>
+
+<div data-tab-panel="historique">
+  <section class="card">
+    <h2>{{ _('30 derniers jours') }}</h2>
+    {% if stats %}
+    <div class="md-stats">
+      {% for label, n in stats %}<span class="badge">{{ label }} : <strong>{{ n }}</strong></span>{% endfor %}
+      <span class="muted">{{ _('%(n)s au total', n=stats_total) }}</span>
+    </div>
+    {% else %}
+    <p class="muted">{{ _('Aucune action de modération sur cette période.') }}</p>
+    {% endif %}
+
+    <form method="get" action="/modules/moderation#historique" class="md-filter">
+      {{ ui.input("user", filters.user, _("Membre (id ou nom)")) }}
+      <label>{{ _('Action') }}
+        <select name="action">
+          <option value="">{{ _('— toutes —') }}</option>
+          {% for a, label in action_labels.items() %}
+          <option value="{{ a }}" {{ 'selected' if filters.action == a }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="actions">
+        <button class="btn">{{ _('Filtrer l\'historique') }}</button>
+        {% if filters.user or filters.action %}<a class="btn ghost" href="/modules/moderation#historique">{{ _('Effacer les filtres') }}</a>{% endif %}
+      </div>
+    </form>
+    {% if rows %}
+    <div class="table-wrap">
+      <table class="md-history">
+        <thead><tr><th>{{ _('N°') }}</th><th>{{ _('Date') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Action') }}</th><th>{{ _('Raison') }}</th><th>{{ _('Modérateur') }}</th><th>{{ _('Source') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td class="muted">{{ r.id }}</td>
+            <td style="white-space:nowrap">{{ r.ts_local }}</td>
+            <td>{{ r.user_name }}<br><small class="muted">{{ r.user_id }}</small></td>
+            <td><span class="badge {{ 'error' if r.action in ('ban', 'kick') else ('info' if r.action in ('warn', 'timeout') else ('ok' if r.action in ('unban', 'untimeout') else '')) }}">{{ r.action_label }}</span>
+              {% if r.duration_label %}<br><small class="muted">{{ r.duration_label }}</small>{% endif %}</td>
+            <td>{{ r.reason or '—' }}</td>
+            <td>{{ r.moderator_name or '—' }}</td>
+            <td>{{ r.source_label }}</td>
+            <td style="text-align:right">
+              {% if r.action in ('warn', 'note') %}
+                {% if r.active %}
+                <form method="post" action="/modules/moderation/{{ r.id }}/revoke">
+                  <button class="btn small ghost danger" title="{{ _('Ne plus compter cette entrée') }}">{{ _('Révoquer') }}</button>
+                </form>
+                {% else %}<span class="badge">{{ _('Révoqué') }}</span>{% endif %}
+              {% elif not r.active %}<span class="badge">{{ _('Terminé') }}</span>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if pages > 1 %}
+    <div class="md-pager">
+      {% if page > 1 %}<a class="btn ghost small" href="{{ page_url(page - 1) }}#historique">{{ _('← Précédent') }}</a>{% endif %}
+      <span class="muted">{{ _('Page %(p)s / %(n)s', p=page, n=pages) }}</span>
+      {% if page < pages %}<a class="btn ghost small" href="{{ page_url(page + 1) }}#historique">{{ _('Suivant →') }}</a>{% endif %}
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">🛡️</div>
+      <h3>{% if filters.user or filters.action %}{{ _('Aucune entrée pour ces filtres') }}{% else %}{{ _('Aucune entrée') }}{% endif %}</h3>
+      <p>{% if filters.user or filters.action %}{{ _('Réinitialise les filtres pour revoir tout l\'historique.') }}{% else %}{{ _('Les sanctions prises sur Discord ou ajoutées ici apparaîtront dans cet historique.') }}{% endif %}</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<div data-tab-panel="ajouter" hidden>
+  <form method="post" action="/modules/moderation/add">
+    <div class="card">
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Membre') }}</h3><p>{{ _('Enregistré dans l\'historique uniquement : aucune sanction n\'est appliquée sur Discord.') }}</p></div>
+        <div class="section-body">
+          <div class="row">
+            {{ ui.input("user_id", "", _("Identifiant Discord du membre")) }}
+            {{ ui.input("user_name", "", _("Nom (facultatif)")) }}
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Entrée') }}</h3><p>{{ _('Un avertissement compte pour les paliers lors du prochain <code>/warn</code> ; une note reste interne.') }}</p></div>
+        <div class="section-body">
+          <label>{{ _('Type') }}
+            <select name="kind">
+              <option value="warn">{{ _('Avertissement') }}</option>
+              <option value="note">{{ _('Note interne') }}</option>
+            </select>
+          </label>
+          {{ ui.textarea("reason", "", _("Raison / contenu"), rows=3) }}
+          {% if core.connected %}{{ ui.checkbox("send_dm", false, _("Prévenir le membre par message privé (avertissement)")) }}{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="form-footer"><button class="btn primary">{{ _('Ajouter l\'entrée') }}</button></div>
+  </form>
+</div>
+
+<div data-tab-panel="reglages" hidden>
+  <form method="post" action="/modules/moderation/settings">
+    <div class="card">
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Message privé') }}</h3><p>{{ _('Prévenir le membre sanctionné. Variables : {server}, {action}, {reason}, {duration}.') }}</p></div>
+        <div class="section-body">
+          {{ ui.checkbox("dm_enabled", cfg.dm_enabled, _("Envoyer un message privé au membre sanctionné")) }}
+          {{ ui.textarea("dm_template", cfg.dm_template, _("Modèle du message privé"), rows=4) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Sanctions automatiques') }}</h3><p>{{ _('Appliquées quand un membre atteint exactement le nombre d\'avertissements actifs indiqué (les révoqués ne comptent pas). Vider le nombre pour supprimer un palier.') }}</p></div>
+        <div class="section-body">
+          <div class="table-wrap">
+            <table class="md-steps">
+              <thead><tr><th>{{ _('Avertissements') }}</th><th>{{ _('Action') }}</th><th>{{ _('Durée (exclusion)') }}</th></tr></thead>
+              <tbody>
+              {% for s in steps + [{}, {}] %}
+                <tr>
+                  <td><input type="number" min="1" name="step_warns" value="{{ s.warns or '' }}" aria-label="{{ _('Nombre d\'avertissements') }}"></td>
+                  <td>
+                    <select name="step_action" aria-label="{{ _('Action') }}">
+                      {% for a in escalation_actions %}
+                      <option value="{{ a }}" {{ 'selected' if s.action == a }}>{{ action_labels[a] }}</option>
+                      {% endfor %}
+                    </select>
+                  </td>
+                  <td><input name="step_duration" value="{{ s.duration or '' }}" placeholder="{{ _('ex. 1h, 1d, 1h30m') }}" aria-label="{{ _('Durée') }}"></td>
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Rôles exemptés') }}</h3><p>{{ _('Ces rôles ne reçoivent jamais de sanction automatique.') }}</p></div>
+        <div class="section-body">
+          <label>{{ _('Rôles exemptés des sanctions automatiques') }}
+            {% if roles %}
+            <select name="exempt_roles" multiple size="6">
+              {% for r in roles %}
+              <option value="{{ r.id }}" {{ 'selected' if r.id in cfg.exempt_roles }}>@{{ r.name }}</option>
+              {% endfor %}
+            </select>
+            <small class="muted">{{ _('Ctrl/Cmd + clic pour en sélectionner plusieurs.') }}</small>
+            {% else %}
+            <input name="exempt_roles" value="{{ cfg.exempt_roles|join(', ') }}" placeholder="{{ _('Ids de rôles, séparés par des virgules (bot hors ligne)') }}">
+            {% endif %}
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+  </form>
+</div>
+{% endblock %}

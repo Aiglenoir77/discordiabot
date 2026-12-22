@@ -1,0 +1,11 @@
+{
+  "description": "Mots sains qui contiennent un terme surveillé. Ils sont retirés du texte avant l'analyse (le suffixe est libre : « classe » couvre « classement »).",
+  "mots": [
+    "scunthorpe", "analyse", "analys", "analyt", "canal", "bassin", "bassine", "classe", "classique", "classic", "assassin",
+    "passer", "passion", "assez", "assessment", "assist", "cocktail", "cockpit", "peacock", "hancock", "shitake", "therapist",
+    "grape", "scrape", "titre", "titan", "constitution", "concours", "salopette", "arsenal", "embarrass", "compass",
+    "connexion", "connect", "contenu", "content", "second", "dickens", "sussex", "essex", "middlesex", "cumul", "document",
+    "spice", "spicy", "pakistan", "niger", "nigeria", "snigger", "japon", "pennistone", "shuttlecock", "hitchcock", "babcock",
+    "raccoon", "cocoon", "tycoon", "scoundrel", "consulter", "conseil", "concon", "comic con", "comiccon"
+  ]
+}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Connexions") }} · {{ brand_name }}{% endblock %}
+{% macro who(method, name, user_id="") %}{% if method == 'password' and not name %}{{ _("Mot de passe de secours") }}{% elif name or user_id %}<span {% if user_id %}title="{{ user_id }}"{% endif %}>{{ name or user_id }}</span>{% else %}<span class="muted">{{ _("Inconnu") }}</span>{% endif %}{% endmacro %}
+{% macro address(ip) %}{% if ip %}<code>{{ ip }}</code>{% else %}<span class="muted" title="{{ _("Connexion antérieure à l'enregistrement des adresses") }}">{{ _("non notée") }}</span>{% endif %}{% endmacro %}
+{% macro nothing() %}<div class="empty"><div class="empty-icon">👣</div><h3>{{ _("Aucune connexion") }}</h3><p>{{ _("Les prochaines connexions au tableau de bord apparaîtront ici.") }}</p></div>{% endmacro %}
+{% block content %}
+<style>
+  .lg-when { white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .lg td { vertical-align: top; }
+  .lg code { overflow-wrap: anywhere; }
+  .lg-filter { margin: 0; }
+  .lg .why { display: block; color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); margin-top: 4px; }
+  .lg .num { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    .lg thead { display: none; }
+    .lg tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .lg tr:first-child { border-top: 0; }
+    .lg td { display: block; padding: 0; border: 0; overflow-wrap: anywhere; }
+    .lg td:nth-child(even) { text-align: right; }
+    .lg td[data-l]::before { content: attr(data-l) " "; color: var(--muted-foreground); }
+  }
+</style>
+<header class="page-head">
+  <div style="display:flex;gap:14px;align-items:flex-start">
+    <span class="module-icon" style="width:44px;height:44px;font-size:22px;border-radius:12px">👣</span>
+    <div>
+      <h1>{{ _("Connexions") }}</h1>
+      <p class="muted">{{ ngettext("Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jour.", "Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jours.", days) }}</p>
+    </div>
+  </div>
+</header>
+
+{% if proxy_ignored %}<div class="flash info" role="status"><span>{{ _("Un proxy transmet les visites sans être déclaré : les adresses affichées sont les siennes. Ajoutez son adresse à TRUSTED_PROXY dans .env, puis redémarrez le bot.") }}</span></div>{% endif %}
+
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _("Connexions réussies") }}</div><div class="v">{{ totals.ok|number }}</div></div>
+  <div class="tile"><div class="k">{{ _("Personnes connectées") }}</div><div class="v">{{ totals.people|number }}</div></div>
+  <div class="tile"><div class="k">{{ _("Adresses IP différentes") }}</div><div class="v">{{ totals.ips|number }}</div></div>
+  <div class="tile"><div class="k">{{ _("Tentatives refusées") }}</div><div class="v">{{ totals.refused|number }}</div></div>
+</div>
+
+<div class="tabs" data-tabs="historique">
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _("Historique") }}</span></button>
+  <button type="button" class="tab" data-tab="personnes"><span class="lbl">{{ _("Par personne") }}</span> <span class="tab-n">{{ people|length }}</span></button>
+  <button type="button" class="tab" data-tab="adresses"><span class="lbl">{{ _("Par adresse IP") }}</span> <span class="tab-n">{{ addresses|length }}</span></button>
+</div>
+
+<div data-tab-panel="historique">
+  <div class="card">
+    <div class="card-head">
+      <div><h2>{{ _("Historique") }}</h2><p>{{ _("Les %(n)s dernières tentatives au plus, la plus récente en premier.", n=limit) }}</p></div>
+      <nav class="pills lg-filter" aria-label="{{ _('Filtrer par résultat') }}">{% for key, label in filters %}<a href="/logins{{ '?resultat=' ~ key if key }}#historique" {% if key == chosen %}class="active" aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+    </div>
+    {% if entries %}
+    <div class="table-wrap">
+      <table class="lg">
+        <thead><tr><th>{{ _("Compte") }}</th><th>{{ _("Résultat") }}</th><th>{{ _("Adresse IP") }}</th><th>{{ _("Date") }}</th></tr></thead>
+        <tbody>
+        {% for e in entries %}
+          <tr>
+            <td>{% if e.method == 'password' and e.result == 'refused' %}<span class="muted">{{ _("Inconnu") }}</span>{% else %}{{ who(e.method, e.name, e.user_id) }}{% endif %}<span class="why">{{ _("Avec Discord") if e.method == 'discord' else _("Avec le mot de passe") }}</span></td>
+            <td>{% if e.result == 'ok' %}<span class="badge ok">{{ _("Réussie") }}</span>{% else %}<span class="badge error">{{ _("Refusée") }}</span><span class="why">{{ reasons.get(e.reason, e.reason) }}</span>{% endif %}</td>
+            <td>{{ address(e.ip) }}</td>
+            <td class="lg-when">{{ e.ts|localtime }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% elif chosen == 'refus' %}
+    <div class="empty"><div class="empty-icon">🛡️</div><h3>{{ _("Aucune tentative refusée") }}</h3><p>{{ _("Les mots de passe incorrects et les comptes sans droit apparaîtront ici.") }}</p></div>
+    {% else %}{{ nothing() }}{% endif %}
+  </div>
+</div>
+
+<div data-tab-panel="personnes" hidden>
+  <div class="card">
+    <div class="card-head"><div><h2>{{ _("Par personne") }}</h2><p>{{ _("Un grand nombre d'adresses est normal sur téléphone. Une adresse que la personne ne reconnaît pas mérite une question.") }}</p></div></div>
+    {% if people %}
+    <div class="table-wrap">
+      <table class="lg">
+        <thead><tr><th>{{ _("Compte") }}</th><th class="num">{{ _("Connexions") }}</th><th>{{ _("Dernière adresse IP") }}</th><th class="num">{{ _("Adresses IP") }}</th><th>{{ _("Dernière connexion") }}</th></tr></thead>
+        <tbody>
+        {% for p in people %}
+          <tr>
+            <td>{{ who(p.method, p.name, p.user_id) }}</td>
+            <td class="num" data-l="{{ _('Connexions') }}">{{ p.n|number }}</td>
+            <td>{{ address(p.ip) }}</td>
+            <td class="num" data-l="{{ _('Adresses IP') }}">{{ p.ips|number }}</td>
+            <td class="lg-when">{{ p.ts|localtime }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}{{ nothing() }}{% endif %}
+  </div>
+</div>
+
+<div data-tab-panel="adresses" hidden>
+  <div class="card">
+    <div class="card-head"><div><h2>{{ _("Par adresse IP") }}</h2><p>{{ _("Cinq mots de passe incorrects bloquent une adresse pendant 15 minutes.") }}</p></div></div>
+    {% if addresses %}
+    <div class="table-wrap">
+      <table class="lg">
+        <thead><tr><th>{{ _("Adresse IP") }}</th><th class="num">{{ _("Réussies") }}</th><th>{{ _("Personnes connectées") }}</th><th class="num">{{ _("Refusées") }}</th><th>{{ _("Dernière tentative") }}</th></tr></thead>
+        <tbody>
+        {% for a in addresses %}
+          <tr>
+            <td>{{ address(a.ip) }}</td>
+            <td class="num" data-l="{{ _('Réussies') }}">{{ a.ok|number }}</td>
+            <td>{% for p in a.people %}{{ who(p.method, p.name) }}{{ ", " if not loop.last }}{% else %}<span class="muted">{{ _("Aucune connexion réussie") }}</span>{% endfor %}</td>
+            <td class="num" data-l="{{ _('Refusées') }}">{{ a.refused|number }}</td>
+            <td class="lg-when">{{ a.ts|localtime }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}{{ nothing() }}{% endif %}
+  </div>
+</div>
+{% endblock %}

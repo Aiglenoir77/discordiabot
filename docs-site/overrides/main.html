@@ -2,9 +2,11 @@
 
 {% block extrahead %}
   {{ super() }}
-  {# Mesure d'audience du site public, décrite dans privacy.md. disableCookies : aucun cookie déposé. #}
+  {# Mesure d'audience du site public, décrite dans privacy.md. disableCookies : aucun cookie déposé.
+     Limitée au site officiel : une copie du dépôt ou un aperçu local n'envoie rien. #}
   <!-- Matomo -->
   <script>
+    if (location.hostname === "aiglenoir77.github.io") {
     var _paq = window._paq = window._paq || [];
     /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
     _paq.push(['disableCookies']);
@@ -17,6 +19,7 @@
       var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
       g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
     })();
+    }
   </script>
   <!-- End Matomo Code -->
 {% endblock %}

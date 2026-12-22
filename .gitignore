@@ -1,3 +1,18 @@
+.env
+*.local.*
+# captures et fichiers de travail
+/*.png
+platform/$S/
+
+# valeurs propres à une instance (IDs Discord), hors dépôt
+platform/instance.json
+
+platform/build/
+platform/*.egg-info/
+
+# documentation construite (Zensical)
 site-build/
-.cache/
-.venv/
+/.cache/
+
+__pycache__/
+*.pyc

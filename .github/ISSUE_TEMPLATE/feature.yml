@@ -1,0 +1,17 @@
+name: Idée
+description: Proposer une amélioration ou un nouveau module
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: {label: Besoin, description: "Quel problème voulez-vous résoudre ?"}
+    validations: {required: true}
+  - type: textarea
+    id: idea
+    attributes: {label: Idée de solution}
+  - type: checkboxes
+    id: module
+    attributes:
+      label: Forme
+      options:
+        - label: Je pense que cela devrait être un module externe plutôt que dans le cœur

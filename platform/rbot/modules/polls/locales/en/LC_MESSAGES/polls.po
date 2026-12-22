@@ -1,0 +1,511 @@
+# Catalogue de traduction DiscordiaBot (domaine polls), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: polls 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid ""
+"\n"
+"\n"
+"🙈 *Les résultats seront affichés à la fin du sondage.*"
+msgstr ""
+"\n"
+"\n"
+"🙈 *Results will be shown when the poll ends.*"
+
+msgid ""
+"\n"
+"Tes choix : "
+msgstr ""
+"\n"
+"Your choices: "
+
+msgid ""
+"\n"
+"🙈 Les résultats seront visibles à la fin du sondage."
+msgstr ""
+"\n"
+"🙈 Results will be visible when the poll ends."
+
+msgid " · clique à nouveau pour retirer ton vote"
+msgstr " · click again to remove your vote"
+
+#, python-format
+msgid "%(n)s options"
+msgstr "%(n)s options"
+
+#, python-format
+msgid "%(n)s votant"
+msgid_plural "%(n)s votants"
+msgstr[0] "%(n)s voter"
+msgstr[1] "%(n)s voters"
+
+#, python-format
+msgid "%(n)s vote"
+msgid_plural "%(n)s votes"
+msgstr[0] "%(n)s vote"
+msgstr[1] "%(n)s votes"
+
+#, python-format
+msgid "<strong>%(voters)s</strong> votant(s), %(votes)s vote(s)."
+msgstr "<strong>%(voters)s</strong> voter(s), %(votes)s vote(s)."
+
+msgid "Afficher les résultats pendant le vote (sinon seulement à la fin)"
+msgstr "Show results during the vote (otherwise only at the end)"
+
+msgid "Anonyme"
+msgstr "Anonymous"
+
+msgid "Aucun sondage pour l'instant"
+msgstr "No polls yet"
+
+msgid "Aucun vote"
+msgstr "No votes"
+
+msgid "Autoriser plusieurs choix"
+msgstr "Allow multiple choices"
+
+msgid "Ce sondage est déjà terminé."
+msgstr "This poll has already ended."
+
+msgid "Ce sondage n'existe plus."
+msgstr "This poll no longer exists."
+
+msgid "Cette option n'existe plus."
+msgstr "This option no longer exists."
+
+msgid "Choisis un salon."
+msgstr "Pick a channel."
+
+msgid "Choix multiple"
+msgstr "Multiple choice"
+
+msgid "Choix unique"
+msgstr "Single choice"
+
+msgid "Clôturer"
+msgstr "Close"
+
+msgid "Clôturer ce sondage maintenant ?"
+msgstr "Close this poll now?"
+
+msgid "Clôturer le sondage"
+msgstr "Close the poll"
+
+msgid "Clôturer un sondage maintenant"
+msgstr "Close a poll now"
+
+#, python-format
+msgid "Clôturer « %(q)s » maintenant ?"
+msgstr "Close \"%(q)s\" now?"
+
+msgid "Commande /sondage"
+msgstr "/poll command"
+
+msgid "Créer et gérer des sondages"
+msgstr "Create and manage polls"
+
+msgid "Créer un sondage"
+msgstr "Create a poll"
+
+msgid "Créer un sondage à boutons dans ce salon"
+msgstr "Create a button poll in this channel"
+
+msgid "Créé par"
+msgstr "Created by"
+
+msgid "De 2 à 10 options, une par ligne ; emoji facultatif en tête de ligne."
+msgstr "2 to 10 options, one per line; optional emoji at the start of the line."
+
+msgid "Durée"
+msgstr "Duration"
+
+msgid "Durée (facultative)"
+msgstr "Duration (optional)"
+
+msgid "Durée avant clôture automatique (ex. 1h, 2d) ; vide = sans fin"
+msgstr "Time before automatic closing (e.g. 1h, 2d); empty = no end"
+
+msgid "En cours"
+msgstr "Running"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+msgid "Ex. 1h, 2d. Vide = pas de fin automatique."
+msgstr "E.g. 1h, 2d. Empty = no automatic end."
+
+msgid "Ex. « 🍕 Pizza »."
+msgstr "E.g. \"🍕 Pizza\"."
+
+msgid "Fin"
+msgstr "End"
+
+#, python-format
+msgid "Heure locale (%(tz)s)."
+msgstr "Local time (%(tz)s)."
+
+#, python-format
+msgid "Il faut au moins %(min)s options."
+msgstr "At least %(min)s options are required."
+
+#, python-format
+msgid "La question dépasse %(max)s caractères."
+msgstr "The question is longer than %(max)s characters."
+
+msgid "La question est obligatoire."
+msgstr "The question is required."
+
+msgid "La question posée"
+msgstr "The question to ask"
+
+msgid "Le bot est hors ligne : impossible de publier le sondage."
+msgstr "The bot is offline: the poll cannot be published."
+
+msgid "Le bot est hors ligne : la publication sera impossible tant qu'il n'est pas connecté."
+msgstr "The bot is offline: publishing will be impossible until it is connected."
+
+msgid "Le module Sondages est désactivé."
+msgstr "The Polls module is disabled."
+
+msgid "Le sondage n'a pas été publié :"
+msgstr "The poll was not published:"
+
+msgid "Les sondages sont momentanément désactivés. Réessaie plus tard."
+msgstr "Polls are temporarily disabled. Try again later."
+
+msgid "Masquer qui a voté (sur le tableau de bord)"
+msgstr "Hide who voted (on the dashboard)"
+
+msgid "Nouveau sondage"
+msgstr "New poll"
+
+msgid "Numéro du sondage (en bas du message)"
+msgstr "Poll number (at the bottom of the message)"
+
+#, python-format
+msgid "Option %(i)s : en double."
+msgstr "Option %(i)s: duplicate."
+
+#, python-format
+msgid "Option %(i)s : le libellé dépasse %(max)s caractères."
+msgstr "Option %(i)s: the label is longer than %(max)s characters."
+
+#, python-format
+msgid "Option %(i)s : vide."
+msgstr "Option %(i)s: empty."
+
+#, python-format
+msgid "Option %(n)s"
+msgstr "Option %(n)s"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Options * (une par ligne, de 2 à 10)"
+msgstr "Options * (one per line, 2 to 10)"
+
+msgid "Options séparées par « | », emoji en tête facultatif (ex. 🍕 Pizza | 🍔 Burger)"
+msgstr "Options separated by \"|\", optional leading emoji (e.g. 🍕 Pizza | 🍔 Burger)"
+
+msgid "Personne n'a voté."
+msgstr "Nobody voted."
+
+msgid "Pose une question à la communauté : le bot publie les options en boutons et compte les votes."
+msgstr "Ask the community a question: the bot posts the options as buttons and counts the votes."
+
+msgid "Proposé à la création d'un sondage."
+msgstr "Suggested when creating a poll."
+
+msgid "Public"
+msgstr "Public"
+
+#, python-format
+msgid "Publication impossible : %(error)s"
+msgstr "Publishing failed: %(error)s"
+
+msgid "Publier le sondage"
+msgstr "Publish the poll"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "Question *"
+msgstr "Question *"
+
+msgid "Qui peut voter et ce que les membres voient."
+msgstr "Who can vote and what members see."
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Réservé à"
+msgstr "Restricted to"
+
+msgid "Résultat"
+msgstr "Result"
+
+#, python-format
+msgid "Résultat : 🏆 %(winners)s (%(voters)s)."
+msgstr "Result: 🏆 %(winners)s (%(voters)s)."
+
+msgid "Résultats visibles en direct"
+msgstr "Live results visible"
+
+msgid "Rôle nécessaire pour voter"
+msgstr "Role required to vote"
+
+msgid "Rôle requis invalide."
+msgstr "Invalid required role."
+
+msgid "Rôle requis pour voter"
+msgstr "Role required to vote"
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon *"
+msgstr "Channel *"
+
+msgid "Salon introuvable."
+msgstr "Channel not found."
+
+msgid "Salon invalide."
+msgstr "Invalid channel."
+
+msgid "Salon par défaut"
+msgstr "Default channel"
+
+msgid "Salon proposé par défaut"
+msgstr "Default suggested channel"
+
+msgid "Sans durée, le sondage reste ouvert jusqu'à sa clôture manuelle."
+msgstr "Without a duration, the poll stays open until it is closed manually."
+
+msgid "Sinon, réservée à la permission « Gérer les messages »."
+msgstr "Otherwise, restricted to the \"Manage Messages\" permission."
+
+msgid "Sondage"
+msgstr "Poll"
+
+#, python-format
+msgid "Sondage #%(id)s"
+msgstr "Poll #%(id)s"
+
+msgid "Sondage anonyme : le détail des votants n'est pas affiché."
+msgstr "Anonymous poll: voter details are not shown."
+
+msgid "Sondage introuvable."
+msgstr "Poll not found."
+
+#, python-format
+msgid "Sondage « %(question)s » publié."
+msgstr "Poll \"%(question)s\" published."
+
+#, python-format
+msgid "Sondage « %(question)s » supprimé."
+msgstr "Poll \"%(question)s\" deleted."
+
+#, python-format
+msgid "Sondage « %(question)s » terminé."
+msgstr "Poll \"%(question)s\" ended."
+
+msgid "Sondages"
+msgstr "Polls"
+
+msgid "Sondages à boutons : choix unique ou multiple, anonymes ou non, résultats en direct ou à la fin."
+msgstr "Button polls: single or multiple choice, anonymous or not, live results or at the end."
+
+msgid "Statut"
+msgstr "Status"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Supprimer ce sondage et son message Discord ?"
+msgstr "Delete this poll and its Discord message?"
+
+msgid "Supprimer le sondage"
+msgstr "Delete the poll"
+
+#, python-format
+msgid "Supprimer « %(q)s » et son message Discord ?"
+msgstr "Delete \"%(q)s\" and its Discord message?"
+
+msgid "Terminé"
+msgstr "Ended"
+
+msgid "Tout le monde peut créer des sondages avec /sondage créer"
+msgstr "Everyone can create polls with /poll create"
+
+#, python-format
+msgid "Trop d'options : %(n)s (maximum %(max)s)."
+msgstr "Too many options: %(n)s (maximum %(max)s)."
+
+#, python-format
+msgid "Utilisateur %(id)s"
+msgstr "User %(id)s"
+
+msgid "Votants"
+msgstr "Voters"
+
+msgid "Vote"
+msgstr "Vote"
+
+msgid "Vote anonyme"
+msgstr "Anonymous vote"
+
+msgid "Votes"
+msgstr "Votes"
+
+msgid "anonyme"
+msgstr "anonymous"
+
+msgid "créer"
+msgstr "create"
+
+msgid "durée"
+msgstr "duration"
+
+msgid "en tête"
+msgstr "leading"
+
+#, python-format
+msgid "erreur Discord %(status)s : %(text)s"
+msgstr "Discord error %(status)s: %(text)s"
+
+#, python-format
+msgid "fin le %(date)s"
+msgstr "ends %(date)s"
+
+#, python-format
+msgid "fin prévue le %(date)s"
+msgstr "ends %(date)s (scheduled)"
+
+msgid "id"
+msgstr "id"
+
+msgid "multiple"
+msgstr "multiple"
+
+msgid "options"
+msgstr "options"
+
+msgid "permissions insuffisantes dans le salon (voir, envoyer des messages, intégrer des liens)"
+msgstr "missing permissions in the channel (view, send messages, embed links)"
+
+msgid "public"
+msgstr "public"
+
+msgid "question"
+msgstr "question"
+
+msgid "requis"
+msgstr "required"
+
+msgid "résultats en direct"
+msgstr "live results"
+
+msgid "résultats à la fin"
+msgstr "results at the end"
+
+msgid "résultats_en_direct"
+msgstr "live_results"
+
+msgid "rôle requis"
+msgstr "required role"
+
+msgid "rôle_requis"
+msgstr "required_role"
+
+msgid "sondage"
+msgstr "poll"
+
+msgid "tableau de bord"
+msgstr "dashboard"
+
+msgid "terminer"
+msgstr "end"
+
+#, python-format
+msgid "terminé le %(date)s"
+msgstr "ended %(date)s"
+
+msgid "unique"
+msgstr "single"
+
+msgid "vote anonyme"
+msgstr "anonymous vote"
+
+msgid "vote public"
+msgstr "public vote"
+
+msgid "… ou date et heure de fin"
+msgstr "… or end date and time"
+
+msgid "← Tous les sondages"
+msgstr "← All polls"
+
+msgid "⌛ Ce sondage est terminé : les votes sont clos."
+msgstr "⌛ This poll has ended: voting is closed."
+
+#, python-format
+msgid "✅ Sondage **#%(id)s** publié."
+msgstr "✅ Poll **#%(id)s** published."
+
+#, python-format
+msgid "✅ Vote enregistré pour « %(name)s »."
+msgstr "✅ Vote recorded for \"%(name)s\"."
+
+#, python-format
+msgid "❌ %(error)s"
+msgstr "❌ %(error)s"
+
+msgid "❌ Sondage introuvable."
+msgstr "❌ Poll not found."
+
+#, python-format
+msgid "➖ Vote retiré pour « %(name)s »."
+msgstr "➖ Vote removed for \"%(name)s\"."
+
+#, python-format
+msgid "📊 Le sondage **%(question)s** est terminé ! "
+msgstr "📊 The poll **%(question)s** has ended! "
+
+msgid "📊 Sondage créé"
+msgstr "📊 Poll created"
+
+msgid "📊 Sondage terminé"
+msgstr "📊 Poll ended"
+
+msgid "📊 [Terminé] "
+msgstr "📊 [Ended] "
+
+#, python-format
+msgid "🔄 Vote modifié : tu as maintenant choisi « %(name)s »."
+msgstr "🔄 Vote changed: you now chose \"%(name)s\"."
+
+msgid "🔒 Il faut la permission « Gérer les messages » pour créer un sondage."
+msgstr "🔒 You need the \"Manage Messages\" permission to create a poll."
+
+#, python-format
+msgid "🔒 Il te faut le rôle %(name)s pour voter à ce sondage."
+msgstr "🔒 You need the %(name)s role to vote in this poll."
+
+msgid "🔒 Seul l'auteur du sondage ou un membre pouvant gérer les messages peut le clôturer."
+msgstr "🔒 Only the poll author or a member who can manage messages can close it."
+

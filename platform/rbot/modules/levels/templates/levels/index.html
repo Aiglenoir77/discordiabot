@@ -1,0 +1,575 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Niveaux & XP') }} · {{ brand_name }}{% endblock %}
+
+{% macro multi_select(name, items, selected, prefix, hint) %}
+  {% if items %}
+  <select name="{{ name }}" multiple size="6">
+    {% for it in items %}
+    <option value="{{ it.id }}" {{ 'selected' if it.id in selected }}>{{ prefix }}{{ it.name }}{% if it.category %} ({{ it.category }}){% endif %}</option>
+    {% endfor %}
+  </select>
+  <small class="muted">{{ _('Ctrl/Cmd + clic pour en sélectionner plusieurs.') }}</small>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected|join(', ') }}" placeholder="{{ hint }}">
+  {% endif %}
+{% endmacro %}
+
+{% macro id_picker(name, items, selected, prefix, placeholder) %}
+  {% if items %}
+  <select name="{{ name }}" aria-label="{{ placeholder }}">
+    <option value="">{{ _('— choisir —') }}</option>
+    {% for it in items %}
+    <option value="{{ it.id }}" {{ 'selected' if it.id == (selected|string) }}>{{ prefix }}{{ it.name }}</option>
+    {% endfor %}
+    {% if selected and selected|string not in items|map(attribute='id') %}
+    <option value="{{ selected }}" selected>{{ selected }} ({{ _('introuvable') }})</option>
+    {% endif %}
+  </select>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected or '' }}" placeholder="{{ placeholder }}" aria-label="{{ placeholder }}">
+  {% endif %}
+{% endmacro %}
+
+{% macro avatar(url, initial, size="") %}
+  {% if url %}<img class="lv-av {{ size }}" src="{{ url }}" alt="" loading="lazy">{% else %}<span class="lv-av {{ size }}" aria-hidden="true">{{ initial }}</span>{% endif %}
+{% endmacro %}
+
+{% macro mult_row(prefix, items, sel, mult, ph, symbol) %}
+<tr><td>{{ id_picker(prefix ~ "_id", items, sel, symbol, ph) }}</td>
+  <td><input type="number" step="0.05" min="0" max="10" name="{{ prefix }}_value" value="{{ mult }}" aria-label="{{ _('Multiplicateur') }}"></td>
+  <td><button type="button" class="btn small ghost icon-btn" data-remove aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></td></tr>
+{% endmacro %}
+
+{% macro tier(level, role_id, xp, msgs, warn) %}
+<li class="lv-tier" data-tier>
+  <span class="lv-dot" data-dot>{{ level or '?' }}</span>
+  <div class="lv-tier-body">
+    <label class="caption">{{ _('Niveau') }}<input type="number" min="1" max="1000" name="reward_level" value="{{ level }}" data-tier-level></label>
+    <label class="caption">{{ _('Rôle') }} {{ id_picker("reward_role", roles, role_id, "@", _("Id du rôle")) }}</label>
+    <button type="button" class="btn small ghost icon-btn" data-remove-tier aria-label="{{ _('Retirer ce palier') }}" title="{{ _('Retirer ce palier') }}">×</button>
+    <div class="meta"><span data-tier-meta>{% if level %}{{ _('≈ %(xp)s XP au total · ≈ %(msgs)s messages', xp=(xp)|number, msgs=(msgs or 0)|number) }}{% else %}{{ _('Indiquez un niveau') }}{% endif %}</span>
+      {% if warn %}<span class="badge info">{{ _('Rôle au-dessus du bot') }}</span>{% endif %}</div>
+  </div>
+</li>
+{% endmacro %}
+
+{% block content %}
+{% include "levels/_styles.html" %}
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="levels">
+  <button type="button" class="tab" data-tab="apercu"><span class="lbl">{{ _('Vue d\'ensemble') }}</span></button>
+  <button type="button" class="tab" data-tab="classement"><span class="lbl">{{ _('Classement') }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+  <button type="button" class="tab" data-tab="recompenses"><span class="lbl">{{ _('Récompenses et carte') }}</span></button>
+</div>
+
+{# ============================== Vue d'ensemble ============================== #}
+<div data-tab-panel="apercu">
+  <div class="tiles">
+    <div class="tile"><div class="k">{{ _('Membres classés') }}</div><div class="v">{{ (stats.members)|number }}</div></div>
+    <div class="tile"><div class="k">{{ _('XP totale distribuée') }}</div><div class="v">{{ (stats.xp)|number }}</div></div>
+    <div class="tile"><div class="k">{{ _('Niveau le plus haut') }}</div><div class="v">{{ (stats.max_level)|number }}</div></div>
+    <div class="tile"><div class="k">{{ _('Passages de niveau (7 j)') }}</div><div class="v">{{ (events_7d)|number }}</div></div>
+  </div>
+
+  <div class="lv-cols">
+    <div class="lv-side">
+      <section class="card">
+        <div class="lv-head"><h2>{{ _('Podium') }}</h2><a class="btn ghost small" href="#classement" data-goto-tab="classement">{{ _('Ouvrir le classement') }}</a></div>
+        {% if podium %}
+        <div class="lv-podium">
+          {% for p in podium %}
+          <div class="lv-step p{{ p.rank }}">
+            {{ avatar(p.avatar_url, p.initial, 'lg') }}
+            <div class="who" title="{{ p.username }}">{{ p.username or p.user_id }}</div>
+            <div class="base"><span class="medal" aria-hidden="true">{{ {1: '🥇', 2: '🥈', 3: '🥉'}[p.rank] }}</span>
+              <span>{{ _('Niveau') }} <b class="num">{{ p.level }}</b></span><small class="muted num">{{ p.xp_label }} XP</small></div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty"><div class="empty-icon">🏆</div><h3>{{ _('Podium vide') }}</h3><p>{{ _('Le podium se remplira dès que les membres gagneront de l\'XP en discutant ou en vocal.') }}</p></div>
+        {% endif %}
+      </section>
+
+      <details class="card fold" id="outils"{% if boost.active %} open{% endif %}>
+        <summary>{{ ui.fold_title(_('XP boostée'), _('Multiplicateur global temporaire, appliqué en plus des autres. Rien n\'est publié tant que vous ne lancez pas l\'événement.')) }}
+          {% if boost.active %}<span class="badge accent">{{ _('%(factor)s en cours', factor=boost.label) }}</span>{% else %}<span class="badge">{{ _('Inactif') }}</span>{% endif %}</summary>
+        {% if boost.active %}
+        <div class="flash ok" style="margin:0 0 12px"><span>{{ _('%(factor)s en cours jusqu\'au %(date)s.', factor=boost.label, date=boost.ends) }}</span></div>
+        <form method="post" action="/modules/levels/boost/stop"><button class="btn">{{ _('Arrêter l\'événement') }}</button></form>
+        {% else %}
+        <form method="post" action="/modules/levels/boost" class="stack">
+          <div class="lv-seg" role="radiogroup" aria-label="{{ _('Multiplicateur') }}" style="max-width:320px">
+            {% for m, label in boost.choices %}<label><input type="radio" name="multiplier" value="{{ m }}" {{ 'checked' if m == 2.0 }}> {{ label }}</label>{% endfor %}
+          </div>
+          <div class="row">
+            <label>{{ _('Fin de l\'événement') }}<input type="datetime-local" name="until" value="{{ boost.default_until }}" required data-boost-until></label>
+            {{ ui.channel_select("channel", text_channels, boost.channel, label=_("Salon de l'annonce"), allow_empty=False) }}
+          </div>
+          <div class="actions" role="group" aria-label="{{ _('Durées rapides') }}">
+            <span class="caption muted">{{ _('Durée :') }}</span>
+            {% for h, l in [(2, '2 h'), (24, '24 h'), (48, _('Week-end (48 h)')), (168, _('1 semaine'))] %}<button type="button" class="btn ghost small" data-boost-hours="{{ h }}">{{ l }}</button>{% endfor %}
+          </div>
+          {{ ui.checkbox("announce", False, _("Annoncer l'événement dans le salon choisi")) }}
+          <div><button class="btn primary">{{ _('Lancer l\'XP boostée') }}</button></div>
+        </form>
+        {% endif %}
+      </details>
+    </div>
+    <section class="card">
+      <h2>{{ _('Derniers passages de niveau') }}</h2>
+      {% if events %}
+      <ul class="lv-feed">
+        {% for e in events %}
+        <li>{{ avatar(e.avatar_url, e.initial) }}
+          <div class="txt">{% set who %}<b>{{ e.username or e.user_id }}</b>{% endset %}<span>{{ _('%(name)s passe au niveau %(level)s', name=who, level=e.new_level) }}</span>
+            <small title="{{ e.date }}">{{ _('Niveau %(old)s → %(new)s', old=e.old_level, new=e.new_level) }} · {{ e.when }}</small></div></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty"><div class="empty-icon">✨</div><h3>{{ _('Aucun passage pour l\'instant') }}</h3><p>{{ _('Chaque montée de niveau apparaîtra ici, avec son heure.') }}</p></div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+
+{# ====== Réglages, récompenses et carte : un seul formulaire, enregistré en entier ====== #}
+<form method="post" action="/modules/levels/settings" id="lv-settings">
+<input type="hidden" name="tab" value="" data-current-tab>
+
+<div data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Gain d\'XP') }}</h3><p>{{ _('XP tirée au hasard entre le minimum et le maximum, pour un seul message par délai.') }}</p></div>
+      <div class="section-body">
+        <div class="lv-presets" role="group" aria-label="{{ _('Préréglages') }}">
+          {% for key, p in presets.items() %}
+          <button type="button" class="lv-preset" data-preset="{{ key }}" data-min="{{ p.xp_min }}" data-max="{{ p.xp_max }}" data-cd="{{ p.cooldown }}" aria-pressed="{{ 'true' if current_preset == key else 'false' }}">
+            <b>{{ p.label }}</b><small>{{ p.hint }}</small></button>
+          {% endfor %}
+        </div>
+        <div class="lv-row3">
+          {{ ui.input("xp_min", cfg.xp_min, _("XP minimum"), type="number") }}
+          {{ ui.input("xp_max", cfg.xp_max, _("XP maximum"), type="number") }}
+          {{ ui.input("cooldown", cfg.cooldown, _("Délai (secondes)"), type="number") }}
+        </div>
+        {{ ui.checkbox("ignore_bots", cfg.ignore_bots, _("Ignorer les bots")) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('XP vocal') }}</h3><p>{{ _('Seulement si le membre n\'est pas seul, pas en sourdine totale et pas dans le salon AFK.') }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("voice_enabled", cfg.voice_enabled, _("Gagner de l'XP en vocal")) }}
+        {{ ui.input("voice_xp_per_minute", cfg.voice_xp_per_minute, _("XP par minute en vocal"), type="number") }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Annonces de passage de niveau') }}</h3><p>{{ _('Variables :') }} <code>{user}</code> {{ _('(mention)') }}, <code>{username}</code>, <code>{level}</code>, <code>{xp}</code>.</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("levelup_enabled", cfg.levelup_enabled, _("Annoncer les passages de niveau")) }}
+        <div class="row">
+          <label>{{ _('Où annoncer') }}
+            <select name="levelup_target">
+              {% for k, label in targets.items() %}<option value="{{ k }}" {{ 'selected' if cfg.levelup_target == k }}>{{ label }}</option>{% endfor %}
+            </select>
+            <small class="muted">{{ _('« Salon courant » : là où le membre a écrit.') }}</small>
+          </label>
+          {{ ui.channel_select("levelup_channel", text_channels, cfg.levelup_channel, label=_("Salon fixe (si choisi)")) }}
+        </div>
+        {{ ui.textarea("levelup_message", levelup_message, _("Message"), rows=2) }}
+        {{ ui.checkbox("levelup_random", cfg.levelup_random, _("Tirer le message au hasard parmi plusieurs variantes")) }}
+        <label data-variants {% if not cfg.levelup_random %}hidden{% endif %}>{{ _('Variantes (une par ligne)') }}
+          <textarea name="levelup_variants" rows="4" placeholder="{{ _('GG {user}, niveau {level} atteint') }}">{{ variants_text }}</textarea>
+          <small class="muted">{{ _('Le message principal fait aussi partie du tirage.') }}</small>
+        </label>
+        {{ ui.checkbox("levelup_embed", cfg.levelup_embed, _("Envoyer dans un embed (couleur d'accent de la carte de rang)")) }}
+        <div>
+          <div class="caption muted" style="margin-bottom:6px">{{ _('Aperçu') }}</div>
+          <div class="dc-preview" style="--embed-color: {{ card.accent }}">
+            <div class="dc-row"><span class="dc-ava" aria-hidden="true">⚡</span>
+              <div style="min-width:0;flex:1"><div><span class="dc-name">{{ brand_name }}</span><span class="dc-time">{{ _('Aujourd\'hui à 21:04') }}</span></div>
+                <div data-dc-plain></div>
+                <div class="dc-embed" data-dc-embed hidden></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <details class="card fold" id="simulateur">
+    <summary>{{ ui.fold_title(_('Simulateur'), _('Estimation à partir des réglages ci-dessus (gain moyen, sans multiplicateur ni boost). Le délai donne le rythme maximal.')) }}</summary>
+    <div class="stack">
+        <label>{{ _('Niveau visé') }}
+          <span class="lv-range"><input type="range" min="1" max="50" value="{{ sim.level }}" data-sim-range aria-label="{{ _('Niveau visé') }}">
+            <input type="number" min="1" max="50" value="{{ sim.level }}" data-sim-level aria-label="{{ _('Niveau visé') }}"></span>
+        </label>
+        {% set s_msg %}<b data-sim-sentence-msg>{{ _('≈ %(n)s messages', n=sim.messages) }}</b>{% endset %}
+        {% set s_voice %}<b data-sim-sentence-voice>{% if sim.voice_hours %}{{ _('≈ %(h)s h de vocal', h=sim.voice_hours) }}{% else %}{{ _('— (vocal désactivé)') }}{% endif %}</b>{% endset %}
+        {% set s_lvl %}<b data-sim-sentence-lvl>{{ sim.level }}</b>{% endset %}
+        <p style="margin:0">{{ _('Avec ces réglages, il faut %(msg)s ou %(voice)s pour atteindre le niveau %(lvl)s.', msg=s_msg, voice=s_voice, lvl=s_lvl) }}</p>
+        <div class="lv-sim-out">
+          <div><div class="k">{{ _('XP cumulée') }}</div><div class="v" data-sim-xp>{{ sim.total_xp }}</div></div>
+          <div><div class="k">{{ _('Messages') }}</div><div class="v" data-sim-msg>≈ {{ sim.messages }}</div></div>
+          <div><div class="k">{{ _('Discussion au rythme maximal') }}</div><div class="v" data-sim-chat>≈ {{ sim.chat_hours }} h</div></div>
+          <div><div class="k">{{ _('Vocal') }}</div><div class="v" data-sim-voice>{% if sim.voice_hours %}≈ {{ sim.voice_hours }} h{% else %}—{% endif %}</div></div>
+        </div>
+        <svg class="lv-curve" viewBox="0 0 {{ curve.width }} {{ curve.height + 18 }}" role="img" aria-label="{{ _('XP cumulée par niveau, du niveau 1 au niveau 50') }}" data-curve='{{ curve_levels|tojson }}' data-w="{{ curve.width }}" data-h="{{ curve.height }}" data-pad="{{ curve.pad }}">
+          {% for i in range(1, 4) %}<line class="grid" x1="{{ curve.pad }}" x2="{{ curve.width - curve.pad }}" y1="{{ curve.pad + (curve.height - 2 * curve.pad) * i / 4 }}" y2="{{ curve.pad + (curve.height - 2 * curve.pad) * i / 4 }}"/>{% endfor %}
+          <polygon class="area" points="{{ curve.area }}"/>
+          <polyline class="line" points="{{ curve.line }}"/>
+          <line class="guide" x1="0" x2="0" y1="{{ curve.pad }}" y2="{{ curve.height - curve.pad }}" data-guide/>
+          <circle class="mark" r="5" cx="0" cy="0" data-mark/>
+          <text x="{{ curve.pad }}" y="{{ curve.height + 14 }}">{{ _('Niveau 1') }}</text>
+          <text x="{{ curve.width - curve.pad }}" y="{{ curve.height + 14 }}" text-anchor="end">{{ _('Niveau 50 · %(xp)s XP', xp=curve.top|number) }}</text>
+        </svg>
+    </div>
+  </details>
+  <details class="card fold" id="exclusions">
+    <summary>{{ ui.fold_title(_('Exclusions'), _('Aucun gain dans ces salons (et leurs fils), ni pour les membres ayant l\'un de ces rôles.')) }}{% set n = cfg.no_xp_channels|length + cfg.no_xp_roles|length %}{% if n %} <span class="badge accent">{{ n }}</span>{% endif %}</summary>
+    <div class="stack">
+        <div class="row">
+          <label>{{ _('Salons sans XP') }} {{ multi_select("no_xp_channels", channels, cfg.no_xp_channels, "#", _("Ids de salons, séparés par des virgules")) }}</label>
+          <label>{{ _('Rôles sans XP') }} {{ multi_select("no_xp_roles", roles, cfg.no_xp_roles, "@", _("Ids de rôles, séparés par des virgules")) }}</label>
+        </div>
+    </div>
+  </details>
+  <details class="card fold" id="multiplicateurs">
+    <summary>{{ ui.fold_title(_('Multiplicateurs'), _('Le plus grand multiplicateur parmi les rôles du membre, multiplié par celui du salon. 0 = aucun gain, maximum ×10.')) }}{% set n = role_mults|length + channel_mults|length %}{% if n %} <span class="badge accent">{{ n }}</span>{% endif %}</summary>
+    <div class="stack">
+        <div class="row">
+          <div class="stack" style="gap:8px">
+            <h3>{{ _('Par rôle') }}</h3>
+            {% if not role_mults %}<p class="muted caption" style="margin:0" data-empty-for="rmult">{{ _('Aucun rôle boosté.') }}</p>{% endif %}
+            <div class="table-wrap"><table><tbody id="rmult-rows">
+              {% for m in role_mults %}{{ mult_row("rmult", roles, m.id, m.mult, _("Id du rôle"), "@") }}{% endfor %}
+            </tbody></table></div>
+            <template id="rmult-tpl">{{ mult_row("rmult", roles, "", 1.5, _("Id du rôle"), "@") }}</template>
+            <div><button type="button" class="btn small" data-add="rmult">{{ _('Ajouter un rôle') }}</button></div>
+          </div>
+          <div class="stack" style="gap:8px">
+            <h3>{{ _('Par salon') }}</h3>
+            {% if not channel_mults %}<p class="muted caption" style="margin:0" data-empty-for="cmult">{{ _('Aucun salon boosté.') }}</p>{% endif %}
+            <div class="table-wrap"><table><tbody id="cmult-rows">
+              {% for m in channel_mults %}{{ mult_row("cmult", channels, m.id, m.mult, _("Id du salon"), "#") }}{% endfor %}
+            </tbody></table></div>
+            <template id="cmult-tpl">{{ mult_row("cmult", channels, "", 2, _("Id du salon"), "#") }}</template>
+            <div><button type="button" class="btn small" data-add="cmult">{{ _('Ajouter un salon') }}</button></div>
+          </div>
+        </div>
+    </div>
+  </details>
+  <details class="card fold" id="classement-public">
+    <summary>{{ ui.fold_title(_('Classement public'), _('Adresse de la page que les membres consultent sans connexion')) }}</summary>
+    <div class="stack">
+        <p class="muted" style="margin:0">{{ _('Page consultable sans connexion :') }} <a href="{{ public_base }}" target="_blank" rel="noopener">{{ public_base }} ↗</a>. <code>/leaderboard</code> {{ _('y renvoie si l\'adresse est renseignée.') }}</p>
+        {{ ui.input("public_url", cfg.public_url, _("Adresse du tableau de bord vue par les membres"), type="url", hint=_("Ex. http://192.0.2.10:8790")) }}
+    </div>
+  </details>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+</div>
+
+<div data-tab-panel="recompenses" hidden>
+  {% if warn_roles %}<div class="flash info"><span>{{ _('Le rôle du bot est sous %(roles)s : il ne pourra pas l\'attribuer. Remontez le rôle du bot au-dessus dans les paramètres du serveur.', roles=warn_roles|join(', ')) }}</span></div>{% endif %}
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Rôles récompenses') }}</h3><p>{{ _('Rôle attribué en atteignant le niveau indiqué. Les paliers se trient d\'eux-mêmes. Le bot doit avoir « Gérer les rôles » et un rôle au-dessus des récompenses.') }}</p></div>
+      <div class="section-body">
+        <ol class="lv-timeline" id="reward-rows">
+          {% for r in rewards %}{{ tier(r.level, r.role_id, r.xp, r.msgs, r.warn) }}{% endfor %}
+        </ol>
+        <div class="empty" data-rewards-empty {% if rewards %}hidden{% endif %}><div class="empty-icon">🎁</div><h3>{{ _('Aucune récompense') }}</h3><p>{{ _('Ajoutez un premier palier, par exemple un rôle « Habitué » au niveau 5.') }}</p></div>
+        <template id="reward-tpl">{{ tier("", "", 0, 0, False) }}</template>
+        <div class="actions"><button type="button" class="btn small" data-add-tier>{{ _('Ajouter un palier') }}</button></div>
+        {{ ui.checkbox("keep_old_rewards", cfg.keep_old_rewards, _("Garder les anciens rôles récompenses (sinon seul le plus haut est conservé)")) }}
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="carte">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Carte de rang') }}</h3><p>{{ _('La carte affichée par %(cmd)s, avec des données d\'exemple. Elle se met à jour à chaque changement.', cmd='<code>/rank</code>'|safe) }}</p></div>
+      <div class="section-body">
+        <img class="lv-card-preview" src="/modules/levels/card-preview.png" alt="{{ _('Aperçu de la carte de rang') }}" data-card-preview width="934" height="282">
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Couleurs') }}</h3><p>{{ _('L\'accent colore l\'anneau de l\'avatar, la barre et le niveau.') }}</p></div>
+      <div class="section-body">
+        <label>{{ _('Couleur d\'accent') }}
+          <span class="lv-color"><input type="color" value="{{ card.accent }}" data-card-color aria-label="{{ _('Couleur d\'accent') }}">
+            <input type="text" name="card_accent" value="{{ card.accent }}" maxlength="7" data-card-accent aria-label="{{ _('Code couleur') }}"></span>
+        </label>
+        <div class="stack" style="gap:6px"><span class="caption muted">{{ _('Fond') }}</span>
+          <div class="lv-swatches">
+            {% for key, b in backgrounds.items() %}
+            <label class="lv-swatch"><input type="radio" name="card_bg" value="{{ key }}" {{ 'checked' if card.background == key }} data-card-input>
+              <span class="sw" style="background: {{ b.css }}"></span>{{ b.label }}</label>
+            {% endfor %}
+          </div>
+        </div>
+        <label>{{ _('Image de fond (facultatif)') }}
+          <input type="url" name="card_image" value="{{ card.image_url }}" placeholder="https://…" data-card-input>
+          <small class="muted">{{ _('Adresse https d\'une image ; elle remplace le dégradé et est assombrie pour rester lisible.') }}</small>
+        </label>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Contenu') }}</h3><p>{{ _('Informations affichées en plus du niveau et de la progression.') }}</p></div>
+      <div class="section-body">
+        <label class="check"><input type="checkbox" name="card_show_rank" {{ 'checked' if card.show_rank }} data-card-input> {{ _('Afficher le rang') }}</label>
+        <label class="check"><input type="checkbox" name="card_show_messages" {{ 'checked' if card.show_messages }} data-card-input> {{ _('Afficher le nombre de messages') }}</label>
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les récompenses et la carte') }}</button></div>
+</div>
+</form>
+
+{# ================================ Classement ================================ #}
+<div data-tab-panel="classement" hidden>
+  <section class="card">
+    <div class="lv-head">
+      <h2>{{ _('Classement') }} <span class="badge num">{{ total }}</span></h2>
+      <div class="actions">
+        <form method="get" action="/modules/levels#classement" role="search" class="actions">
+          <input type="search" name="q" value="{{ q }}" placeholder="{{ _('Rechercher un membre') }}" aria-label="{{ _('Rechercher un membre') }}" style="width:220px">
+          {% if q %}<a class="btn ghost small" href="/modules/levels#classement">{{ _('Effacer la recherche') }}</a>{% endif %}
+        </form>
+        <a class="btn ghost" href="/modules/levels/export.csv" download>{{ _('Exporter le CSV') }}</a>
+      </div>
+    </div>
+    {% if rows %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _('Rang') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Niveau') }}</th><th>{{ _('Progression') }}</th><th>XP</th><th>{{ _('Messages') }}</th><th>{{ _('Vocal') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+          <tr>
+            <td class="num">{{ {1: '🥇', 2: '🥈', 3: '🥉'}.get(r.rank, r.rank) }}</td>
+            <td><div class="lv-user">{{ avatar(r.avatar_url, r.initial) }}<span>{{ r.username or r.user_id }}<br><small class="muted num">{{ r.user_id }}</small></span></div></td>
+            <td class="num"><b>{{ r.level }}</b></td>
+            <td style="min-width:140px"><div class="lv-bar" title="{{ r.pct }} %"><span style="width: {{ r.pct }}%"></span></div><small class="muted num">{{ r.cur }} / {{ r.req }} XP</small></td>
+            <td class="num" title="{{ r.xp }} XP">{{ r.xp_label }}</td>
+            <td class="num">{{ r.messages }}</td>
+            <td class="num">{{ _('%(n)s min', n=r.voice_minutes) }}</td>
+            <td><div class="actions" style="flex-wrap:nowrap;justify-content:flex-end">
+              <button type="button" class="btn small ghost" data-xp-edit data-id="{{ r.user_id }}" data-name="{{ r.username or r.user_id }}" data-xp="{{ r.xp }}">{{ _('Modifier l\'XP') }}</button>
+              <form method="post" action="/modules/levels/reset/{{ r.user_id }}" data-name="{{ r.username or r.user_id }}" data-confirm-reset>
+                <button class="btn small ghost">{{ _('Réinitialiser') }}</button></form>
+            </div></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if pages > 1 %}
+    <div class="lv-pager">
+      <span class="muted caption">{{ _('Page %(page)s / %(pages)s', page=page, pages=pages) }}</span>
+      <div class="actions">
+        {% if page > 1 %}<a class="btn ghost small" href="{{ board_base }}?page={{ page - 1 }}{% if q %}&q={{ q|urlencode }}{% endif %}#classement">{{ _('Page précédente') }}</a>{% endif %}
+        {% if page < pages %}<a class="btn ghost small" href="{{ board_base }}?page={{ page + 1 }}{% if q %}&q={{ q|urlencode }}{% endif %}#classement">{{ _('Page suivante') }}</a>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+    {% elif q %}
+    <div class="empty"><div class="empty-icon">🔎</div><h3>{{ _('Aucun résultat') }}</h3><p>{{ _('Aucun membre classé ne correspond à « %(q)s ».', q=q) }}</p></div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">📊</div><h3>{{ _('Personne n\'a encore gagné d\'XP') }}</h3><p>{{ _('Activez le module : chaque message et chaque minute de vocal compteront.') }}</p></div>
+    {% endif %}
+  </section>
+
+  <details class="card fold" id="zone-dangereuse">
+    <summary>{{ ui.fold_title(_('Zone dangereuse'), _('Remet à zéro l\'XP, les niveaux, les statistiques et l\'historique des passages de tous les membres. Irréversible.')) }}</summary>
+    <form method="post" action="/modules/levels/reset-all" id="lv-reset-all" class="stack">
+          <label><span>{{ _('Tapez %(code)s pour confirmer', code='<code>RESET</code>'|safe) }}</span><input name="confirm" autocomplete="off" placeholder="RESET" data-reset-input style="max-width:220px"></label>
+          <div><button class="btn danger" data-reset-btn disabled>{{ _('Réinitialiser l\'XP de tout le monde') }}</button></div>
+        </form>
+  </details>
+
+  <dialog class="lv-dialog" id="lv-xp-dialog" aria-labelledby="lv-xp-title">
+    <form method="post" action="" class="stack" data-xp-form>
+      <div><h2 id="lv-xp-title">{{ _('Modifier l\'XP') }}</h2><p class="muted" style="margin:4px 0 0" data-xp-who></p></div>
+      <div class="lv-seg" role="radiogroup" aria-label="{{ _('Opération') }}">
+        <label><input type="radio" name="action" value="set" checked> {{ _('Définir') }}</label>
+        <label><input type="radio" name="action" value="add"> {{ _('Ajouter') }}</label>
+        <label><input type="radio" name="action" value="remove"> {{ _('Retirer') }}</label>
+      </div>
+      <label>{{ _('Quantité d\'XP') }}<input type="number" name="amount" min="0" max="10000000" required data-xp-amount></label>
+      <div class="actions" style="justify-content:flex-end">
+        <button type="button" class="btn ghost" data-xp-cancel>{{ _('Annuler') }}</button>
+        <button class="btn primary">{{ _('Appliquer la modification') }}</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var form = document.getElementById("lv-settings");
+  var LOC = {{ current_locale()|tojson }};
+  var TXT = {
+    noMsgGain: {{ _('— (aucun gain par message)')|tojson }},
+    approxMsgs: {{ _('≈ %(n)s messages', n='{n}')|tojson }},
+    noVoice: {{ _('— (vocal désactivé)')|tojson }},
+    approxVoice: {{ _('≈ %(h)s h de vocal', h='{h}')|tojson }},
+    tierMeta: {{ _('≈ %(xp)s XP au total · ≈ %(msgs)s messages', xp='{xp}', msgs='{msgs}')|tojson }},
+    setLevel: {{ _('Indiquez un niveau')|tojson }},
+    defaultMsg: {{ _('🎉 Bravo {user}, tu passes au **niveau {level}** !')|tojson }},
+    xpNow: {{ _('%(name)s · %(xp)s XP actuellement', name='{name}', xp='{xp}')|tojson }},
+    confirmReset: {{ _('Réinitialiser l\'XP de %(name)s ?', name='{name}')|tojson }}
+  };
+  var tpl = function (t, v) { return t.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }); };
+  var nf = function (n) { return Math.round(n).toLocaleString(LOC); };
+  var dec = function (n) { return (Math.round(n * 10) / 10).toLocaleString(LOC); };
+  var num = function (name, d) { var el = form.elements[name]; var v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : d; };
+  var xpFor = function (l) { return 5 * l * l + 50 * l + 100; };
+  var totalFor = function (L) { var t = 0; for (var k = 0; k < L; k++) t += xpFor(k); return t; };
+  var avgGain = function () { var a = Math.max(0, num("xp_min", 0)), b = Math.max(0, num("xp_max", 0)); return (a + b) / 2; };
+  /* Onglet courant renvoyé après l'enregistrement */
+  form.addEventListener("submit", function () { var a = $(".tabs .tab.active"); $("[data-current-tab]").value = a ? a.dataset.tab : ""; });
+
+  /* Préréglages */
+  var presets = $$("[data-preset]");
+  var syncPresets = function () {
+    presets.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(num("xp_min") == b.dataset.min && num("xp_max") == b.dataset.max && num("cooldown") == b.dataset.cd));
+    });
+  };
+  presets.forEach(function (b) {
+    b.addEventListener("click", function () {
+      form.elements.xp_min.value = b.dataset.min; form.elements.xp_max.value = b.dataset.max; form.elements.cooldown.value = b.dataset.cd;
+      syncPresets(); refresh();
+    });
+  });
+
+  /* Simulateur + courbe */
+  var svg = $("[data-curve]"), levels = JSON.parse(svg.dataset.curve), W = +svg.dataset.w, H = +svg.dataset.h, P = +svg.dataset.pad;
+  var range = $("[data-sim-range]"), lvl = $("[data-sim-level]");
+  var simulate = function () {
+    var L = Math.min(50, Math.max(1, parseInt(lvl.value, 10) || 1));
+    var total = levels[L], avg = avgGain(), cd = Math.max(0, num("cooldown", 0));
+    var perMin = Math.max(0, num("voice_xp_per_minute", 0)), voiceOn = form.elements.voice_enabled.checked;
+    var msgs = avg > 0 ? Math.ceil(total / avg) : null;
+    var voice = voiceOn && perMin > 0 ? total / (perMin * 60) : null;
+    $("[data-sim-xp]").textContent = nf(total);
+    $("[data-sim-msg]").textContent = msgs === null ? "—" : "≈ " + nf(msgs);
+    $("[data-sim-chat]").textContent = msgs === null ? "—" : "≈ " + dec(msgs * cd / 3600) + " h";
+    $("[data-sim-voice]").textContent = voice === null ? "—" : "≈ " + dec(voice) + " h";
+    $("[data-sim-sentence-msg]").textContent = msgs === null ? TXT.noMsgGain : tpl(TXT.approxMsgs, { n: nf(msgs) });
+    $("[data-sim-sentence-voice]").textContent = voice === null ? TXT.noVoice : tpl(TXT.approxVoice, { h: dec(voice) });
+    $("[data-sim-sentence-lvl]").textContent = L;
+    var x = P + (W - 2 * P) * L / 50, y = H - P - (H - 2 * P) * total / levels[50];
+    $("[data-mark]").style.transform = "translate(" + x + "px," + y + "px)";
+    $("[data-guide]").style.transform = "translateX(" + x + "px)";
+  };
+  range.addEventListener("input", function () { lvl.value = range.value; simulate(); });
+  lvl.addEventListener("input", function () { range.value = lvl.value; simulate(); });
+
+  /* Frise des récompenses */
+  var tiers = $("#reward-rows");
+  var tierMeta = function (li) {
+    var L = parseInt($("[data-tier-level]", li).value, 10);
+    $("[data-dot]", li).textContent = L > 0 ? L : "?";
+    var avg = avgGain();
+    $("[data-tier-meta]", li).textContent = L > 0 ? tpl(TXT.tierMeta, { xp: nf(totalFor(L)), msgs: avg > 0 ? nf(Math.ceil(totalFor(L) / avg)) : "—" }) : TXT.setLevel;
+  };
+  var sortTiers = function () {
+    $$("[data-tier]", tiers).sort(function (a, b) {
+      var x = parseInt($("[data-tier-level]", a).value, 10) || 1e9, y = parseInt($("[data-tier-level]", b).value, 10) || 1e9; return x - y;
+    }).forEach(function (li) { tiers.appendChild(li); });
+  };
+  var tiersEmpty = function () { $("[data-rewards-empty]").hidden = $$("[data-tier]", tiers).length > 0; };
+  tiers.addEventListener("input", function (e) { if (e.target.matches("[data-tier-level]")) tierMeta(e.target.closest("[data-tier]")); });
+  tiers.addEventListener("change", function (e) { if (e.target.matches("[data-tier-level]")) sortTiers(); });
+  tiers.addEventListener("click", function (e) { var b = e.target.closest("[data-remove-tier]"); if (b) { b.closest("[data-tier]").remove(); tiersEmpty(); } });
+  $("[data-add-tier]").addEventListener("click", function () {
+    tiers.appendChild($("#reward-tpl").content.cloneNode(true)); tiersEmpty();
+    var inputs = $$("[data-tier-level]", tiers); inputs[inputs.length - 1].focus();
+  });
+
+  /* Multiplicateurs */
+  $$("[data-add]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.dataset.add, empty = $('[data-empty-for="' + key + '"]');
+      document.getElementById(key + "-rows").appendChild(document.getElementById(key + "-tpl").content.cloneNode(true));
+      if (empty) empty.hidden = true;
+    });
+  });
+  form.addEventListener("click", function (e) { var b = e.target.closest("[data-remove]"); if (b) b.closest("tr").remove(); });
+
+  /* Aperçu Discord du message de niveau */
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var fmt = function (t) {
+    return esc(t).replace(/\{user\}/g, '<span class="lv-mention">@Lina</span>').replace(/\{username\}/g, "Lina")
+      .replace(/\{level\}/g, "12").replace(/\{xp\}/g, nf(9450)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  };
+  var variantsBox = $("[data-variants]");
+  var preview = function () {
+    var text = form.elements.levelup_message.value.trim() || TXT.defaultMsg;
+    var embed = form.elements.levelup_embed.checked;
+    var plain = $("[data-dc-plain]"), box = $("[data-dc-embed]");
+    plain.innerHTML = embed ? '<span class="lv-mention">@Lina</span>' : fmt(text);
+    box.innerHTML = fmt(text); box.hidden = !embed;
+    variantsBox.hidden = !form.elements.levelup_random.checked;
+  };
+
+  /* Carte de rang : aperçu en direct */
+  var img = $("[data-card-preview]"), color = $("[data-card-color]"), accent = $("[data-card-accent]"), timer = 0;
+  var cardUrl = function () {
+    var bg = form.querySelector('input[name="card_bg"]:checked');
+    var q = new URLSearchParams({ accent: accent.value, bg: bg ? bg.value : "", rank: form.elements.card_show_rank.checked ? "1" : "0",
+      messages: form.elements.card_show_messages.checked ? "1" : "0" });
+    var url = form.elements.card_image.value.trim();
+    q.set("image", url.indexOf("https://") === 0 ? url : "");
+    return "/modules/levels/card-preview.png?" + q.toString();
+  };
+  var updateCard = function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { img.classList.add("loading"); img.src = cardUrl(); }, 250);
+  };
+  img.addEventListener("load", function () { img.classList.remove("loading"); });
+  color.addEventListener("input", function () { accent.value = color.value; $(".dc-preview").style.setProperty("--embed-color", color.value); updateCard(); });
+  accent.addEventListener("change", function () { if (/^#[0-9a-f]{6}$/i.test(accent.value)) { color.value = accent.value; updateCard(); } });
+  $$("[data-card-input]").forEach(function (el) { el.addEventListener("change", updateCard); });
+
+  var refresh = function () { simulate(); preview(); $$("[data-tier]", tiers).forEach(tierMeta); };
+  form.addEventListener("input", function (e) {
+    if (/^(xp_min|xp_max|cooldown)$/.test(e.target.name)) syncPresets();
+    if (!e.target.closest("[data-tier]")) refresh();
+  });
+  form.addEventListener("change", refresh);
+  refresh();
+
+  /* Classement : modifier l'XP, réinitialiser */
+  var dlg = document.getElementById("lv-xp-dialog"), xpForm = $("[data-xp-form]");
+  $$("[data-xp-edit]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      xpForm.action = "/modules/levels/member/" + b.dataset.id + "/xp";
+      $("[data-xp-who]").textContent = tpl(TXT.xpNow, { name: b.dataset.name, xp: nf(+b.dataset.xp) });
+      $("[data-xp-amount]").value = b.dataset.xp;
+      dlg.showModal(); $("[data-xp-amount]").select();
+    });
+  });
+  $("[data-xp-cancel]").addEventListener("click", function () { dlg.close(); });
+  $$("[data-confirm-reset]").forEach(function (f) {
+    f.addEventListener("submit", function (e) { if (!confirm(tpl(TXT.confirmReset, { name: f.dataset.name }))) e.preventDefault(); });
+  });
+
+  /* Outils */
+  $$("[data-boost-hours]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = new Date(Date.now() + b.dataset.boostHours * 3600e3), p = function (n) { return String(n).padStart(2, "0"); };
+      $("[data-boost-until]").value = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+    });
+  });
+  var resetInput = $("[data-reset-input]");
+  resetInput.addEventListener("input", function () { $("[data-reset-btn]").disabled = resetInput.value !== "RESET"; });
+})();
+</script>
+{% endblock %}

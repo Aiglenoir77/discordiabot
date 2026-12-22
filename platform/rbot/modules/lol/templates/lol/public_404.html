@@ -1,0 +1,11 @@
+{% extends "lol/public_base.html" %}
+{% block title %}{{ _('Page introuvable') }}{% endblock %}
+{% block content %}
+<section class="lx-st">
+  <span class="big" aria-hidden="true">404</span>
+  <span class="ring" aria-hidden="true"><span class="ic ic-compass"></span></span>
+  <h1>{{ _('Page introuvable') }}</h1>
+  <p>{{ _('Ce profil n\'existe pas, n\'est plus lié ou a été masqué par son propriétaire. La partie ou le champion demandé est peut-être inconnu. Essayez la recherche en haut de page.') }}</p>
+  <div class="acts"><a class="lx-btn" href="{{ base }}">{{ _('Ouvrir le classement') }} <span class="ic ic-arrow" aria-hidden="true"></span></a><a class="lx-btn ghost" href="{{ base }}/champions">{{ _('Voir les champions') }}</a></div>
+</section>
+{% endblock %}

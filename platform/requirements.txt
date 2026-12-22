@@ -1,0 +1,15 @@
+packaging>=24
+discord.py>=2.4
+fastapi
+uvicorn[standard]
+jinja2
+Babel>=2.17,<3  # i18n : lecture des catalogues .po et formats de dates/nombres
+aiosqlite
+python-dotenv
+itsdangerous
+python-multipart
+Pillow
+defusedxml
+PyNaCl>=1.6.2,<1.7  # correctifs sécurité (PYSEC-2026-1448, PYSEC-2026-3002) ; discord.py 2.7.1 déclare <1.6 (extra voice) : API SecretBox/Aead vérifiée avec 1.6.2
+davey>=0.1.7,<0.2  # 0.2.0 change l API DAVE : incompatible avec discord.py 2.7.1 (son muet)
+mutagen

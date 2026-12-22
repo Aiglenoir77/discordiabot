@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Vocaux temporaires') }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .tv-hub { padding: 16px; border-radius: var(--radius); margin-bottom: 12px; }
+  .tv-hub-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tv-hub-head h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tv-hub-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .tv-hub-foot form { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0; }
+  td small { display: block; }
+</style>
+
+{% macro category_select(name, selected, label, empty_label) %}
+<label>{{ label }}
+  {% if categories %}
+  <select name="{{ name }}">
+    <option value="">{{ empty_label }}</option>
+    {% for c in categories %}
+    <option value="{{ c.id }}" {{ 'selected' if c.id == (selected or '')|string }}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected or '' }}" placeholder="{{ _('Id de catégorie (vide = %(label)s)', label=empty_label) }}">
+  {% endif %}
+</label>
+{% endmacro %}
+
+<div class="tabs" data-tabs="tempvoice">
+  <button type="button" class="tab" data-tab="hubs"><span class="lbl">{{ _('Hubs') }}</span><span class="tab-n">{{ hubs|length }}</span></button>
+  <button type="button" class="tab" data-tab="salons"><span class="lbl">{{ _('Salons actifs') }}</span>{% if temps %}<span class="tab-n">{{ temps|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+</div>
+
+<div data-tab-panel="hubs">
+  <section class="card">
+    <h2>{{ _('Hubs') }}</h2>
+    <p class="muted"><small>{{ _('Un <strong>hub</strong> est un salon vocal (ex. « %(name)s »). Quand un membre le rejoint, le bot crée un vocal temporaire, l\'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via un panneau de boutons ou les commandes <code>/voice</code>. Le salon est supprimé quand il est vide ; le bot ne supprime que les salons temporaires qu\'il a lui-même créés.', name=default_hub_name) }}</small></p>
+    {% for h in hubs %}
+    <div class="card tv-hub">
+      <form method="post" action="/modules/tempvoice/hubs/{{ h.id }}" class="stack">
+        <div class="tv-hub-head">
+          <h3>🔊 {{ h.channel_name or _('Salon') }} <code>{{ h.hub_channel_id }}</code></h3>
+          {% if h.exists is none %}<span class="badge info">{{ _('Statut inconnu (bot hors ligne)') }}</span>
+          {% elif h.exists %}<span class="badge ok">{{ _('Salon présent') }}</span>
+          {% else %}<span class="badge error">{{ _('Salon introuvable') }}</span>{% endif %}
+        </div>
+        <div class="row">
+          {{ category_select("category_id", h.category_id, _("Catégorie des salons créés"), _("— celle du hub —")) }}
+          {{ ui.input("name_template", h.name_template, _("Modèle de nom"), hint=_("{username}, {count} (numéro), {game} (jeu en cours, sinon « Squad »)")) }}
+        </div>
+        <div class="row">
+          {{ ui.input("user_limit", h.user_limit, _("Places par défaut"), type="number", hint=_("0 = illimité, max 99")) }}
+          {{ ui.input("bitrate", h.bitrate, _("Débit (kbit/s)"), type="number", hint=_("0 = débit par défaut ; plafonné par le niveau de boost")) }}
+        </div>
+        <div class="actions" style="justify-content:flex-end"><button class="btn primary small">{{ _('Enregistrer le hub') }}</button></div>
+      </form>
+      <div class="tv-hub-foot">
+        <span></span>
+        <form method="post" action="/modules/tempvoice/hubs/{{ h.id }}/delete"
+              data-confirm-with="{{ _('Supprimer ce hub ET son salon Discord ?') }}" data-confirm-without="{{ _('Supprimer ce hub ? (le salon Discord est conservé)') }}"
+              onsubmit="return confirm(this.delete_channel.checked ? this.dataset.confirmWith : this.dataset.confirmWithout);">
+          {{ ui.checkbox("delete_channel", false, _("Supprimer aussi le salon Discord")) }}
+          <button class="btn danger small">{{ _('Supprimer le hub') }}</button>
+        </form>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">{{ module.icon }}</div>
+      <h3>{{ _('Aucun hub pour l\'instant') }}</h3>
+      <p>{{ _('Crée un hub ci-dessous, ou associe un salon vocal existant : il suffira de le rejoindre pour obtenir son propre salon.') }}</p>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Créer un hub') }}</h3><p>{{ _('Le bot crée le salon vocal dans la catégorie choisie (il hérite de ses permissions).') }}</p></div>
+      <div class="section-body">
+        {% if connected %}
+        <form method="post" action="/modules/tempvoice/hubs/create" class="stack">
+          <div class="row">
+            {{ category_select("category_id", "", _("Catégorie"), _("— aucune —")) }}
+            {{ ui.input("name", default_hub_name, _("Nom du hub")) }}
+          </div>
+          <div class="actions"><button class="btn primary">{{ _('Créer le hub') }}</button></div>
+        </form>
+        {% else %}
+        <div class="flash error" style="margin:0"><span>{{ _('Le bot est hors ligne : impossible de créer un salon pour le moment.') }}</span></div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Associer un salon existant') }}</h3><p>{{ _('Transforme un salon vocal déjà présent en hub.') }}</p></div>
+      <div class="section-body">
+        <form method="post" action="/modules/tempvoice/hubs/link" class="stack">
+          <label>{{ _('Salon vocal') }}
+            {% if voice_channels %}
+            <select name="channel_id">
+              {% for c in voice_channels %}
+              <option value="{{ c.id }}">🔊 {{ c.name }}{% if c.category %} ({{ c.category }}){% endif %}</option>
+              {% endfor %}
+            </select>
+            {% else %}
+            <input name="channel_id" placeholder="{{ _('Id du salon vocal (bot hors ligne)') }}">
+            {% endif %}
+          </label>
+          <div class="actions"><button class="btn">{{ _('Associer le salon') }}</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="card" data-tab-panel="salons">
+  {% if temps %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ _('Salon') }}</th><th>{{ _('Propriétaire') }}</th><th>{{ _('Membres') }}</th><th>{{ _('Créé le') }}</th><th></th></tr></thead>
+      <tbody>
+      {% for t in temps %}
+        <tr>
+          <td><strong>{{ t.name or '—' }}</strong>
+            {% if t.exists == false %}<span class="badge error">{{ _('Introuvable') }}</span>{% endif %}
+            <small class="muted"><code>{{ t.channel_id }}</code> · {{ _('n° %(n)s', n=t.number) }}</small></td>
+          <td>{{ t.owner_name }}</td>
+          <td>{{ t.members|join(', ') or '—' }}</td>
+          <td>{{ t.created_at|localtime }}</td>
+          <td style="text-align:right">
+            <form method="post" action="/modules/tempvoice/channels/{{ t.channel_id }}/close"
+                  data-confirm="{{ _('Fermer (supprimer) ce salon temporaire ?') }}" onsubmit="return confirm(this.dataset.confirm);">
+              <button class="btn small danger">{{ _('Fermer le salon') }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">🎧</div><h3>{{ _('Aucun salon temporaire actif') }}</h3>
+    <p>{{ _('Les salons créés par les membres via un hub apparaissent ici tant qu\'ils sont occupés.') }}</p></div>
+  {% endif %}
+</section>
+
+<form method="post" action="/modules/tempvoice/settings" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Cycle de vie') }}</h3><p>{{ _('Délai avant suppression d\'un salon vide et limite de création.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("delete_delay", cfg.delete_delay, _("Suppression d'un salon vide après (s)"), type="number", hint=_("0 = immédiat")) }}
+          {{ ui.input("create_cooldown", cfg.create_cooldown, _("Délai entre deux créations par membre (s)"), type="number") }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Limites') }}</h3><p>{{ _('Garde-fous contre la multiplication des salons.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("max_owned", cfg.max_owned, _("Salons possédés par membre"), type="number", hint=_("0 = illimité")) }}
+          {{ ui.input("max_channels", cfg.max_channels, _("Salons temporaires au total"), type="number", hint=_("0 = illimité")) }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Propriété et panneau') }}</h3><p>{{ _('Ce qui se passe quand le propriétaire part, et l\'outil de gestion dans le salon.') }}</p></div>
+      <div class="section-body">
+        {{ ui.checkbox("auto_transfer", cfg.auto_transfer, _("Transférer la propriété au membre présent le plus ancien quand le propriétaire part")) }}
+        {{ ui.checkbox("send_panel", cfg.send_panel, _("Publier le panneau de contrôle (boutons) dans le chat du salon")) }}
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+</form>
+{% endblock %}

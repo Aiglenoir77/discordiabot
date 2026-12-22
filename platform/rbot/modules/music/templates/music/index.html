@@ -1,0 +1,598 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Musique & radios') }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .mu-now { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .mu-now-main { display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
+  .mu-now h2 { margin: 0; overflow-wrap: anywhere; }
+  .mu-title { margin-top: 4px; }
+  .mu-inline { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin: 0; }
+  .mu-inline label { flex: 1 1 180px; }
+  .mu-cat { margin-top: 20px; }
+  .mu-cat:first-of-type { margin-top: 0; }
+  .mu-cat h3 { margin-bottom: 8px; }
+  .mu-cat table { table-layout: fixed; }
+  .mu-cat th:nth-child(2) { width: 80px; }
+  .mu-toggle { text-align: right; vertical-align: top; }
+  .mu-toggle .switch { margin-left: auto; }
+  .mu-edit .mu-row-actions { justify-content: flex-start; margin-top: 12px; }
+  .mu-url { display: block; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mu-row-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; align-items: center; }
+  .mu-row-actions form { margin: 0; }
+  .mu-edit { margin-top: 8px; }
+  .mu-edit summary { cursor: pointer; color: var(--muted-foreground); }
+  .mu-edit .stack { margin-top: 8px; }
+  tr.is-off td:first-child strong { color: var(--muted-foreground); }
+  tr.is-current td { background: var(--active); }
+  .tile .v.mu-text { font-size: 16px; line-height: 22px; overflow-wrap: anywhere; }
+  .mu-cover { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex: none; background: var(--hover);
+              display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+  .mu-cover.big { width: 72px; height: 72px; border-radius: 12px; font-size: 32px; }
+  .mu-track { display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .mu-track > div { min-width: 0; }
+  .mu-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+             min-height: 140px; padding: 24px 16px; text-align: center; cursor: pointer;
+             border: 1px dashed var(--border); border-radius: 12px; background: var(--hover);
+             transition: border-color var(--fast) var(--ease-fast), background-color var(--fast) var(--ease-fast); }
+  .mu-drop.is-over { border-color: var(--fluid-accent); background: var(--active); }
+  .mu-drop input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .mu-drop:focus-within { border-color: var(--fluid-accent); }
+  .mu-cmds { display: grid; gap: 8px; margin: 0; }
+  .mu-cmds p { margin: 0; }
+  .mu-newlist input { width: 220px; max-width: 100%; }
+  .mu-pl { padding: 16px; border-radius: var(--radius); margin-top: 12px; }
+  .mu-pl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .mu-pl ol { margin: 8px 0 0; padding-left: 20px; }
+  .mu-pl li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
+  .mu-search { max-width: 320px; }
+  [data-search-row][hidden] { display: none; }
+  @media (max-width: 640px) { .mu-url { max-width: 150px; } .mu-hide-sm { display: none; } }
+</style>
+
+{% macro station_select(name, selected, allow_empty=False, empty_label=none) %}
+<select name="{{ name }}">
+  {% if allow_empty %}<option value="">{{ empty_label or _('— aucune —') }}</option>{% endif %}
+  {% for cat, items in active_groups %}
+  <optgroup label="{{ cat }}">
+    {% for s in items %}<option value="{{ s.id }}" {{ 'selected' if s.id|string == (selected or '')|string }}>{{ s.name }}</option>{% endfor %}
+  </optgroup>
+  {% endfor %}
+</select>
+{% endmacro %}
+
+{% macro voice_select(name, selected, allow_empty=False, form_id="") %}
+{% if voice_channels %}
+<select name="{{ name }}" {% if form_id %}form="{{ form_id }}"{% endif %}>
+  {% if allow_empty %}<option value="">{{ _('— aucun —') }}</option>{% endif %}
+  {% for c in voice_channels %}
+  <option value="{{ c.id }}" {{ 'selected' if c.id == (selected or '')|string }}>🔊 {{ c.name }}{% if c.category %} ({{ c.category }}){% endif %}</option>
+  {% endfor %}
+</select>
+{% else %}
+<input name="{{ name }}" value="{{ selected or '' }}" placeholder="{{ _('Id du salon vocal (bot hors ligne)') }}" inputmode="numeric" {% if form_id %}form="{{ form_id }}"{% endif %}>
+{% endif %}
+{% endmacro %}
+
+{% set q = state.queue %}
+{% set queue_mode = state.playing and state.mode == 'queue' %}
+{% set default_voice = state.channel_id if state.playing else cfg.always_on_channel_id %}
+
+<div class="tabs" data-tabs="music">
+  <button type="button" class="tab" data-tab="lecteur"><span class="lbl">{{ _('Lecteur') }}</span></button>
+  <button type="button" class="tab" data-tab="stations"><span class="lbl">{{ _('Stations') }}</span><span class="tab-n">{{ stations|length }}</span></button>
+  <button type="button" class="tab" data-tab="bibliotheque"><span class="lbl">{{ _('Bibliothèque') }}</span><span class="tab-n">{{ tracks|length }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+</div>
+
+{# ============================== LECTEUR ============================== #}
+<div data-tab-panel="lecteur">
+  {% if audio_problem %}<div class="flash error"><span>{{ audio_problem }}</span></div>{% endif %}
+  {% if not connected %}
+  <div class="flash info"><span>{{ _('Le bot est hors ligne : l\'état du lecteur n\'est pas disponible et aucune lecture ne peut être lancée.') }}</span></div>
+  {% endif %}
+
+  <section class="card" id="mu-live" data-playing="{{ 'true' if state.playing else 'false' }}">
+    {% if state.playing %}
+    <div class="mu-now">
+      <div class="mu-now-main">
+        {% if state.artwork %}<img class="mu-cover big" src="{{ state.artwork }}" alt="">
+        {% else %}<span class="mu-cover big" aria-hidden="true">{{ '💿' if queue_mode else '📻' }}</span>{% endif %}
+        <div>
+          <h2 data-live="station">{{ state.station }}</h2>
+          <p class="muted mu-title">
+            {{ _('Dans <span data-live="channel">🔊 %(channel)s</span> depuis <span data-live="since_text">%(since)s</span>, lancée par <span data-live="started_by">%(by)s</span>', channel=state.channel, since=state.since_text, by=state.started_by) }}
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        <span class="badge {{ 'info' if state.paused else 'ok' }}" data-live="status">{{ _('En pause') if state.paused else _('En lecture') }}</span>
+        {% if queue_mode %}
+        <form method="post" action="/modules/music/queue/pause"><button class="btn">{{ _('Reprendre la lecture') if state.paused else _('Mettre en pause') }}</button></form>
+        <form method="post" action="/modules/music/queue/next"><button class="btn">{{ _('Passer au suivant') }}</button></form>
+        {% endif %}
+        <form method="post" action="/modules/music/stop"><button class="btn danger">{{ _('Arrêter la lecture') }}</button></form>
+      </div>
+    </div>
+    <div class="tiles" style="margin-top:16px">
+      {% if queue_mode %}
+      <div class="tile"><div class="k">{{ _('Artiste') }}</div><div class="v mu-text">{{ state.track.artist or '—' }}</div></div>
+      <div class="tile"><div class="k">{{ _('Album') }}</div><div class="v mu-text">{{ state.track.album or '—' }}</div></div>
+      {% else %}
+      <div class="tile"><div class="k">{{ _('Titre en cours') }}</div><div class="v mu-text" data-live="title">{{ state.title or '—' }}</div></div>
+      <div class="tile"><div class="k">{{ _('Catégorie') }}</div><div class="v mu-text">{{ state.category or '—' }}</div></div>
+      {% endif %}
+      <div class="tile"><div class="k">{{ _('Auditeurs') }}</div><div class="v" data-live="listeners_count">{{ state.listeners|length }}</div></div>
+      <div class="tile"><div class="k">{{ _('Volume') }}</div><div class="v" data-live="volume_text">{{ state.volume }} %</div></div>
+    </div>
+    <p class="muted" style="margin-top:12px"><small>{{ _('Auditeurs : <span data-live="listeners">%(names)s</span>', names=state.listeners|join(', ') or _('personne')) }}</small></p>
+    <form method="post" action="/modules/music/volume" class="mu-inline" style="margin-top:12px">
+      <label>{{ _('Volume (0 à 150 %%)') }}
+        <input type="number" name="volume" min="0" max="150" step="5" value="{{ state.volume }}">
+      </label>
+      <button class="btn">{{ _('Appliquer le volume') }}</button>
+    </form>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">{{ module.icon }}</div>
+      <h3>{{ _('Aucune lecture en cours') }}</h3>
+      <p>{{ _('Lancez une radio ou un lien ci-dessous, ou un titre depuis l\'onglet Bibliothèque.') }}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  {% if queue_mode %}
+  <section class="card">
+    <div class="card-head">
+      <h2>{{ _('File d\'attente') }}</h2>
+      <div class="mu-row-actions">
+        <form method="post" action="/modules/music/queue/loop" class="mu-row-actions">
+          <select name="mode" aria-label="{{ _('Répétition') }}">
+            {% for key, label in loop_labels.items() %}<option value="{{ key }}" {{ 'selected' if q.loop == key }}>{{ label }}</option>{% endfor %}
+          </select>
+          <button class="btn small">{{ _('Appliquer la répétition') }}</button>
+        </form>
+        <form method="post" action="/modules/music/queue/shuffle"><button class="btn small">{{ _('Mélanger la file') }}</button></form>
+        <form method="post" action="/modules/music/queue/clear" data-confirm="{{ _('Retirer tous les titres à venir ?') }}"><button class="btn small ghost danger">{{ _('Vider la file') }}</button></form>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>{{ _('Titre') }}</th><th class="mu-hide-sm">{{ _('Durée') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for it in q["items"] %}
+          <tr class="{{ 'is-current' if it.current }}">
+            <td>{{ '▶' if it.current else it.pos + 1 }}</td>
+            <td><strong>{{ it.title }}</strong>{% if it.artist %}<small class="muted" style="display:block">{{ it.artist }}{% if it.album %} · {{ it.album }}{% endif %}</small>{% endif %}</td>
+            <td class="mu-hide-sm">{{ it.duration or '—' }}</td>
+            <td>
+              {% if not it.current %}
+              <div class="mu-row-actions">
+                <form method="post" action="/modules/music/queue/move"><input type="hidden" name="pos" value="{{ it.pos }}"><input type="hidden" name="dir" value="up">
+                  <button class="btn small ghost" aria-label="{{ _('Monter %(name)s', name=it.title) }}" title="{{ _('Monter') }}" {{ 'disabled' if it.pos <= q.index + 1 }}>↑</button></form>
+                <form method="post" action="/modules/music/queue/move"><input type="hidden" name="pos" value="{{ it.pos }}"><input type="hidden" name="dir" value="down">
+                  <button class="btn small ghost" aria-label="{{ _('Descendre %(name)s', name=it.title) }}" title="{{ _('Descendre') }}" {{ 'disabled' if loop.last }}>↓</button></form>
+                <form method="post" action="/modules/music/queue/remove"><input type="hidden" name="pos" value="{{ it.pos }}">
+                  <button class="btn small ghost danger" aria-label="{{ _('Retirer %(name)s', name=it.title) }}" title="{{ _('Retirer de la file') }}">{{ _('Retirer') }}</button></form>
+              </div>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  {% set confirm_clear = _("Une file d'attente est en cours : lancer une radio la videra. Continuer ?") if queue_mode and q['items']|length > 1 else "" %}
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Lancer une radio') }}</h3><p>{{ _('Le bot rejoint le salon choisi et remplace la lecture en cours (la file d\'attente est vidée).') }}</p></div>
+      <div class="section-body">
+        <form method="post" action="/modules/music/play" class="stack" {% if confirm_clear %}data-confirm="{{ confirm_clear }}"{% endif %}>
+          <div class="row">
+            <label>{{ _('Salon vocal') }} {{ voice_select("channel_id", default_voice) }}</label>
+            <label>{{ _('Station') }} {{ station_select("station_id", state.station_id if state.playing else cfg.always_on_station_id) }}</label>
+          </div>
+          <div class="actions"><button class="btn primary">{{ _('Lancer la radio') }}</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <details class="card fold" id="lien">
+    <summary>{{ ui.fold_title(_('Jouer un lien'), _('Flux Icecast, MP3, AAC ou liste m3u/pls. Les adresses locales ou privées sont refusées.')) }}</summary>
+    <div class="stack">
+        <form method="post" action="/modules/music/play-url" class="stack" {% if confirm_clear %}data-confirm="{{ confirm_clear }}"{% endif %}>
+          <div class="row">
+            <label>{{ _('Salon vocal') }} {{ voice_select("channel_id", default_voice) }}</label>
+            <label>{{ _('Adresse du flux') }} <input type="url" name="url" placeholder="{{ _('https://exemple.fr/live.mp3') }}" required></label>
+          </div>
+          <div class="actions"><button class="btn primary">{{ _('Jouer le lien') }}</button></div>
+        </form>
+        {% if history %}
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>{{ _('Derniers liens joués') }}</th><th class="mu-hide-sm">{{ _('Par') }}</th><th></th></tr></thead>
+            <tbody>
+            {% for h in history %}
+              <tr>
+                <td><strong>{{ h.title or '—' }}</strong><small class="muted mu-url" title="{{ h.url }}">{{ h.url }}</small></td>
+                <td class="mu-hide-sm">{{ h.played_by }}<small class="muted" style="display:block">{{ h.played_at|localtime }}</small></td>
+                <td style="text-align:right"><form method="post" action="/modules/music/history/{{ h.id }}/save"><button class="btn small">{{ _('Ajouter aux stations') }}</button></form></td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+    </div>
+  </details>
+  <details class="card fold" id="commandes">
+    <summary>{{ ui.fold_title(_('Commandes Discord'), _('Disponibles pour les membres, selon les réglages DJ.')) }}</summary>
+    <div class="stack">
+        <div class="mu-cmds">
+          <p>{{ _('<code>/radio jouer</code> <span class="muted">lance une station (autocomplétion par nom ou catégorie)</span>') }}</p>
+          <p>{{ _('<code>/radio url</code> <span class="muted">joue un lien de flux, selon le réglage des liens libres</span>') }}</p>
+          <p>{{ _('<code>/radio stop</code> <code>volume</code> <code>info</code> <code>liste</code> <span class="muted">arrêt, volume, carte « en cours » avec boutons, stations</span>') }}</p>
+          <p>{{ _('<code>/musique jouer</code> <span class="muted">ajoute un titre ou une liste de la bibliothèque à la file</span>') }}</p>
+          <p>{{ _('<code>/musique file</code> <code>suivant</code> <code>pause</code> <code>reprendre</code> <code>boucle</code> <code>melanger</code> <span class="muted">gèrent la file d\'attente</span>') }}</p>
+        </div>
+    </div>
+  </details>
+</div>
+
+{# ============================== STATIONS ============================== #}
+<div data-tab-panel="stations">
+  <details class="card fold" id="ajouter-station"{% if not stations %} open{% endif %}>
+    <summary>{{ ui.fold_title(_('Ajouter une station'), _('Adresse directe du flux (MP3, AAC, Ogg ou HLS), pas la page web de la radio. Utilisez « Tester le flux » après l\'ajout.')) }}</summary>
+    <div class="stack">
+        <form method="post" action="/modules/music/stations/add" class="stack">
+          <div class="row">
+            {{ ui.input("name", "", _("Nom")) }}
+            <label>{{ _('Catégorie') }} <input name="category" list="mu-categories" placeholder="Hits FR"></label>
+          </div>
+          {{ ui.input("stream_url", "", _("Adresse du flux"), type="url", hint=_("Ex. https://icecast.radiofrance.fr/fip-midfi.mp3")) }}
+          <div class="row">
+            {{ ui.input("homepage", "", _("Site (optionnel)"), type="url") }}
+            {{ ui.input("logo_url", "", _("Logo (optionnel)"), type="url") }}
+          </div>
+          <div class="actions"><button class="btn primary">{{ _('Ajouter la station') }}</button></div>
+        </form>
+    </div>
+  </details>
+  <section class="card">
+    <div class="list-head">
+      <h2>{{ _('Stations') }}</h2>
+      <p class="muted">{{ _('Classées par catégorie. Les stations désactivées n\'apparaissent ni dans <code>/radio</code> ni dans le lecteur.') }}</p>
+    </div>
+    {% for cat, items in groups %}
+    <div class="mu-cat">
+      <h3>{{ cat }} <span class="muted">{{ items|length }}</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{{ _('Station') }}</th><th class="mu-toggle">{{ _('État') }}</th></tr></thead>
+          <tbody>
+          {% for s in items %}
+            <tr class="{{ '' if s.enabled else 'is-off' }}">
+              <td>
+                <strong>{{ s.name }}</strong>
+                <small class="muted mu-url" title="{{ s.stream_url }}">{{ s.stream_url }}</small>
+                <details class="mu-edit" id="station-{{ s.id }}">
+                  <summary>{{ _('Modifier la station') }}</summary>
+                  <form method="post" action="/modules/music/stations/{{ s.id }}" class="stack">
+                    <div class="row">
+                      {{ ui.input("name", s.name, _("Nom")) }}
+                      <label>{{ _('Catégorie') }} <input name="category" value="{{ s.category }}" list="mu-categories"></label>
+                    </div>
+                    {{ ui.input("stream_url", s.stream_url, _("Adresse du flux"), type="url") }}
+                    <div class="row">
+                      {{ ui.input("homepage", s.homepage, _("Site (optionnel)"), type="url") }}
+                      {{ ui.input("logo_url", s.logo_url, _("Logo (optionnel)"), type="url") }}
+                    </div>
+                    <div class="actions"><button class="btn primary small">{{ _('Enregistrer la station') }}</button></div>
+                  </form>
+                <div class="mu-row-actions">
+                  <form method="post" action="/modules/music/stations/{{ s.id }}/test"><button class="btn small">{{ _('Tester le flux') }}</button></form>
+                  <form method="post" action="/modules/music/stations/{{ s.id }}/move"><input type="hidden" name="dir" value="up">
+                    <button class="btn small ghost" aria-label="{{ _('Monter %(name)s', name=s.name) }}" title="{{ _('Monter') }}" {{ 'disabled' if loop.first }}>↑</button></form>
+                  <form method="post" action="/modules/music/stations/{{ s.id }}/move"><input type="hidden" name="dir" value="down">
+                    <button class="btn small ghost" aria-label="{{ _('Descendre %(name)s', name=s.name) }}" title="{{ _('Descendre') }}" {{ 'disabled' if loop.last }}>↓</button></form>
+                  <form method="post" action="/modules/music/stations/{{ s.id }}/delete" data-confirm="{{ _('Supprimer la station %(name)s ?', name=s.name) }}">
+                    <button class="btn small ghost danger" aria-label="{{ _('Supprimer %(name)s', name=s.name) }}" title="{{ _('Supprimer la station') }}">{{ _('Supprimer') }}</button></form>
+                </div>
+                </details>
+              </td>
+              <td class="mu-toggle">
+                <form method="post" action="/modules/music/stations/{{ s.id }}/toggle">
+                  <button class="switch {{ 'on' if s.enabled }}" role="switch" aria-checked="{{ 'true' if s.enabled else 'false' }}"
+                          aria-label="{{ _('Désactiver %(name)s', name=s.name) if s.enabled else _('Activer %(name)s', name=s.name) }}" title="{{ _('Désactiver la station') if s.enabled else _('Activer la station') }}"><span></span></button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">📻</div><h3>{{ _('Aucune station') }}</h3><p>{{ _('Ajoutez une station avec l\'adresse directe de son flux audio.') }}</p></div>
+    {% endfor %}
+  </section>
+
+  <datalist id="mu-categories">{% for c in categories %}<option value="{{ c }}">{% endfor %}</datalist>
+</div>
+
+{# ============================== BIBLIOTHÈQUE ============================== #}
+<div data-tab-panel="bibliotheque">
+
+  <details class="card fold" id="envoyer"{% if not tracks %} open{% endif %}>
+    <summary>{{ ui.fold_title(_('Ajouter des titres'), _('Titre, artiste, album, durée et pochette sont lus dans les fichiers')) }}</summary>
+    <div class="stack">
+    <form method="post" action="/modules/music/library/upload" enctype="multipart/form-data" class="stack" id="mu-upload">
+      <label class="mu-drop" id="mu-drop">
+        <strong id="mu-drop-text">{{ _('Déposez vos fichiers audio ici, ou cliquez pour les choisir') }}</strong>
+        <span class="muted"><small>{{ _('%(ext)s · %(mb)s Mo maximum par fichier', ext=extensions|join(', ')|replace('.', ''), mb=cfg.max_upload_mb) }}</small></span>
+        <input type="file" name="files" multiple accept="{{ extensions|join(',') }},audio/*" id="mu-files">
+      </label>
+      <div class="actions"><button class="btn primary">{{ _('Envoyer les fichiers') }}</button></div>
+    </form>
+    </div>
+  </details>
+  <form method="post" action="/modules/music/library/play" id="lib-play"></form>
+  <section class="card">
+    <div class="card-head">
+      <h2>{{ _('Titres') }}</h2>
+      <input type="search" class="mu-search" placeholder="{{ _('Rechercher un titre, un artiste, un album') }}" aria-label="{{ _('Rechercher dans la bibliothèque') }}" data-search="mu-tracks">
+    </div>
+    {% if tracks %}
+    <div class="row" style="margin-bottom:12px">
+      <label>{{ _('Salon de lecture') }} {{ voice_select("channel_id", default_voice, form_id="lib-play") }}</label>
+      <label class="check" style="align-self:end"><input type="checkbox" name="replace" form="lib-play"> {{ _('Remplacer la file en cours au lieu d\'y ajouter') }}</label>
+    </div>
+    <div class="table-wrap">
+      <table id="mu-tracks">
+        <thead><tr><th>{{ _('Titre') }}</th><th class="mu-hide-sm">{{ _('Durée') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for t in tracks %}
+          <tr data-search-row="{{ (t.title ~ ' ' ~ t.artist ~ ' ' ~ t.album ~ ' ' ~ t.original_name)|lower }}">
+            <td>
+              <div class="mu-track">
+                {% if t.cover %}<img class="mu-cover" src="/modules/music/library/{{ t.id }}/cover" alt="" loading="lazy">
+                {% else %}<span class="mu-cover" aria-hidden="true">🎵</span>{% endif %}
+                <div>
+                  <strong>{{ t.title }}</strong>
+                  <small class="muted" style="display:block">{{ t.artist or _('Artiste inconnu') }}{% if t.album %} · {{ t.album }}{% endif %}</small>
+                </div>
+              </div>
+              <details class="mu-edit">
+                <summary>{{ _('Modifier les infos') }}</summary>
+                <form method="post" action="/modules/music/library/{{ t.id }}" class="stack">
+                  {{ ui.input("title", t.title, _("Titre")) }}
+                  <div class="row">
+                    {{ ui.input("artist", t.artist, _("Artiste")) }}
+                    {{ ui.input("album", t.album, _("Album")) }}
+                  </div>
+                  <small class="muted">{{ _("Fichier d'origine : %(f)s · %(mb)s Mo · ajouté le %(d)s", f=t.original_name, mb=t.size_mb, d=t.added_at|localtime) }}</small>
+                  <div class="actions"><button class="btn primary small">{{ _('Enregistrer le titre') }}</button></div>
+                </form>
+                {% if playlists %}
+                <form method="post" action="/modules/music/library/{{ t.id }}/to-playlist" class="mu-inline" style="margin-top:8px">
+                  <label>{{ _('Liste de lecture') }}
+                    <select name="playlist_id">{% for p in playlists %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select>
+                  </label>
+                  <button class="btn small">{{ _('Ajouter à la liste') }}</button>
+                </form>
+                {% endif %}
+                <div class="mu-row-actions">
+                <form method="post" action="/modules/music/library/{{ t.id }}/delete" data-confirm="{{ _('Supprimer définitivement %(name)s ?', name=t.title) }}">
+                  <button class="btn small ghost danger" aria-label="{{ _('Supprimer %(name)s', name=t.title) }}" title="{{ _('Supprimer le titre') }}">{{ _('Supprimer') }}</button></form>
+                </div>
+              </details>
+            </td>
+            <td class="mu-hide-sm">{{ t.length }}</td>
+            <td>
+              <div class="mu-row-actions">
+                <button class="btn small" form="lib-play" name="ref" value="t:{{ t.id }}">{{ _('Écouter le titre') }}</button>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" data-search-empty="mu-tracks" hidden><small>{{ _('Aucun titre ne correspond à la recherche.') }}</small></p>
+    {% else %}
+    <div class="empty"><div class="empty-icon">💿</div><h3>{{ _('Bibliothèque vide') }}</h3><p>{{ _('Envoyez des fichiers audio ci-dessus : titre, artiste, album, durée et pochette sont lus automatiquement.') }}</p></div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>{{ _('Listes de lecture') }}</h2>
+      <form method="post" action="/modules/music/playlists/create" class="mu-row-actions mu-newlist">
+        <input name="name" placeholder="{{ _('Nom de la liste') }}" aria-label="{{ _('Nom de la nouvelle liste') }}" maxlength="80" required>
+        <button class="btn small">{{ _('Créer la liste') }}</button>
+      </form>
+    </div>
+    {% for p in playlists %}
+    <div class="card mu-pl">
+      <div class="mu-pl-head">
+        <h3>{{ p.name }} <span class="muted">{{ ngettext('%(num)s titre', '%(num)s titres', p.n) }}</span></h3>
+        <div class="mu-row-actions">
+          {% if p.n and tracks %}<button class="btn small" form="lib-play" name="ref" value="p:{{ p.id }}">{{ _('Lire la liste') }}</button>{% endif %}
+        </div>
+      </div>
+      {% if p.tracks %}
+      <ol>
+        {% for it in p.tracks %}
+        <li>
+          <span>{{ it.title }}{% if it.artist %} <span class="muted">· {{ it.artist }}</span>{% endif %}</span>
+          <span class="mu-row-actions">
+            <form method="post" action="/modules/music/playlists/items/{{ it.item_id }}/move"><input type="hidden" name="dir" value="up">
+              <button class="btn small ghost" aria-label="{{ _('Monter %(name)s', name=it.title) }}" title="{{ _('Monter') }}" {{ 'disabled' if loop.first }}>↑</button></form>
+            <form method="post" action="/modules/music/playlists/items/{{ it.item_id }}/move"><input type="hidden" name="dir" value="down">
+              <button class="btn small ghost" aria-label="{{ _('Descendre %(name)s', name=it.title) }}" title="{{ _('Descendre') }}" {{ 'disabled' if loop.last }}>↓</button></form>
+            <form method="post" action="/modules/music/playlists/items/{{ it.item_id }}/remove">
+              <button class="btn small ghost danger" aria-label="{{ _('Retirer %(name)s de la liste', name=it.title) }}" title="{{ _('Retirer de la liste') }}">{{ _('Retirer') }}</button></form>
+          </span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p class="muted"><small>{{ _('Liste vide : ajoutez des titres via « Modifier les infos » dans la liste des titres.') }}</small></p>
+      {% endif %}
+      <details class="mu-edit">
+        <summary>{{ _('Modifier la liste') }}</summary>
+        <form method="post" action="/modules/music/playlists/{{ p.id }}/rename" class="mu-inline" style="margin-top:8px">
+          <label>{{ _('Nouveau nom') }} <input name="name" value="{{ p.name }}" maxlength="80" required></label>
+          <button class="btn small">{{ _('Renommer la liste') }}</button>
+        </form>
+        <div class="mu-row-actions">
+          <form method="post" action="/modules/music/playlists/{{ p.id }}/delete" data-confirm="{{ _('Supprimer la liste %(name)s ? Les titres restent dans la bibliothèque.', name=p.name) }}">
+            <button class="btn small ghost danger" aria-label="{{ _('Supprimer la liste %(name)s', name=p.name) }}" title="{{ _('Supprimer la liste') }}">{{ _('Supprimer') }}</button></form>
+        </div>
+      </details>
+    </div>
+    {% else %}
+    <p class="muted">{{ _('Aucune liste de lecture pour l\'instant.') }}</p>
+    {% endfor %}
+  </section>
+</div>
+
+{# ============================== RÉGLAGES ============================== #}
+<form method="post" action="/modules/music/settings" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Rôle DJ') }}</h3><p>{{ _('Par défaut, tout membre peut lancer la lecture. Quand d\'autres écoutent, seuls la personne qui l\'a lancée, le rôle DJ et les modérateurs peuvent l\'arrêter ou la changer.') }}</p></div>
+      <div class="section-body">
+        {{ ui.role_select("dj_role_id", roles, cfg.dj_role_id, label=_("Rôle DJ")) }}
+        {{ ui.toggle_row("dj_only", cfg.dj_only, _("Réserver le lancement au rôle DJ et aux modérateurs")) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Liens libres') }}</h3><p>{{ _('Qui peut jouer un lien de flux avec <code>/radio url</code>. Les adresses locales ou privées sont toujours refusées.') }}</p></div>
+      <div class="section-body">
+        <label>{{ _('Autoriser les liens libres pour') }}
+          <select name="free_urls">
+            {% for key, label in free_url_modes.items() %}<option value="{{ key }}" {{ 'selected' if cfg.free_urls == key }}>{{ label }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Lecture') }}</h3><p>{{ _('Volume de départ et délai avant que le bot quitte un salon vide.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("default_volume", cfg.default_volume, _("Volume par défaut (%%)"), type="number", hint=_("De 0 à 150")) }}
+          {{ ui.input("leave_after", cfg.leave_after, _("Départ d'un salon vide après (min)"), type="number", hint=_("0 = immédiat")) }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Mode 24/7') }}</h3><p>{{ _('Le bot reste dans ce salon même vide et relance la station au démarrage.') }}</p></div>
+      <div class="section-body">
+        {{ ui.toggle_row("always_on", cfg.always_on, _("Activer le mode 24/7")) }}
+        <div class="row">
+          <label>{{ _('Salon 24/7') }} {{ voice_select("always_on_channel_id", cfg.always_on_channel_id, allow_empty=True) }}</label>
+          <label>{{ _('Station 24/7') }} {{ station_select("always_on_station_id", cfg.always_on_station_id, allow_empty=True, empty_label=_("— première station active —")) }}</label>
+        </div>
+      </div>
+    </div>
+  </section>
+  <details class="card fold" id="annonces">
+    <summary>{{ ui.fold_title(_('Annonces et titre en cours'), _('Salon qui reçoit les lancements, changements et arrêts ; lecture du titre diffusé par la radio.')) }}</summary>
+    <div class="stack">
+        {{ ui.channel_select("announce_channel_id", channels, cfg.announce_channel_id, label=_("Salon d'annonce")) }}
+        {{ ui.toggle_row("icy_enabled", cfg.icy_enabled, _("Afficher le titre en cours (métadonnées ICY du flux)")) }}
+        {{ ui.input("icy_interval", cfg.icy_interval, _("Actualisation du titre (s)"), type="number", hint=_("De 10 à 600")) }}
+    </div>
+  </details>
+  <details class="card fold" id="taille">
+    <summary>{{ ui.fold_title(_('Bibliothèque'), _('Taille maximale d\'un fichier envoyé depuis le tableau de bord.')) }}</summary>
+    <div class="stack">
+        {{ ui.input("max_upload_mb", cfg.max_upload_mb, _("Taille maximale par fichier (Mo)"), type="number", hint=_("De 1 à 2048")) }}
+    </div>
+  </details>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+</form>
+
+<script>
+(function () {
+  var TXT = {
+    drop: {{ _('Déposez vos fichiers audio ici, ou cliquez pour les choisir')|tojson }},
+    filesOne: {{ ngettext('{n} fichier sélectionné : cliquez sur « Envoyer les fichiers »', '{n} fichiers sélectionnés : cliquez sur « Envoyer les fichiers »', 1)|tojson }},
+    filesMany: {{ ngettext('{n} fichier sélectionné : cliquez sur « Envoyer les fichiers »', '{n} fichiers sélectionnés : cliquez sur « Envoyer les fichiers »', 2)|tojson }},
+    stopped: {{ _('Lecture arrêtée')|tojson }},
+    stoppedBadge: {{ _('Arrêtée')|tojson }},
+    paused: {{ _('En pause')|tojson }},
+    playing: {{ _('En lecture')|tojson }},
+    nobody: {{ _('personne')|tojson }}
+  };
+  document.querySelectorAll("form[data-confirm]").forEach(function (f) {
+    f.addEventListener("submit", function (e) { if (!window.confirm(f.dataset.confirm)) e.preventDefault(); });
+  });
+  // Glisser-déposer : les fichiers déposés remplissent le champ puis le formulaire est envoyé.
+  var drop = document.getElementById("mu-drop"), input = document.getElementById("mu-files");
+  if (drop && input) {
+    ["dragenter", "dragover"].forEach(function (t) {
+      drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("is-over"); });
+    });
+    ["dragleave", "drop"].forEach(function (t) {
+      drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("is-over"); });
+    });
+    input.addEventListener("change", function () {
+      var n = input.files.length;
+      document.getElementById("mu-drop-text").textContent = n ? (n === 1 ? TXT.filesOne : TXT.filesMany).replace("{n}", String(n)) : TXT.drop;
+    });
+    drop.addEventListener("drop", function (e) {
+      if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+      input.files = e.dataTransfer.files;
+      document.getElementById("mu-upload").submit();
+    });
+  }
+  // Recherche dans la bibliothèque (filtrage local).
+  document.querySelectorAll("[data-search]").forEach(function (field) {
+    var table = document.getElementById(field.dataset.search);
+    var empty = document.querySelector('[data-search-empty="' + field.dataset.search + '"]');
+    if (!table) return;
+    field.addEventListener("input", function () {
+      var words = field.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+      table.querySelectorAll("[data-search-row]").forEach(function (row) {
+        var hay = row.dataset.searchRow, ok = words.every(function (w) { return hay.indexOf(w) !== -1; });
+        row.hidden = !ok; if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    });
+  });
+  // État du lecteur en direct (texte seulement).
+  var live = document.getElementById("mu-live");
+  if (!live || live.dataset.playing !== "true" || !window.fetch) return;
+  function set(key, value) {
+    var el = live.querySelector('[data-live="' + key + '"]');
+    if (el && el.textContent !== value) el.textContent = value;
+  }
+  function refresh() {
+    if (document.hidden) return;
+    fetch("/modules/music/state", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (s) {
+        if (!s) return;
+        if (!s.playing) { live.dataset.playing = "false"; set("station", TXT.stopped); set("status", TXT.stoppedBadge); return; }
+        set("station", s.station);
+        set("channel", "🔊 " + s.channel);
+        set("since_text", s.since_text);
+        set("started_by", s.started_by);
+        set("title", s.title || "—");
+        set("status", s.paused ? TXT.paused : TXT.playing);
+        set("listeners_count", String(s.listeners.length));
+        set("listeners", s.listeners.join(", ") || TXT.nobody);
+        set("volume_text", s.volume + " %");
+      })
+      .catch(function () {});
+  }
+  setInterval(refresh, 10000);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Rotation gratuite') }}{% endblock %}
+{% block head %}<style>
+  .rt-grid { --min: 132px; gap: 10px; } .lx-hero-tiles .lx-tile span { padding-right: 26px; }
+  .rt-c { position: relative; display: grid; justify-items: center; align-content: start; gap: 8px; text-align: center; padding: 18px 10px 14px; border-radius: 16px; border: 1px solid var(--hx-line); background: linear-gradient(170deg, rgba(23, 35, 53, .85), rgba(13, 21, 34, .92)); overflow: hidden; transition: border-color .2s var(--ui-ease), transform .2s var(--ui-ease); }
+  .rt-c .av { width: 68px; height: 68px; font-size: 26px; border-width: 2px; }
+  .rt-c b { font-size: 14px; line-height: 1.2; color: #fff; }
+  .rt-c.mine { border-color: rgba(232, 196, 106, .55); background: linear-gradient(170deg, rgba(232, 196, 106, .14), rgba(13, 21, 34, .94) 70%); box-shadow: 0 18px 36px -26px rgba(232, 196, 106, .6); }
+  .rt-c.mine .av { border-color: #e8c46a; }
+  .rt-star { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #2a1d02; background: linear-gradient(145deg, #ffe39a, #d29a1c); font-size: 14px; }
+  .rt-who { color: #e8c46a; font-size: 11.5px; line-height: 1.3; }
+  .rt-hl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .rt-h { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(232, 196, 106, .4); background: linear-gradient(90deg, rgba(232, 196, 106, .13), rgba(13, 21, 34, .92) 70%); }
+  .rt-h .av { width: 56px; height: 56px; font-size: 22px; border: 2px solid #e8c46a; } .rt-h b { display: block; font-size: 17px; color: #fff; } .rt-h small { color: #e8c46a; font-size: 12.5px; line-height: 1.35; display: block; }
+  .rt-hist { display: grid; gap: 10px; }
+  .rt-hw { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 16px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--hx-line); background: rgba(23, 35, 53, .55); }
+  .lx-rc .rt-hw { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; } .lx-rc .rt-row .av { width: 28px; height: 28px; }
+  .rt-hw h3 { margin: 0; font-size: 13.5px; color: var(--hx-gold-hi); }
+  .rt-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rt-row .av { width: 32px; height: 32px; }
+  @media (hover: hover) and (pointer: fine) { .rt-c:hover { border-color: #3a4c6d; transform: translateY(-2px); } }
+  @media (prefers-reduced-motion: reduce) { .rt-c { transform: none !important; } }
+  @media (max-width: 640px) { .rt-grid { --min: 104px; } .rt-hw { grid-template-columns: minmax(0, 1fr); } .rt-c .av { width: 56px; height: 56px; } }
+</style>{% endblock %}
+{% macro tile(c) %}<div class="rt-c {{ 'mine' if c.who }}">{% if c.who %}<span class="rt-star" role="img" aria-label="{{ _('Joué par la communauté') }}"><span class="ic ic-star" aria-hidden="true"></span></span>{% endif %}{{ m.av({'icon': c.icon, 'letter': c.name[:1]}, 'round') }}<b>{{ c.name }}</b>{% if c.played %}<span class="rt-who">{{ c.played }}</span>{% endif %}</div>{% endmacro %}
+{% set rail_left_title = _('Sommaire') %}{% set rail_right_title = _('Communauté et historique') %}
+{% block top %}{% set v = rot.current.view if (rot is defined and rot and rot.current) else None %}
+{% set mine = ((v.regular + v.newbies)|selectattr('who')|list) if v else [] %}
+<header class="lx-head" style="--ha: rgba(232,184,74,.15)">
+  <div class="lx-head-in">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-gift" aria-hidden="true"></span>{{ _('Rotation gratuite') }}{% if v %} · {{ rot.current.label }}{% endif %}</span>
+      <h1 class="lx-in" style="--i:1">{{ _('Champions gratuits de') }} <em>{{ _('la semaine') }}</em></h1>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('La rotation change chaque mardi. Les champions marqués d\'une étoile sont joués souvent (au moins 3 parties) par des membres de %(guild_name)s.', guild_name=guild_name) }}</p>
+    </div>
+    {% if v %}<div class="lx-hero-tiles">
+      <div class="lx-tile lx-in" style="--i:3;--c:var(--hx-gold)"><span class="ic ic-gift" aria-hidden="true"></span><b class="num">{{ v.regular|length }}</b><span>{{ _('champions en rotation') }}</span></div>
+      <div class="lx-tile lx-in" style="--i:4;--c:#e8c46a"><span class="ic ic-star" aria-hidden="true"></span><b class="num">{{ mine|length }}</b><span>{{ _('joué%(s)s par la communauté', s='s' if mine|length > 1) }}</span></div>
+    </div>{% endif %}
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}{% set v = rot.current.view if (rot is defined and rot and rot.current) else None %}
+{% set mine = ((v.regular + v.newbies)|selectattr('who')|list) if v else [] %}
+{% if v %}<nav class="lx-rc" aria-label="{{ _('Sommaire de la rotation') }}"><h2>{{ _('Sommaire') }}</h2><div class="lx-chips">{% if mine %}<a class="lx-c" href="#h-mine">{{ _('Joués par la communauté') }}</a>{% endif %}<a class="lx-c" href="#h-reg">{{ _('Rotation générale') }}</a>{% if v.newbies %}<a class="lx-c" href="#h-new">{{ _('Nouveaux joueurs') }}</a>{% endif %}<a class="lx-c" href="#h-his">{{ _('Historique') }}</a></div></nav>
+<section class="lx-rc"><h2>{{ _('À savoir') }}</h2><p class="muted" style="margin:0;font-size:13px;line-height:1.5">{{ _('La rotation change chaque mardi. Une étoile signale un champion joué au moins 3 fois par la communauté.') }}</p></section>{% endif %}{% endblock %}
+{% block rail_right %}{% set v = rot.current.view if (rot is defined and rot and rot.current) else None %}
+{% set mine = ((v.regular + v.newbies)|selectattr('who')|list) if v else [] %}
+{% if v %}
+{% if mine %}
+<section class="lx-rc" aria-labelledby="h-mine">
+  <h2 id="h-mine">{{ _('Joués par la communauté') }} <span class="sub">{{ _('à essayer') }}</span></h2>
+  <div class="rt-hl">{% for c in mine %}<div class="rt-h">{{ m.av({'icon': c.icon, 'letter': c.name[:1]}, 'round') }}<span><b>{{ c.name }}</b><small>{{ c.played }}</small></span></div>{% endfor %}</div>
+</section>
+{% endif %}
+<section class="lx-rc" aria-labelledby="h-his">
+  <h2 id="h-his">{{ _('Historique') }}</h2>
+  {% if rot.history %}
+  <div class="rt-hist">{% for w in rot.history %}<div class="rt-hw"><h3>{{ w.label }}</h3>
+    <div class="rt-row">{% for c in w.view.regular %}<span title="{{ c.name }}">{{ m.av({'icon': c.icon, 'letter': c.name[:1]}, 'sm round') }}</span>{% endfor %}</div></div>{% endfor %}</div>
+  {% else %}<div class="lx-empty"><span class="ic ic-calendar" aria-hidden="true"></span><p>{{ _('L\'historique se remplit chaque semaine.') }}</p></div>{% endif %}
+</section>
+{% endif %}{% endblock %}
+{% block content %}
+{% set v = rot.current.view if (rot is defined and rot and rot.current) else None %}
+{% set mine = ((v.regular + v.newbies)|selectattr('who')|list) if v else [] %}
+{% if v %}
+<section class="lx-blk" aria-labelledby="h-reg">
+  <div class="lx-sh"><h2 id="h-reg">{{ _('Rotation générale') }} <small class="muted" style="font-size:13px;font-weight:500">{{ _('· %(regular)s champions', regular=v.regular|length) }}</small></h2></div>
+  <div class="lx-grid rt-grid">{% for c in v.regular %}{{ tile(c) }}{% endfor %}</div>
+</section>
+{% if v.newbies %}
+<section class="lx-blk" aria-labelledby="h-new">
+  <div class="lx-sh"><h2 id="h-new">{{ _('Nouveaux joueurs') }} <small class="muted" style="font-size:13px;font-weight:500">{{ _('· %(newbies)s champions', newbies=v.newbies|length) }}{% if v.level %} {{ _('· niveau %(level)s et moins', level=v.level) }}{% endif %}</small></h2></div>
+  <div class="lx-grid rt-grid">{% for c in v.newbies %}{{ tile(c) }}{% endfor %}</div>
+</section>
+{% endif %}
+{% else %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-gift" aria-hidden="true"></span><h3>{{ _('Pas encore de rotation') }}</h3><p>{{ _('La rotation gratuite sera enregistrée dès le prochain mardi.') }}</p></div>
+{% endif %}
+{% endblock %}

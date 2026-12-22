@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discordiabot-hello"
+version = "1.0.0"
+description = "Module d'exemple pour DiscordiaBot : commande /hello, page d'administration, table et migration."
+requires-python = ">=3.14"
+license = { text = "AGPL-3.0-or-later" }
+
+[project.entry-points."discordiabot.modules"]
+hello = "hello:HelloModule"
+
+[tool.setuptools]
+packages = ["hello"]
+
+[tool.setuptools.package-data]
+hello = ["templates/hello/*.html"]

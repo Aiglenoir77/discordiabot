@@ -1,0 +1,804 @@
+# Catalogue de traduction DiscordiaBot (domaine levels), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: levels 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(factor)s en cours"
+msgstr ""
+
+#, python-format
+msgid "%(factor)s en cours jusqu'au %(date)s."
+msgstr ""
+
+#, python-format
+msgid "%(mention)s (%(name)s) passe du niveau %(old)s au niveau **%(new)s**."
+msgstr ""
+
+#, python-format
+msgid "%(n)s messages"
+msgstr ""
+
+#, python-format
+msgid "%(n)s min"
+msgstr ""
+
+#, python-format
+msgid "%(name)s passe au niveau %(level)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s · %(xp)s XP actuellement"
+msgstr ""
+
+#, python-format
+msgid "%(num)s membre classé"
+msgid_plural "%(num)s membres classés"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(pct)s %% du niveau suivant"
+msgstr ""
+
+#, python-format
+msgid "%(rank)s <@%(uid)s> — niveau **%(lvl)s** · %(xp)s XP"
+msgstr ""
+
+#, python-format
+msgid "%(user)s a ajouté %(amount)s XP à %(member)s."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a défini l'XP de %(member)s à %(amount)s."
+msgstr ""
+
+#, python-format
+msgid "%(user)s a retiré %(amount)s XP à %(member)s."
+msgstr ""
+
+#, python-format
+msgid "%(xp)s XP gagnées par %(num)s membre : chaque message et chaque minute de vocal comptent."
+msgid_plural "%(xp)s XP gagnées par %(num)s membres : chaque message et chaque minute de vocal comptent."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "(mention)"
+msgstr ""
+
+msgid "1 semaine"
+msgstr ""
+
+msgid "Activez le module : chaque message et chaque minute de vocal compteront."
+msgstr ""
+
+msgid "Adresse de la page que les membres consultent sans connexion"
+msgstr ""
+
+msgid "Adresse du tableau de bord vue par les membres"
+msgstr ""
+
+msgid "Adresse https d'une image ; elle remplace le dégradé et est assombrie pour rester lisible."
+msgstr ""
+
+msgid "Affiche la carte de rang d'un membre."
+msgstr ""
+
+msgid "Affiche le top 10 des membres les plus actifs."
+msgstr ""
+
+msgid "Afficher le nombre de messages"
+msgstr ""
+
+msgid "Afficher le rang"
+msgstr ""
+
+msgid "Ajoute, retire ou définit l'XP d'un membre."
+msgstr ""
+
+msgid "Ajouter"
+msgstr ""
+
+msgid "Ajouter un palier"
+msgstr ""
+
+msgid "Ajouter un rôle"
+msgstr ""
+
+msgid "Ajouter un salon"
+msgstr ""
+
+msgid "Ajoutez un premier palier, par exemple un rôle « Habitué » au niveau 5."
+msgstr ""
+
+msgid "Annonce non publiée (bot hors ligne ou salon introuvable)."
+msgstr ""
+
+msgid "Annonce publiée."
+msgstr ""
+
+msgid "Annoncer l'événement dans le salon choisi"
+msgstr ""
+
+msgid "Annoncer les passages de niveau"
+msgstr ""
+
+msgid "Annonces de passage de niveau"
+msgstr ""
+
+msgid "Annuler"
+msgstr ""
+
+msgid "Aperçu"
+msgstr ""
+
+msgid "Aperçu de la carte de rang"
+msgstr ""
+
+msgid "Appliquer la modification"
+msgstr ""
+
+msgid "Arrêter l'événement"
+msgstr ""
+
+msgid "Aucun gain dans ces salons (et leurs fils), ni pour les membres ayant l'un de ces rôles."
+msgstr ""
+
+#, python-format
+msgid "Aucun membre classé ne correspond à « %(q)s »."
+msgstr ""
+
+msgid "Aucun passage pour l'instant"
+msgstr ""
+
+msgid "Aucun résultat"
+msgstr ""
+
+msgid "Aucun rôle boosté."
+msgstr ""
+
+msgid "Aucun salon boosté."
+msgstr ""
+
+msgid "Aucune récompense"
+msgstr ""
+
+msgid "Aujourd'hui à 21:04"
+msgstr ""
+
+#, python-format
+msgid "Avec ces réglages, il faut %(msg)s ou %(voice)s pour atteindre le niveau %(lvl)s."
+msgstr ""
+
+msgid "Braise"
+msgstr ""
+
+msgid "Carte de rang"
+msgstr ""
+
+msgid "Cette commande s'utilise uniquement sur un serveur."
+msgstr ""
+
+msgid "Changer de thème"
+msgstr ""
+
+msgid "Chaque montée de niveau apparaîtra ici, avec son heure."
+msgstr ""
+
+msgid "Choisissez un salon pour les annonces de niveau (ou un autre mode)."
+msgstr ""
+
+msgid "Classement"
+msgstr ""
+
+msgid "Classement complet"
+msgstr ""
+
+msgid "Classement public"
+msgstr ""
+
+msgid "Classique"
+msgstr ""
+
+msgid "Code couleur"
+msgstr ""
+
+msgid "Code source AGPL-3.0"
+msgstr ""
+
+msgid "Confirmation manquante : rien n'a été effacé."
+msgstr ""
+
+msgid "Contenu"
+msgstr ""
+
+msgid "Couleur d'accent"
+msgstr ""
+
+msgid "Couleurs"
+msgstr ""
+
+msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
+msgstr ""
+
+#, python-format
+msgid "Date de fin invalide : elle doit être dans le futur (au plus %(days)s jours)."
+msgstr ""
+
+msgid "Derniers passages de niveau"
+msgstr ""
+
+msgid "Discussion au rythme maximal"
+msgstr ""
+
+msgid "Durée :"
+msgstr ""
+
+msgid "Durées rapides"
+msgstr ""
+
+msgid "Définir"
+msgstr ""
+
+msgid "Délai (secondes)"
+msgstr ""
+
+msgid "Désactivé"
+msgstr ""
+
+msgid "Détendu"
+msgstr ""
+
+msgid "Effacer la recherche"
+msgstr ""
+
+msgid "Enregistrer les récompenses et la carte"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Envoyer dans un embed (couleur d'accent de la carte de rang)"
+msgstr ""
+
+msgid ""
+"Estimation à partir des réglages ci-dessus (gain moyen, sans multiplicateur ni boost). Le délai donne le "
+"rythme maximal."
+msgstr ""
+
+msgid "Ex. http://192.0.2.10:8790"
+msgstr ""
+
+msgid "Exclusions"
+msgstr ""
+
+msgid "Exporter le CSV"
+msgstr ""
+
+msgid "Fin de l'événement"
+msgstr ""
+
+msgid "Fond"
+msgstr ""
+
+msgid "Forêt"
+msgstr ""
+
+#, python-brace-format
+msgid "GG {user}, niveau {level} atteint"
+msgstr ""
+
+msgid "Gagner de l'XP en vocal"
+msgstr ""
+
+msgid "Gain d'XP"
+msgstr ""
+
+msgid "Garder les anciens rôles récompenses (sinon seul le plus haut est conservé)"
+msgstr ""
+
+msgid "Graphite"
+msgstr ""
+
+msgid "Id du rôle"
+msgstr ""
+
+msgid "Id du salon"
+msgstr ""
+
+msgid "Ids de rôles, séparés par des virgules"
+msgstr ""
+
+msgid "Ids de salons, séparés par des virgules"
+msgstr ""
+
+msgid "Ignorer les bots"
+msgstr ""
+
+msgid "Image de fond (facultatif)"
+msgstr ""
+
+msgid "Inactif"
+msgstr ""
+
+msgid "Indiquez un niveau"
+msgstr ""
+
+msgid "Informations affichées en plus du niveau et de la progression."
+msgstr ""
+
+msgid "L'accent colore l'anneau de l'avatar, la barre et le niveau."
+msgstr ""
+
+msgid "L'adresse publique doit commencer par http:// ou https://."
+msgstr ""
+
+msgid "L'image de fond de la carte doit être une adresse https://."
+msgstr ""
+
+#, python-format
+msgid "La carte affichée par %(cmd)s, avec des données d'exemple. Elle se met à jour à chaque changement."
+msgstr ""
+
+msgid "Lancer l'XP boostée"
+msgstr ""
+
+msgid "Le classement est vide"
+msgstr ""
+
+msgid "Le message principal fait aussi partie du tirage."
+msgstr ""
+
+msgid "Le module Niveaux & XP est désactivé."
+msgstr ""
+
+msgid ""
+"Le plus grand multiplicateur parmi les rôles du membre, multiplié par celui du salon. 0 = aucun gain, "
+"maximum ×10."
+msgstr ""
+
+msgid "Le podium se remplira dès que les membres gagneront de l'XP en discutant ou en vocal."
+msgstr ""
+
+#, python-format
+msgid ""
+"Le rôle du bot est sous %(roles)s : il ne pourra pas l'attribuer. Remontez le rôle du bot au-dessus dans "
+"les paramètres du serveur."
+msgstr ""
+
+msgid "Les bots ne gagnent pas d'XP."
+msgstr ""
+
+msgid "Membre"
+msgstr ""
+
+msgid "Membre concerné"
+msgstr ""
+
+msgid "Membre introuvable dans le classement."
+msgstr ""
+
+msgid "Membre ou opération invalide."
+msgstr ""
+
+msgid "Membre à afficher (toi par défaut)"
+msgstr ""
+
+msgid "Membres classés"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Message privé"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "Messages comptés"
+msgstr ""
+
+msgid "Modifier l'XP"
+msgstr ""
+
+msgid "Multiplicateur"
+msgstr ""
+
+msgid ""
+"Multiplicateur global temporaire, appliqué en plus des autres. Rien n'est publié tant que vous ne lancez "
+"pas l'événement."
+msgstr ""
+
+msgid "Multiplicateur invalide : choisissez ×1,5, ×2 ou ×3."
+msgstr ""
+
+msgid "Multiplicateurs"
+msgstr ""
+
+#, python-format
+msgid "Niv. %(level)s"
+msgstr ""
+
+msgid "Niveau"
+msgstr ""
+
+#, python-format
+msgid "Niveau %(old)s → %(new)s"
+msgstr ""
+
+msgid "Niveau 1"
+msgstr ""
+
+#, python-format
+msgid "Niveau 50 · %(xp)s XP"
+msgstr ""
+
+msgid "Niveau le plus haut"
+msgstr ""
+
+msgid "Niveau visé"
+msgstr ""
+
+msgid "Niveaux & XP"
+msgstr ""
+
+#, python-format
+msgid "Niveaux : niveau %(level)s"
+msgstr ""
+
+msgid "Nuit"
+msgstr ""
+
+msgid "Océan"
+msgstr ""
+
+msgid "Opération"
+msgstr ""
+
+msgid "Opération à effectuer"
+msgstr ""
+
+msgid "Ouvrir le classement"
+msgstr ""
+
+msgid "Où annoncer"
+msgstr ""
+
+#, python-format
+msgid "Page %(page)s / %(pages)s"
+msgstr ""
+
+msgid "Page consultable sans connexion :"
+msgstr ""
+
+msgid "Page précédente"
+msgstr ""
+
+msgid "Page suivante"
+msgstr ""
+
+msgid "Par rôle"
+msgstr ""
+
+msgid "Par salon"
+msgstr ""
+
+msgid "Passages de niveau (7 j)"
+msgstr ""
+
+msgid "Personne n'a encore gagné d'XP"
+msgstr ""
+
+msgid "Personne n'a encore gagné d'XP."
+msgstr ""
+
+msgid "Personne n'a encore gagné d'XP. Le premier message ouvrira le bal."
+msgstr ""
+
+msgid "Podium"
+msgstr ""
+
+msgid "Podium vide"
+msgstr ""
+
+msgid "Progression"
+msgstr ""
+
+msgid "Préréglages"
+msgstr ""
+
+msgid "Quantité d'XP"
+msgstr ""
+
+msgid "Rang"
+msgstr ""
+
+msgid "Rapide"
+msgstr ""
+
+msgid "Rechercher un membre"
+msgstr ""
+
+msgid ""
+"Remet à zéro l'XP, les niveaux, les statistiques et l'historique des passages de tous les membres. "
+"Irréversible."
+msgstr ""
+
+msgid "Retirer"
+msgstr ""
+
+msgid "Retirer ce palier"
+msgstr ""
+
+msgid "Récompenses et carte"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages des niveaux enregistrés."
+msgstr ""
+
+msgid "Réinitialiser"
+msgstr ""
+
+#, python-format
+msgid "Réinitialiser l'XP de %(name)s ?"
+msgstr ""
+
+msgid "Réinitialiser l'XP de tout le monde"
+msgstr ""
+
+msgid "Rôle"
+msgstr ""
+
+msgid ""
+"Rôle attribué en atteignant le niveau indiqué. Les paliers se trient d'eux-mêmes. Le bot doit avoir « Gérer"
+" les rôles » et un rôle au-dessus des récompenses."
+msgstr ""
+
+msgid "Rôle au-dessus du bot"
+msgstr ""
+
+msgid "Rôles récompenses"
+msgstr ""
+
+msgid "Rôles sans XP"
+msgstr ""
+
+msgid "Sable"
+msgstr ""
+
+msgid "Salon courant"
+msgstr ""
+
+msgid "Salon de l'annonce"
+msgstr ""
+
+msgid "Salon fixe"
+msgstr ""
+
+msgid "Salon fixe (si choisi)"
+msgstr ""
+
+msgid "Salons sans XP"
+msgstr ""
+
+msgid "Seulement si le membre n'est pas seul, pas en sourdine totale et pas dans le salon AFK."
+msgstr ""
+
+msgid "Simulateur"
+msgstr ""
+
+msgid "Système de niveaux en pause"
+msgstr ""
+
+#, python-format
+msgid "Tapez %(code)s pour confirmer"
+msgstr ""
+
+msgid "Thème clair / sombre"
+msgstr ""
+
+msgid "Tirer le message au hasard parmi plusieurs variantes"
+msgstr ""
+
+#, python-format
+msgid "Total %(old)s → **%(new)s** XP · niveau %(old_level)s → **%(level)s**."
+msgstr ""
+
+#, python-format
+msgid "Total : %(xp)s XP"
+msgstr ""
+
+msgid "Variables :"
+msgstr ""
+
+msgid "Variantes (une par ligne)"
+msgstr ""
+
+msgid "Vocal"
+msgstr ""
+
+msgid "Vue d'ensemble"
+msgstr ""
+
+msgid "Week-end (48 h)"
+msgstr ""
+
+msgid "XP boostée"
+msgstr ""
+
+#, python-format
+msgid "XP boostée %(factor)s jusqu'au %(date)s"
+msgstr ""
+
+#, python-format
+msgid "XP boostée %(factor)s lancée jusqu'au %(date)s."
+msgstr ""
+
+msgid "XP cumulée"
+msgstr ""
+
+msgid "XP cumulée par niveau, du niveau 1 au niveau 50"
+msgstr ""
+
+#, python-format
+msgid "XP de %(name)s : %(old)s → %(new)s (niveau %(level)s)."
+msgstr ""
+
+#, python-format
+msgid "XP de %(name)s réinitialisée."
+msgstr ""
+
+#, python-format
+msgid ""
+"XP de tout le serveur réinitialisée (%(n)s membre). Les rôles récompenses déjà attribués ne sont pas "
+"retirés."
+msgid_plural ""
+"XP de tout le serveur réinitialisée (%(n)s membres). Les rôles récompenses déjà attribués ne sont pas "
+"retirés."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "XP gagnée"
+msgstr ""
+
+msgid "XP maximum"
+msgstr ""
+
+msgid "XP minimum"
+msgstr ""
+
+msgid "XP par message et en vocal, niveaux, cartes de rang, classement et rôles récompenses."
+msgstr ""
+
+msgid "XP par minute en vocal"
+msgstr ""
+
+msgid "XP tirée au hasard entre le minimum et le maximum, pour un seul message par délai."
+msgstr ""
+
+msgid "XP total"
+msgstr ""
+
+msgid "XP totale distribuée"
+msgstr ""
+
+msgid "XP vocal"
+msgstr ""
+
+msgid "Zone dangereuse"
+msgstr ""
+
+#, python-format
+msgid "[Voir sur le site](%(url)s)"
+msgstr ""
+
+msgid "action"
+msgstr ""
+
+msgid "ajouter"
+msgstr ""
+
+msgctxt "motif de date Babel"
+msgid "dd/MM 'à' HH:mm"
+msgstr ""
+
+msgid "définir"
+msgstr ""
+
+#, python-format
+msgid "il y a %(n)s h"
+msgstr ""
+
+#, python-format
+msgid "il y a %(n)s j"
+msgstr ""
+
+#, python-format
+msgid "il y a %(n)s min"
+msgstr ""
+
+msgid "introuvable"
+msgstr ""
+
+msgid "membre"
+msgstr ""
+
+msgid "quantité"
+msgstr ""
+
+msgid "retirer"
+msgstr ""
+
+msgid "y renvoie si l'adresse est renseignée."
+msgstr ""
+
+msgid "« Salon courant » : là où le membre a écrit."
+msgstr ""
+
+msgid "Événement XP boostée arrêté."
+msgstr ""
+
+msgid "à l'instant"
+msgstr ""
+
+msgid "— (aucun gain par message)"
+msgstr ""
+
+msgid "— (vocal désactivé)"
+msgstr ""
+
+msgid "— choisir —"
+msgstr ""
+
+#, python-format
+msgid "≈ %(h)s h de vocal"
+msgstr ""
+
+#, python-format
+msgid "≈ %(n)s messages"
+msgstr ""
+
+#, python-format
+msgid "≈ %(xp)s XP au total · ≈ %(msgs)s messages"
+msgstr ""
+
+#, python-format
+msgid "✅ %(member)s a maintenant **%(xp)s** XP (niveau **%(level)s**)."
+msgstr ""
+
+#, python-brace-format
+msgid "🎉 Bravo {user}, tu passes au **niveau {level}** !"
+msgstr ""
+
+msgid "🏆 Classement"
+msgstr ""
+
+msgid "🏆 Classement du serveur"
+msgstr ""
+
+msgid "🏆 Passage de niveau"
+msgstr ""
+
+#, python-format
+msgid ""
+"🚀 **XP boostée %(factor)s** jusqu'au %(until)s (%(rel)s) ! Chaque message et chaque minute de vocal "
+"rapporte davantage."
+msgstr ""
+
+msgid "🛠️ XP modifiée"
+msgstr ""
+

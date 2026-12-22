@@ -1,0 +1,1519 @@
+# Catalogue de traduction DiscordiaBot (domaine economy), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: economy 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid " (indisponible)"
+msgstr " (unavailable)"
+
+#, python-format
+msgid " · expire <t:%(ts)s:R>"
+msgstr " · expires <t:%(ts)s:R>"
+
+#, python-format
+msgid "#%(rank)s au classement"
+msgstr "Ranked #%(rank)s"
+
+#, python-format
+msgid "%(challenger)s défie %(target)s pour **%(amount)s** chacun. Réponse attendue <t:%(ts)s:R>."
+msgstr "%(challenger)s challenges %(target)s for **%(amount)s** each. Answer expected <t:%(ts)s:R>."
+
+#, python-format
+msgid "%(game)s est désactivé."
+msgstr "%(game)s is turned off."
+
+#, python-format
+msgid "%(n)s j"
+msgstr "%(n)s d"
+
+#, python-format
+msgid "%(n)s par membre"
+msgstr "%(n)s per member"
+
+#, python-format
+msgid "%(name)s en circulation, gagnés en discutant, en vocal et aux mini-jeux."
+msgstr "%(name)s in circulation, earned by chatting, in voice and in the mini-games."
+
+#, python-format
+msgid "%(name)s n'a pas assez de pièces pour suivre cette mise."
+msgstr "%(name)s does not have enough coins to match this bet."
+
+#, python-format
+msgid "%(num)s membre classé"
+msgid_plural "%(num)s membres classés"
+msgstr[0] "%(num)s ranked member"
+msgstr[1] "%(num)s ranked members"
+
+#, python-format
+msgid "%(symbol)s Les plus riches"
+msgstr "%(symbol)s Richest members"
+
+#, python-format
+msgid "%(symbol)s Portefeuille de %(name)s"
+msgstr "%(symbol)s %(name)s's wallet"
+
+#, python-format
+msgid "%(who)s ajoute %(amount)s pour <@%(uid)s> (%(name)s)."
+msgstr "%(who)s adds %(amount)s for <@%(uid)s> (%(name)s)."
+
+#, python-format
+msgid "%(who)s définit %(amount)s pour <@%(uid)s> (%(name)s)."
+msgstr "%(who)s sets %(amount)s for <@%(uid)s> (%(name)s)."
+
+#, python-format
+msgid "%(who)s retire %(amount)s pour <@%(uid)s> (%(name)s)."
+msgstr "%(who)s removes %(amount)s for <@%(uid)s> (%(name)s)."
+
+msgid "(actuellement inactif : aucun bonus versé)"
+msgstr "(currently off: no bonus paid)"
+
+msgid "(pseudos et soldes seulement)."
+msgstr "(usernames and balances only)."
+
+#, python-format
+msgid "**%(status)s** · mise %(bet)s · résultat %(result)s"
+msgstr "**%(status)s** · bet %(bet)s · result %(result)s"
+
+msgid "/daily"
+msgstr "/daily"
+
+msgid "/work"
+msgstr "/work"
+
+msgid "/work par jour"
+msgstr "/work per day"
+
+msgid "0 = sans limite"
+msgstr "0 = no limit"
+
+#, python-format
+msgid "<@%(by)s> a refusé ou annulé le duel. La mise a été rendue."
+msgstr "<@%(by)s> declined or cancelled the duel. The bet was returned."
+
+#, python-format
+msgid "<@%(other)s> n'a pas répondu à temps. La mise de <@%(user)s> (%(bet)s) a été rendue."
+msgstr "<@%(other)s> did not answer in time. <@%(user)s>'s bet (%(bet)s) was returned."
+
+#, python-format
+msgid "<@%(uid)s> (%(name)s) achète **%(item)s** pour %(price)s."
+msgstr "<@%(uid)s> (%(name)s) buys **%(item)s** for %(price)s."
+
+#, python-format
+msgid "<@%(uid)s> (%(name)s) gagne %(amount)s net au jeu %(game)s."
+msgstr "<@%(uid)s> (%(name)s) wins %(amount)s net at %(game)s."
+
+#, python-format
+msgid "<@%(winner)s> bat <@%(loser)s> et empoche %(amount)s."
+msgstr "<@%(winner)s> beats <@%(loser)s> and pockets %(amount)s."
+
+msgid ""
+"<code>/daily</code> une fois par jour (heure de Paris). Chaque jour consécutif ajoute le bonus de série, "
+"jusqu'au plafond. Un jour manqué remet la série à 1."
+msgstr ""
+"<code>/daily</code> once a day (Paris time). Each consecutive day adds the streak bonus, up to the cap. A "
+"missed day resets the streak to 1."
+
+msgid ""
+"<code>/defi-du-jour</code> publie la question du jour avec quatre boutons. Une seule réponse par membre et "
+"par jour (heure de Paris)."
+msgstr ""
+"<code>/daily-quiz</code> posts the question of the day with four buttons. One answer per member per day "
+"(Paris time)."
+
+msgid ""
+"<code>/payer</code>. La taxe est prélevée en plus du montant envoyé. Les comptes Discord trop récents ne "
+"peuvent ni envoyer ni recevoir."
+msgstr ""
+"<code>/pay</code>. The tax is charged on top of the amount sent. Discord accounts that are too new can "
+"neither send nor receive."
+
+msgid "<code>/work</code> donne un montant aléatoire avec une phrase de métier gaming, toutes les N heures."
+msgstr "<code>/work</code> gives a random amount with a gaming job line, every N hours."
+
+msgid "Accepter"
+msgstr "Accept"
+
+msgid "Achat en boutique"
+msgstr "Shop purchase"
+
+msgid "Achat impossible : solde ou stock insuffisant."
+msgstr "Purchase impossible: not enough balance or stock."
+
+msgid "Achats actifs"
+msgstr "Active purchases"
+
+msgid ""
+"Achats, ajustements et gros gains partent dans le journal (module Journaux). Les articles personnalisés "
+"sont signalés dans le salon du staff."
+msgstr ""
+"Purchases, adjustments and big wins go to the log (Logs module). Custom items are reported in the staff "
+"channel."
+
+msgid "Acheter un article…"
+msgstr "Buy an item…"
+
+msgid "Action inconnue."
+msgstr "Unknown action."
+
+msgid "Activer /daily"
+msgstr "Turn on /daily"
+
+msgid "Activer /work"
+msgstr "Turn on /work"
+
+msgid "Activer le défi du jour"
+msgstr "Turn on the daily challenge"
+
+msgid "Adresse :"
+msgstr "Address:"
+
+msgid "Affiche ton solde (ou celui d'un membre)."
+msgstr "Show your balance (or a member's)."
+
+msgid "Ajout par le staff"
+msgstr "Added by staff"
+
+msgid "Ajouter un article"
+msgstr "Add an item"
+
+msgid "Ajouter une question"
+msgstr "Add a question"
+
+msgid "Ajouter, modifier ou retirer les questions du défi du jour"
+msgstr "Add, edit or remove daily challenge questions"
+
+msgid ""
+"Ajoutez un premier article : un rôle de couleur à 1 500 pièces ou un rôle VIP de 7 jours à 2 500 pièces "
+"conviennent aux gains par défaut."
+msgstr "Add a first item: a colour role at 1,500 coins or a 7-day VIP role at 2,500 coins suit the default earnings."
+
+msgid "Ajuster le solde"
+msgstr "Adjust the balance"
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "Appliquer l'ajustement"
+msgstr "Apply the adjustment"
+
+msgid "Article"
+msgstr "Item"
+
+msgid "Article introuvable."
+msgstr "Item not found."
+
+msgid "Article personnalisé"
+msgstr "Custom item"
+
+#, python-format
+msgid "Article « %(name)s » ajouté."
+msgstr "Item “%(name)s” added."
+
+#, python-format
+msgid "Article « %(name)s » modifié."
+msgstr "Item “%(name)s” updated."
+
+#, python-format
+msgid "Article « %(name)s » supprimé. Les achats déjà faits restent valables."
+msgstr "Item “%(name)s” deleted. Purchases already made remain valid."
+
+msgid "Articles"
+msgstr "Items"
+
+msgid "Au plus un par délai."
+msgstr "At most one per cooldown."
+
+msgid "Aucun portefeuille"
+msgstr "No wallet"
+
+#, python-format
+msgid "Aucun portefeuille ne correspond à « %(q)s »."
+msgstr "No wallet matches “%(q)s”."
+
+msgid "Aucun résultat"
+msgstr "No results"
+
+msgid "Aucun salon choisi : partout. Par défaut : 🤖│commandes-bot."
+msgstr "No channel chosen: everywhere. Default: 🤖│commandes-bot."
+
+msgid "Aucune opération"
+msgstr "No operations"
+
+msgid "Aucune question disponible."
+msgstr "No question available."
+
+msgid "Aucune transaction"
+msgstr "No transactions"
+
+msgid "Aujourd'hui"
+msgstr "Today"
+
+msgid "Autoriser les paiements"
+msgstr "Allow payments"
+
+#, python-format
+msgid "Avantage maison (%%)"
+msgstr "House edge (%%)"
+
+msgid "Avantage maison et salons autorisés"
+msgstr "House edge and allowed channels"
+
+msgid "Banque de questions"
+msgstr "Question bank"
+
+msgid "Banque de questions intégrée restaurée."
+msgstr "Built-in question bank restored."
+
+msgid "Blackjack"
+msgstr "Blackjack"
+
+msgid ""
+"Blackjack : boutons Tirer / Rester, partie remboursée après 2 min sans réponse. Duel : le défié a 60 s pour"
+" accepter, sinon la mise est rendue."
+msgstr ""
+"Blackjack: Hit / Stand buttons, game refunded after 2 min without a reply. Duel: the challenged member has "
+"60 s to accept, otherwise the bet is returned."
+
+msgid "Blackjack remboursé"
+msgstr "Blackjack refunded"
+
+msgid "Bonne réponse"
+msgstr "Correct answer"
+
+#, python-format
+msgid "Bonne réponse : choix %(c)s"
+msgstr "Correct answer: choice %(c)s"
+
+msgid "Bonus par jour de série"
+msgstr "Bonus per streak day"
+
+msgid "Bonus par niveau"
+msgstr "Bonus per level"
+
+msgid "Bonus versé à chaque niveau gagné"
+msgstr "Bonus paid for each level gained"
+
+msgid "Boost d'XP personnel"
+msgstr "Personal XP boost"
+
+msgid "Boutique"
+msgstr "Shop"
+
+#, python-format
+msgid "Boutique : %(item)s"
+msgstr "Shop: %(item)s"
+
+msgid "Boutique : changement de couleur"
+msgstr "Shop: colour change"
+
+#, python-format
+msgid "Boutique : fin de %(item)s"
+msgstr "Shop: end of %(item)s"
+
+msgid "Boutique vide"
+msgstr "Empty shop"
+
+msgid "Ce duel a expiré."
+msgstr "This duel has expired."
+
+msgid "Ce duel est déjà terminé."
+msgstr "This duel is already over."
+
+msgid "Ce duel ne te concerne pas."
+msgstr "This duel is not about you."
+
+msgid "Ce défi est terminé : lance /defi-du-jour pour celui d'aujourd'hui."
+msgstr "This challenge is over: run /daily-quiz for today's."
+
+msgid "Ce n'est pas ta partie : lance la tienne avec /blackjack."
+msgstr "This is not your game: start yours with /blackjack."
+
+msgid "Cet article n'est plus en vente."
+msgstr "This item is no longer for sale."
+
+msgid "Cet article n'existe plus."
+msgstr "This item no longer exists."
+
+msgid "Cette commande s'utilise uniquement sur le serveur."
+msgstr "This command can only be used on the server."
+
+msgid "Cette partie est terminée."
+msgstr "This game is over."
+
+msgid "Changer de thème"
+msgstr "Change theme"
+
+msgid "Chaque gain, paiement, achat et mise apparaîtra ici."
+msgstr "Every earning, payment, purchase and bet will appear here."
+
+msgid "Choisis pile ou face."
+msgstr "Choose heads or tails."
+
+msgid "Choisis un article."
+msgstr "Choose an item."
+
+msgid "Choisis un autre membre (pas toi, pas un bot)."
+msgstr "Choose another member (not yourself, not a bot)."
+
+msgid "Choisissez le rôle donné par cet article."
+msgstr "Choose the role this item gives."
+
+msgid "Choisissez un rôle de couleur existant : acheter une couleur retire les autres couleurs de la boutique."
+msgstr "Choose an existing colour role: buying a colour removes the other shop colours."
+
+#, python-format
+msgid "Choix %(c)s"
+msgstr "Choice %(c)s"
+
+#, python-format
+msgid "Choix %(c)s (facultatif)"
+msgstr "Choice %(c)s (optional)"
+
+msgid "Choix et bonne réponse"
+msgstr "Choices and correct answer"
+
+msgid "Classement"
+msgstr "Leaderboard"
+
+msgid ""
+"Cochez la bonne réponse à gauche de chaque choix. Les questions tournent dans un ordre mélangé, sans "
+"répétition avant la fin de la banque."
+msgstr ""
+"Tick the correct answer to the left of each choice. Questions rotate in a shuffled order, with no repeat "
+"until the bank is used up."
+
+msgid "Code source AGPL-3.0"
+msgstr "AGPL-3.0 source code"
+
+msgid "Combien gagne par jour un membre actif avec ces réglages"
+msgstr "How much an active member earns per day with these settings"
+
+msgid ""
+"Combien gagne par jour un membre actif avec ces réglages, hors mini-jeux et bonus de niveau. Valeurs "
+"moyennes, mises à jour pendant la saisie."
+msgstr ""
+"How much an active member earns per day with these settings, excluding mini-games and level bonuses. "
+"Average values, updated as you type."
+
+msgid "Conserver l'historique des transactions (jours, 0 = illimité)"
+msgstr "Keep transaction history (days, 0 = unlimited)"
+
+msgid "Couleur de pseudo"
+msgstr "Name colour"
+
+#, python-format
+msgid "Croupier (%(v)s)"
+msgstr "Dealer (%(v)s)"
+
+msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
+msgstr "Ctrl/Cmd + click to select several."
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Destinataire"
+msgstr "Recipient"
+
+msgid "Deux symboles identiques"
+msgstr "Two identical symbols"
+
+msgid "Donne, retire ou définit le solde d'un membre."
+msgstr "Give, remove or set a member's balance."
+
+msgid "Donner"
+msgstr "Give"
+
+msgid "Donnez un nom à l'article."
+msgstr "Give the item a name."
+
+msgid "Duel"
+msgstr "Duel"
+
+msgid "Duel introuvable."
+msgstr "Duel not found."
+
+msgid "Duel remboursé"
+msgstr "Duel refunded"
+
+msgid "Durée (heures)"
+msgstr "Duration (hours)"
+
+msgid "Durée (jours)"
+msgstr "Duration (days)"
+
+msgid "Défi du jour"
+msgstr "Daily challenge"
+
+msgid "Défie un membre : le gagnant empoche les deux mises."
+msgstr "Challenge a member: the winner takes both bets."
+
+msgid "Définir"
+msgstr "Set"
+
+#, python-format
+msgid "Défis enregistrés : %(n)s question."
+msgid_plural "Défis enregistrés : %(n)s questions."
+msgstr[0] "Challenges saved: %(n)s question."
+msgstr[1] "Challenges saved: %(n)s questions."
+
+msgid "Délai (heures)"
+msgstr "Cooldown (hours)"
+
+msgid "Délai (s)"
+msgstr "Cooldown (s)"
+
+msgid "Délai (secondes)"
+msgstr "Cooldown (seconds)"
+
+msgid "Dépassé (plus de 21)"
+msgstr "Bust (over 21)"
+
+msgid "Dés"
+msgstr "Dice"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "En vente"
+msgstr "On sale"
+
+msgid "Enregistrer l'article"
+msgstr "Save the item"
+
+msgid "Enregistrer les gains"
+msgstr "Save the earnings"
+
+msgid "Enregistrer les jeux et défis"
+msgstr "Save games and challenges"
+
+#, python-format
+msgid "Entre 0 et 20. 3 %% : à pile ou face, un gain rapporte 97 %% de la mise."
+msgstr "Between 0 and 20. 3 %%: in coin flip, a win pays 97 %% of the bet."
+
+msgid "Envoie des pièces à un membre."
+msgstr "Send coins to a member."
+
+msgid "Ex. Quel studio a créé Hollow Knight ?"
+msgstr "E.g. Which studio made Hollow Knight?"
+
+#, python-format
+msgid "Expire <t:%(ts)s:R>."
+msgstr "Expires <t:%(ts)s:R>."
+
+msgid "Face"
+msgstr "Tails"
+
+msgid "Fermer la fiche"
+msgstr "Close the profile"
+
+msgid "Flux des 7 derniers jours"
+msgstr "Flows over the last 7 days"
+
+msgid "Gagner des pièces en vocal"
+msgstr "Earn coins in voice"
+
+msgid "Gagner des pièces en écrivant"
+msgstr "Earn coins by writing"
+
+msgid "Gagné"
+msgstr "Earned"
+
+#, python-format
+msgid "Gagné : **%(amount)s** (net %(net)s)."
+msgstr "Won: **%(amount)s** (net %(net)s)."
+
+msgid "Gagné au total"
+msgstr "Total earned"
+
+msgid "Gain brut en multiple de la mise, avec l'avantage maison enregistré."
+msgstr "Gross win as a multiple of the bet, with the saved house edge."
+
+msgid "Gains"
+msgstr "Earnings"
+
+msgid "Gros gain journalisé à partir de"
+msgstr "Big win logged from"
+
+msgid "Historique"
+msgstr "History"
+
+msgid "Id du rôle"
+msgstr "Role ID"
+
+msgid "Identifiant de membre invalide."
+msgstr "Invalid member id."
+
+msgid "Ids de salons, séparés par des virgules"
+msgstr "Channel IDs, separated by commas"
+
+msgid "Il faut au moins une question complète (texte, deux choix et la bonne réponse)."
+msgstr "At least one complete question is needed (text, two choices and the correct answer)."
+
+msgid "Il te manque le rôle requis pour cet article."
+msgstr "You are missing the role required for this item."
+
+msgid "Illimité"
+msgstr "Unlimited"
+
+msgid "Introuvable"
+msgstr "Not found"
+
+msgid "Inventaire"
+msgstr "Inventory"
+
+msgid "Jeux"
+msgstr "Games"
+
+msgid "Jeux et défis"
+msgstr "Games and challenges"
+
+msgid "Jeux et défis enregistrés."
+msgstr "Games and challenges saved."
+
+#, python-format
+msgid "Joueur : %(name)s"
+msgstr "Player: %(name)s"
+
+#, python-brace-format
+msgid "Jour 1 : {base} · plafond atteint au jour {cap} : {top} par jour."
+msgstr "Day 1: {base} · cap reached on day {cap}: {top} per day."
+
+msgid "Journal et vitrine"
+msgstr "Log and showcase"
+
+msgid "Journalisé, comme <code>/coins</code>. Retirer ne descend jamais sous 0."
+msgstr "Logged, like <code>/coins</code>. Removing never goes below 0."
+
+msgid "L'achat est signalé dans le salon du staff, qui le traite à la main."
+msgstr "The purchase is reported in the staff channel, which handles it by hand."
+
+msgid "L'économie est désactivée pour le moment."
+msgstr "The economy is turned off for now."
+
+msgid "L'économie est désactivée."
+msgstr "The economy is turned off."
+
+msgid "La boutique est vide pour l'instant."
+msgstr "The shop is empty for now."
+
+msgid "La commande travail est désactivée."
+msgstr "The work command is turned off."
+
+msgid "La question gaming du jour : une seule réponse par membre."
+msgstr "Today's gaming question: one answer per member."
+
+msgid "La récompense quotidienne est désactivée."
+msgstr "The daily reward is turned off."
+
+msgid "Lance deux dés contre le bot : le plus haut total gagne."
+msgstr "Roll two dice against the bot: the highest total wins."
+
+msgid "Le boost d'XP n'est pas disponible : le module Niveaux est inactif."
+msgstr "The XP boost is not available: the Levels module is off."
+
+#, python-format
+msgid "Le bot gagne, tu perds %(amount)s."
+msgstr "The bot wins, you lose %(amount)s."
+
+msgid "Le bot n'a pas pu te donner le rôle : tu as été remboursé. Préviens le staff."
+msgstr "The bot could not give you the role: you were refunded. Tell the staff."
+
+msgid "Le classement est vide"
+msgstr "The leaderboard is empty"
+
+msgid "Le défi du jour est désactivé."
+msgstr "The daily challenge is turned off."
+
+msgid "Le montant doit être positif."
+msgstr "The amount must be positive."
+
+msgid "Le premier qui trouve"
+msgstr "The first to find it"
+
+msgid "Le rôle de cet article est introuvable : préviens le staff."
+msgstr "The role for this item cannot be found: tell the staff."
+
+msgid "Les 10 membres les plus riches."
+msgstr "The 10 richest members."
+
+msgid "Les bots n'ont pas de portefeuille."
+msgstr "Bots have no wallet."
+
+#, python-format
+msgid "Les comptes Discord de moins de %(n)s jour ne peuvent ni envoyer ni recevoir de paiements."
+msgid_plural "Les comptes Discord de moins de %(n)s jours ne peuvent ni envoyer ni recevoir de paiements."
+msgstr[0] "Discord accounts younger than %(n)s day can neither send nor receive payments."
+msgstr[1] "Discord accounts younger than %(n)s days can neither send nor receive payments."
+
+msgid ""
+"Les membres reçoivent leurs premières pièces en discutant, en vocal ou avec /daily une fois le module "
+"activé."
+msgstr "Members get their first coins by chatting, in voice or with /daily once the module is on."
+
+#, python-format
+msgid "Les mini-jeux se jouent dans %(where)s."
+msgstr "Mini-games are played in %(where)s."
+
+msgid "Les paiements entre membres sont désactivés."
+msgstr "Payments between members are turned off."
+
+msgid "Les plus riches"
+msgstr "Richest members"
+
+#, python-format
+msgid "Limite atteinte (%(limit)s par membre)."
+msgstr "Limit reached (%(limit)s per member)."
+
+msgid "Limite par membre"
+msgstr "Limit per member"
+
+msgid "Lu dans l'historique du module Niveaux & XP"
+msgstr "Read from the Levels & XP module history"
+
+msgid "Machine à sous"
+msgstr "Slot machine"
+
+msgid "Masse monétaire"
+msgstr "Money supply"
+
+msgid "Maximum"
+msgstr "Maximum"
+
+msgid "Membre"
+msgstr "Member"
+
+msgid "Membre concerné"
+msgstr "Member concerned"
+
+msgid "Membre défié"
+msgstr "Challenged member"
+
+msgid "Membre à afficher (toi par défaut)"
+msgstr "Member to show (you by default)"
+
+msgid "Membres"
+msgstr "Members"
+
+msgid "Membres actifs (7 j)"
+msgstr "Active members (7 d)"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Messages comptés par jour"
+msgstr "Messages counted per day"
+
+msgid "Minimum"
+msgstr "Minimum"
+
+msgid "Minutes de vocal par jour"
+msgstr "Voice minutes per day"
+
+#, python-format
+msgid "Mise : **%(bet)s**"
+msgstr "Bet: **%(bet)s**"
+
+msgid "Mise de chacun"
+msgstr "Each player's bet"
+
+#, python-format
+msgid "Mise entre %(lo)s et %(hi)s."
+msgstr "Bet between %(lo)s and %(hi)s."
+
+msgid "Mise max."
+msgstr "Max bet"
+
+msgid "Mise min."
+msgstr "Min bet"
+
+msgid "Mise sur pile ou face."
+msgstr "Bet on heads or tails."
+
+msgid "Mises minimale et maximale, et délai entre deux parties d'un même membre."
+msgstr "Minimum and maximum bets, and the delay between two games by the same member."
+
+msgid "Modifier"
+msgstr "Edit"
+
+#, python-brace-format
+msgid "Modifier « {name} »"
+msgstr "Edit “{name}”"
+
+msgid "Module Niveaux & XP absent : réglage sans effet."
+msgstr "Levels & XP module missing: setting has no effect."
+
+msgid "Monnaie"
+msgstr "Currency"
+
+msgid "Monnaie du serveur, récompenses quotidiennes, boutique de rôles et mini-jeux."
+msgstr "Server currency, daily rewards, role shop and mini-games."
+
+msgid "Montant"
+msgstr "Amount"
+
+msgid "Montant de base"
+msgstr "Base amount"
+
+msgid "Montant misé"
+msgstr "Amount bet"
+
+msgid "Montant à envoyer"
+msgstr "Amount to send"
+
+msgid "Multiplicateur d'XP"
+msgstr "XP multiplier"
+
+msgid "Niveaux inactif"
+msgstr "Levels off"
+
+msgid "Nom"
+msgstr "Name"
+
+msgid "Nom et symbole affichés dans toutes les réponses du bot."
+msgstr "Name and symbol shown in all bot replies."
+
+msgid "Nouvel article"
+msgstr "New item"
+
+msgid "Opération"
+msgstr "Operation"
+
+msgid "Opérations"
+msgstr "Operations"
+
+msgid "Ordre"
+msgstr "Order"
+
+msgid "Origine"
+msgstr "Source"
+
+msgid "Ouvre la boutique du serveur."
+msgstr "Open the server's shop."
+
+msgid "Ouvrir les membres"
+msgstr "Open members"
+
+#, python-format
+msgid "Page %(page)s / %(pages)s · %(num)s membre"
+msgid_plural "Page %(page)s / %(pages)s · %(num)s membres"
+msgstr[0] "Page %(page)s / %(pages)s · %(num)s member"
+msgstr[1] "Page %(page)s / %(pages)s · %(num)s members"
+
+msgid "Page indisponible."
+msgstr "Page unavailable."
+
+msgid "Page précédente"
+msgstr "Previous page"
+
+msgid "Page suivante"
+msgstr "Next page"
+
+msgid "Paiement envoyé"
+msgstr "Payment sent"
+
+msgid "Paiement reçu"
+msgstr "Payment received"
+
+msgid "Paiements entre membres"
+msgstr "Payments between members"
+
+msgid "Par minute, seulement à deux humains ou plus, sans sourdine totale et hors salon AFK."
+msgstr "Per minute, only with two or more humans, not fully deafened and outside the AFK channel."
+
+msgid "Partie en cours"
+msgstr "Game in progress"
+
+msgid "Partie expirée, mise rendue"
+msgstr "Game expired, bet returned"
+
+msgid "Partie introuvable."
+msgstr "Game not found."
+
+msgid "Passage de niveau"
+msgstr "Level up"
+
+#, python-format
+msgid "Patiente encore %(duration)s."
+msgstr "Wait another %(duration)s."
+
+msgid "Perdu"
+msgstr "Lost"
+
+#, python-format
+msgid "Perdu : %(amount)s."
+msgstr "Lost: %(amount)s."
+
+msgid "Personne n'a encore de pièces."
+msgstr "Nobody has any coins yet."
+
+msgid "Personne n'a encore de pièces. Le premier /daily ouvrira le bal."
+msgstr "Nobody has any coins yet. The first /daily will open the ball."
+
+msgid "Petit gain tiré au hasard, une seule fois par délai. Les bots ne gagnent rien."
+msgstr "Small random win, only once per cooldown. Bots earn nothing."
+
+msgid "Pile"
+msgstr "Heads"
+
+msgid "Pile ou face"
+msgstr "Coin flip"
+
+msgid "Pièces créées (7 j)"
+msgstr "Coins created (7 d)"
+
+msgid "Pièces par minute"
+msgstr "Coins per minute"
+
+msgid "Plafond d'envoi par jour"
+msgstr "Daily sending cap"
+
+msgid "Plafond de série (jours)"
+msgstr "Streak cap (days)"
+
+#, python-format
+msgid "Plafond quotidien atteint : tu peux encore envoyer %(amount)s aujourd'hui."
+msgstr "Daily cap reached: you can still send %(amount)s today."
+
+msgid "Plus gros solde"
+msgstr "Biggest balance"
+
+msgid "Portefeuilles"
+msgstr "Wallets"
+
+msgid "Prix de l'article"
+msgstr "Item price"
+
+msgid "Pseudo ou id"
+msgstr "Username or id"
+
+msgid "Publier le classement sans connexion"
+msgstr "Publish the leaderboard without sign-in"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "Qui est récompensé"
+msgstr "Who is rewarded"
+
+#, python-format
+msgid "Raté : la bonne réponse était **%(answer)s**. Rendez-vous demain."
+msgstr "Missed: the correct answer was **%(answer)s**. See you tomorrow."
+
+msgid "Rechercher"
+msgstr "Search"
+
+msgid "Rechercher un membre"
+msgstr "Search for a member"
+
+msgid "Refuser"
+msgstr "Decline"
+
+msgid "Remettre"
+msgstr "Put back on sale"
+
+msgid "Remplacer votre banque par les questions intégrées ?"
+msgstr "Replace your bank with the built-in questions?"
+
+msgid "Restaurer la banque intégrée"
+msgstr "Restore the built-in bank"
+
+msgid "Rester"
+msgstr "Stand"
+
+msgid "Retirer"
+msgstr "Remove"
+
+msgid "Retiré"
+msgstr "Removed"
+
+msgid "Retrait par le staff"
+msgstr "Removed by staff"
+
+msgid "Rien n'a encore été gagné ni dépensé par ce membre."
+msgstr "This member has not earned or spent anything yet."
+
+msgid "Rien pour l'instant : jette un œil à /boutique."
+msgstr "Nothing yet: have a look at /shop."
+
+msgid "Rupture de stock."
+msgstr "Out of stock."
+
+msgid "Règles communes"
+msgstr "Common rules"
+
+msgid "Récompense"
+msgstr "Reward"
+
+msgid "Récompense quotidienne"
+msgstr "Daily reward"
+
+msgid "Récupère ta récompense quotidienne (bonus de série)."
+msgstr "Claim your daily reward (streak bonus)."
+
+msgid "Réglages des gains enregistrés."
+msgstr "Earnings settings saved."
+
+msgid "Réglages des mini-jeux enregistrés."
+msgstr "Mini-games settings saved."
+
+msgid "Rôle donné"
+msgstr "Role given"
+
+msgid "Rôle permanent"
+msgstr "Permanent role"
+
+msgid "Rôle requis (facultatif)"
+msgstr "Required role (optional)"
+
+msgid "Rôle temporaire"
+msgstr "Temporary role"
+
+msgid "Salon du staff"
+msgstr "Staff channel"
+
+msgid "Salon du staff, conservation et classement public"
+msgstr "Staff channel, retention and public leaderboard"
+
+msgid "Salons autorisés"
+msgstr "Allowed channels"
+
+msgid "Salons exclus"
+msgstr "Excluded channels"
+
+msgid "Seul le membre défié peut accepter."
+msgstr "Only the challenged member can accept."
+
+msgid "Simulateur"
+msgstr "Simulator"
+
+#, python-brace-format
+msgid "Soit environ {n} par semaine."
+msgstr "About {n} per week."
+
+msgid "Solde"
+msgstr "Balance"
+
+#, python-format
+msgid "Solde : %(balance)s %(currency)s"
+msgstr "Balance: %(balance)s %(currency)s"
+
+#, python-format
+msgid "Solde : %(old)s → **%(new)s**."
+msgstr "Balance: %(old)s → **%(new)s**."
+
+#, python-format
+msgid "Solde de %(name)s : %(old)s → %(new)s."
+msgstr "%(name)s's balance: %(old)s → %(new)s."
+
+msgid "Solde défini par le staff"
+msgstr "Balance set by staff"
+
+#, python-format
+msgid "Solde insuffisant : il te faut %(amount)s (dont %(tax)s de taxe)."
+msgstr "Insufficient balance: you need %(amount)s (including %(tax)s tax)."
+
+#, python-format
+msgid "Solde insuffisant : il te faut %(amount)s."
+msgstr "Insufficient balance: you need %(amount)s."
+
+msgid "Solde insuffisant pour accepter : le duel est annulé et la mise rendue."
+msgstr "Insufficient balance to accept: the duel is cancelled and the bet returned."
+
+msgid "Solde insuffisant pour cette mise."
+msgstr "Insufficient balance for this bet."
+
+msgid "Solde insuffisant."
+msgstr "Insufficient balance."
+
+msgid "Solde net"
+msgstr "Net balance"
+
+msgid "Stock"
+msgstr "Stock"
+
+msgid "Supprimer l'article"
+msgstr "Delete the item"
+
+msgid "Supprimer la question"
+msgstr "Delete the question"
+
+#, python-format
+msgid "Supprimer « %(name)s » ?"
+msgstr "Delete “%(name)s”?"
+
+msgid "Symbole"
+msgstr "Symbol"
+
+msgid "Série"
+msgstr "Streak"
+
+msgid "Série /daily (jours)"
+msgstr "/daily streak (days)"
+
+msgid "Série quotidienne"
+msgstr "Daily streak"
+
+#, python-format
+msgid "Ta main (%(v)s)"
+msgstr "Your hand (%(v)s)"
+
+msgid "Ta série précédente a été remise à zéro : un jour a été manqué."
+msgstr "Your previous streak was reset: a day was missed."
+
+msgid "Table de la machine à sous"
+msgstr "Slot machine paytable"
+
+msgid "Taxe"
+msgstr "Tax"
+
+#, python-format
+msgid "Taxe (%%)"
+msgstr "Tax (%%)"
+
+msgid "Taxe, plafond et âge minimum du compte"
+msgstr "Tax, cap and minimum account age"
+
+msgid "Tente ta chance à la machine à sous."
+msgstr "Try your luck at the slot machine."
+
+msgid "Tes achats en cours."
+msgstr "Your active purchases."
+
+msgid "Thème clair / sombre"
+msgstr "Light / dark theme"
+
+msgid ""
+"Tirages par <code>random.SystemRandom</code>. L'avantage maison réduit légèrement les gains nets ; il "
+"retire des pièces du circuit et limite l'inflation."
+msgstr ""
+"Draws use <code>random.SystemRandom</code>. The house edge slightly reduces net winnings; it takes coins "
+"out of circulation and limits inflation."
+
+msgid "Tirer"
+msgstr "Hit"
+
+#, python-format
+msgid ""
+"Toi : %(you)s (**%(you_total)s**)\n"
+"Bot : %(bot)s (**%(bot_total)s**)"
+msgstr ""
+"You: %(you)s (**%(you_total)s**)\n"
+"Bot: %(bot)s (**%(bot_total)s**)"
+
+#, python-format
+msgid "Ton solde : **%(balance)s**. Choisis un article dans le menu."
+msgstr "Your balance: **%(balance)s**. Choose an item from the menu."
+
+msgid "Top 10"
+msgstr "Top 10"
+
+msgid "Total par jour"
+msgstr "Total per day"
+
+msgid "Tous ceux qui trouvent"
+msgstr "Everyone who finds it"
+
+msgid "Transactions (7 j)"
+msgstr "Transactions (7 d)"
+
+msgid "Transactions récentes"
+msgstr "Recent transactions"
+
+msgid "Travail"
+msgstr "Work"
+
+msgid "Travaille pour gagner des pièces."
+msgstr "Work to earn coins."
+
+msgid "Tu as commenté un tournoi amateur avec beaucoup d'enthousiasme"
+msgstr "You commentated an amateur tournament with great enthusiasm"
+
+msgid "Tu as construit une base entière pour un ami sur Satisfactory"
+msgstr "You built a whole base for a friend in Satisfactory"
+
+msgid "Tu as créé des cartes personnalisées pour un serveur Minecraft"
+msgstr "You made custom maps for a Minecraft server"
+
+msgid "Tu as doublé un PNJ secondaire dans un jeu narratif"
+msgstr "You voiced a side NPC in a narrative game"
+
+msgid "Tu as déjà ce rôle."
+msgstr "You already have this role."
+
+msgid "Tu as déjà répondu au défi d'aujourd'hui. Rendez-vous demain."
+msgstr "You already answered today's challenge. See you tomorrow."
+
+msgid "Tu as escorté une caravane de marchands dans un MMO"
+msgstr "You escorted a merchant caravan in an MMO"
+
+msgid "Tu as farmé des ressources pour une guilde sur un serveur de survie"
+msgstr "You farmed resources for a guild on a survival server"
+
+msgid "Tu as gagné un petit tournoi de jeu de combat dans un bar"
+msgstr "You won a small fighting game tournament in a bar"
+
+msgid "Tu as joué le rôle de coach pour une équipe de ranked qui stagnait en argent"
+msgstr "You coached a ranked team stuck in Silver"
+
+msgid "Tu as livré des pizzas à une LAN party"
+msgstr "You delivered pizzas to a LAN party"
+
+msgid "Tu as monté la vidéo des meilleurs moments d'un streamer"
+msgstr "You edited a streamer's highlights video"
+
+msgid "Tu as nettoyé la RAM et refait la pâte thermique d'un PC gamer"
+msgstr "You cleaned the RAM and reapplied the thermal paste on a gaming PC"
+
+msgid "Tu as organisé le planning des raids de la semaine"
+msgstr "You organised the week's raid schedule"
+
+msgid "Tu as réparé une manette dont le joystick dérivait"
+msgstr "You fixed a controller with a drifting joystick"
+
+msgid "Tu as servi de cobaye pour un nouveau mode de jeu compétitif"
+msgstr "You were a guinea pig for a new competitive game mode"
+
+msgid "Tu as speedrunné un tutoriel pour un développeur pressé"
+msgstr "You speedran a tutorial for a developer in a hurry"
+
+msgid "Tu as testé en avant-première un DLC plein de bugs et rédigé le rapport"
+msgstr "You playtested a buggy DLC early and wrote the report"
+
+msgid "Tu as traduit les dialogues d'un jeu indépendant"
+msgstr "You translated the dialogue of an indie game"
+
+msgid "Tu as vendu des objets rares à l'hôtel des ventes au bon moment"
+msgstr "You sold rare items at the auction house at just the right time"
+
+msgid "Tu as été le tank que personne ne voulait jouer"
+msgstr "You were the tank nobody wanted to play"
+
+msgid "Tu as été modérateur du chat pendant un live de six heures"
+msgstr "You moderated the chat during a six-hour live stream"
+
+#, python-format
+msgid "Tu es encore fatigué : reviens dans %(duration)s."
+msgstr "You are still tired: come back in %(duration)s."
+
+#, python-format
+msgid "Tu gagnes **%(amount)s**."
+msgstr "You win **%(amount)s**."
+
+msgid "Tu ne peux pas te payer toi-même."
+msgstr "You cannot pay yourself."
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Type d'article inconnu."
+msgstr "Unknown item type."
+
+msgid "Un portefeuille se crée au premier gain d'un membre."
+msgstr "A wallet is created at a member's first earning."
+
+msgid "Une erreur est survenue, aucun débit n'a eu lieu."
+msgstr "An error occurred, nothing was debited."
+
+msgid "Une main de blackjack contre le croupier."
+msgstr "A hand of blackjack against the dealer."
+
+#, python-format
+msgid "Une seule réponse par membre · %(reward)s %(currency)s au premier qui trouve"
+msgstr "One answer per member · %(reward)s %(currency)s to the first who finds it"
+
+#, python-format
+msgid "Une seule réponse par membre · %(reward)s %(currency)s à chaque bonne réponse"
+msgstr "One answer per member · %(reward)s %(currency)s for each correct answer"
+
+msgid "Vendus"
+msgstr "Sold"
+
+msgid "Verser un bonus à chaque niveau gagné"
+msgstr "Pay a bonus for every level gained"
+
+msgid "Vocal"
+msgstr "Voice"
+
+msgid "Vue d'ensemble"
+msgstr "Overview"
+
+#, python-format
+msgid "XP ×%(mult)s pendant %(h)s h"
+msgstr "XP ×%(mult)s for %(h)s h"
+
+#, python-format
+msgid "XP ×%(mult)s · %(h)s h"
+msgstr "XP ×%(mult)s · %(h)s h"
+
+msgid "action"
+msgstr "action"
+
+msgid "banque intégrée"
+msgstr "built-in bank"
+
+msgid "banque personnalisée"
+msgstr "custom bank"
+
+msgid "blackjack"
+msgstr "blackjack"
+
+msgid "boutique"
+msgstr "shop"
+
+msgid "choix"
+msgstr "choice"
+
+msgid "classement-coins"
+msgstr "coins-leaderboard"
+
+msgid "coins"
+msgstr "coins"
+
+msgid "daily"
+msgstr "daily"
+
+msgctxt "motif de date Babel"
+msgid "dd/MM 'à' HH:mm"
+msgstr "MM/dd 'at' HH:mm"
+
+msgctxt "motif de date Babel"
+msgid "dd/MM/yyyy HH:mm"
+msgstr "MM/dd/yyyy HH:mm"
+
+msgid "defi-du-jour"
+msgstr "daily-quiz"
+
+msgid "des"
+msgstr "dice"
+
+msgid "donner"
+msgstr "give"
+
+msgid "duel"
+msgstr "duel"
+
+msgid "définir"
+msgstr "set"
+
+#, python-format
+msgid "expire le %(date)s"
+msgstr "expires on %(date)s"
+
+msgid "face"
+msgstr "tails"
+
+#, python-format
+msgid "il y a %(n)s h"
+msgstr "%(n)s h ago"
+
+#, python-format
+msgid "il y a %(n)s j"
+msgstr "%(n)s d ago"
+
+#, python-format
+msgid "il y a %(n)s min"
+msgstr "%(n)s min ago"
+
+msgid "inventaire"
+msgstr "inventory"
+
+msgid "machine-a-sous"
+msgstr "slots"
+
+msgid "membre"
+msgstr "member"
+
+msgid "mise"
+msgstr "bet"
+
+msgid "montant"
+msgstr "amount"
+
+msgid "payer"
+msgstr "pay"
+
+msgid "pile"
+msgstr "heads"
+
+msgid "pile-ou-face"
+msgstr "coinflip"
+
+msgid "questions"
+msgstr "questions"
+
+msgid "retirer"
+msgstr "remove"
+
+#, python-format
+msgid "réservé à <@&%(role)s>"
+msgstr "reserved for <@&%(role)s>"
+
+#, python-format
+msgid "réservé à @%(role)s"
+msgstr "reserved for @%(role)s"
+
+msgid "solde"
+msgstr "balance"
+
+#, python-format
+msgid "stock : %(n)s"
+msgstr "stock: %(n)s"
+
+#, python-format
+msgid "série de %(n)s j"
+msgstr "%(n)s d streak"
+
+msgid "tableau de bord"
+msgstr "dashboard"
+
+msgid "work"
+msgstr "work"
+
+#, python-format
+msgid "« %(name)s » remis en vente."
+msgstr "“%(name)s” back on sale."
+
+#, python-format
+msgid "« %(name)s » retiré de la vente."
+msgstr "“%(name)s” taken off sale."
+
+msgid "Âge minimum du compte (jours)"
+msgstr "Minimum account age (days)"
+
+msgid "Économie & mini-jeux"
+msgstr "Economy & mini-games"
+
+msgid "Économie en pause"
+msgstr "Economy paused"
+
+msgid "Égalité : ta mise t'est rendue."
+msgstr "Tie: your bet is returned."
+
+msgid "Égalité, mise rendue"
+msgstr "Tie, bet returned"
+
+msgid "État"
+msgstr "Status"
+
+msgid "à l'instant"
+msgstr "just now"
+
+msgid "— choisir —"
+msgstr "— choose —"
+
+#, python-format
+msgid "⏳ Déjà récupérée aujourd'hui. Prochaine récompense <t:%(ts)s:R> (série actuelle : %(n)s j)."
+msgstr "⏳ Already claimed today. Next reward <t:%(ts)s:R> (current streak: %(n)s d)."
+
+msgid "⚔️ Duel"
+msgstr "⚔️ Duel"
+
+msgid "⚔️ Duel annulé"
+msgstr "⚔️ Duel cancelled"
+
+msgid "⚔️ Duel expiré"
+msgstr "⚔️ Duel expired"
+
+msgid "⚔️ Duel terminé"
+msgstr "⚔️ Duel over"
+
+msgid "⚔️ Gros duel"
+msgstr "⚔️ Big duel"
+
+msgid "✅ Bonne réponse, mais quelqu'un a été plus rapide que toi aujourd'hui."
+msgstr "✅ Correct answer, but someone was faster than you today."
+
+#, python-format
+msgid "✅ Solde de %(member)s : %(old)s → **%(new)s**."
+msgstr "✅ %(member)s's balance: %(old)s → **%(new)s**."
+
+#, python-format
+msgid "✅ Tu as acheté **%(item)s**. Il expire <t:%(ts)s:R>. Nouveau solde : **%(balance)s**."
+msgstr "✅ You bought **%(item)s**. It expires <t:%(ts)s:R>. New balance: **%(balance)s**."
+
+#, python-format
+msgid "✅ Tu as acheté **%(item)s**. Nouveau solde : **%(balance)s**."
+msgstr "✅ You bought **%(item)s**. New balance: **%(balance)s**."
+
+msgid "🃏 Blackjack"
+msgstr "🃏 Blackjack"
+
+#, python-format
+msgid "🎁 +**%(amount)s** dont %(bonus)s de bonus de série. Série : **%(n)s j**."
+msgstr "🎁 +**%(amount)s** including %(bonus)s streak bonus. Streak: **%(n)s d**."
+
+#, python-format
+msgid "🎁 +**%(amount)s**. Série : **%(n)s j**."
+msgstr "🎁 +**%(amount)s**. Streak: **%(n)s d**."
+
+#, python-format
+msgid "🎉 Bonne réponse ! Tu gagnes **%(amount)s**."
+msgstr "🎉 Correct! You win **%(amount)s**."
+
+msgid "🎒 Inventaire"
+msgstr "🎒 Inventory"
+
+msgid "🎰 Gros gain"
+msgstr "🎰 Big win"
+
+msgid "🎰 Machine à sous"
+msgstr "🎰 Slot machine"
+
+msgid "🎲 Dés"
+msgstr "🎲 Dice"
+
+#, python-format
+msgid "💸 %(sender)s envoie **%(amount)s** à %(target)s (taxe : %(tax)s)."
+msgstr "💸 %(sender)s sends **%(amount)s** to %(target)s (tax: %(tax)s)."
+
+#, python-format
+msgid "💸 %(sender)s envoie **%(amount)s** à %(target)s."
+msgstr "💸 %(sender)s sends **%(amount)s** to %(target)s."
+
+#, python-format
+msgid "💼 %(line)s : +**%(amount)s**."
+msgstr "💼 %(line)s: +**%(amount)s**."
+
+#, python-format
+msgid "🛒 <@%(uid)s> (%(name)s) a acheté **%(item)s** (%(price)s). À traiter par le staff."
+msgstr "🛒 <@%(uid)s> (%(name)s) bought **%(item)s** (%(price)s). For staff to handle."
+
+msgid "🛒 Achat en boutique"
+msgstr "🛒 Shop purchase"
+
+msgid "🛒 Boutique"
+msgstr "🛒 Shop"
+
+msgid "🧠 Défi du jour"
+msgstr "🧠 Daily challenge"
+
+#, python-format
+msgid "🪙 **%(side)s** ! Tu gagnes **%(amount)s**."
+msgstr "🪙 **%(side)s**! You win **%(amount)s**."
+
+#, python-format
+msgid "🪙 **%(side)s**… Tu perds %(amount)s."
+msgstr "🪙 **%(side)s**… You lose %(amount)s."
+
+msgid "🪙 Ajustement de solde"
+msgstr "🪙 Balance adjustment"
+
+#, python-format
+msgid "🪙 La pièce tourne… <@%(winner)s> l'emporte contre <@%(loser)s> et empoche **%(amount)s**."
+msgstr "🪙 The coin spins… <@%(winner)s> beats <@%(loser)s> and pockets **%(amount)s**."
+

@@ -1,0 +1,711 @@
+# Catalogue de traduction DiscordiaBot (domaine embeds), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: embeds 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "#salon"
+msgstr "#channel"
+
+#, python-format
+msgid "%(name)s (copie)"
+msgstr "%(name)s (copy)"
+
+#, python-format
+msgid "%(prefix)s%(label)s doit être une adresse commençant par http:// ou https://."
+msgstr "%(prefix)s%(label)s must be an address starting with http:// or https://."
+
+#, python-format
+msgid "%(prefix)s%(label)s ne doit pas dépasser %(limit)s caractères (%(n)s actuellement)."
+msgstr "%(prefix)s%(label)s must not exceed %(limit)s characters (currently %(n)s)."
+
+msgid "**gras**, *italique*, __souligné__, ~~barré~~, `code`, [lien](https://…)"
+msgstr "**bold**, *italic*, __underline__, ~~strikethrough~~, `code`, [link](https://…)"
+
+msgid "+ Ajouter un bouton-lien"
+msgstr "+ Add a link button"
+
+msgid "+ Ajouter un champ"
+msgstr "+ Add a field"
+
+msgid "+ Ajouter un embed"
+msgstr "+ Add an embed"
+
+msgid "@everyone / @here"
+msgstr "@everyone / @here"
+
+msgid "@membre"
+msgstr "@member"
+
+msgid "@rôle"
+msgstr "@role"
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "Aperçu"
+msgstr "Preview"
+
+msgid "Aperçu Discord"
+msgstr "Discord preview"
+
+msgid ""
+"Aperçu fidèle au thème sombre de Discord ; le Markdown avancé (titres, listes, spoilers, émojis "
+"personnalisés) n'est pas interprété."
+msgstr ""
+"Preview faithful to Discord's dark theme; advanced Markdown (headings, lists, spoilers, custom emojis) is "
+"not rendered."
+
+msgid "Aucun"
+msgstr "None"
+
+msgid "Aucun message publié"
+msgstr "No message posted"
+
+msgid "Aucun modèle pour l'instant"
+msgstr "No templates yet"
+
+#, python-brace-format
+msgid "Aujourd'hui à {time}"
+msgstr "Today at {time}"
+
+msgid "Auteur"
+msgstr "Author"
+
+msgid "Bienvenue sur le serveur !"
+msgstr "Welcome to the server!"
+
+msgid "Bot hors ligne"
+msgstr "Bot offline"
+
+msgid "Bot hors ligne : lecture des messages Discord impossible."
+msgstr "Bot offline: cannot read Discord messages."
+
+msgid "Bot hors ligne : vous pouvez enregistrer, mais pas publier."
+msgstr "Bot offline: you can save, but not post."
+
+msgid "Bouton"
+msgstr "Button"
+
+#, python-format
+msgid "Bouton %(k)s :"
+msgstr "Button %(k)s:"
+
+#, python-brace-format
+msgid "Bouton {n}"
+msgstr "Button {n}"
+
+#, python-brace-format
+msgid "Boutons-liens ({n}/{max})"
+msgstr "Link buttons ({n}/{max})"
+
+msgid "Ce message n'a pas été envoyé par le bot : Discord ne permet pas de le modifier."
+msgstr "This message was not sent by the bot: Discord does not allow editing it."
+
+msgid "Ce message n'appartient pas au serveur géré par le bot."
+msgstr "This message does not belong to the server managed by the bot."
+
+msgid "Ce salon n'appartient pas au serveur géré par le bot."
+msgstr "This channel does not belong to the server managed by the bot."
+
+#, python-brace-format
+msgid "Champ {n}"
+msgstr "Field {n}"
+
+#, python-brace-format
+msgid "Champs ({n}/{max})"
+msgstr "Fields ({n}/{max})"
+
+msgid "Charger le message"
+msgstr "Load the message"
+
+msgid "Choisissez le salon de publication."
+msgstr "Choose the channel to post in."
+
+msgid ""
+"Clic droit sur un message du bot dans Discord, « Copier le lien du message » : il sera remplacé par ce "
+"modèle."
+msgstr "Right-click a bot message in Discord, “Copy Message Link”: it will be replaced by this template."
+
+msgid "Clique sur un modèle pour l'éditer, le publier ou mettre à jour ses messages."
+msgstr "Click a template to edit it, post it or update its messages."
+
+msgid "Collez un JSON à importer."
+msgstr "Paste the JSON to import."
+
+#, python-format
+msgid ""
+"Collez un objet %(sample)s (webhook Discord, Discohook) ou un embed seul. Le contenu actuel de l'éditeur "
+"sera remplacé."
+msgstr ""
+"Paste an object %(sample)s (Discord webhook, Discohook) or a single embed. The current editor content will "
+"be replaced."
+
+msgid "Compose un message avec embeds et boutons-liens, puis publie-le dans le salon de ton choix."
+msgstr "Compose a message with embeds and link buttons, then post it in the channel of your choice."
+
+msgid ""
+"Composez des messages riches (embeds, champs, boutons-liens) avec aperçu en direct, puis publiez-les ou "
+"mettez-les à jour."
+msgstr "Compose rich messages (embeds, fields, link buttons) with a live preview, then post or update them."
+
+msgid "Constructeur d'embeds"
+msgstr "Embed builder"
+
+msgid "Contenu"
+msgstr "Content"
+
+msgid "Copie automatique impossible : utilisez Ctrl+C."
+msgstr "Automatic copy failed: use Ctrl+C."
+
+#, python-format
+msgid "Copie « %(name)s » créée."
+msgstr "Copy “%(name)s” created."
+
+msgid "Copier"
+msgstr "Copy"
+
+msgid "Copié dans le presse-papiers."
+msgstr "Copied to the clipboard."
+
+msgid "Corps"
+msgstr "Body"
+
+msgid "Couleur"
+msgstr "Color"
+
+msgid "Créer un message"
+msgstr "Create a message"
+
+msgid ""
+"Dans Discord : clic droit sur le message, « Copier le lien du message ». Seuls les messages envoyés par le "
+"bot peuvent être modifiés."
+msgstr "In Discord: right-click the message, “Copy Message Link”. Only messages sent by the bot can be edited."
+
+msgid "Date"
+msgstr "Date"
+
+#, python-brace-format
+msgid "Date fixe : {date}"
+msgstr "Fixed date: {date}"
+
+msgid "Dernières publications"
+msgstr "Latest posts"
+
+msgid "Descendre"
+msgstr "Move down"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Dupliquer"
+msgstr "Duplicate"
+
+msgid "Effacer tout le contenu de l'éditeur ?"
+msgstr "Clear all the editor content?"
+
+#, python-format
+msgid "Embed %(i)s :"
+msgstr "Embed %(i)s:"
+
+#, python-format
+msgid "Embed %(i)s, champ %(j)s :"
+msgstr "Embed %(i)s, field %(j)s:"
+
+#, python-brace-format
+msgid "Embed {n}"
+msgstr "Embed {n}"
+
+msgid "Embeds"
+msgstr "Embeds"
+
+#, python-brace-format
+msgid "Embeds ({n}/{max})"
+msgstr "Embeds ({n}/{max})"
+
+msgid "Embeds :"
+msgstr "Embeds:"
+
+msgid "En ligne"
+msgstr "Inline"
+
+msgid "Enregistre le modèle puis l'envoie dans le salon choisi. Par défaut, aucune mention ne notifie."
+msgstr "Saves the template then sends it to the chosen channel. By default, no mention notifies anyone."
+
+msgid "Enregistrer et modifier ce message"
+msgstr "Save and edit this message"
+
+msgid "Enregistrer et publier"
+msgstr "Save and publish"
+
+msgid "Enregistrer le modèle"
+msgstr "Save the template"
+
+#, python-format
+msgid "Erreur Discord pendant l'envoi : %(err)s"
+msgstr "Discord error while sending: %(err)s"
+
+#, python-format
+msgid "Erreur Discord pendant la modification : %(err)s"
+msgstr "Discord error while editing: %(err)s"
+
+msgid "Exporter JSON"
+msgstr "Export JSON"
+
+msgid "Exporter le message (JSON)"
+msgstr "Export the message (JSON)"
+
+msgid "Fermer"
+msgstr "Close"
+
+#, python-format
+msgid "Format Discord (webhooks, Discohook). « now » dans %(field)s = heure d'envoi."
+msgstr "Discord format (webhooks, Discohook). “now” in %(field)s = sending time."
+
+msgid "Horodatage"
+msgstr "Timestamp"
+
+msgid "Icône de l'auteur (URL)"
+msgstr "Author icon (URL)"
+
+msgid "Icône du pied de page (URL)"
+msgstr "Footer icon (URL)"
+
+msgid "Identifiant de modèle invalide."
+msgstr "Invalid template ID."
+
+msgid "Image (URL)"
+msgstr "Image (URL)"
+
+msgid "Images"
+msgstr "Images"
+
+msgid "Import impossible :"
+msgstr "Import failed:"
+
+msgid "Importer"
+msgstr "Import"
+
+msgid "Importer JSON"
+msgstr "Import JSON"
+
+msgid "Importer un message (JSON)"
+msgstr "Import a message (JSON)"
+
+msgid "JSON exporté"
+msgstr "Exported JSON"
+
+#, python-format
+msgid "JSON invalide (ligne %(line)s, colonne %(col)s) : %(msg)s."
+msgstr "Invalid JSON (line %(line)s, column %(col)s): %(msg)s."
+
+msgid "JSON à importer"
+msgstr "JSON to import"
+
+msgid "Le JSON Discohook ne contient aucun message."
+msgstr "The Discohook JSON contains no message."
+
+msgid "Le bot est hors ligne : impossible de lire le message."
+msgstr "The bot is offline: cannot read the message."
+
+msgid "Le bot est hors ligne : publication impossible pour le moment."
+msgstr "The bot is offline: posting is not possible right now."
+
+msgid "Le contenu de l'éditeur est illisible (JSON invalide)."
+msgstr "The editor content is unreadable (invalid JSON)."
+
+#, python-brace-format
+msgid "Le message doit être un objet JSON du type {\"content\": …, \"embeds\": […]}."
+msgstr "The message must be a JSON object like {\"content\": …, \"embeds\": […]}."
+
+msgid "Le message est vide : saisissez un texte ou ajoutez un embed."
+msgstr "The message is empty: enter some text or add an embed."
+
+msgid "Le message n'a pas été enregistré :"
+msgstr "The message was not saved:"
+
+msgid "Le module est désactivé : activez-le pour publier des messages."
+msgstr "The module is disabled: enable it to post messages."
+
+msgid "Le module est désactivé : le modèle sera enregistré, la publication reste possible."
+msgstr "The module is disabled: the template will be saved, posting remains possible."
+
+msgid "Le nom du modèle est obligatoire."
+msgstr "The template name is required."
+
+#, python-format
+msgid "Le nom du modèle ne doit pas dépasser %(max)s caractères."
+msgstr "The template name must not exceed %(max)s characters."
+
+msgid "Le nom n'est visible que dans le tableau de bord. Le JSON est compatible Discohook et webhooks."
+msgstr "The name is only visible in the dashboard. The JSON is compatible with Discohook and webhooks."
+
+#, python-brace-format
+msgid "Le serveur n'a pas pu vérifier le JSON ({err})."
+msgstr "The server could not check the JSON ({err})."
+
+msgid "Le texte du message"
+msgstr "The message text"
+
+msgid "Le texte du message (content) doit être une chaîne de caractères."
+msgstr "The message text (content) must be a string."
+
+#, python-format
+msgid "Les embeds dépassent la limite de %(max)s caractères au total (%(n)s actuellement)."
+msgstr "The embeds exceed the limit of %(max)s characters in total (currently %(n)s)."
+
+msgid "Les messages publiés depuis le tableau de bord apparaîtront ici, avec un lien vers Discord."
+msgstr "Messages posted from the dashboard will appear here, with a link to Discord."
+
+msgid "Libellé"
+msgstr "Label"
+
+msgid "Lien de l'auteur"
+msgstr "Author link"
+
+msgid "Lien de message invalide : copiez-le via « Copier le lien du message » dans Discord."
+msgstr "Invalid message link: copy it using “Copy Message Link” in Discord."
+
+msgid "Lien du message"
+msgstr "Message link"
+
+msgid "Lien du titre"
+msgstr "Title link"
+
+msgid "Maintenant (à l'envoi)"
+msgstr "Now (when sent)"
+
+msgid "Membres"
+msgstr "Members"
+
+msgid "Mentions autorisées"
+msgstr "Allowed mentions"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Message existant"
+msgstr "Existing message"
+
+#, python-format
+msgid "Message importé %(id)s"
+msgstr "Imported message %(id)s"
+
+msgid "Message importé : modifiez-le puis cliquez sur « Mettre à jour » pour l'appliquer."
+msgstr "Message imported: edit it, then click “Update” to apply it."
+
+msgid "Message introuvable : il a peut-être été supprimé."
+msgstr "Message not found: it may have been deleted."
+
+#, python-format
+msgid "Message invalide : %(errors)s"
+msgstr "Invalid message: %(errors)s"
+
+#, python-format
+msgid "Message mis à jour avec « %(name)s »."
+msgstr "Message updated with “%(name)s”."
+
+msgid "Message vide"
+msgstr "Empty message"
+
+msgid "Messages envoyés avec ce modèle : « Mettre à jour » les remplace par la version actuelle."
+msgstr "Messages sent with this template: “Update” replaces them with the current version."
+
+msgid "Messages publiés"
+msgstr "Posted messages"
+
+msgid "Mettre à jour le message publié"
+msgstr "Update the posted message"
+
+msgid "Modifier un message existant du bot"
+msgstr "Edit an existing bot message"
+
+#, python-format
+msgid "Modifier « %(name)s »"
+msgstr "Edit \"%(name)s\""
+
+msgid "Modifié"
+msgstr "Modified"
+
+msgid "Modèle"
+msgstr "Template"
+
+msgid "Modèle introuvable."
+msgstr "Template not found."
+
+msgid "Modèle supprimé"
+msgstr "Template deleted"
+
+#, python-format
+msgid "Modèle « %(name)s » enregistré."
+msgstr "Template “%(name)s” saved."
+
+#, python-format
+msgid "Modèle « %(name)s » supprimé (les messages publiés restent sur Discord)."
+msgstr "Template “%(name)s” deleted (posted messages stay on Discord)."
+
+msgid "Modèles"
+msgstr "Templates"
+
+msgid "Modèles enregistrés"
+msgstr "Saved templates"
+
+msgid "Monter"
+msgstr "Move up"
+
+msgid "Nom"
+msgstr "Name"
+
+msgid "Nom de l'auteur"
+msgstr "Author name"
+
+msgid "Nom du modèle"
+msgstr "Template name"
+
+msgid "Nouveau message"
+msgstr "New message"
+
+msgid "Oublier"
+msgstr "Forget"
+
+msgid "Ouvrir dans Discord ↗"
+msgstr "Open in Discord ↗"
+
+#, python-format
+msgid "Pas plus de %(max)s boutons-liens (%(n)s actuellement)."
+msgstr "No more than %(max)s link buttons (currently %(n)s)."
+
+msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire et intégrer des liens."
+msgstr "Permission denied: the bot must be able to see the channel, write in it and embed links."
+
+msgid "Permission refusée : le bot ne peut pas lire l'historique de ce salon."
+msgstr "Permission denied: the bot cannot read this channel’s history."
+
+msgid "Permission refusée pendant la modification du message."
+msgstr "Permission denied while editing the message."
+
+msgid "Pied de page"
+msgstr "Footer"
+
+msgid ""
+"Présentez-vous dans le salon dédié et lisez le **règlement**.\n"
+"Bonne visite 👋"
+msgstr ""
+"Introduce yourself in the dedicated channel and read the **rules**.\n"
+"Enjoy your visit 👋"
+
+msgid "Publication"
+msgstr "Publishing"
+
+msgid "Publication introuvable."
+msgstr "Post not found."
+
+msgid "Publication retirée de l'historique (le message reste sur Discord)."
+msgstr "Post removed from the history (the message stays on Discord)."
+
+msgid "Publications"
+msgstr "Posts"
+
+msgid "Publier"
+msgstr "Post"
+
+#, python-format
+msgid "Publié %(num)s fois"
+msgid_plural "Publié %(num)s fois"
+msgstr[0] "Posted %(num)s time"
+msgstr[1] "Posted %(num)s times"
+
+msgid "Retirer de cette liste (le message reste sur Discord)"
+msgstr "Remove from this list (the message stays on Discord)"
+
+msgid "Retirer de la liste (le message reste sur Discord)"
+msgstr "Remove from the list (the message stays on Discord)"
+
+msgid "Rôles"
+msgstr "Roles"
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon introuvable ou non textuel."
+msgstr "Channel not found or not a text channel."
+
+msgid "Sans couleur"
+msgstr "No color"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+#, python-brace-format
+msgid "Supprimer l'embed {n} ?"
+msgstr "Delete embed {n}?"
+
+#, python-format
+msgid "Supprimer le modèle « %(name)s » ? Les messages déjà publiés restent sur Discord."
+msgstr "Delete the template “%(name)s”? Messages already posted stay on Discord."
+
+msgid "Texte :"
+msgstr "Text:"
+
+msgid "Texte au-dessus des embeds (facultatif)"
+msgstr "Text above the embeds (optional)"
+
+msgid "Texte du message"
+msgstr "Message text"
+
+msgid "Texte du pied de page"
+msgstr "Footer text"
+
+msgid "Texte, embeds et boutons-liens ; l'aperçu se met à jour pendant la saisie."
+msgstr "Text, embeds and link buttons; the preview updates as you type."
+
+msgid "Titre"
+msgstr "Title"
+
+msgid "Tout effacer"
+msgstr "Clear all"
+
+msgid "URL (https://)"
+msgstr "URL (https://)"
+
+#, python-format
+msgid "Un message ne peut pas contenir plus de %(max)s embeds (%(n)s actuellement)."
+msgstr "A message cannot contain more than %(max)s embeds (currently %(n)s)."
+
+msgid "Valeur"
+msgstr "Value"
+
+msgid "Vignette (URL)"
+msgstr "Thumbnail (URL)"
+
+#, python-format
+msgid "[Ouvrir](%(link)s)"
+msgstr "[Open](%(link)s)"
+
+msgid "caractères au total"
+msgstr "characters in total"
+
+msgid "doit être un objet JSON."
+msgstr "must be a JSON object."
+
+msgid "il est vide (ajoutez au moins un titre, une description, un champ, une image…)."
+msgstr "it is empty (add at least a title, a description, a field, an image…)."
+
+msgid "l'URL doit commencer par https://."
+msgstr "the URL must start with https://."
+
+msgid "l'auteur doit avoir un nom si un lien ou une icône est indiqué."
+msgstr "the author must have a name if a link or an icon is given."
+
+msgid "l'horodatage doit être « now » ou une date ISO 8601."
+msgstr "the timestamp must be “now” or an ISO 8601 date."
+
+msgid "l'icône de l'auteur"
+msgstr "the author icon"
+
+msgid "l'icône du pied de page"
+msgstr "the footer icon"
+
+msgid "l'icône du pied de page nécessite un texte de pied de page."
+msgstr "the footer icon requires footer text."
+
+msgid "l'image"
+msgstr "the image"
+
+msgid "la couleur doit être au format #RRGGBB (ex. #5865f2) ou un entier entre 0 et 16777215."
+msgstr "the color must be in #RRGGBB format (e.g. #5865f2) or an integer between 0 and 16777215."
+
+msgid "la description"
+msgstr "the description"
+
+msgid "la valeur"
+msgstr "the value"
+
+msgid "la valeur est obligatoire."
+msgstr "the value is required."
+
+msgid "la vignette"
+msgstr "the thumbnail"
+
+msgid "le libellé"
+msgstr "the label"
+
+msgid "le libellé est obligatoire."
+msgstr "the label is required."
+
+msgid "le lien de l'auteur"
+msgstr "the author link"
+
+msgid "le lien du titre"
+msgstr "the title link"
+
+msgid "le nom"
+msgstr "the name"
+
+msgid "le nom de l'auteur"
+msgstr "the author name"
+
+msgid "le nom est obligatoire."
+msgstr "the name is required."
+
+msgid "le pied de page"
+msgstr "the footer"
+
+msgid "le titre"
+msgstr "the title"
+
+msgid "nom"
+msgstr "name"
+
+#, python-format
+msgid "pas plus de %(max)s champs (%(n)s actuellement)."
+msgstr "no more than %(max)s fields (currently %(n)s)."
+
+msgid "seuls les boutons-liens (style 5, avec une URL) sont pris en charge."
+msgstr "only link buttons (style 5, with a URL) are supported."
+
+msgid "valeur"
+msgstr "value"
+
+#, python-brace-format
+msgid "{embeds}/{maxEmbeds} embeds · {buttons}/{maxButtons} boutons"
+msgstr "{embeds}/{maxEmbeds} embeds · {buttons}/{maxButtons} buttons"
+
+#, python-brace-format
+msgid "{n} car."
+msgstr "{n} chars"
+
+#, python-format
+msgid "« %(key)s » doit être un objet JSON."
+msgstr "“%(key)s” must be a JSON object."
+
+#, python-format
+msgid "« %(name)s » publié dans #%(channel)s."
+msgstr "“%(name)s” posted in #%(channel)s."
+
+msgid "« components » doit être une liste."
+msgstr "“components” must be a list."
+
+msgid "« embeds » doit être une liste."
+msgstr "“embeds” must be a list."
+
+msgid "« fields » doit être une liste."
+msgstr "“fields” must be a list."
+
+msgid "🎨 Embed mis à jour"
+msgstr "🎨 Embed updated"
+
+msgid "🎨 Embed publié"
+msgstr "🎨 Embed posted"
+

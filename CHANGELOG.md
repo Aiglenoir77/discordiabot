@@ -1,0 +1,26 @@
+# Journal des changements
+
+Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.__version__`) et du contrat des modules.
+
+## [Non publié]
+### Ajouté
+- `platform/pyproject.toml` (paquet `discordiabot`, Python ≥ 3.14, point d'entrée `discordiabot`) et `platform/requirements.lock` (versions exactes testées) ; test de cohérence.
+- RGPD : `/donnees exporter|effacer`, purge optionnelle au départ (`PURGE_ON_LEAVE=1`), transcriptions de tickets effacées ;
+  mini-jeux d'argent virtuel désactivés par défaut ; mention de non-affiliation dans le tableau de bord.
+- Durées de conservation : `AUDIT_RETENTION_DAYS` (journal d'audit) et historique des transactions de l'économie (réglable).
+- `scripts/restore.py` : restauration vérifiée d'une sauvegarde (l'ancienne base est conservée).
+- Docker : `Dockerfile`, `compose.yaml`, `.dockerignore` (voir `docs/docker.md`).
+- Mode démo hors-ligne : `python -m rbot.demo` (données fictives, fausse API Riot, aucun jeton ni clé nécessaire).
+- Documentation Zensical bilingue (`docs-site/`, `zensical.toml`, `zensical.en.toml`), contrôle CI informatif, README en anglais et en français.
+- Module lol entièrement traduit (français/anglais).
+- Internationalisation fr/en : cœur, tableau de bord, commandes slash et modules `alerts`, `automod`, `birthdays`, `customcmds`, `economy`,
+  `embeds`, `giveaways`, `levels`, `logs`, `moderation`, `music`, `polls`, `rolemenus`, `rules`, `scheduler`, `sessions`, `stats`, `tempvoice`,
+  `tickets`, `welcome` ; sélecteur de langue et liens `hreflang` sur le site public lol.
+- Modules externes (dossier ou entry point `discordiabot.modules`), API stable `rbot.api`, migrations de schéma versionnées, module d'exemple `hello`.
+- Droits des membres : `/donnees exporter` et `/donnees effacer`, `docs/privacy.md`.
+- `SECURITY.md`, Dependabot, exemple de service systemd durci, détection de secrets en CI.
+
+### Modifié
+- Statistiques : plus de catégorie réservée par son nom ; une catégorie est protégée si elle contient un salon listé dans `STATS_PROTECTED_CHANNELS`.
+- Plus aucun identifiant, URL ou nom propre à une instance dans le code : tout est configurable (`BRAND_NAME`, `GUILD_ID`, `PUBLIC_URL`…).
+- Mot de passe du tableau de bord obligatoire, `SECRET_KEY` persistée, écoute locale par défaut.

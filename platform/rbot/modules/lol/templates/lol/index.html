@@ -1,0 +1,666 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% macro avatar(url, name) %}{% if url %}<img class="lol-avatar" src="{{ url }}" alt="" width="32" height="32" referrerpolicy="no-referrer" data-initial="{{ (name or '?')[:1]|upper }}">{% else %}<span class="ph lol-avatar" aria-hidden="true">{{ (name or '?')[:1]|upper }}</span>{% endif %}{% endmacro %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .lol-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .lol-who > div { min-width: 0; }
+  .lol-who img, .lol-who .ph { width: 32px; height: 32px; border-radius: 8px; flex: none; box-shadow: var(--image-ring); background: var(--surface-3); }
+  .lol-who .ph { display: inline-flex; align-items: center; justify-content: center; color: var(--muted-foreground); }
+  .lol-who b { display: block; font-variation-settings: var(--w-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lol-who img.lol-avatar, .lol-who .ph.lol-avatar { border-radius: 50%; object-fit: cover; }
+  td small, .lol-who small { display: block; color: var(--muted-foreground); }
+  .lol-outcome { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex: none; }
+  .lol-acts { display: flex; align-items: center; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+  .lol-acts form, .lol-inline { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+  .lol-inline { max-width: 100%; } .lol-inline input { max-width: 130px; }
+  .lol-nw { white-space: nowrap; }
+  .lol-res { font-variation-settings: var(--w-semibold); }
+  .lol-res.win { color: var(--success); } .lol-res.loss { color: var(--destructive); }
+  .lol-bar { height: 6px; border-radius: 3px; background: var(--tint); overflow: hidden; }
+  .lol-bar span { display: block; height: 100%; background: var(--fluid-accent); border-radius: 3px; }
+  .lol-members { list-style: none; margin: 0; padding: 0; }
+  .lol-members > li { padding: 14px 0; border-top: 1px solid var(--border); }
+  .lol-members > li:first-child { border-top: 0; padding-top: 4px; }
+  .lol-m { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) auto; gap: 8px 20px; align-items: start; }
+  .lol-m .rec { display: flex; align-items: center; gap: 10px; min-height: 32px; color: var(--muted-foreground); font-size: var(--fs-caption); }
+  .lol-accts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .lol-accts li { display: flex; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .lol-accts small { display: block; color: var(--muted-foreground); }
+  .lol-more { margin-top: 6px; }
+  .lol-more > summary { font-size: var(--fs-caption); color: var(--muted-foreground); width: max-content; max-width: 100%; }
+  .lol-more .set-row .lol-acts { justify-content: flex-start; }
+  .lol-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 16px; }
+  .lol-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 12px; }
+  .lol-picks label.check small { color: var(--muted-foreground); margin-left: 4px; }
+  .lol-teams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .lol-team { margin: 0; }
+  .lol-team h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+  .lol-team .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--fluid-accent); flex: none; }
+  .lol-team.red .dot { background: var(--destructive); }
+  .lol-team ul { list-style: none; margin: 12px 0 0; padding: 0; }
+  .lol-team li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); }
+  .lol-team li span:last-child { color: var(--muted-foreground); white-space: nowrap; }
+  .lol-link-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+  @media (max-width: 720px) {
+    .lol-teams { grid-template-columns: minmax(0, 1fr); }
+    .lol-m { grid-template-columns: minmax(0, 1fr); }
+    .lol-acts { justify-content: flex-start; }
+  }
+</style>
+
+{% set k = key %}{% set L = league %}{% set C = challenges %}
+{% set relink_count = accounts|map(attribute='accounts_list')|sum(start=[])|selectattr('relink')|list|length %}
+{{ ui.game_tabs(module.name, members=accounts|length, todo=L.pending|length) }}
+
+{# ================================================================== Vue d'ensemble #}
+<div data-tab-panel="apercu">
+  <div class="tiles">
+    <div class="tile"><div class="k">{{ _('Membres liés') }}</div><div class="v num">{{ accounts|length }}</div><small class="muted">{{ ngettext('%(num)s compte Riot', '%(num)s comptes Riot', account_total) }}</small></div>
+    <div class="tile"><div class="k">{{ _('Parties suivies sur 7 jours') }}</div><div class="v num">{{ matches_7d }}</div></div>
+    <div class="tile"><div class="k">{{ _('En direct') }}</div><div class="v num">{{ live_now }}</div></div>
+    <div class="tile"><div class="k">{{ _('Matchs de ligue à valider') }}</div><div class="v num">{{ L.pending|length }}</div></div>
+  </div>
+
+  <div class="cols-main">
+    <div>
+      <section class="card">
+        <h2>{{ _('État de l\'extension') }}</h2>
+        {% call ui.status_row('ok' if k.state == 'ok' else ('error' if k.state in ('missing', 'invalid') else 'warn'), _('Clé API Riot')) %}
+          <span class="tx"><b>{{ _('Clé API Riot') }}</b>
+            <small>{{ k.label }}{% if k.source == 'env' %} · {{ _('lue dans l\'environnement (RIOT_API_KEY)') }}{% elif k.source == 'web' %} · {{ _('saisie dans le tableau de bord') }}{% endif %}{% if k.last_ok %} {{ _('· dernière réponse %(ok_ago)s', ok_ago=k.ok_ago) }}{% endif %}</small>
+            {% for w in k.usage.windows %}<small>{{ _('%(used)s / %(limit)s requêtes sur %(window)s s', used=w.used, limit=w.limit, window=w.window) }}</small>{% endfor %}</span>
+          {% if k.state in ('missing', 'invalid') %}<a class="btn small" href="#reglages">{{ _('Configurer') }}</a>
+          {% else %}<form method="post" action="/modules/lol/test-key"><button class="btn small">{{ _('Tester la clé') }}</button></form>{% endif %}
+        {% endcall %}
+        {% call ui.status_row('error' if last_tick_error else ('ok' if enabled and k.state != 'missing' else 'off'), _('Suivi des parties')) %}
+          <span class="tx"><b>{{ _('Suivi des parties') }}</b>
+            <small>{% if last_tick_error %}{{ last_tick_error }}{% else %}{{ _('Chaque membre est contrôlé toutes les %(n)s s', n=interval_s) }}{% endif %}</small></span>
+        {% endcall %}
+        {% set chan = text_channels|selectattr('id', 'equalto', cfg.recap_channel|string)|first %}
+        {% call ui.status_row('ok' if chan else 'warn', _('Salon des annonces')) %}
+          <span class="tx"><b>{{ _('Salon des annonces') }}</b>
+            <small>{% if chan %}#{{ chan.name }}{% elif not cfg.recap_channel %}{{ _('Aucun salon choisi') }}{% elif connected %}{{ _('Salon introuvable sur le serveur') }}{% else %}{{ _('Choisi, à vérifier quand le bot sera connecté') }}{% endif %}</small></span>
+          {% if not chan %}<a class="btn small" href="#suivi">{{ _('Configurer') }}</a>{% endif %}
+        {% endcall %}
+        {% call ui.status_row('ok' if cfg.rank_roles_enabled and role_map else ('warn' if cfg.rank_roles_enabled else 'off'), _('Rôles de rang')) %}
+          <span class="tx"><b>{{ _('Rôles de rang') }}</b>
+            <small>{% if not cfg.rank_roles_enabled %}{{ _('Désactivés') }}{% elif role_map %}{{ ngettext('%(num)s palier associé', '%(num)s paliers associés', role_map|length) }}{% else %}{{ _('Aucun rôle associé') }}{% endif %}</small></span>
+          <a class="btn small" href="#roles">{{ _('Configurer') }}</a>
+        {% endcall %}
+        {% call ui.status_row('ok' if cfg.public_url else 'off', _('Site public')) %}
+          <span class="tx"><b>{{ _('Site public') }}</b>
+            <small>{{ cfg.public_url or _('Aucune adresse : les messages du bot ne contiennent pas de lien') }}</small></span>
+          <a class="btn small" href="/public/lol">{{ _('Ouvrir') }}</a>
+        {% endcall %}
+      </section>
+
+      <section class="card">
+        <div class="list-head"><div><h2>{{ _('Dernières parties suivies') }}</h2><p>{{ _('Parties terminées des membres dont les récaps sont activés.') }}</p></div></div>
+        {% for s in recent %}
+        <div class="set-row">
+          <div class="lol-who">{% if s.champ_icon %}<img src="{{ s.champ_icon }}" alt="" loading="lazy" data-initial="{{ (s.champ or '?')[:1] }}">{% else %}<span class="ph" aria-hidden="true">{{ (s.champ or '?')[:1] }}</span>{% endif %}
+            <div><b>{{ s.who }} · {{ s.champ }}</b>
+              <small>{{ s.queue }} · {{ s.duration_text }} · {{ s.kills }}/{{ s.deaths }}/{{ s.assists }} · {{ s.cs_txt }} {{ _('CS/min') }} · {{ s.when }}</small></div></div>
+          <span class="lol-outcome">{% if s.posted and s.posted != _('publié') %}<span class="badge error" title="{{ s.posted }}">{{ _('Récap non publié') }}</span>{% endif %}
+            <span class="badge {{ '' if s.remake else ('ok' if s.win else 'error') }}">{{ s.result }}</span></span>
+        </div>
+        {% else %}
+        <div class="empty"><div class="empty-icon">{{ module.icon }}</div><h3>{{ _('Aucune partie suivie') }}</h3>
+          <p>{{ _('Les parties apparaissent ici dès qu\'un membre lié joue (récaps actifs par défaut, à couper avec /lol notifications activer:False).') }}</p></div>
+        {% endfor %}
+      </section>
+
+      <section class="card">
+        <h2>{{ _('Exploits récents') }}</h2>
+        {% for f in feats %}
+        <div class="set-row"><span class="tx"><b>{{ f.emoji }} {{ f.label }}</b><small>{{ f.who }}{% if f.detail %} · {{ f.detail }}{% endif %} · {{ f.when }}</small></span>{% if f.legendary %}<span class="badge accent">{{ _('Légendaire') }}</span>{% endif %}</div>
+        {% else %}<p class="muted" style="margin:0">{{ _('Les exploits apparaissent ici dès qu\'un membre suivi en réalise un.') }}</p>{% endfor %}
+      </section>
+    </div>
+
+    <div class="side">
+      <section class="card">
+        <h2>{{ _('À traiter') }}</h2>
+        {% set todo = namespace(n=0) %}
+        {% if k.state == 'missing' %}{% set todo.n = todo.n + 1 %}
+        {{ ui.link_row(_('Ajouter la clé API Riot'), _('Sans elle, les commandes et le suivi sont arrêtés'), '#reglages', _('Ajouter')) }}
+        {% elif k.state == 'invalid' %}{% set todo.n = todo.n + 1 %}
+        {{ ui.link_row(_('Remplacer la clé API Riot'), _('Clé refusée (%(error)s). Une clé de développement expire après 24 h.', error=k.error), '#reglages', _('Voir')) }}
+        {% endif %}
+        {% if L.pending %}{% set todo.n = todo.n + 1 %}
+        {{ ui.link_row(ngettext('%(num)s résultat de ligue', '%(num)s résultats de ligue', L.pending|length), _('En attente de validation'), '#ligue-attente', _('Voir')) }}
+        {% endif %}
+        {% if relink_count %}{% set todo.n = todo.n + 1 %}
+        {{ ui.link_row(ngettext('%(num)s compte à relier', '%(num)s comptes à relier', relink_count), _('Riot ID introuvable : suivi suspendu'), '#membres', _('Voir')) }}
+        {% endif %}
+        {% if cfg.recaps_enabled and not cfg.recap_channel %}{% set todo.n = todo.n + 1 %}
+        {{ ui.link_row(_('Choisir un salon'), _('Sans salon, aucune annonce n\'est publiée'), '#suivi', _('Choisir')) }}
+        {% endif %}
+        {% if not todo.n %}<p class="muted" style="margin:0">{{ _('Rien à traiter pour le moment.') }}</p>{% endif %}
+      </section>
+
+      <section class="card">
+        <h2>{{ _('Actions rapides') }}</h2>
+        {{ ui.link_row(_('Équilibrer deux équipes'), '', '#equilibreur', _('Lancer')) }}
+        {{ ui.link_row(_('Lier un membre'), '', '#lier', _('Ajouter')) }}
+      </section>
+    </div>
+  </div>
+</div>
+
+{# ================================================================== Membres #}
+<div data-tab-panel="membres">
+  <section class="card">
+    <div class="list-head"><div><h2>{{ _('Membres liés') }}</h2><p>{{ _('Chaque membre peut lier jusqu\'à %(max_accounts)s comptes Riot (/lol lier Nom#TAG), dont un principal. Tu peux aussi gérer les comptes ici.', max_accounts=cfg.max_accounts) }} {{ _('Récaps activés : %(n)s sur %(total)s.', n=notify_count, total=accounts|length) }}</p></div>
+      <div class="actions">
+        <form method="post" action="/modules/lol/verify"><button class="btn small" title="{{ _('Teste chaque compte (un appel léger) et répare les identifiants Riot devenus invalides') }}">{{ _('Vérifier les comptes') }}</button></form>
+        <a class="btn small primary" href="#lier">{{ _('Lier un compte') }}</a>
+      </div></div>
+    {% if accounts %}
+    <ul class="lol-members">
+      {% for a in accounts %}
+      <li>
+        <div class="lol-m">
+          <div class="lol-who">{{ avatar(a.avatar, a.name) }}
+            <div><b>{{ a.name }}</b><small>{{ ngettext('%(num)s compte', '%(num)s comptes', a.accounts_list|length) }}{% if a.roles_label %} · {{ a.roles_label }}{% endif %}</small></div></div>
+          <ul class="lol-accts">
+            {% for c in a.accounts_list %}
+            <li><div><b>{{ c.riot_id }}</b>{% if c.is_main and a.accounts_list|length > 1 %} <span class="badge accent">{{ _('Principal') }}</span>{% endif %}{% if c.label %} <span class="badge">{{ c.label }}</span>{% endif %}{% if c.hidden %} <span class="badge info">{{ _('Masqué du site public') }}</span>{% endif %}{% if c.relink %} <span class="badge error" title="{{ _('Riot ID introuvable : suivi suspendu') }}">{{ _('À re-lier') }}</span>{% endif %}
+              <small title="{{ _('Rang mis à jour %(rank_ago)s', rank_ago=c.rank_ago) }}">{% if c.solo_tier %}{{ c.solo_label }} · {{ c.solo_lp }} LP · {{ c.solo_record }}{% else %}{{ _('Non classé') }}{% endif %} {{ _('· niv. %(summoner_level)s · flex : %(flex_label)s', summoner_level=c.summoner_level or '?', flex_label=c.flex_label) }}</small></div>
+              {% if c.relink %}<form method="post" action="/modules/lol/account/{{ c.puuid }}/repair"><button class="btn small primary">{{ _('Réparer') }}</button></form>{% endif %}</li>
+            {% endfor %}
+          </ul>
+          <form method="post" action="/modules/lol/member/{{ a.user_id }}/notify" class="rec"><span>{{ _('Récaps') }}{% if a.notify and a.checked %}<br>{{ _('contrôlé %(checked)s', checked=a.checked) }}{% endif %}</span>
+            <button class="switch {{ 'on' if a.notify }}" role="switch" aria-checked="{{ 'true' if a.notify else 'false' }}" aria-label="{{ _('%(valeur)s les récaps de %(name)s', valeur=_('Couper') if a.notify else _('Activer'), name=a.name) }}" title="{{ _('%(valeur)s les récaps', valeur=_('Couper') if a.notify else _('Activer')) }}"><span></span></button></form>
+        </div>
+        <details class="lol-more"><summary aria-label="{{ _('Gérer %(name)s', name=a.name) }}">{{ _('Gérer') }}</summary>
+          {% for c in a.accounts_list %}
+          <div class="set-row"><span class="tx"><b>{{ c.riot_id }}</b></span>
+            <div class="lol-acts">
+              {% if not c.is_main %}<form method="post" action="/modules/lol/account/{{ c.puuid }}/main"><button class="btn small">{{ _('Définir comme principal') }}</button></form>{% endif %}
+              <form method="post" action="/modules/lol/account/{{ c.puuid }}/refresh"><button class="btn small">{{ _('Mettre à jour le rang') }}</button></form>
+              <form method="post" action="/modules/lol/account/{{ c.puuid }}/hide"><button class="btn small">{{ _('Afficher sur le site public') if c.hidden else _('Masquer du site public') }}</button></form>
+              <form method="post" action="/modules/lol/account/{{ c.puuid }}/label" class="lol-inline"><input name="label" value="{{ c.label }}" placeholder="{{ _('Étiquette') }}" maxlength="30" aria-label="{{ _('Étiquette de %(riot_id)s', riot_id=c.riot_id) }}"><button class="btn small">{{ _('Enregistrer') }}</button></form>
+              <form method="post" action="/modules/lol/account/{{ c.puuid }}/unlink" data-confirm="{{ _('Délier %(riot_id)s ?', riot_id=c.riot_id) }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn ghost danger small">{{ _('Délier ce compte') }}</button></form>
+            </div></div>
+          {% endfor %}
+          <div class="set-row"><span class="tx"><b>{{ _('Tous ses comptes') }}</b></span>
+            <div class="lol-acts">
+              <form method="post" action="/modules/lol/reload"><input type="hidden" name="user_id" value="{{ a.user_id }}"><button class="btn small">{{ _('Recharger l\'historique') }}</button></form>
+              <form method="post" action="/modules/lol/import"><input type="hidden" name="user_id" value="{{ a.user_id }}"><button class="btn small" title="{{ _('Importer les 100 dernières parties absentes') }}">{{ _('Importer l\'historique') }}</button></form>
+              <form method="post" action="/modules/lol/member/{{ a.user_id }}/unlink" data-confirm="{{ _('Délier tous les comptes de %(name)s ?', name=a.name) }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn ghost danger small">{{ _('Délier le membre') }}</button></form>
+            </div></div>
+        </details>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty"><div class="empty-icon">{{ module.icon }}</div><h3>{{ _('Aucun compte lié') }}</h3>
+      <p>{{ _('Invite les membres à taper /lol lier Nom#TAG, ou lie un compte avec le formulaire ci-dessous.') }}</p></div>
+    {% endif %}
+  </section>
+
+  <section class="card" id="lier">
+    <div class="list-head"><div><h2>{{ _('Lier un compte') }}</h2><p>{{ _('Le Riot ID est vérifié auprès de Riot avant l\'enregistrement.') }}</p></div></div>
+    <form method="post" action="/modules/lol/link" class="lol-link-form">
+      <label>{{ _('Membre') }}
+        {% if members %}
+        <select name="user_id">{% for m in members %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}</select>
+        {% else %}
+        <input name="user_id" inputmode="numeric" placeholder="{{ _('Identifiant Discord (bot hors ligne)') }}">
+        {% endif %}
+      </label>
+      {% if not members %}<label>{{ _('Pseudo affiché') }} <input name="display_name" placeholder="{{ _('Pseudo sur le serveur') }}"></label>{% endif %}
+      <label>{{ _('Riot ID') }} <input name="riot_id" placeholder="{{ _('Nom#TAG') }}" autocomplete="off" required></label>
+      <label>{{ _('Étiquette (facultatif)') }} <input name="label" placeholder="{{ _('smurf') }}" maxlength="30" autocomplete="off"></label>
+      <button class="btn primary">{{ _('Lier le compte') }}</button>
+    </form>
+  </section>
+
+  <section class="card" id="masques">
+    <div class="list-head"><div><h2>{{ _('Membres masqués du site public') }}</h2><p>{{ _('Masqués par /lol prive ou depuis cette page : absents du classement, des fiches et des parties publiques. Leurs parties restent suivies.') }}</p></div></div>
+    {% for h in hidden_members %}
+    <div class="set-row">
+      <div class="lol-who">{{ avatar(h.avatar, h.name) }}
+        <div><b>{{ h.name }}</b><small>{% if h.member_hidden %}<span class="badge info">{{ _('Membre entier') }}</span>{% endif %}{% for c in h.accounts %} <span class="badge">{{ c.riot_id }}</span>{% endfor %}</small></div></div>
+      <div class="lol-acts">
+        {% if h.member_hidden %}<form method="post" action="/modules/lol/member/{{ h.user_id }}/unhide"><button class="btn small">{{ _('Démasquer le membre') }}</button></form>{% endif %}
+        {% for c in h.accounts %}<form method="post" action="/modules/lol/account/{{ c.puuid }}/hide"><button class="btn ghost small">{{ _('Démasquer %(riot_id)s', riot_id=c.riot_id) }}</button></form>{% endfor %}
+      </div>
+    </div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucun membre masqué') }}. {{ _('Tout le monde est visible sur le site public.') }}</p>{% endfor %}
+  </section>
+
+  <details class="card fold">
+    <summary>{{ ui.fold_title(_('Comptes multiples'), _('Nombre de comptes par membre, compte utilisé pour le rang et le classement')) }}</summary>
+    <form method="post" action="/modules/lol/accounts/settings" class="stack">
+      <p class="muted" style="margin:0">{{ _('Le compte principal sert au rôle de rang, au classement, à la ligue interne et à l\'équilibreur ; exploits, badges et progression s\'additionnent sur tous les comptes.') }}</p>
+      <div class="row">
+        {{ ui.input("max_accounts", cfg.max_accounts, _("Comptes Riot maximum par membre"), type="number") }}
+        <label>{{ _('Rôle de rang calculé sur') }}
+          <select name="rank_role_source"><option value="main" {{ 'selected' if cfg.rank_role_source != 'best' }}>{{ _('le compte principal') }}</option><option value="best" {{ 'selected' if cfg.rank_role_source == 'best' }}>{{ _('le meilleur compte') }}</option></select></label>
+        <label>{{ _('Classement du serveur') }}
+          <select name="leaderboard_source"><option value="main" {{ 'selected' if cfg.leaderboard_source != 'best' }}>{{ _('sur le compte principal') }}</option><option value="best" {{ 'selected' if cfg.leaderboard_source == 'best' }}>{{ _('sur le meilleur compte') }}</option></select></label>
+      </div>
+      {{ ui.checkbox("announce_all_accounts", cfg.announce_all_accounts, _('Annoncer les parties de tous les comptes (sinon, seulement le principal)')) }}
+      {{ ui.checkbox("aggregate_accounts", cfg.aggregate_accounts, _('Additionner exploits, badges, séries et progression sur tous les comptes')) }}
+      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Enregistrer les options des comptes') }}</button></div>
+    </form>
+  </details>
+</div>
+
+{# ================================================================== Suivi & annonces #}
+<div data-tab-panel="suivi">
+  <form method="post" action="/modules/lol/tracking" autocomplete="off">
+    <input type="hidden" name="news_form" value="1"><input type="hidden" name="roles_form" value="1">
+    <section class="card">
+      <h2>{{ _('L\'essentiel') }}</h2>
+      {{ ui.channel_row("recap_channel", text_channels, cfg.recap_channel, _('Salon des annonces'), _('Récaps de fin de partie, parties en cours, changements de rang et récap hebdomadaire.')) }}
+      {{ ui.channel_row("news_channel", text_channels, news.channel, _('Salon des actus'), _('Rotation gratuite, notes de patch et Clash')) }}
+      <div class="set-row"><label class="tx" for="lol-interval"><b>{{ _('Fréquence du suivi') }}</b><small>{{ _('Délai entre deux contrôles d\'un membre. Rythme actuel : %(n)s s, ralenti seul si la clé Riot approche de sa limite.', n=interval_s) }}</small></label>
+        <select name="member_interval_seconds" id="lol-interval" class="ctl">
+          {% for s in interval_choices %}<option value="{{ s }}" {{ 'selected' if s == cfg.member_interval_seconds }}>{% if s >= 60 and s % 60 == 0 %}{{ ngettext('%(num)s minute', '%(num)s minutes', s // 60) }}{% else %}{{ ngettext('%(num)s seconde', '%(num)s secondes', s) }}{% endif %}</option>{% endfor %}
+        </select></div>
+    </section>
+
+    <section class="card">
+      <h2>{{ _('Ce que le bot annonce') }}</h2>
+      {{ ui.toggle_row("recaps_enabled", cfg.recaps_enabled, _('Fin de partie'), _('Un récap par partie, un seul si plusieurs membres jouaient ensemble. Chacun peut couper les siens (/lol notifications).')) }}
+      {{ ui.toggle_row("live_enabled", cfg.live_enabled, _('Partie en cours'), _('Quand un membre lance une partie. Le message est modifié à la fin avec le résultat.')) }}
+      {{ ui.toggle_row("rank_changes_enabled", cfg.rank_changes_enabled, _('Changement de rang'), _('Promotions et rétrogradations en solo/duo')) }}
+      {{ ui.toggle_row("feats_enabled", cfg.feats_enabled, _('Exploits'), _('Pentakills, parties parfaites, séries : une seule fois par exploit et par partie')) }}
+      {{ ui.toggle_row("evening_recap_enabled", cfg.evening_recap_enabled, _('Récap de soirée'), _('Quand aucune partie n\'a commencé depuis 90 minutes : participants, bilan et moment fort')) }}
+      {{ ui.toggle_row("weekly_enabled", cfg.weekly_enabled, _('Palmarès de la semaine'), _('Le lundi à %(h)s h : meilleur KDA, plus de victoires et plus longue série', h=cfg.weekly_hour)) }}
+      {{ ui.toggle_row("weekly_recap_enabled", cfg.weekly_recap_enabled, _('Résumé hebdomadaire de la communauté'), _('Le lundi à %(h)s h : bilan, MVP, progressions et lien vers la page de la semaine (3 parties minimum)', h=cfg.weekly_recap_hour)) }}
+      {{ ui.toggle_row("rotation_enabled", cfg.rotation_enabled, _('Rotation gratuite'), _('Le mardi à %(h)s h', h=cfg.rotation_hour)) }}
+      {{ ui.toggle_row("patch_enabled", cfg.patch_enabled, _('Nouveaux patchs'), _('Notes et résumé, contrôle toutes les 30 minutes')) }}
+      {{ ui.toggle_row("clash_enabled", cfg.clash_enabled, _('Clash'), _('Nouveau week-end, rappels et équipes des membres')) }}
+    </section>
+
+    <section class="card" id="roles">
+      <h2>{{ _('Rôles de rang') }}</h2>
+      {{ ui.toggle_row("rank_roles_enabled", cfg.rank_roles_enabled, _('Attribuer un rôle selon le rang'), _('Rang solo/duo : le rôle du palier est ajouté, les autres rôles de rang sont retirés. Mise à jour chaque jour et à chaque changement. Le bot ne crée aucun rôle et doit être placé au-dessus d\'eux (permission Gérer les rôles).')) }}
+      <details {{ 'open' if cfg.rank_roles_enabled and not role_map }}><summary>{{ _('Associer un rôle à chaque palier') }} <span class="badge">{{ role_map|length }}/{{ tiers|length }}</span></summary>
+        <p class="muted caption">{{ _('Choisis un rôle existant par palier ; un palier sans rôle est ignoré.') }}</p>
+        <div class="lol-tiers">
+          {% for code, label in tiers %}{{ ui.role_select("role_" ~ code, roles, role_map.get(code, ''), label) }}{% endfor %}
+        </div>
+      </details>
+    </section>
+
+    <details class="card fold">
+      <summary>{{ ui.fold_title(_('Réglages avancés'), _('Heures, salons particuliers, types d\'exploits et paris')) }}</summary>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Heures de publication') }}</h3><p>{{ _('0 à 23, heure de Paris') }}</p></div>
+        <div class="section-body"><div class="row">
+          {{ ui.input("weekly_hour", cfg.weekly_hour, _('Palmarès de la semaine'), type="number") }}
+          {{ ui.input("weekly_recap_hour", cfg.weekly_recap_hour, _('Résumé hebdomadaire'), type="number") }}
+          {{ ui.input("rotation_hour", cfg.rotation_hour, _('Rotation gratuite'), type="number") }}
+        </div></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Salons particuliers') }}</h3><p>{{ _('/lol duo publie une demande (valable 2 h) ; les membres compatibles ne sont mentionnés que s\'ils ont activé /lol duo-notifs.') }}</p></div>
+        <div class="section-body">
+          {{ ui.channel_select("live_channel", text_channels, cfg.live_channel, _('Salon des parties en cours (vide : salon des annonces)')) }}
+          {{ ui.channel_select("duo_channel", text_channels, cfg.duo_channel, _('Salon des demandes de duo')) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Exploits annoncés') }}</h3><p>{{ _('Annoncés dans le salon des annonces, intégrés au récap de la partie ou en message court, une seule fois par exploit et par partie.') }}</p></div>
+        <div class="section-body"><div class="lol-picks">
+          {% for kind, t in feat_types.items() %}{{ ui.checkbox("feat_" ~ kind, feat_kinds[kind], t[0] ~ " " ~ t[1]) }}{% endfor %}
+        </div></div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Paris en Pièces') }}</h3><p>{{ _('Boutons « Parier Victoire / Défaite » sous l\'annonce de partie en cours, ouverts quelques minutes. Nécessite le module Économie actif et l\'annonce des parties en cours. Remake ou partie non résolue sous 2 h : mises remboursées.') }}</p></div>
+        <div class="section-body">
+          {{ ui.checkbox("bets_enabled", cfg.bets_enabled, _('Activer les paris') ~ ("" if economy_active else _(' (module Économie inactif)'))) }}
+          {{ ui.checkbox("bets_block_players", cfg.bets_block_players, _('Interdire aux membres présents dans la partie de parier dessus')) }}
+          <div class="row">
+            {{ ui.input("bets_window_minutes", cfg.bets_window_minutes, _('Durée d\'ouverture (minutes)'), type="number") }}
+            {{ ui.input("bets_min", cfg.bets_min, _("Mise minimale"), type="number") }}
+            {{ ui.input("bets_max", cfg.bets_max, _("Mise maximale"), type="number") }}
+          </div>
+          <div class="row">
+            <label>{{ _('Mode de cote') }}
+              <select name="bets_odds_mode"><option value="fixed" {{ 'selected' if cfg.bets_odds_mode != 'ranks' }}>{{ _('Cote fixe') }}</option><option value="ranks" {{ 'selected' if cfg.bets_odds_mode == 'ranks' }}>{{ _('Dérivée des rangs moyens') }}</option></select></label>
+            {{ ui.input("bets_odds", cfg.bets_odds, _('Cote fixe'), hint="ex. 1,9") }}
+          </div>
+        </div>
+      </div>
+    </details>
+    <div class="form-footer"><button class="btn primary">{{ _('Enregistrer') }}</button></div>
+  </form>
+
+  <section class="card" id="actus">
+    <div class="list-head"><div><h2>{{ _('Prochaines actus') }}</h2><p>{{ _('« Publier maintenant » envoie un message de test sans toucher à l\'anti-doublon : l\'annonce automatique partira quand même.') }}</p></div></div>
+    {% for kind, title, on in [('rotation', _('🆓 Rotation gratuite'), cfg.rotation_enabled), ('patch', _('🛠️ Notes de patch'), cfg.patch_enabled), ('clash', _('🏆 Clash'), cfg.clash_enabled)] %}
+    <div class="set-row"><span class="tx"><b>{{ title }}</b>
+        <small>{% if not on %}{{ _('Annonce coupée') }} · {% endif %}
+        {%- if kind == 'rotation' %}{{ news.rotation.next }}{% if news.rotation.published %} {{ _('(semaine %(week)s déjà publiée)', week=news.rotation.week) }}{% endif %}
+        {%- elif kind == 'patch' %}{% if news.patch %}{{ _('Dernier patch : %(short)s', short=news.patch.short) }}{% if news.patch.announced %} {{ _('(annoncé)') }}{% endif %}{% else %}{{ _('Contrôle toutes les 30 min') }}{% endif %}{% if news.seen %} {{ _('· version suivie : %(seen)s', seen=news.seen) }}{% endif %}
+        {%- elif news.clash %}{{ _('%(name)s · début %(start)s', name=news.clash.name, start=news.clash.start) }} · {{ _('Prochain rappel : %(next)s', next=news.clash.next) }}
+        {%- else %}{{ _('Aucun tournoi connu') }}{% endif %}</small></span>
+      <div class="lol-acts"><a class="btn ghost small" href="/public/lol/{{ kind }}">{{ _('Voir la page') }}</a>
+        <form method="post" action="/modules/lol/news/publish/{{ kind }}"><button class="btn small">{{ _('Publier maintenant') }}</button></form></div></div>
+    {% endfor %}
+  </section>
+</div>
+
+{# ================================================================== Compétition #}
+<div data-tab-panel="competition">
+  <nav class="pills" aria-label="{{ _('Compétition') }}"><a href="#equilibreur">{{ _('Équilibreur') }}</a><a href="#ligue">{{ _('Ligue interne') }}</a><a href="#defis">{{ _('Défis') }}</a></nav>
+
+  {% if L.pending %}
+  <section class="card" id="ligue-attente">
+    <h2>{{ _('Parties en attente de résultat') }}</h2>
+    {% for m in L.pending %}
+    <div class="set-row"><span class="tx"><b>n° {{ m.id }} · {{ m.when }}</b>
+        <small>{{ _('Équipe bleue') }} : {{ m.blue|map(attribute='name')|join(', ') }}</small><small>{{ _('Équipe rouge') }} : {{ m.red|map(attribute='name')|join(', ') }}</small></span>
+      <div class="lol-acts">
+        <form method="post" action="/modules/lol/league/{{ m.id }}/result"><input type="hidden" name="winner" value="blue"><button class="btn small">{{ _('Bleue gagnante') }}</button></form>
+        <form method="post" action="/modules/lol/league/{{ m.id }}/result"><input type="hidden" name="winner" value="red"><button class="btn small">{{ _('Rouge gagnante') }}</button></form>
+        <form method="post" action="/modules/lol/league/{{ m.id }}/result"><input type="hidden" name="winner" value="cancel"><button class="btn small ghost">{{ _('Annuler la partie') }}</button></form>
+      </div></div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="card" id="equilibreur">
+    {% set b = balance %}
+    <div class="card-head"><div><h2>{{ _('Équilibreur') }}</h2><p>{{ _('Valeur = rang solo/duo ; non classés comptés à %(unranked_value)s points (%(valeur)s).', unranked_value=cfg.unranked_value, valeur='Or IV' if cfg.unranked_value == 1200 else _('valeur réglée')) }}</p></div></div>
+    {% if b and b.solution %}
+    {% set s = b.solution %}
+    <div class="card-head"><div><h3>{{ _('Équipes proposées') }}</h3>
+      <p>{{ _('Écart de valeur :') }} <span class="num">{{ s.diff }}</span> {{ _('points') }}{% if s.role_gaps %} {{ _('· postes non couverts : %(role_gaps)s', role_gaps=s.role_gaps) }}{% endif %} {{ _('· répartition %(variant)s sur %(total)s', variant=b.variant + 1, total=b.total) }}</p></div>
+      {% if b.total > 1 %}
+      <form method="post" action="/modules/lol/balance#equilibreur">
+        {% for u in b.selected %}<input type="hidden" name="players" value="{{ u }}">{% endfor %}
+        <input type="hidden" name="extra" value="{{ b.extra }}"><input type="hidden" name="variant" value="{{ b.variant + 1 }}">
+        <button class="btn">{{ _('Mélanger autrement') }}</button>
+      </form>
+      {% endif %}
+    </div>
+    <div class="lol-teams">
+      {% for team, label, avg in [('blue', _('Équipe bleue'), b.blue_label), ('red', _('Équipe rouge'), b.red_label)] %}
+      <div class="card lol-team {{ team }}">
+        <h3><span class="dot" aria-hidden="true"></span>{{ label }}</h3>
+        <small class="muted">{{ _('Moyenne %(avg)s · total', avg=avg) }} <span class="num">{{ s[team ~ '_total'] }}</span></small>
+        <ul>{% for p in s[team] %}<li><span>{{ p.name }}</span><span>{{ p.label }}</span></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% elif b and b.error %}<div class="flash error"><span>{{ b.error }}</span></div>{% endif %}
+    {% if b and b.errors %}{% for e in b.errors %}<div class="flash info"><span>{{ e }}</span></div>{% endfor %}{% endif %}
+    <form method="post" action="/modules/lol/balance#equilibreur" class="stack" {% if b and b.solution %}style="margin-top:20px"{% endif %}>
+      {% if accounts %}
+      <fieldset class="plain"><legend>{{ _('Joueurs liés') }}</legend>
+        <div class="lol-picks">
+          {% for a in accounts %}
+          <label class="check"><input type="checkbox" name="players" value="{{ a.user_id }}" {{ 'checked' if b and a.user_id in b.selected }}> {{ a.name }}<small>{{ a.solo_label }}</small></label>
+          {% endfor %}
+        </div></fieldset>
+      {% else %}<p class="muted" style="margin:0">{{ _('Aucun membre lié : ajoute les joueurs ci-dessous.') }}</p>{% endif %}
+      {{ ui.textarea("extra", b.extra if b else '', _('Joueurs non liés'), rows=3, hint=_('Un par ligne : « Pseudo, Or II », « Pseudo, 1500 » ou « Pseudo » (non classé).')) }}
+      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Calculer les équipes') }}</button></div>
+    </form>
+  </section>
+
+  <section class="card" id="ligue">
+    <div class="card-head"><div><h2>{{ _('Ligue interne') }} · {{ _('saison %(label)s', label=L.label) }}</h2>
+      <p>{{ _('Elo des parties personnalisées 5v5 enregistrées. Clôture automatique le 1er du mois.') }}</p></div>
+      <a class="btn small" href="/public/lol/ligue">{{ _('Ouvrir la page publique') }}</a></div>
+    {% if L.standings %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>{{ _('Joueur') }}</th><th class="r">{{ _('Elo') }}</th><th class="r">{{ pgettext('bilan', 'V') }}</th><th class="r">{{ pgettext('bilan', 'D') }}</th><th class="r">{{ _('Victoires') }}</th></tr></thead>
+      <tbody>{% for r in L.standings %}<tr><td class="num">{{ r.rank }}</td><td><div class="lol-who">{{ avatar(r.avatar, r.name) }}<b>{{ r.name }}</b></div></td><td class="r num">{{ r.rating }}</td><td class="r num">{{ r.wins }}</td><td class="r num">{{ r.losses }}</td><td class="r num">{{ r.winrate }} %</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">🏆</div><h3>{{ _('Aucun match de ligue cette saison') }}</h3><p>{{ _('Lance /lol equipes sur Discord puis enregistre le résultat avec le bouton du message.') }}</p></div>
+    {% endif %}
+    {% if L.recent %}
+    <details><summary>{{ _('Derniers matchs') }} <span class="badge">{{ L.recent|length }}</span></summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>{{ _('Partie') }}</th><th>{{ _('Gagnants') }}</th><th>{{ _('Perdants') }}</th><th>{{ _('Saison') }}</th><th class="r">{{ _('Action') }}</th></tr></thead>
+        <tbody>{% for m in L.recent %}{% set lose = 'red' if m.winner == 'blue' else 'blue' %}<tr>
+          <td class="lol-nw">n° {{ m.id }}<small>{{ m.when }}{% if m.source == 'auto' %} {{ _('· détecté') }}{% endif %}</small></td>
+          <td>{% for p in m[m.winner] %}{{ p.name }}{% if p.delta is not none %} <span class="lol-res win">+{{ p.delta|round|int }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+          <td>{% for p in m[lose] %}{{ p.name }}{% if p.delta is not none %} <span class="lol-res loss">{{ p.delta|round|int }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+          <td>{{ m.season }}</td>
+          <td><div class="lol-acts">{% if m.status == 'done' %}<form method="post" action="/modules/lol/league/{{ m.id }}/cancel"><button class="btn small ghost danger">{{ _('Annuler le match') }}</button></form>{% else %}<span class="badge">{{ _('Annulé') }}</span>{% endif %}</div></td>
+        </tr>{% endfor %}</tbody>
+      </table></div></details>
+    {% endif %}
+    {% if L.seasons %}
+    <details><summary>{{ _('Saisons passées') }} <span class="badge">{{ L.seasons|length }}</span></summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>{{ _('Saison') }}</th><th>{{ _('Champion') }}</th><th class="r">{{ _('Joueurs') }}</th></tr></thead>
+        <tbody>{% for s in L.seasons %}<tr><td>{{ s.label }}</td><td>{{ s.standings[0].name if s.standings else '—' }}</td><td class="r num">{{ s.standings|length }}</td></tr>{% endfor %}</tbody>
+      </table></div></details>
+    {% endif %}
+  </section>
+
+  <details class="card fold" id="ligue-reglages">
+    <summary>{{ ui.fold_title(_('Réglages de l\'équilibreur et de la ligue'), _('Calcul de la valeur des joueurs, salons vocaux, Elo, saison')) }}</summary>
+    <form method="post" action="/modules/lol/league/settings">
+      <input type="hidden" name="balance_form" value="1">
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Équilibreur') }}</h3><p>{{ _('Valeur d\'un joueur : 400 points par palier, 100 par division, plus les LP (Or IV = 1200).') }}</p></div>
+        <div class="section-body">
+          {{ ui.checkbox("use_roles", cfg.use_roles, _('Tenir compte des postes préférés (/lol postes)')) }}
+          {{ ui.checkbox("league_balance", cfg.league_balance, _('Équilibrer avec l\'Elo de la ligue')) }}
+          <div class="row">
+            {{ ui.input("unranked_value", cfg.unranked_value, _('Valeur d\'un joueur non classé'), type="number") }}
+            {{ ui.input("role_weight", cfg.role_weight, _('Pénalité par poste non couvert (points)'), type="number") }}
+            {{ ui.input("league_min_games", cfg.league_min_games, _('Matchs internes minimum pour utiliser l\'Elo'), type="number") }}
+          </div>
+          <div class="row">
+            {% for name, label in [('team_voice_blue', _('Salon vocal de l\'équipe bleue')), ('team_voice_red', _('Salon vocal de l\'équipe rouge'))] %}
+            <label>{{ label }}
+              <select name="{{ name }}"><option value="">{{ _('— aucun —') }}</option>{% for c in voice_channels %}<option value="{{ c.id }}" {{ 'selected' if c.id == cfg[name]|string }}>{{ c.name }}</option>{% endfor %}{% if cfg[name] and cfg[name]|string not in voice_channels|map(attribute='id')|list %}<option value="{{ cfg[name] }}" selected>{{ cfg[name] }}</option>{% endif %}</select></label>
+            {% endfor %}
+          </div>
+          <small class="muted">{{ _('Avec les deux salons, /lol equipes propose « Déplacer dans les salons vocaux » (permission Déplacer des membres).') }}</small>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Ligue et Elo') }}</h3><p>{{ _('K plus élevé pendant les premières parties d\'un joueur pour le placer vite.') }}</p></div>
+        <div class="section-body">
+          {{ ui.checkbox("league_enabled", cfg.league_enabled, _('Créer une partie de ligue à chaque /lol equipes')) }}
+          <label>{{ _('Elo de départ') }}
+            <select name="league_start"><option value="fixed" {{ 'selected' if cfg.league_start != 'rank' }}>{{ _('1000 pour tous') }}</option><option value="rank" {{ 'selected' if cfg.league_start == 'rank' }}>{{ _('Dérivé du rang solo (700 à 1300)') }}</option></select></label>
+          <div class="row">
+            {{ ui.input("league_k", cfg.league_k, "K", type="number") }}
+            {{ ui.input("league_k_new", cfg.league_k_new, _('K des premières parties'), type="number") }}
+            {{ ui.input("league_provisional", cfg.league_provisional, _('Premières parties'), type="number") }}
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Saison') }}</h3><p>{{ _('Saison en cours : %(label)s. Le 1er du mois, le classement est archivé, le podium annoncé et les Elo rapprochés de 1000.', label=L.label) }}</p></div>
+        <div class="section-body">
+          {{ ui.input("league_reset_factor", cfg.league_reset_factor, _('Part de l\'écart à 1000 conservée (0 à 1)'), hint=_('0,5 : un joueur à 1200 repart à 1100.')) }}
+          {{ ui.channel_select("league_channel", text_channels, cfg.league_channel, _('Salon des annonces de la ligue')) }}
+          {{ ui.role_select("league_champion_role", roles, cfg.league_champion_role, _('Rôle « Champion de la ligue » (existant)')) }}
+          <small class="muted">{{ _('Sans salon, le salon des récaps est utilisé. Le rôle est retiré au précédent champion.') }}</small>
+        </div>
+      </div>
+      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Enregistrer') }}</button></div>
+    </form>
+  </details>
+
+  <section class="card" id="defis">
+    <div class="card-head"><div><h2>{{ _('Défis de la semaine') }}{% if C.week %} · {{ C.week.label }}{% endif %}</h2>
+      <p>{% if C.on %}{{ _('Actifs') }}{% if not C.economy %} {{ _('(sans récompense : module Économie inactif)') }}{% endif %}{% else %}{{ _('Désactivés') }}{% endif %}{% if C.week %} {{ _('· il reste %(remaining)s', remaining=C.remaining) }}{% endif %}</p></div>
+      <a class="btn small" href="/public/lol/defis">{{ _('Ouvrir la page publique') }}</a></div>
+    {% if C.week %}
+    <div class="table-wrap"><table>
+      <thead><tr><th>{{ _('Niveau') }}</th><th>{{ _('Défi') }}</th><th class="r">{{ _('Récompense') }}</th><th class="r">{{ _('Complétés') }}</th></tr></thead>
+      <tbody>{% for d in C.week.defs %}<tr><td>{{ C.tier_emoji[d.tier] }} {{ C.tier_label[d.tier] }}</td><td><b>{{ d.title }}</b><small>{{ d.desc }}</small></td><td class="r num">{{ d.reward }}</td><td class="r num">{{ C.board.results.per_slot[d.slot]|length if C.board else 0 }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <div class="actions" style="justify-content:space-between"><span class="muted caption">{{ _('Bonus « tout complété » : %(bonus)s · tirage n° %(redraw)s', bonus=C.week.bonus, redraw=C.week.redraw + 1) }}</span>
+      <form method="post" action="/modules/lol/challenges/redraw"><button class="btn small">{{ _('Relancer le tirage') }}</button></form></div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">🎯</div><h3>{{ _('Aucun tirage cette semaine') }}</h3><p>{{ _('Le tirage est automatique le lundi quand les défis sont actifs ; tu peux le forcer.') }}</p>
+      <form method="post" action="/modules/lol/challenges/draw"><button class="btn">{{ _('Tirer les défis maintenant') }}</button></form></div>
+    {% endif %}
+    {% if C.history %}
+    <details><summary>{{ _('Historique') }} <span class="badge">{{ C.history|length }}</span></summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>{{ _('Semaine') }}</th><th>{{ _('Défis (complétés)') }}</th><th class="r">{{ _('Tout complété') }}</th></tr></thead>
+        <tbody>{% for w in C.history %}<tr><td>{{ w.label }}</td><td>{% for d in w.defs %}{{ d.title }} ({{ w.done.get(d.slot, 0) }}){{ ' · ' if not loop.last }}{% endfor %}</td><td class="r num">{{ w.perfect }}</td></tr>{% endfor %}</tbody>
+      </table></div></details>
+    {% endif %}
+  </section>
+
+  <details class="card fold" id="defis-reglages">
+    <summary>{{ ui.fold_title(_('Réglages des défis'), _('Activation, récompenses et salon')) }}</summary>
+    <form method="post" action="/modules/lol/challenges/settings" class="stack" autocomplete="off">
+      <p class="muted" style="margin:0">{{ _('Récompenses en Pièces versées une seule fois par défi, seulement si le module Économie est actif. Les montants s\'appliquent aux prochains tirages.') }}</p>
+      <div class="row">
+        <label>{{ _('Défis hebdomadaires') }}
+          <select name="challenges_enabled">
+            <option value="auto" {{ 'selected' if cfg.challenges_enabled is none }}>{{ _('Automatique (actifs si l\'économie l\'est)') }}</option>
+            <option value="on" {{ 'selected' if cfg.challenges_enabled is true }}>{{ _('Toujours actifs') }}</option>
+            <option value="off" {{ 'selected' if cfg.challenges_enabled is false }}>{{ _('Désactivés') }}</option>
+          </select></label>
+        {{ ui.channel_select("challenge_channel", text_channels, cfg.challenge_channel, _('Salon des annonces de défis')) }}
+      </div>
+      <div class="row">
+        {{ ui.input("challenge_reward_easy", cfg.challenge_reward_easy, _('Récompense facile'), type="number") }}
+        {{ ui.input("challenge_reward_medium", cfg.challenge_reward_medium, _('Récompense moyen'), type="number") }}
+        {{ ui.input("challenge_reward_hard", cfg.challenge_reward_hard, _('Récompense difficile'), type="number") }}
+        {{ ui.input("challenge_bonus", cfg.challenge_bonus, _('Bonus « tout complété »'), type="number") }}
+      </div>
+      {{ ui.checkbox("challenges_announce", cfg.challenges_announce, _('Annoncer lancement, défis complétés et récap')) }}
+      <small class="muted">{{ _('Sans salon, le salon des récaps est utilisé.') }}</small>
+      <div class="actions" style="justify-content:flex-end"><button class="btn primary">{{ _('Enregistrer') }}</button></div>
+    </form>
+  </details>
+</div>
+
+{# ================================================================== Réglages #}
+<div data-tab-panel="reglages">
+  <form method="post" action="/modules/lol/settings" autocomplete="off">
+    <section class="card">
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Clé API Riot') }}</h3><p>{{ _('RIOT_API_KEY dans platform/.env prime sur cette clé. Elle n\'est jamais réaffichée.') }}</p></div>
+        <div class="section-body">
+          {% if k.source == 'env' %}<div class="flash info" style="margin:0"><span>{{ _('Clé lue dans l\'environnement : celle saisie ici ne sert que si RIOT_API_KEY est vide.') }}</span></div>{% endif %}
+          <label>{{ _('Nouvelle clé') }}
+            <input type="password" name="api_key" placeholder="{{ _('Clé enregistrée, laisser vide pour la garder') if cfg.api_key else 'RGAPI-…' }}" autocomplete="new-password" spellcheck="false"></label>
+          {% if cfg.api_key %}{{ ui.checkbox("clear_key", false, _('Effacer la clé enregistrée')) }}{% endif %}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Serveur de jeu') }}</h3><p>{{ _('Plateforme utilisée pour les nouvelles liaisons et les recherches par Riot ID.') }}</p></div>
+        <div class="section-body">
+          <label>{{ _('Plateforme') }}
+            <select name="platform">{% for code, label in platforms.items() %}<option value="{{ code }}" {{ 'selected' if code == cfg.platform }}>{{ label }}</option>{% endfor %}</select></label>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Site communautaire') }}</h3><p>{{ _('Les messages du bot renvoient vers les pages publiques (détail de partie, fiche joueur, ligue). Jamais de lien vers un membre masqué ou si les fiches publiques sont coupées. Vide : aucun lien.') }}</p></div>
+        <div class="section-body">{{ ui.input("public_url", cfg.public_url, _('Adresse du site communautaire'), hint="ex. https://stats.example.org") }}</div>
+      </div>
+    </section>
+
+    <details class="card fold">
+      <summary>{{ ui.fold_title(_('Limites de chargement'), _('Appels à Riot par heure pour le détail des parties')) }}</summary>
+      <p class="muted">{{ _('Plafonds de chargements Riot par heure pour le site public : détail complet d\'une partie, puis chronologie (une seule fois par partie, en tâche de fond ou sur clic). 0 désactive le chargement.') }}</p>
+      <div class="row">
+        {{ ui.input("full_loads_per_hour", cfg.full_loads_per_hour, _('Chargements de détail par heure'), type="number", hint=_('0 à 200 ; défaut 20')) }}
+        {{ ui.input("timeline_loads_per_hour", cfg.timeline_loads_per_hour, _("Chargements de chronologie par heure"), type="number", hint=_('0 à 200 ; défaut 10')) }}
+        {{ ui.input("rank_loads_per_hour", cfg.rank_loads_per_hour if cfg.rank_loads_per_hour is defined else 60, _("Chargements de rangs d'adversaires par heure"), type="number", hint=_('0 à 200 ; défaut 60 (un appel par adversaire, tâche de fond)')) }}
+        {{ ui.input("backfill_full_per_hour", cfg.backfill_full_per_hour, _('Rattrapage : détails par heure'), type="number", hint=_('0 à 200 ; défaut 30 (tâche de fond, budget Riot restant seulement)')) }}
+        {{ ui.input("backfill_timeline_per_hour", cfg.backfill_timeline_per_hour, _("Rattrapage : chronologies par heure"), type="number", hint=_('0 à 200 ; défaut 15')) }}
+      </div>
+    </details>
+
+    <details class="card fold" id="coach-ia">
+      <summary>{{ ui.fold_title(_('Coach IA (Ollama)'), _('Facultatif : bilans rédigés par un modèle local')) }} <span class="badge {{ 'ok' if cfg.ai_enabled }}">{{ _('Activé') if cfg.ai_enabled else _('Désactivé') }}</span></summary>
+      <div class="stack">
+        <p class="muted" style="margin:0">{{ _('Bilan court rédigé par un modèle local à partir des seuls chiffres de l\'onglet Analyse. Rien n\'est envoyé ailleurs qu\'au serveur indiqué ici ; jamais d\'identifiant Riot ni de nom d\'adversaire. Désactivé par défaut ; la génération se lance à la demande depuis la page d\'un joueur.') }}</p>
+        <input type="hidden" name="ai_form" value="1">
+        {{ ui.checkbox("ai_enabled", cfg.ai_enabled, _('Activer le coach IA')) }}
+        {{ ui.input("ollama_url", cfg.ollama_url, _('Adresse du serveur Ollama'), type="text", hint=_('http:// ou https://, hôte et port seulement, sans identifiants (ex. http://ollama.lan.exemple:11434)')) }}
+        <div class="row">
+          {{ ui.input("ollama_model", cfg.ollama_model, _('Modèle principal'), type="text") }}
+          {{ ui.input("ollama_fallback_model", cfg.ollama_fallback_model, _('Modèle de secours'), type="text", hint=_('Utilisé si le principal échoue ou dépasse le délai')) }}
+        </div>
+        <div class="row">
+          {{ ui.input("ai_timeout_s", cfg.ai_timeout_s, _('Délai par modèle (secondes)'), type="number", hint=_('5 à 300')) }}
+          {{ ui.input("ai_cache_hours", cfg.ai_cache_hours, _('Durée du cache (heures)'), type="number", hint=_('1 à 168')) }}
+          {{ ui.input("ai_max_per_hour", cfg.ai_max_per_hour, _("Appels maximum par heure"), type="number", hint=_("Limite globale")) }}
+        </div>
+        <div class="row">
+          {{ ui.input("ai_max_tokens", cfg.ai_max_tokens, _('Longueur maximale (jetons)'), type="number", hint=_('100 à 2000')) }}
+          {{ ui.input("ai_temperature", cfg.ai_temperature, _('Température'), type="text", hint=_('0 à 1 (défaut 0,3)')) }}
+        </div>
+        <div class="actions"><button class="btn" type="submit" formaction="/modules/lol/test-ollama" formnovalidate>{{ _('Tester la connexion') }}</button>
+          <small class="muted">{{ _('Lecture seule (liste des modèles), avec l\'adresse saisie ci-dessus, sans l\'enregistrer.') }}</small></div>
+      </div>
+    </details>
+    <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+  </form>
+
+  <section class="card" id="maintenance">
+    <h2>{{ _('Maintenance') }}</h2>
+    <div class="set-row" id="rattrapage"><span class="tx"><b>{{ _('Rattrapage des parties') }}</b>
+        <small id="backfill-line">{% if backfill.progress.total %}{{ _('Détail %(full)s/%(total)s · chronologie %(timeline)s/%(total)s · %(complete)s/%(total)s parties complètes · stats fines %(done)s/%(total2)s parties', full=backfill.progress.full, total=backfill.progress.total, timeline=backfill.progress.timeline, complete=backfill.progress.complete, done=backfill.fine.done, total2=backfill.fine.total) }}{% else %}{{ _('Aucune partie à compléter pour l\'instant') }}{% endif %} · {{ _('en pause (réglage)') if not backfill.enabled else (backfill.status or _('inactif')) }}{% if backfill.last %} {{ _('· dernier : %(last)s', last=backfill.last) }}{% endif %}</small></span>
+      <form method="post" action="/modules/lol/backfill/toggle"><button class="btn small" title="{{ _('Complète en fond les parties réduites avec le budget Riot restant, sans gêner le suivi ni les commandes') }}">{{ _('Pause') if backfill.enabled else _('Reprendre') }}</button></form></div>
+    <div class="set-row"><span class="tx"><b>{{ _('Images du jeu') }}</b><small>{{ _('Télécharge à l\'avance les images des champions et des objets') }}</small></span>
+      <form method="post" action="/modules/lol/images"><button class="btn small">{{ _('Précharger les images') }}</button></form></div>
+    <div class="set-row" id="mesures"><span class="tx"><b>{{ _('Mesures') }}</b>
+        <small id="pred-line">{{ _('Prédictions d\'avant-partie : %(pred_line)s', pred_line=pred_line) }}{% if not cfg.live_enabled %} {{ _('· enregistrement à l\'arrêt (le suivi des parties en cours est désactivé)') }}{% endif %}</small>
+        <small id="ai-line">{{ _('Qualité des textes IA : %(ai_line)s', ai_line=ai_line) }}</small>
+        <small id="weekly-line">{{ _('Résumé hebdomadaire Discord : %(weekly_line)s', weekly_line=weekly_line) }}</small></span></div>
+  </section>
+
+  <details class="card fold" id="historique" {{ 'open' if reload.running or imp.running }}>
+    <summary>{{ ui.fold_title(_('Historique des parties'), _('Compléter ou importer les anciennes parties de tous les membres')) }}</summary>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Recharger l\'historique') }}</h3><p>{{ _('Retélécharge chez Riot les parties déjà enregistrées pour compléter les champs récents (objets, exploits), sans doublon. Le limiteur et la réserve de requêtes sont respectés ; aucune annonce n\'est publiée ; l\'arrêt est propre et la reprise se fait où elle s\'est arrêtée. Commande Discord : /lol recharger.') }}</p></div>
+      <div class="section-body">
+        <p id="lol-reload-text" style="margin:0">{{ _('%(status)s : %(done)s/%(total)s partie(s) déjà rechargée(s)', status=reload.status|capitalize, done=reload.done, total=reload.total) }}{% if reload.failed %}{{ _(', %(failed)s en échec', failed=reload.failed) }}{% endif %}.</p>
+        <div class="lol-bar" aria-hidden="true"><span id="lol-reload-bar" style="width: {{ (100 * reload.done / reload.total)|round|int if reload.total else 0 }}%"></span></div>
+        <div class="actions">
+          <form method="post" action="/modules/lol/reload"><button class="btn" {{ 'disabled' if reload.running }}>{{ _('Recharger l\'historique de tous les membres') }}</button></form>
+          {% if reload.running %}<form method="post" action="/modules/lol/reload/stop"><button class="btn ghost">{{ _('Arrêter le rechargement') }}</button></form>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Importer l\'historique') }}</h3><p>{{ _('Importe les dernières parties (toutes files) de chaque compte lié absentes de la base, de la plus récente à la plus ancienne. Limiteur et réserve de requêtes respectés, pause automatique si la réserve est atteinte, reprise possible. Aucune annonce ni récap ; exploits, badges et séries sont recalculés en silence (la courbe de LP reste à partir d\'aujourd\'hui). Commande Discord : /lol importer.') }}</p></div>
+      <div class="section-body">
+        <p id="lol-import-text" style="margin:0">{{ _('%(status)s : %(done)s/%(total)s partie(s) importée(s)', status=imp.status|capitalize, done=imp.done, total=imp.total) }}{% if imp.failed %}{{ _(', %(failed)s en échec', failed=imp.failed) }}{% endif %}.</p>
+        <div class="lol-bar" aria-hidden="true"><span id="lol-import-bar" style="width: {{ (100 * imp.done / imp.total)|round|int if imp.total else 0 }}%"></span></div>
+        <div class="actions">
+          <form method="post" action="/modules/lol/import" class="lol-inline"><input type="number" name="count" value="100" min="1" max="200" aria-label="{{ _('Nombre de parties par compte') }}"><button class="btn" {{ 'disabled' if imp.running }}>{{ _('Importer l\'historique de tous les membres') }}</button></form>
+          {% if imp.running %}<form method="post" action="/modules/lol/import/stop"><button class="btn ghost">{{ _('Arrêter l\'importation') }}</button></form>{% endif %}
+        </div>
+      </div>
+    </div>
+  </details>
+  <script>
+    (function () {
+      function follow(kind, tail) {
+        var t = document.getElementById("lol-" + kind + "-text"), bar = document.getElementById("lol-" + kind + "-bar");
+        setInterval(function () {
+          if (document.hidden || t.offsetParent === null) { return; }  // onglet ou bloc fermé : rien à rafraîchir
+          fetch("/modules/lol/" + kind + "/status", {credentials: "same-origin"}).then(function (r) { return r.json(); }).then(function (d) {
+            var eta = d.eta ? {{ _(', environ %(n)s min restante(s)', n='#')|tojson }}.replace("#", Math.ceil(d.eta / 60)) : "";
+            t.textContent = d.status.charAt(0).toUpperCase() + d.status.slice(1) + " : " + d.done + "/" + d.total + tail + (d.failed ? ", " + d.failed + {{ _(' en échec')|tojson }} : "") + eta + ".";
+            bar.style.width = (d.total ? Math.round(100 * d.done / d.total) : 0) + "%";
+          }).catch(function () {});
+        }, 4000);
+      }
+      follow("import", {{ _(' partie(s) importée(s)')|tojson }});
+      follow("reload", {{ _(' partie(s) déjà rechargée(s)')|tojson }});
+    })();
+  </script>
+</div>
+{% endblock %}

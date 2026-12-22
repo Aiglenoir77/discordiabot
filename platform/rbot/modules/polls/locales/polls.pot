@@ -1,0 +1,502 @@
+# Catalogue de traduction DiscordiaBot (domaine polls), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: polls 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid ""
+"\n"
+"\n"
+"🙈 *Les résultats seront affichés à la fin du sondage.*"
+msgstr ""
+
+msgid ""
+"\n"
+"Tes choix : "
+msgstr ""
+
+msgid ""
+"\n"
+"🙈 Les résultats seront visibles à la fin du sondage."
+msgstr ""
+
+msgid " · clique à nouveau pour retirer ton vote"
+msgstr ""
+
+#, python-format
+msgid "%(n)s options"
+msgstr ""
+
+#, python-format
+msgid "%(n)s votant"
+msgid_plural "%(n)s votants"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(n)s vote"
+msgid_plural "%(n)s votes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "<strong>%(voters)s</strong> votant(s), %(votes)s vote(s)."
+msgstr ""
+
+msgid "Afficher les résultats pendant le vote (sinon seulement à la fin)"
+msgstr ""
+
+msgid "Anonyme"
+msgstr ""
+
+msgid "Aucun sondage pour l'instant"
+msgstr ""
+
+msgid "Aucun vote"
+msgstr ""
+
+msgid "Autoriser plusieurs choix"
+msgstr ""
+
+msgid "Ce sondage est déjà terminé."
+msgstr ""
+
+msgid "Ce sondage n'existe plus."
+msgstr ""
+
+msgid "Cette option n'existe plus."
+msgstr ""
+
+msgid "Choisis un salon."
+msgstr ""
+
+msgid "Choix multiple"
+msgstr ""
+
+msgid "Choix unique"
+msgstr ""
+
+msgid "Clôturer"
+msgstr ""
+
+msgid "Clôturer ce sondage maintenant ?"
+msgstr ""
+
+msgid "Clôturer le sondage"
+msgstr ""
+
+msgid "Clôturer un sondage maintenant"
+msgstr ""
+
+#, python-format
+msgid "Clôturer « %(q)s » maintenant ?"
+msgstr ""
+
+msgid "Commande /sondage"
+msgstr ""
+
+msgid "Créer et gérer des sondages"
+msgstr ""
+
+msgid "Créer un sondage"
+msgstr ""
+
+msgid "Créer un sondage à boutons dans ce salon"
+msgstr ""
+
+msgid "Créé par"
+msgstr ""
+
+msgid "De 2 à 10 options, une par ligne ; emoji facultatif en tête de ligne."
+msgstr ""
+
+msgid "Durée"
+msgstr ""
+
+msgid "Durée (facultative)"
+msgstr ""
+
+msgid "Durée avant clôture automatique (ex. 1h, 2d) ; vide = sans fin"
+msgstr ""
+
+msgid "En cours"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Ex. 1h, 2d. Vide = pas de fin automatique."
+msgstr ""
+
+msgid "Ex. « 🍕 Pizza »."
+msgstr ""
+
+msgid "Fin"
+msgstr ""
+
+#, python-format
+msgid "Heure locale (%(tz)s)."
+msgstr ""
+
+#, python-format
+msgid "Il faut au moins %(min)s options."
+msgstr ""
+
+#, python-format
+msgid "La question dépasse %(max)s caractères."
+msgstr ""
+
+msgid "La question est obligatoire."
+msgstr ""
+
+msgid "La question posée"
+msgstr ""
+
+msgid "Le bot est hors ligne : impossible de publier le sondage."
+msgstr ""
+
+msgid "Le bot est hors ligne : la publication sera impossible tant qu'il n'est pas connecté."
+msgstr ""
+
+msgid "Le module Sondages est désactivé."
+msgstr ""
+
+msgid "Le sondage n'a pas été publié :"
+msgstr ""
+
+msgid "Les sondages sont momentanément désactivés. Réessaie plus tard."
+msgstr ""
+
+msgid "Masquer qui a voté (sur le tableau de bord)"
+msgstr ""
+
+msgid "Nouveau sondage"
+msgstr ""
+
+msgid "Numéro du sondage (en bas du message)"
+msgstr ""
+
+#, python-format
+msgid "Option %(i)s : en double."
+msgstr ""
+
+#, python-format
+msgid "Option %(i)s : le libellé dépasse %(max)s caractères."
+msgstr ""
+
+#, python-format
+msgid "Option %(i)s : vide."
+msgstr ""
+
+#, python-format
+msgid "Option %(n)s"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Options * (une par ligne, de 2 à 10)"
+msgstr ""
+
+msgid "Options séparées par « | », emoji en tête facultatif (ex. 🍕 Pizza | 🍔 Burger)"
+msgstr ""
+
+msgid "Personne n'a voté."
+msgstr ""
+
+msgid "Pose une question à la communauté : le bot publie les options en boutons et compte les votes."
+msgstr ""
+
+msgid "Proposé à la création d'un sondage."
+msgstr ""
+
+msgid "Public"
+msgstr ""
+
+#, python-format
+msgid "Publication impossible : %(error)s"
+msgstr ""
+
+msgid "Publier le sondage"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+msgid "Question *"
+msgstr ""
+
+msgid "Qui peut voter et ce que les membres voient."
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages enregistrés."
+msgstr ""
+
+msgid "Réservé à"
+msgstr ""
+
+msgid "Résultat"
+msgstr ""
+
+#, python-format
+msgid "Résultat : 🏆 %(winners)s (%(voters)s)."
+msgstr ""
+
+msgid "Résultats visibles en direct"
+msgstr ""
+
+msgid "Rôle nécessaire pour voter"
+msgstr ""
+
+msgid "Rôle requis invalide."
+msgstr ""
+
+msgid "Rôle requis pour voter"
+msgstr ""
+
+msgid "Salon"
+msgstr ""
+
+msgid "Salon *"
+msgstr ""
+
+msgid "Salon introuvable."
+msgstr ""
+
+msgid "Salon invalide."
+msgstr ""
+
+msgid "Salon par défaut"
+msgstr ""
+
+msgid "Salon proposé par défaut"
+msgstr ""
+
+msgid "Sans durée, le sondage reste ouvert jusqu'à sa clôture manuelle."
+msgstr ""
+
+msgid "Sinon, réservée à la permission « Gérer les messages »."
+msgstr ""
+
+msgid "Sondage"
+msgstr ""
+
+#, python-format
+msgid "Sondage #%(id)s"
+msgstr ""
+
+msgid "Sondage anonyme : le détail des votants n'est pas affiché."
+msgstr ""
+
+msgid "Sondage introuvable."
+msgstr ""
+
+#, python-format
+msgid "Sondage « %(question)s » publié."
+msgstr ""
+
+#, python-format
+msgid "Sondage « %(question)s » supprimé."
+msgstr ""
+
+#, python-format
+msgid "Sondage « %(question)s » terminé."
+msgstr ""
+
+msgid "Sondages"
+msgstr ""
+
+msgid "Sondages à boutons : choix unique ou multiple, anonymes ou non, résultats en direct ou à la fin."
+msgstr ""
+
+msgid "Statut"
+msgstr ""
+
+msgid "Supprimer"
+msgstr ""
+
+msgid "Supprimer ce sondage et son message Discord ?"
+msgstr ""
+
+msgid "Supprimer le sondage"
+msgstr ""
+
+#, python-format
+msgid "Supprimer « %(q)s » et son message Discord ?"
+msgstr ""
+
+msgid "Terminé"
+msgstr ""
+
+msgid "Tout le monde peut créer des sondages avec /sondage créer"
+msgstr ""
+
+#, python-format
+msgid "Trop d'options : %(n)s (maximum %(max)s)."
+msgstr ""
+
+#, python-format
+msgid "Utilisateur %(id)s"
+msgstr ""
+
+msgid "Votants"
+msgstr ""
+
+msgid "Vote"
+msgstr ""
+
+msgid "Vote anonyme"
+msgstr ""
+
+msgid "Votes"
+msgstr ""
+
+msgid "anonyme"
+msgstr ""
+
+msgid "créer"
+msgstr ""
+
+msgid "durée"
+msgstr ""
+
+msgid "en tête"
+msgstr ""
+
+#, python-format
+msgid "erreur Discord %(status)s : %(text)s"
+msgstr ""
+
+#, python-format
+msgid "fin le %(date)s"
+msgstr ""
+
+#, python-format
+msgid "fin prévue le %(date)s"
+msgstr ""
+
+msgid "id"
+msgstr ""
+
+msgid "multiple"
+msgstr ""
+
+msgid "options"
+msgstr ""
+
+msgid "permissions insuffisantes dans le salon (voir, envoyer des messages, intégrer des liens)"
+msgstr ""
+
+msgid "public"
+msgstr ""
+
+msgid "question"
+msgstr ""
+
+msgid "requis"
+msgstr ""
+
+msgid "résultats en direct"
+msgstr ""
+
+msgid "résultats à la fin"
+msgstr ""
+
+msgid "résultats_en_direct"
+msgstr ""
+
+msgid "rôle requis"
+msgstr ""
+
+msgid "rôle_requis"
+msgstr ""
+
+msgid "sondage"
+msgstr ""
+
+msgid "tableau de bord"
+msgstr ""
+
+msgid "terminer"
+msgstr ""
+
+#, python-format
+msgid "terminé le %(date)s"
+msgstr ""
+
+msgid "unique"
+msgstr ""
+
+msgid "vote anonyme"
+msgstr ""
+
+msgid "vote public"
+msgstr ""
+
+msgid "… ou date et heure de fin"
+msgstr ""
+
+msgid "← Tous les sondages"
+msgstr ""
+
+msgid "⌛ Ce sondage est terminé : les votes sont clos."
+msgstr ""
+
+#, python-format
+msgid "✅ Sondage **#%(id)s** publié."
+msgstr ""
+
+#, python-format
+msgid "✅ Vote enregistré pour « %(name)s »."
+msgstr ""
+
+#, python-format
+msgid "❌ %(error)s"
+msgstr ""
+
+msgid "❌ Sondage introuvable."
+msgstr ""
+
+#, python-format
+msgid "➖ Vote retiré pour « %(name)s »."
+msgstr ""
+
+#, python-format
+msgid "📊 Le sondage **%(question)s** est terminé ! "
+msgstr ""
+
+msgid "📊 Sondage créé"
+msgstr ""
+
+msgid "📊 Sondage terminé"
+msgstr ""
+
+msgid "📊 [Terminé] "
+msgstr ""
+
+#, python-format
+msgid "🔄 Vote modifié : tu as maintenant choisi « %(name)s »."
+msgstr ""
+
+msgid "🔒 Il faut la permission « Gérer les messages » pour créer un sondage."
+msgstr ""
+
+#, python-format
+msgid "🔒 Il te faut le rôle %(name)s pour voter à ce sondage."
+msgstr ""
+
+msgid "🔒 Seul l'auteur du sondage ou un membre pouvant gérer les messages peut le clôturer."
+msgstr ""
+

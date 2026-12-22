@@ -1,0 +1,516 @@
+# Catalogue de traduction DiscordiaBot (domaine scheduler), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: scheduler 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "#%(id)s (supprimé)"
+msgstr ""
+
+#, python-format
+msgid "%(date)s à %(time)s"
+msgstr ""
+
+#, python-format
+msgid "%(title)s (copie)"
+msgstr ""
+
+msgid "29, 30 ou 31 : envoyé le dernier jour des mois plus courts."
+msgstr ""
+
+msgid "@rôle"
+msgstr ""
+
+msgid "Actif"
+msgstr ""
+
+msgid "Activer"
+msgstr ""
+
+#, python-format
+msgid "Activer « %(title)s »"
+msgstr ""
+
+msgid "Ajouter un embed"
+msgstr ""
+
+msgid "Annonce texte ou embed, envoyée une fois ou de façon récurrente."
+msgstr ""
+
+msgid "Annonces texte ou embed envoyées à date fixe ou en récurrence, rédigées depuis le web."
+msgstr ""
+
+msgid "Annuler"
+msgstr ""
+
+msgid "Aperçu"
+msgstr ""
+
+msgid "Aperçu approximatif : le Markdown n'est pas interprété."
+msgstr ""
+
+msgid "Aucun envoi pour l'instant"
+msgstr ""
+
+msgid "Aucun message programmé"
+msgstr ""
+
+msgid "Aucune"
+msgstr ""
+
+msgid "Aucune échéance à venir pour ce message."
+msgstr ""
+
+msgid "Aujourd'hui"
+msgstr ""
+
+msgid "Bot hors ligne"
+msgstr ""
+
+#, python-format
+msgid "Chaque %(days)s à %(time)s"
+msgstr ""
+
+msgid "Chaque envoi, programmé ou manuel, sera noté ici avec son statut."
+msgstr ""
+
+msgid "Chaque mois"
+msgstr ""
+
+msgid "Chaque semaine"
+msgstr ""
+
+#, python-format
+msgid "Chaque semaine à %(time)s"
+msgstr ""
+
+msgid "Choisissez le rôle à mentionner."
+msgstr ""
+
+msgid "Choisissez un salon."
+msgstr ""
+
+msgid "Clique sur un message pour le modifier."
+msgstr ""
+
+msgid "Cochez au moins un jour de la semaine."
+msgstr ""
+
+msgid "Contenu"
+msgstr ""
+
+msgid "Copie créée (désactivée). Relisez-la puis activez-la."
+msgstr ""
+
+msgid "Couleur"
+msgstr ""
+
+msgid "Créer un message"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date et heure d'envoi (heure de Paris)"
+msgstr ""
+
+msgid "Dernier envoi"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Destination"
+msgstr ""
+
+msgid "Dimanche"
+msgstr ""
+
+msgid "Dupliquer"
+msgstr ""
+
+msgid "Désactiver"
+msgstr ""
+
+#, python-format
+msgid "Désactiver « %(title)s »"
+msgstr ""
+
+msgid "Détail"
+msgstr ""
+
+msgid "Embed"
+msgstr ""
+
+msgid "Encadré coloré affiché sous le texte."
+msgstr ""
+
+msgid "Enregistrer le message"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Envoyer"
+msgstr ""
+
+msgid "Envoyer maintenant"
+msgstr ""
+
+#, python-format
+msgid "Envoyer « %(title)s » maintenant ?"
+msgstr ""
+
+msgid "Fréquence"
+msgstr ""
+
+msgid "Heure d'envoi (heure de Paris)"
+msgstr ""
+
+msgid "Heures exprimées à l'heure de Paris."
+msgstr ""
+
+msgid "Historique"
+msgstr ""
+
+msgid "Historique des envois"
+msgstr ""
+
+msgid "Identifiant de message invalide."
+msgstr ""
+
+msgid "Impossible d'activer : aucune échéance à venir (date passée ?). Modifiez le message."
+msgstr ""
+
+msgid "Inactif"
+msgstr ""
+
+msgid "Indiquez l'heure d'envoi au format HH:MM."
+msgstr ""
+
+msgid "Indiquez l'intervalle en minutes."
+msgstr ""
+
+msgid "Indiquez la date et l'heure d'envoi."
+msgstr ""
+
+msgid "Intervalle (minutes)"
+msgstr ""
+
+msgid "Jeudi"
+msgstr ""
+
+msgid "Jour du mois"
+msgstr ""
+
+msgid "Jours"
+msgstr ""
+
+msgid "L'URL de l'image doit commencer par http:// ou https://."
+msgstr ""
+
+msgid "L'embed doit avoir au moins un titre, une description ou une image."
+msgstr ""
+
+msgid "L'embed dépasse 6000 caractères au total."
+msgstr ""
+
+msgid "L'identifiant du salon est invalide."
+msgstr ""
+
+msgid "L'identifiant du salon par défaut est invalide."
+msgstr ""
+
+#, python-format
+msgid "L'intervalle minimal est de %(min)s minutes."
+msgstr ""
+
+msgid "L'intervalle ne doit pas dépasser un an."
+msgstr ""
+
+msgid "La couleur doit être au format #RRGGBB."
+msgstr ""
+
+msgid "La date d'envoi est déjà passée."
+msgstr ""
+
+msgid "La date du premier envoi est invalide."
+msgstr ""
+
+msgid "La description de l'embed ne doit pas dépasser 4096 caractères."
+msgstr ""
+
+#, python-format
+msgid "Le %(date)s à %(time)s"
+msgstr ""
+
+#, python-format
+msgid "Le %(day)s de chaque mois à %(time)s"
+msgstr ""
+
+#, python-format
+msgid "Le %(day)s de chaque mois à %(time)s (ou dernier jour du mois)"
+msgstr ""
+
+msgid "Le bot est hors ligne : envoi impossible."
+msgstr ""
+
+msgid "Le délai de rattrapage doit être un nombre de minutes entre 0 et 1440."
+msgstr ""
+
+msgid "Le jour du mois doit être compris entre 1 et 31."
+msgstr ""
+
+msgid "Le message est vide : saisissez un texte ou activez l'embed."
+msgstr ""
+
+msgid "Le message n'a pas été enregistré :"
+msgstr ""
+
+msgid "Le module est désactivé : activez-le pour envoyer des messages."
+msgstr ""
+
+msgid "Le module est désactivé : le message sera enregistré mais pas envoyé."
+msgstr ""
+
+msgid "Le pied de l'embed ne doit pas dépasser 2048 caractères."
+msgstr ""
+
+msgid "Le rôle à mentionner est invalide."
+msgstr ""
+
+msgid "Le texte du message ne doit pas dépasser 1900 caractères."
+msgstr ""
+
+msgid "Le titre de l'embed ne doit pas dépasser 256 caractères."
+msgstr ""
+
+msgid "Le titre interne est obligatoire."
+msgstr ""
+
+msgid "Le titre interne n'apparaît que dans le tableau de bord."
+msgstr ""
+
+msgid "Le titre interne ne doit pas dépasser 100 caractères."
+msgstr ""
+
+msgid "Lundi"
+msgstr ""
+
+msgid "Mardi"
+msgstr ""
+
+msgid "Markdown Discord accepté. Le texte est facultatif si un embed est utilisé."
+msgstr ""
+
+msgid "Mention"
+msgstr ""
+
+msgid "Mercredi"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Message actif"
+msgstr ""
+
+msgid "Message introuvable."
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "Messages programmés"
+msgstr ""
+
+#, python-format
+msgid "Minimum %(min)s minutes. 1440 = un jour."
+msgstr ""
+
+msgid "Modifier le message"
+msgstr ""
+
+msgid "Nouveau message"
+msgstr ""
+
+msgid "Pied de page"
+msgstr ""
+
+msgid "Planification"
+msgstr ""
+
+msgid "Premier envoi (facultatif, heure de Paris)"
+msgstr ""
+
+msgid "Prochain envoi"
+msgstr ""
+
+msgid "Proposé pour chaque nouveau message."
+msgstr ""
+
+msgid "Prépare une annonce ponctuelle ou récurrente : le bot la publiera à l'heure dite."
+msgstr ""
+
+msgid "Rattrapage"
+msgstr ""
+
+msgid "Rattrapage après une coupure (minutes)"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages enregistrés."
+msgstr ""
+
+msgid "Rôle à mentionner"
+msgstr ""
+
+msgid "Salon"
+msgstr ""
+
+msgid "Salon par défaut"
+msgstr ""
+
+msgid "Salon par défaut des nouveaux messages"
+msgstr ""
+
+msgid "Samedi"
+msgstr ""
+
+msgid ""
+"Si le bot était hors ligne à l'heure prévue, le message est envoyé à son retour seulement si le retard "
+"reste inférieur à ce délai ; sinon il passe à l'échéance suivante."
+msgstr ""
+
+msgid "Statut"
+msgstr ""
+
+msgid "Supprimer"
+msgstr ""
+
+#, python-format
+msgid "Supprimer définitivement « %(title)s » ?"
+msgstr ""
+
+msgid "Texte du message"
+msgstr ""
+
+msgid "Titre"
+msgstr ""
+
+msgid "Titre interne"
+msgstr ""
+
+#, python-format
+msgid "Tous les %(n)s jour(s)"
+msgstr ""
+
+msgid "Tous les jours"
+msgstr ""
+
+#, python-format
+msgid "Tous les jours à %(time)s"
+msgstr ""
+
+#, python-format
+msgid "Toutes les %(n)s heure(s)"
+msgstr ""
+
+#, python-format
+msgid "Toutes les %(n)s minutes"
+msgstr ""
+
+msgid "Type de planification inconnu."
+msgstr ""
+
+msgid "URL de l'image"
+msgstr ""
+
+msgid "Un rôle…"
+msgstr ""
+
+msgid "Une fois"
+msgstr ""
+
+msgid "Une seule fois"
+msgstr ""
+
+msgid "Vendredi"
+msgstr ""
+
+msgid "envoyé"
+msgstr ""
+
+msgid "envoyé (manuel)"
+msgstr ""
+
+msgid "erreur"
+msgstr ""
+
+#, python-format
+msgid "erreur Discord %(status)s : %(text)s"
+msgstr ""
+
+msgid "jamais"
+msgstr ""
+
+msgid "manqué"
+msgstr ""
+
+msgid "permissions insuffisantes dans le salon"
+msgstr ""
+
+msgid "salon introuvable"
+msgstr ""
+
+#, python-format
+msgid "« %(title)s » activé."
+msgstr ""
+
+#, python-format
+msgid "« %(title)s » créé."
+msgstr ""
+
+#, python-format
+msgid "« %(title)s » désactivé."
+msgstr ""
+
+#, python-format
+msgid "« %(title)s » enregistré."
+msgstr ""
+
+#, python-format
+msgid "« %(title)s » envoyé."
+msgstr ""
+
+#, python-format
+msgid "« %(title)s » supprimé."
+msgstr ""
+
+msgid "À intervalle régulier"
+msgstr ""
+
+#, python-format
+msgid "Échec de l'envoi : %(error)s"
+msgstr ""
+
+#, python-format
+msgid "échéance du %(date)s dépassée"
+msgstr ""
+
+#, python-format
+msgid "⏰ Message programmé : %(status)s"
+msgstr ""
+

@@ -2,9 +2,9 @@
 
 ## Avant d'installer
 
-### Quand le code sera-t-il disponible ?
+### Où trouver le code ?
 
-Il sera publié sur [GitHub](https://github.com/Aiglenoir77/discordiabot) sous licence AGPL-3.0. Aucune date n'est annoncée. Vous pouvez suivre le dépôt pour être prévenu.
+Sur [GitHub](https://github.com/Aiglenoir77/discordiabot), sous licence AGPL-3.0. Vous pouvez suivre le dépôt pour être prévenu des nouveautés.
 
 ### Existe-t-il une version hébergée ?
 

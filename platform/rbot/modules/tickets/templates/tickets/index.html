@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .tk-actions { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; justify-content: flex-end; }
+  .tk-actions form { display: inline-flex; margin: 0; }
+  .tile .v.text-v { font-size: 22px; }
+  .tile .hint { color: var(--muted-foreground); font-size: var(--fs-micro); line-height: var(--lh-micro); margin-top: 4px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; }
+  .toolbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+</style>
+{{ ui.module_header(module, enabled) }}
+
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _('Tickets ouverts') }}</div><div class="v">{{ stats.open }}</div></div>
+  <div class="tile"><div class="k">{{ _('Fermés (30 jours)') }}</div><div class="v">{{ stats.closed_30d }}</div></div>
+  <div class="tile"><div class="k">{{ _('Prise en charge moyenne') }}</div><div class="v text-v">{{ stats.avg_claim }}</div>
+    <div class="hint">{{ _('30 jours, %(n)s pris en charge', n=stats.claimed_30d) }}</div></div>
+  <div class="tile"><div class="k">{{ _('Durée moyenne d\'un ticket') }}</div><div class="v text-v">{{ stats.avg_resolve }}</div><div class="hint">{{ _('30 derniers jours') }}</div></div>
+</div>
+
+<div class="toolbar">
+  <div class="tabs" data-tabs="tickets">
+    <button type="button" class="tab" data-tab="panneaux"><span class="lbl">{{ _('Panneaux') }}</span>{% if panels %}<span class="tab-n">{{ panels|length }}</span>{% endif %}</button>
+    <button type="button" class="tab" data-tab="ouverts"><span class="lbl">{{ _('Tickets ouverts') }}</span>{% if recent %}<span class="tab-n">{{ recent|length }}</span>{% endif %}</button>
+    <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+  </div>
+  <a class="btn ghost" href="/modules/{{ module.name }}/tickets">{{ _('Voir tous les tickets') }}</a>
+</div>
+
+<section class="card" data-tab-panel="panneaux">
+  <div class="card-head">
+    <div><h2>{{ _('Panneaux') }}</h2><small class="muted">{{ _('Le message à boutons depuis lequel les membres ouvrent un ticket.') }}</small></div>
+    {% if panels %}<a class="btn primary" href="/modules/{{ module.name }}/panels/new">{{ _('Créer un panneau') }}</a>{% endif %}
+  </div>
+  {% if not core.connected %}<div class="flash info"><span>{{ _('Bot hors ligne : publication indisponible.') }}</span></div>{% endif %}
+  {% if panels %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ _('Titre') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Style') }}</th><th>{{ _('Catégories') }}</th><th>{{ _('Message') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for p in panels %}
+      <tr data-href="/modules/{{ module.name }}/panels/{{ p.id }}">
+        <td><a href="/modules/{{ module.name }}/panels/{{ p.id }}"><strong>{{ p.title }}</strong></a>
+          {% if not p.enabled %}<span class="badge error">{{ _('inactif') }}</span>{% endif %}</td>
+        <td>{% if p.channel_id %}#{{ p.channel_name or p.channel_id }}{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td>{{ styles.get(p.style, p.style) }}</td>
+        <td>{{ p.category_count }}</td>
+        <td>{% if p.message_id %}<span class="badge ok">{{ _('publié') }}</span>{% if p.link %} <a href="{{ p.link }}" target="_blank" rel="noopener">{{ _('voir') }}</a>{% endif %}
+            {% else %}<span class="badge info">{{ _('non publié') }}</span>{% endif %}</td>
+        <td>
+          <div class="tk-actions">
+            <form method="post" action="/modules/{{ module.name }}/panels/{{ p.id }}/publish">
+              <button class="btn small" {{ 'disabled' if not core.connected }}>{{ _('Mettre à jour le panneau') if p.message_id else _('Publier le panneau') }}</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">{{ module.icon }}</div>
+    <h3>{{ _('Aucun panneau') }}</h3>
+    <p>{{ _('Crée un panneau, ajoute des catégories (Support, Signalement…), puis publie-le dans un salon.') }}</p>
+    <a class="btn primary" href="/modules/{{ module.name }}/panels/new">{{ _('Créer un panneau') }}</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card" data-tab-panel="ouverts">
+  {% if recent %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ _('N°') }}</th><th>{{ _('Catégorie') }}</th><th>{{ _('Auteur') }}</th><th>{{ _('Ouvert le') }}</th><th>{{ _('Pris en charge') }}</th></tr></thead>
+    <tbody>{% for t in recent %}
+      <tr><td>#{{ fmt(t.number) }}</td><td>{{ t.category_label }}</td><td>{{ t.author_name }}</td>
+        <td>{{ t.opened_at|localtime }}</td><td>{% if t.claimed_by_name %}{{ t.claimed_by_name }}{% else %}<span class="badge info">{{ _('en attente') }}</span>{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">✅</div><h3>{{ _('Aucun ticket ouvert') }}</h3>
+    <p>{{ _('Tout est traité. L\'historique complet est dans') }} <a href="/modules/{{ module.name }}/tickets">{{ _('Tous les tickets') }}</a>.</p></div>
+  {% endif %}
+</section>
+
+<form method="post" action="/modules/{{ module.name }}/settings" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Ouverture') }}</h3><p>{{ _('Limites pour éviter les doublons et le spam de tickets.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("max_open_per_category", config.max_open_per_category, _('Tickets ouverts max par membre et par catégorie'), type="number", hint=_('0 = illimité.')) }}
+          {{ ui.input("cooldown", config.cooldown, _('Délai entre deux ouvertures (secondes)'), type="number", hint=_('0 = aucun.')) }}
+        </div>
+        {{ ui.checkbox("ping_staff", config.ping_staff, _('Mentionner les rôles staff à l\'ouverture')) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Fermeture') }}</h3><p>{{ _('Ce que devient le salon une fois le ticket fermé.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          <label>{{ _('À la fermeture') }}
+            <select name="close_mode">
+              {% for k, v in close_modes.items() %}<option value="{{ k }}" {{ 'selected' if config.close_mode == k }}>{{ v }}</option>{% endfor %}
+            </select>
+          </label>
+          {{ ui.input("delete_delay", config.delete_delay, _('Délai avant suppression (secondes)'), type="number") }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Transcriptions') }}</h3><p>{{ _('Copie HTML de la conversation, conservée sur le serveur.') }}</p></div>
+      <div class="section-body">
+        {{ ui.channel_select("transcript_channel_id", channels, config.transcript_channel_id, _('Salon des transcriptions')) }}
+        {{ ui.checkbox("dm_transcript", config.dm_transcript, _('Envoyer la transcription en MP à l\'auteur')) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Bon à savoir') }}</h3><p>{{ _('Permissions et commandes.') }}</p></div>
+      <div class="section-body muted">
+        <p style="margin:0">{{ _('Dans les catégories choisies, le bot a besoin de') }} <strong>{{ _('Gérer les salons') }}</strong>, <strong>{{ _('Gérer les permissions') }}</strong>, <strong>{{ _('Voir les salons') }}</strong>, <strong>{{ _('Envoyer des messages') }}</strong>, <strong>{{ _('Lire l\'historique') }}</strong>, <strong>{{ _('Joindre des fichiers') }}</strong> {{ _('et') }} <strong>{{ _('Intégrer des liens') }}</strong>.</p>
+        <p style="margin:0">{{ _('Commandes dans un ticket :') }} <code>{{ _('/ticket fermer') }}</code> <code>{{ _('/ticket ajouter') }}</code> <code>{{ _('/ticket retirer') }}</code> <code>{{ _('/ticket renommer') }}</code>.</p>
+        <p style="margin:0">{{ _('Le bot ne supprime que les salons de tickets qu\'il a créés.') }}</p>
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+</form>
+{% endblock %}

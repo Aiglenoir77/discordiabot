@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .gw-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
+  .gw-actions form { display: inline-flex; margin: 0; }
+  td small { display: block; }
+  select[multiple] { min-height: 112px; }
+  .flash ul { margin: 4px 0 0; padding-left: 18px; }
+</style>
+{% if not core.connected %}<div class="flash info"><span>{{ _("Le bot est hors ligne : la publication sera impossible tant qu'il n'est pas connecté.") }}</span></div>{% endif %}
+
+<div class="tabs" data-tabs="giveaways" {% if errors %}data-default="nouveau"{% endif %}>
+  <button type="button" class="tab" data-tab="encours"><span class="lbl">{{ _('En cours') }}</span>{% if running %}<span class="tab-n">{{ running|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="nouveau"><span class="lbl">{{ _('Nouveau giveaway') }}</span></button>
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _('Historique') }}</span>{% if finished %}<span class="tab-n">{{ finished|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+</div>
+
+<section class="card" data-tab-panel="encours">
+  {% if running %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ _('Prix') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Fin') }}</th><th>{{ _('Participants') }}</th><th>{{ _('Gagnants') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for g in running %}
+      <tr data-href="/modules/giveaways/{{ g.id }}">
+        <td><a href="/modules/giveaways/{{ g.id }}"><strong>{{ g.prize }}</strong></a>
+          <small class="muted">{{ _('n° %(id)s', id=g.id) }}{% if g.required_name %} · {{ _('rôle requis %(role)s', role=g.required_name) }}{% endif %}</small></td>
+        <td>{{ g.channel_text }}</td>
+        <td>{{ g.ends_at_utc|localtime }}</td>
+        <td>{{ g.entries }}</td>
+        <td>{{ g.winners_count }}</td>
+        <td>
+          <div class="gw-actions">
+            <form method="post" action="/modules/giveaways/{{ g.id }}/end" data-confirm="{{ _('Terminer « %(prize)s » maintenant et tirer les gagnants ?', prize=g.prize) }}" onsubmit="return confirm(this.dataset.confirm);">
+              <button class="btn small" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Tirer maintenant') }}</button>
+            </form>
+            <form method="post" action="/modules/giveaways/{{ g.id }}/cancel" data-confirm="{{ _('Annuler « %(prize)s » sans tirage ?', prize=g.prize) }}" onsubmit="return confirm(this.dataset.confirm);">
+              <button class="btn small danger">{{ _('Annuler le tirage') }}</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">{{ module.icon }}</div>
+    <h3>{{ _('Aucun giveaway en cours') }}</h3>
+    <p>{{ _('Lance un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la fin.') }}</p>
+    <button type="button" class="btn primary" onclick="document.querySelector('[data-tab=nouveau]').click()">{{ _('Lancer un giveaway') }}</button>
+  </div>
+  {% endif %}
+</section>
+
+<form method="post" action="/modules/giveaways/create" data-tab-panel="nouveau">
+  {% if errors %}<div class="flash error"><span><strong>{{ _("Le giveaway n'a pas été lancé :") }}</strong><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span></div>{% endif %}
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Le lot') }}</h3><p>{{ _('Ce que les membres peuvent gagner, et où le giveaway est publié.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("prize", v.prize, _("Prix *")) }}
+          {{ ui.channel_select("channel_id", channels, v.channel_id, label=_("Salon *")) }}
+        </div>
+        <div class="row">
+          {{ ui.input("winners_count", v.winners_count, _("Nombre de gagnants"), type="number") }}
+          <div></div>
+        </div>
+        {{ ui.textarea("description", v.description, _("Description (optionnelle)"), rows=3) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Durée') }}</h3><p>{{ _('Une durée relative ou une date de fin précise.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.input("duration", v.duration, _("Durée"), hint=_("Ex. 30m, 1h30m, 2d, 1w. Prioritaire sur la date de fin.")) }}
+          {{ ui.input("ends_at", v.ends_at, _("… ou date et heure de fin"), type="datetime-local", hint=_("Heure locale (%(tz)s).", tz=core.settings.timezone)) }}
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Conditions') }}</h3><p>{{ _('Facultatives : qui peut participer, et qui obtient des entrées en plus.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          {{ ui.role_select("required_role_id", roles, v.required_role_id, label=_("Rôle requis")) }}
+          {% if levels_available %}
+          {{ ui.input("min_level", v.min_level, _("Niveau minimum (module Niveaux)"), type="number", hint=_("0 = aucune condition.")) }}
+          {% endif %}
+          {{ ui.input("min_account_age_days", v.min_account_age_days, _("Âge minimum du compte (jours)"), type="number", hint=_("0 = aucune condition.")) }}
+        </div>
+        <label>{{ _('Rôles bonus (+1 entrée chacun, ex. booster)') }}
+          {% if roles %}
+          <select name="bonus_role_ids" multiple>
+            {% for r in roles %}<option value="{{ r.id }}" {{ 'selected' if r.id in (v.bonus_role_ids or []) }}>@{{ r.name }}</option>{% endfor %}
+          </select>
+          <small class="muted">{{ _('Ctrl/Cmd + clic pour en choisir plusieurs.') }}</small>
+          {% else %}
+          <input name="bonus_role_ids" value="{{ (v.bonus_role_ids or [])|join(' ') }}" placeholder="{{ _('Ids des rôles séparés par des espaces (bot hors ligne)') }}">
+          {% endif %}
+        </label>
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _('Lancer le giveaway') }}</button></div>
+</form>
+
+<section class="card" data-tab-panel="historique">
+  {% if finished %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ _('Prix') }}</th><th>{{ _('Statut') }}</th><th>{{ _('Fin') }}</th><th>{{ _('Participants') }}</th><th>{{ _('Gagnants') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for g in finished %}
+      <tr data-href="/modules/giveaways/{{ g.id }}">
+        <td><a href="/modules/giveaways/{{ g.id }}"><strong>{{ g.prize }}</strong></a><small class="muted">{{ _('n° %(id)s', id=g.id) }}</small></td>
+        <td><span class="badge {{ 'ok' if g.status == 'ended' else '' }}">{{ g.status_text }}</span></td>
+        <td>{{ (g.ended_at_utc or g.ends_at_utc)|localtime }}</td>
+        <td>{{ g.entries }}</td>
+        <td>{{ g.winner_names|join(', ') if g.winner_names else '—' }}</td>
+        <td>
+          <div class="gw-actions">
+            {% if g.status == 'ended' %}
+            <form method="post" action="/modules/giveaways/{{ g.id }}/reroll" data-confirm="{{ _('Tirer un nouveau gagnant pour « %(prize)s » ?', prize=g.prize) }}" onsubmit="return confirm(this.dataset.confirm);">
+              <input type="hidden" name="count" value="1">
+              <button class="btn small" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Relancer le tirage') }}</button>
+            </form>
+            {% endif %}
+            <form method="post" action="/modules/giveaways/{{ g.id }}/delete" data-confirm="{{ _('Supprimer « %(prize)s » de l\'historique ?', prize=g.prize) }}" onsubmit="return confirm(this.dataset.confirm);">
+              <button class="btn small ghost">{{ _("Retirer de l'historique") }}</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">🏁</div>
+    <h3>{{ _("Aucun giveaway terminé pour l'instant") }}</h3>
+    <p>{{ _('Les giveaways terminés ou annulés apparaissent ici, avec leurs gagnants et la possibilité de relancer le tirage.') }}</p>
+  </div>
+  {% endif %}
+</section>
+
+<form method="post" action="/modules/giveaways/config" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Salon par défaut') }}</h3><p>{{ _("Proposé à la création d'un giveaway.") }}</p></div>
+      <div class="section-body">{{ ui.channel_select("default_channel_id", channels, config.default_channel_id, label=_("Salon proposé par défaut")) }}</div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Commandes Discord') }}</h3><p>{{ _('Réservées à la permission « Gérer le serveur ».') }}</p></div>
+      <div class="section-body"><p class="muted" style="margin:0"><code>/giveaway start</code> <code>/giveaway end</code>
+        <code>/giveaway reroll</code> <code>/giveaway cancel</code> <code>/giveaway list</code></p></div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+</form>
+{% endblock %}

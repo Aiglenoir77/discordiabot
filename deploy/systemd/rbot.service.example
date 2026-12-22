@@ -1,0 +1,41 @@
+# Exemple de service systemd durci. Adapter les chemins et créer l'utilisateur :
+#   useradd --system --home /opt/discordiabot --shell /usr/sbin/nologin discordiabot
+# Le dossier data/ (base, clé de session, transcriptions) est le seul endroit où le service écrit.
+[Unit]
+Description=DiscordiaBot (bot Discord + tableau de bord web)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=discordiabot
+Group=discordiabot
+WorkingDirectory=/opt/discordiabot/platform
+ExecStart=/opt/discordiabot/platform/.venv/bin/python -m rbot.main
+Restart=on-failure
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+# Durcissement
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/discordiabot/platform/data
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

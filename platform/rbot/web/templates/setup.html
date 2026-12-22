@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _("Configuration") }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{% macro row(r) %}{% call ui.status_row(r.state, r.title) %}<span class="tx"><b>{{ r.title }}</b>{% if r.text %}<small>{{ r.text }}</small>{% endif %}</span>{% if r.href %}<a class="btn small" href="{{ r.href }}" {% if r.href.startswith('https:') %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ r.action }}</a>{% endif %}{% endcall %}{% endmacro %}
+{% set main = steps | rejectattr("optional") | list %}{% set ready = main | selectattr("ready") | list | length %}
+<header class="page-head"><div>
+  <h1>{{ _("Configuration") }}</h1>
+  <p class="muted">{{ _("Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : rechargez la page après une correction.") }}</p>
+</div><span class="badge {{ 'ok' if ready == main|length else 'info' }}">{{ _("%(ready)s étapes prêtes sur %(total)s", ready=ready, total=main|length) }}</span></header>
+
+{% for s in steps %}
+<section class="card" id="{{ s.key }}" aria-labelledby="t-{{ s.key }}">
+  <div class="card-head"><div><h2 id="t-{{ s.key }}">{{ loop.index }}. {{ s.title }}</h2><p>{{ s.hint }}</p></div>
+    <span class="badge {{ 'error' if s.state == 'error' else 'info' if s.state == 'warn' else 'ok' if s.state == 'ok' }}">{{ _("À corriger") if s.state == 'error' else _("À compléter") if s.state == 'warn' else _("Facultatif") if s.optional and s.state == 'off' else _("Prêt") }}</span></div>
+  {% for r in s.rows %}{{ row(r) }}{% endfor %}
+
+  {% if s.key == 'login' %}
+  <details class="fold" id="discord-login" {{ 'open' if s.state == 'error' }}>
+    <summary>{{ ui.fold_title(_("Régler la connexion avec Discord"), _("L'adresse à déclarer et les lignes de .env")) }}</summary>
+    <ol class="setup-steps">
+      <li>{{ _("Dans le portail développeur, ouvrez votre application puis OAuth2.") }} <a href="{{ portal }}" target="_blank" rel="noopener noreferrer">{{ _("Ouvrir le portail") }}</a></li>
+      <li>{{ _("Copiez Client ID et Client Secret dans le fichier .env, avec l'adresse que vous ouvrez dans votre navigateur :") }}
+        <pre><code>DISCORD_CLIENT_ID=…
+DISCORD_CLIENT_SECRET=…
+PUBLIC_URL={{ core.settings.public_url if core.settings.oauth_enabled else here }}</code></pre></li>
+      <li><label>{{ _("Dans Redirects, ajoutez exactement cette adresse, puis enregistrez :") }}
+        <input readonly value="{{ core.settings.oauth_redirect_uri if core.settings.oauth_enabled else here ~ '/auth/callback' }}" onfocus="this.select()"></label></li>
+      <li>{{ _("Si vous avez modifié .env, redémarrez le bot. Rechargez ensuite cette page.") }}</li>
+    </ol>
+  </details>
+  {% elif s.key == 'basics' %}
+  <form method="post" action="/setup/basics" class="setup-form">
+    <div class="set-row"><label class="tx" for="f-community"><b>{{ _("Nom de la communauté") }}</b><small>{{ _("Affiché sur l'accueil et les pages publiques (League of Legends, niveaux, économie). Vide : le nom du serveur Discord.") }}</small></label>
+      <input name="community_name" id="f-community" class="ctl" maxlength="60" autocomplete="off" value="{{ core.custom_community_name }}" placeholder="{{ core.guild().name if core.guild() else brand_name }}"></div>
+    <div class="set-row"><label class="tx" for="f-locale"><b>{{ _("Langue du serveur") }}</b><small>{{ _("Celle du bot, du tableau de bord et des pages publiques.") }}</small></label>
+      <select name="locale" id="f-locale" class="ctl">{% for code, name in locale_choices() %}<option value="{{ code }}" {{ 'selected' if code == core.locale }}>{{ name }}</option>{% endfor %}</select></div>
+    {% if has_logs %}
+    {{ ui.channel_row("log_channel", channels, log_channel, _("Salon du journal"), _("De préférence un salon privé, visible par l'équipe seulement.")) }}
+    {{ ui.toggle_row("log_enabled", log_enabled, _("Activer le journal"), _("Vous choisirez les événements notés dans la page Journal.")) }}
+    {% endif %}
+    <div class="actions" style="justify-content:flex-end;padding-top:16px"><button class="btn primary">{{ _("Enregistrer") }}</button></div>
+  </form>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if not done %}
+<form method="post" action="/setup/done" class="actions" style="justify-content:flex-end">
+  <span class="muted">{{ _("Cette page reste accessible dans le menu.") }}</span>
+  <button class="btn {{ 'primary' if ready == main|length }}">{{ _("Terminer") if ready == main|length else _("Ne plus me le rappeler") }}</button>
+</form>
+{% endif %}
+<style>
+  .setup-steps { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
+  .setup-steps pre { margin: 8px 0 0; overflow-x: auto; }
+  .setup-form { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  #discord-login { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+</style>
+{% endblock %}

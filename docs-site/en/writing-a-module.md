@@ -1,8 +1,5 @@
 # Writing a module
 
-!!! info "Source code to be published soon"
-    The code is not public yet. This page describes how things will work once it opens.
-
 A module adds features to DiscordiaBot: slash commands, a dashboard page, a public page, SQLite tables. The smallest complete example is
 `examples/hello`; this guide summarises the contract. Only `rbot.api` is stable: anything not re-exported there may change.
 

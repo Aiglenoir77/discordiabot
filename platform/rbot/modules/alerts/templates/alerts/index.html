@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .al-off td { color: var(--muted-foreground); }
+  .al-actions { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: nowrap; }
+  .al-actions form { display: inline-flex; margin: 0; }
+  td small { display: block; }
+  .al-meta { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; }
+</style>
+
+{% if twitch_feeds and not has_twitch %}
+<div class="flash error"><span>{{ _('Identifiants Twitch absents : les alertes Twitch sont inactives. Renseignez le Client ID et le Client Secret dans l\'onglet Réglages.') }}</span></div>
+{% endif %}
+
+<div class="tabs" data-tabs="alerts">
+  <button type="button" class="tab" data-tab="abonnements"><span class="lbl">{{ _('Abonnements') }}</span>{% if feeds %}<span class="tab-n">{{ feeds|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="historique"><span class="lbl">{{ _('Historique') }}</span></button>
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _('Réglages') }}</span></button>
+</div>
+
+<section class="card" data-tab-panel="abonnements">
+  <div class="card-head">
+    <div><h2>{{ _('Abonnements') }}</h2><small class="muted">{{ _('Chaînes YouTube, Twitch et flux RSS surveillés par le bot.') }}</small></div>
+    <div class="actions">
+      {% for key, label in types.items() %}
+      <a class="btn {{ 'primary' if loop.first and feeds else 'ghost' }}" href="/modules/alerts/new?type={{ key }}">{{ _('Ajouter %(type)s', type=label) }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% if feeds %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>{{ _('Abonnement') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Dernier contrôle') }}</th><th>{{ _('Statut') }}</th><th></th></tr></thead>
+    <tbody>
+    {% for f in feeds %}
+      <tr class="{{ '' if f.enabled else 'al-off' }}" data-href="/modules/alerts/{{ f.id }}/edit">
+        <td><a href="/modules/alerts/{{ f.id }}/edit"><strong>{{ f.name }}</strong></a> <span class="badge">{{ f.type_label }}</span><small class="muted">{{ f.source }}</small>
+          <span class="al-meta">{% if f.mention %}<span class="badge">{{ '@' ~ f.mention if f.mention in ('everyone', 'here') else _('@rôle') }}</span>{% endif %}
+            {% if f.embed_enabled %}<span class="badge">{{ _('embed') }}</span>{% endif %}
+            {% if f.type == 'youtube' and f.ignore_shorts %}<span class="badge">{{ _('sans Shorts') }}</span>{% endif %}</span></td>
+        <td>{{ f.channel_text }}</td>
+        <td>{{ f.last_check|localtime or _('jamais') }}</td>
+        <td><span class="badge {{ f.status_kind }}">{{ f.status_text }}</span></td>
+        <td>
+          <div class="al-actions">
+            <form method="post" action="/modules/alerts/{{ f.id }}/test"><button class="btn small" title="{{ _('Récupérer le flux et prévisualiser le message, avec publication possible') }}">{{ _('Tester le flux') }}</button></form>
+            <form method="post" action="/modules/alerts/{{ f.id }}/delete" data-confirm="{{ _('Supprimer définitivement l\'abonnement « %(name)s » ?', name=f.name) }}" onsubmit="return confirm(this.dataset.confirm);">
+              <button class="btn small danger" aria-label="{{ _('Supprimer') }}" title="{{ _('Supprimer') }}">{{ _('Supprimer') }}</button>
+            </form>
+            <form method="post" action="/modules/alerts/{{ f.id }}/toggle">
+              <button class="switch fluid-skip {{ 'on' if f.enabled }}" role="switch" aria-checked="{{ 'true' if f.enabled else 'false' }}" aria-label="{{ _('Désactiver l\'abonnement') if f.enabled else _('Activer l\'abonnement') }}" title="{{ _('Désactiver') if f.enabled else _('Activer') }}"><span></span></button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">{{ module.icon }}</div>
+    <h3>{{ _('Aucun abonnement pour l\'instant') }}</h3>
+    <p>{{ _('Ajoutez une chaîne YouTube, une chaîne Twitch ou un flux RSS : le bot publie chaque nouveauté dans le salon choisi.') }}</p>
+    <a class="btn primary" href="/modules/alerts/new?type={{ (types.keys()|list)[0] }}">{{ _('Ajouter un abonnement') }}</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card" data-tab-panel="historique">
+  {% if posts %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Abonnement') }}</th><th>{{ _('Élément') }}</th><th>{{ _('Statut') }}</th></tr></thead>
+    <tbody>
+    {% for p in posts %}
+      <tr>
+        <td style="white-space:nowrap">{{ p.ts|localtime }}</td>
+        <td>{{ p.feed_name }}</td>
+        <td>{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title or p.url }}</a>{% else %}{{ p.title }}{% endif %}</td>
+        <td><span class="badge {{ 'error' if p.status == 'erreur' else 'ok' }}">{{ p.status_label }}</span>
+          {% if p.error %}<small class="muted">{{ p.error }}</small>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">🕘</div><h3>{{ _('Aucune publication pour l\'instant') }}</h3>
+    <p>{{ _('Chaque alerte publiée (ou en erreur) sur Discord est consignée ici.') }}</p></div>
+  {% endif %}
+</section>
+
+<form method="post" action="/modules/alerts/config" autocomplete="off" data-tab-panel="reglages">
+  <section class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Contrôle des flux') }}</h3><p>{{ _('Les flux YouTube et RSS sont mis à jour par leurs sites toutes les 5 à 15 minutes environ.') }}</p></div>
+      <div class="section-body">
+        {{ ui.input("interval_minutes", config.interval_minutes, _("Intervalle de contrôle (minutes)"), type="number", hint=_("Minimum %(n)s minutes.", n=min_interval)) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Identifiants Twitch') }}</h3>
+        <p>{{ _('Nécessaires pour les alertes Twitch. Créez une application sur') }}
+        <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">dev.twitch.tv/console/apps</a>
+        ({{ _('URL de redirection :') }} <code>http://localhost</code>, {{ _('catégorie « Chat Bot » ou « Other »), puis copiez le Client ID et générez un secret.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          <label>Client ID
+            <input type="password" name="twitch_client_id" value="" autocomplete="new-password" placeholder="{{ _('•••• enregistré') if has_twitch_id else _('non renseigné') }}">
+            <small class="muted">{{ _('•••• enregistré — laissez vide pour le conserver.') if has_twitch_id else _('Non renseigné.') }}</small>
+          </label>
+          <label>Client Secret
+            <input type="password" name="twitch_client_secret" value="" autocomplete="new-password" placeholder="{{ _('•••• enregistré') if has_twitch_secret else _('non renseigné') }}">
+            <small class="muted">{{ _('•••• enregistré — laissez vide pour le conserver.') if has_twitch_secret else _('Non renseigné.') }}</small>
+          </label>
+        </div>
+        {% if has_twitch_id or has_twitch_secret %}{{ ui.checkbox("twitch_clear", False, _("Effacer les identifiants Twitch enregistrés")) }}{% endif %}
+      </div>
+    </div>
+  </section>
+  <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les réglages') }}</button></div>
+</form>
+{% endblock %}

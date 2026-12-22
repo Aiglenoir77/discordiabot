@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Sondage #%(id)s', id=p.id) }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .back { display: inline-block; margin-bottom: 16px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .card-head h2 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .poll-opt { padding: 10px 0; border-top: 1px solid var(--border); }
+  .poll-opt:first-of-type { border-top: 0; }
+  .poll-line { display: flex; justify-content: space-between; gap: 12px; }
+  .poll-line .pct { color: var(--muted-foreground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .poll-bar { background: var(--tint); border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0 2px; }
+  .poll-bar span { display: block; height: 100%; border-radius: inherit; background: color-mix(in oklab, var(--fluid-accent) 55%, transparent); }
+  .poll-opt.top .poll-bar span { background: var(--fluid-accent); }
+</style>
+<a class="back" href="/modules/polls">{{ _("← Tous les sondages") }}</a>
+
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _("Votants") }}</div><div class="v">{{ voters }}</div></div>
+  <div class="tile"><div class="k">{{ _("Votes") }}</div><div class="v">{{ total_votes }}</div></div>
+  <div class="tile"><div class="k">{{ _("Options") }}</div><div class="v">{{ rows|length }}</div></div>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2>{{ p.question }} <span class="badge {{ 'accent' if p.status == 'running' else '' }}">{{ p.status_text }}</span></h2>
+      <small class="muted">{{ p.channel_text }} · {{ _('Choix multiple') if p.multiple else _('Choix unique') }} · {{ _('Anonyme') if p.anonymous else _('Public') }}
+        · {{ _('résultats en direct') if p.live_results else _('résultats à la fin') }}
+        {% if p.required_role_id %} · {{ _('rôle requis') }}{% endif %}
+        {% if p.ends_at_utc %} · {% if p.status == 'running' %}{% trans date=(p.ended_at_utc or p.ends_at_utc)|localtime %}fin prévue le {{ date }}{% endtrans %}{% else %}{% trans date=(p.ended_at_utc or p.ends_at_utc)|localtime %}fin le {{ date }}{% endtrans %}{% endif %}{% elif p.ended_at_utc %} · {% trans date=p.ended_at_utc|localtime %}terminé le {{ date }}{% endtrans %}{% endif %}</small>
+    </div>
+    <div class="actions">
+      <form method="post" action="/modules/polls/{{ p.id }}/delete" data-confirm="{{ _('Supprimer ce sondage et son message Discord ?') }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn danger">{{ _("Supprimer le sondage") }}</button></form>
+      {% if p.status == 'running' %}
+      <form method="post" action="/modules/polls/{{ p.id }}/end" data-confirm="{{ _('Clôturer ce sondage maintenant ?') }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn primary">{{ _("Clôturer le sondage") }}</button></form>
+      {% endif %}
+    </div>
+  </div>
+  <p class="muted">{% trans voters=voters, votes=total_votes %}<strong>{{ voters }}</strong> votant(s), {{ votes }} vote(s).{% endtrans %}</p>
+  {% for r in rows %}
+  <div class="poll-opt {{ 'top' if r.top and p.status != 'running' }}">
+    <div class="poll-line"><strong>{{ r.text }}{% if r.top and p.status != 'running' %} <span class="badge ok">{{ _("en tête") }}</span>{% endif %}</strong><span class="pct">{{ r.pct_text }} ({{ r.count }})</span></div>
+    <div class="poll-bar"><span style="width: {{ r.pct }}%"></span></div>
+    {% if not p.anonymous and r.voters %}<small class="muted">{{ r.voters|join(', ') }}</small>{% endif %}
+  </div>
+  {% endfor %}
+  {% if p.anonymous %}<p class="muted" style="margin:12px 0 0"><small>{{ _("Sondage anonyme : le détail des votants n'est pas affiché.") }}</small></p>{% endif %}
+</section>
+{% endblock %}

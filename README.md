@@ -1,40 +1,45 @@
 # DiscordiaBot
 
-[Français](#français) | [English](#english)
+**English** · [Français](README.fr.md) · [Website and documentation](https://aiglenoir77.github.io/discordiabot/en/)
 
-[![Tableau de bord de DiscordiaBot](docs-site/fr/assets/screens/home.webp)](https://aiglenoir77.github.io/discordiabot/)
+[![DiscordiaBot dashboard](docs-site/en/assets/screens/home.webp)](https://aiglenoir77.github.io/discordiabot/en/)
 
-## Français
+A free, self-hosted community bot for Discord with a web dashboard. Python 3.14, discord.py, FastAPI, SQLite. Licence: **AGPL-3.0**.
 
-DiscordiaBot réunit la modération, l'animation, le support et les statistiques d'un serveur Discord dans un seul bot, avec un tableau de bord web hébergé chez vous.
+- Modular: moderation, levels, economy and mini-games, tickets, polls, giveaways, music, scheduled messages, statistics, welcome messages,
+  League of Legends (profiles, recaps, ranks, public statistics site, team balancer) and more.
+- French and English everywhere (dashboard, slash commands, public site).
+- Your data stays in one SQLite file; members can export or erase it (`/donnees exporter`, `/donnees effacer`).
+- Write your own module in one folder: see [docs-site/en/writing-a-module.md](docs-site/en/writing-a-module.md).
 
-**[Visiter le site](https://aiglenoir77.github.io/discordiabot/)** : fonctions, captures, commandes, installation et confidentialité.
-
-> Le code du bot n'est pas encore public. Ce dépôt contient pour l'instant le site de présentation et de documentation. Le code sera publié ici sous licence AGPL-3.0.
-
-Une erreur sur le site ou une idée ? Ouvrez une [issue](https://github.com/Aiglenoir77/discordiabot/issues).
-
-### Construire le site
+## Try it in two minutes (no Discord token, no Riot key)
 
 ```bash
-pip install -r requirements-docs.txt
-zensical build && zensical build -f zensical.en.toml
+cd platform
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m rbot.demo        # http://127.0.0.1:8790/public/lol, dashboard password: demo-discordia
 ```
 
-Les pages sont dans `docs-site/fr` et `docs-site/en`. Le résultat arrive dans `site-build`.
+The demo uses a brand-new database with fictional data and a fake Riot API; nothing leaves your machine.
 
-## English
+## Install
 
-DiscordiaBot brings moderation, engagement, support and statistics for a Discord server together in one bot, with a web dashboard hosted on your own machine.
+See the [installation guide](https://aiglenoir77.github.io/discordiabot/en/getting-started/): Discord application,
+`platform/.env.example`, Docker (`docker compose up -d --build`) or `python -m rbot.main`. Build the documentation site with
+`pip install -r requirements-docs.txt && zensical build && zensical build -f zensical.en.toml`.
 
-**[Visit the site](https://aiglenoir77.github.io/discordiabot/en/)**: features, screenshots, commands, installation and privacy.
+## Going public
 
-> The bot's code is not public yet. For now this repository holds the presentation and documentation site. The code will be published here under the AGPL-3.0 licence.
+To expose only the public statistics site, set `PUBLIC_PORT` (a second server that serves nothing but `/public`) and point your HTTPS reverse
+proxy at it; set `TRUSTED_PROXY` to the proxy IP. Never expose the dashboard itself without HTTPS. Details: [configuration](docs-site/en/configuration.md).
 
-Found a mistake on the site, or have an idea? Open an [issue](https://github.com/Aiglenoir77/discordiabot/issues).
+## Contributing and security
 
----
+[CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-[AGPL-3.0](LICENSE). Police Inter / Inter typeface: [SIL Open Font License](docs-site/fr/assets/fonts/LICENSE-Inter.txt).
+## Not affiliated
 
-DiscordiaBot is an independent project, not affiliated with, endorsed or sponsored by Discord Inc. or Riot Games, Inc.
+DiscordiaBot is an independent project. It is **not affiliated with, endorsed or sponsored by Discord Inc. or Riot Games, Inc.** League of
+Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc. DiscordiaBot was created under Riot Games' "Legal Jibber
+Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.

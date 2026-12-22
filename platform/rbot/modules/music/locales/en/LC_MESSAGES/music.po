@@ -1,0 +1,1316 @@
+# Catalogue de traduction DiscordiaBot (domaine music), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: music 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(ext)s · %(mb)s Mo maximum par fichier"
+msgstr "%(ext)s · %(mb)s MB maximum per file"
+
+#, python-format
+msgid "%(icon)s Volume : %(vol)s %%."
+msgstr "%(icon)s Volume: %(vol)s %%."
+
+#, python-format
+msgid "%(n)s titre"
+msgid_plural "%(n)s titres"
+msgstr[0] "%(n)s track"
+msgstr[1] "%(n)s tracks"
+
+#, python-format
+msgid "%(n)s titre ajouté à la bibliothèque."
+msgid_plural "%(n)s titres ajoutés à la bibliothèque."
+msgstr[0] "%(n)s track added to the library."
+msgstr[1] "%(n)s tracks added to the library."
+
+#, python-format
+msgid "%(n)s titre ajouté à la file."
+msgid_plural "%(n)s titres ajoutés à la file."
+msgstr[0] "%(n)s track added to the queue."
+msgstr[1] "%(n)s tracks added to the queue."
+
+#, python-format
+msgid "%(n)s titre en file"
+msgid_plural "%(n)s titres en file"
+msgstr[0] "%(n)s track queued"
+msgstr[1] "%(n)s tracks queued"
+
+#, python-format
+msgid "%(n)s titre retiré de la file."
+msgid_plural "%(n)s titres retirés de la file."
+msgstr[0] "%(n)s track removed from the queue."
+msgstr[1] "%(n)s tracks removed from the queue."
+
+#, python-format
+msgid "%(n)s titre à venir mélangé."
+msgid_plural "%(n)s titres à venir mélangés."
+msgstr[0] "%(n)s upcoming track shuffled."
+msgstr[1] "%(n)s upcoming tracks shuffled."
+
+#, python-format
+msgid "%(name)s : %(err)s"
+msgstr "%(name)s: %(err)s"
+
+#, python-format
+msgid "%(name)s : erreur inattendue"
+msgstr "%(name)s: unexpected error"
+
+#, python-format
+msgid "%(name)s : flux injoignable (%(detail)s)."
+msgstr "%(name)s: stream unreachable (%(detail)s)."
+
+#, python-format
+msgid "%(name)s : flux joignable (%(detail)s)."
+msgstr "%(name)s: stream reachable (%(detail)s)."
+
+#, python-format
+msgid "%(name)s activée."
+msgstr "%(name)s enabled."
+
+#, python-format
+msgid "%(name)s désactivée."
+msgstr "%(name)s disabled."
+
+#, python-format
+msgid "%(num)s titre"
+msgid_plural "%(num)s titres"
+msgstr[0] "%(num)s track"
+msgstr[1] "%(num)s tracks"
+
+#, python-format
+msgid "%(title)s ajouté à « %(name)s »."
+msgstr "%(title)s added to \"%(name)s\"."
+
+#, python-format
+msgid "**%(label)s** (%(count)s) dans %(where)s par %(who)s."
+msgstr "**%(label)s** (%(count)s) in %(where)s by %(who)s."
+
+#, python-format
+msgid "**%(label)s** : bot retiré du salon vocal."
+msgstr "**%(label)s**: bot removed from the voice channel."
+
+#, python-format
+msgid "**%(label)s** arrêtée (%(reason)s)."
+msgstr "**%(label)s** stopped (%(reason)s)."
+
+#, python-format
+msgid "**%(label)s** arrêtée par %(who)s."
+msgstr "**%(label)s** stopped by %(who)s."
+
+#, python-format
+msgid "**%(label)s** arrêtée."
+msgstr "**%(label)s** stopped."
+
+#, python-format
+msgid "**%(title)s** dans %(where)s par %(who)s."
+msgstr "**%(title)s** in %(where)s by %(who)s."
+
+msgid "/radio jouer station: pour lancer une radio"
+msgstr "/radio play station: to start a radio"
+
+msgid "0 = immédiat"
+msgstr "0 = immediate"
+
+msgid ""
+"<code>/musique file</code> <code>suivant</code> <code>pause</code> <code>reprendre</code> "
+"<code>boucle</code> <code>melanger</code> <span class=\"muted\">gèrent la file d'attente</span>"
+msgstr ""
+"<code>/music queue</code> <code>next</code> <code>pause</code> <code>resume</code> <code>loop</code> "
+"<code>shuffle</code> <span class=\"muted\">manage the queue</span>"
+
+msgid ""
+"<code>/musique jouer</code> <span class=\"muted\">ajoute un titre ou une liste de la bibliothèque à la "
+"file</span>"
+msgstr ""
+"<code>/music play</code> <span class=\"muted\">adds a track or a playlist from the library to the "
+"queue</span>"
+
+msgid ""
+"<code>/radio jouer</code> <span class=\"muted\">lance une station (autocomplétion par nom ou "
+"catégorie)</span>"
+msgstr "<code>/radio play</code> <span class=\"muted\">starts a station (autocomplete by name or category)</span>"
+
+msgid ""
+"<code>/radio stop</code> <code>volume</code> <code>info</code> <code>liste</code> <span "
+"class=\"muted\">arrêt, volume, carte « en cours » avec boutons, stations</span>"
+msgstr ""
+"<code>/radio stop</code> <code>volume</code> <code>info</code> <code>list</code> <span "
+"class=\"muted\">stop, volume, \"now playing\" card with buttons, stations</span>"
+
+msgid "<code>/radio url</code> <span class=\"muted\">joue un lien de flux, selon le réglage des liens libres</span>"
+msgstr ""
+"<code>/radio url</code> <span class=\"muted\">plays a stream link, depending on the free links "
+"setting</span>"
+
+msgid "Action inconnue."
+msgstr "Unknown action."
+
+#, python-format
+msgid "Activer %(name)s"
+msgstr "Enable %(name)s"
+
+msgid "Activer la station"
+msgstr "Enable the station"
+
+msgid "Activer le mode 24/7"
+msgstr "Enable 24/7 mode"
+
+msgid "Actualisation du titre (s)"
+msgstr "Track refresh (s)"
+
+msgid ""
+"Adresse directe du flux (MP3, AAC, Ogg ou HLS), pas la page web de la radio. Utilisez « Tester le flux » "
+"après l'ajout."
+msgstr ""
+"Direct address of the stream (MP3, AAC, Ogg or HLS), not the radio's web page. Use \"Test the feed\" after "
+"adding it."
+
+msgid "Adresse du flux"
+msgstr "Stream address"
+
+msgid "Adresse http(s) du flux ou de la liste de lecture"
+msgstr "http(s) address of the stream or the playlist"
+
+msgid "Afficher la file d'attente"
+msgstr "Show the queue"
+
+msgid "Afficher la radio en cours avec ses commandes"
+msgstr "Show the current radio with its controls"
+
+msgid "Afficher le titre en cours (métadonnées ICY du flux)"
+msgstr "Show the current track (ICY metadata of the stream)"
+
+msgid "Ajouter aux stations"
+msgstr "Add to stations"
+
+msgid "Ajouter des titres"
+msgstr "Add tracks"
+
+msgid "Ajouter la station"
+msgstr "Add the station"
+
+msgid "Ajouter une station"
+msgstr "Add a station"
+
+msgid "Ajouter à la liste"
+msgstr "Add to the playlist"
+
+msgid "Ajoutez une station avec l'adresse directe de son flux audio."
+msgstr "Add a station with the direct address of its audio stream."
+
+msgid "Album"
+msgstr "Album"
+
+msgid "Annonces et titre en cours"
+msgstr "Announcements and current track"
+
+msgid "Appliquer la répétition"
+msgstr "Apply repeat"
+
+msgid "Appliquer le volume"
+msgstr "Apply volume"
+
+msgid "Arrêt de la lecture impossible."
+msgstr "Could not stop playback."
+
+msgid "Arrêter la lecture"
+msgstr "Stop playback"
+
+msgid "Arrêter la radio et libérer le salon vocal"
+msgstr "Stop the radio and free the voice channel"
+
+msgid "Arrêtée"
+msgstr "Stopped"
+
+msgid "Artiste"
+msgstr "Artist"
+
+msgid "Artiste inconnu"
+msgstr "Unknown artist"
+
+msgid "Aucun fichier reçu."
+msgstr "No file received."
+
+msgid "Aucun titre ne correspond à la recherche."
+msgstr "No track matches the search."
+
+msgid "Aucun titre à jouer."
+msgstr "No track to play."
+
+msgid "Aucune lecture en cours"
+msgstr "Nothing is playing"
+
+msgid "Aucune lecture en cours."
+msgstr "Nothing is playing."
+
+msgid "Aucune liste de lecture pour l'instant."
+msgstr "No playlist yet."
+
+msgid "Aucune radio en cours. Lance-en une avec `/radio jouer`."
+msgstr "No radio is playing. Start one with `/radio play`."
+
+msgid "Aucune station"
+msgstr "No station"
+
+msgid "Aucune station active pour le mode 24/7."
+msgstr "No active station for 24/7 mode."
+
+msgid "Aucune station active."
+msgstr "No active station."
+
+msgid "Auditeurs"
+msgstr "Listeners"
+
+#, python-format
+msgid "Auditeurs : <span data-live=\"listeners\">%(names)s</span>"
+msgstr "Listeners: <span data-live=\"listeners\">%(names)s</span>"
+
+msgid "Autoriser les liens libres pour"
+msgstr "Allow free links for"
+
+msgid "Bibliothèque"
+msgstr "Library"
+
+msgid "Bibliothèque vide"
+msgstr "Empty library"
+
+msgid "Catégorie"
+msgstr "Category"
+
+#, python-format
+msgid "Ce lien n'est pas un flux audio (%(type)s)."
+msgstr "This link is not an audio stream (%(type)s)."
+
+msgid ""
+"Classées par catégorie. Les stations désactivées n'apparaissent ni dans <code>/radio</code> ni dans le "
+"lecteur."
+msgstr "Sorted by category. Disabled stations appear neither in <code>/radio</code> nor in the player."
+
+msgid "Commandes Discord"
+msgstr "Discord commands"
+
+msgid "Connexion au salon vocal impossible (délai dépassé)."
+msgstr "Could not connect to the voice channel (timed out)."
+
+#, python-format
+msgid "Connexion au salon vocal impossible : %(err)s"
+msgstr "Could not connect to the voice channel: %(err)s"
+
+msgid "Créer la liste"
+msgstr "Create the playlist"
+
+msgid ""
+"D'autres membres écoutent : seuls la personne qui a lancé la lecture, le rôle DJ et les modérateurs peuvent"
+" la modifier."
+msgstr "Other members are listening: only the person who started playback, the DJ role and moderators can change it."
+
+#, python-format
+msgid ""
+"Dans <span data-live=\"channel\">🔊 %(channel)s</span> depuis <span data-"
+"live=\"since_text\">%(since)s</span>, lancée par <span data-live=\"started_by\">%(by)s</span>"
+msgstr ""
+"In <span data-live=\"channel\">🔊 %(channel)s</span> since <span data-live=\"since_text\">%(since)s</span>, "
+"started by <span data-live=\"started_by\">%(by)s</span>"
+
+msgid "De 0 à 150"
+msgstr "From 0 to 150"
+
+msgid "De 1 à 2048"
+msgstr "From 1 to 2048"
+
+msgid "De 10 à 600"
+msgstr "From 10 to 600"
+
+msgid "Depuis"
+msgstr "Since"
+
+msgid "Derniers liens joués"
+msgstr "Recently played links"
+
+msgid "Descendre"
+msgstr "Move down"
+
+#, python-format
+msgid "Descendre %(name)s"
+msgstr "Move %(name)s down"
+
+msgid "Disponibles pour les membres, selon les réglages DJ."
+msgstr "Available to members, depending on the DJ settings."
+
+msgid "Donnez un nom à la liste de lecture."
+msgstr "Give the playlist a name."
+
+msgid "Durée"
+msgstr "Duration"
+
+msgid "Délai dépassé en contactant le flux."
+msgstr "Timed out while contacting the stream."
+
+msgid "Départ d'un salon vide après (min)"
+msgstr "Leave an empty channel after (min)"
+
+msgid "Déposez vos fichiers audio ici, ou cliquez pour les choisir"
+msgstr "Drop your audio files here, or click to choose them"
+
+#, python-format
+msgid "Désactiver %(name)s"
+msgstr "Disable %(name)s"
+
+msgid "Désactiver la station"
+msgstr "Disable the station"
+
+#, python-format
+msgid "En cours : **%(title)s**"
+msgstr "Now playing: **%(title)s**"
+
+msgid "En lecture"
+msgstr "Playing"
+
+msgid "En pause"
+msgstr "Paused"
+
+msgid "Enregistrer la station"
+msgstr "Save the station"
+
+msgid "Enregistrer le titre"
+msgstr "Save the track"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+#, python-format
+msgid "Envoi trop volumineux (maximum %(mb)s Mo par fichier)."
+msgstr "Upload too large (maximum %(mb)s MB per file)."
+
+msgid "Envoyer les fichiers"
+msgstr "Upload files"
+
+msgid "Envoyez des fichiers audio ci-dessus : titre, artiste, album, durée et pochette sont lus automatiquement."
+msgstr "Upload audio files above: title, artist, album, duration and cover art are read automatically."
+
+msgid "Ex. https://icecast.radiofrance.fr/fip-midfi.mp3"
+msgstr "E.g. https://icecast.radiofrance.fr/fip-midfi.mp3"
+
+msgid "Extension invalide."
+msgstr "Invalid extension."
+
+msgid "Fichier audio illisible ou format non reconnu."
+msgstr "Unreadable audio file or unrecognized format."
+
+#, python-format
+msgid "Fichier d'origine : %(f)s · %(mb)s Mo · ajouté le %(d)s"
+msgstr "Original file: %(f)s · %(mb)s MB · added on %(d)s"
+
+msgid "Fichier de la bibliothèque invalide."
+msgstr "Invalid library file."
+
+#, python-format
+msgid "Fichier manquant sur le disque : %(name)s"
+msgstr "File missing from disk: %(name)s"
+
+#, python-format
+msgid "Fichier trop volumineux (maximum %(mb)s Mo)."
+msgstr "File too large (maximum %(mb)s MB)."
+
+msgid "Fichier vide."
+msgstr "Empty file."
+
+msgid "File d'attente"
+msgstr "Queue"
+
+msgid "Fin de la file d'attente."
+msgstr "End of the queue."
+
+msgid "Flux Icecast, MP3, AAC ou liste m3u/pls. Les adresses locales ou privées sont refusées."
+msgstr "Icecast, MP3, AAC stream or m3u/pls playlist. Local or private addresses are refused."
+
+#, python-format
+msgid "Flux injoignable (%(err)s)."
+msgstr "Stream unreachable (%(err)s)."
+
+msgid "Id du salon vocal (bot hors ligne)"
+msgstr "Voice channel ID (bot offline)"
+
+msgid "Impossible de retirer ce titre (titre en cours ou position invalide)."
+msgstr "Cannot remove this track (current track or invalid position)."
+
+msgid "Indique un titre."
+msgstr "Provide a track."
+
+msgid "Indique une station."
+msgstr "Provide a station."
+
+msgid "Jouer le lien"
+msgstr "Play the link"
+
+msgid "Jouer un lien"
+msgstr "Play a link"
+
+msgid "Jouer un lien de flux audio (Icecast, MP3, m3u, pls…)"
+msgstr "Play an audio stream link (Icecast, MP3, m3u, pls…)"
+
+msgid "Jouer un titre ou une liste de la bibliothèque (ajout à la file)"
+msgstr "Play a track or a playlist from the library (added to the queue)"
+
+msgid "L'adresse du flux doit commencer par http:// ou https://."
+msgstr "The stream address must start with http:// or https://."
+
+msgid "L'adresse du flux est obligatoire."
+msgstr "The stream address is required."
+
+msgid "L'adresse du logo doit commencer par http:// ou https://."
+msgstr "The logo address must start with http:// or https://."
+
+msgid "L'adresse du site doit commencer par http:// ou https://."
+msgstr "The site address must start with http:// or https://."
+
+msgid "La bibliothèque audio Opus (libopus) n'est pas installée sur la machine : la musique ne peut pas être jouée."
+msgstr "The Opus audio library (libopus) is not installed on the machine: music cannot be played."
+
+#, python-format
+msgid "La file d'attente est pleine (%(max)s titres)."
+msgstr "The queue is full (%(max)s tracks)."
+
+msgid "La file d'attente est vide. Ajoute des titres avec `/musique jouer`."
+msgstr "The queue is empty. Add tracks with `/music play`."
+
+msgid "La file d'attente ne concerne que la bibliothèque (une radio est en cours)."
+msgstr "The queue only applies to the library (a radio is playing)."
+
+msgid "La liste de lecture ne contient aucun flux."
+msgstr "The playlist contains no stream."
+
+#, python-format
+msgid "La liste « %(name)s » est vide."
+msgstr "The playlist \"%(name)s\" is empty."
+
+#, python-format
+msgid "La station %(name)s est désactivée."
+msgstr "The station %(name)s is disabled."
+
+msgid "Lancement de la radio impossible."
+msgstr "Could not start the radio."
+
+msgid "Lancer la radio"
+msgstr "Start the radio"
+
+msgid "Lancer une radio"
+msgstr "Start a radio"
+
+msgid "Lancer une radio dans ton salon vocal"
+msgstr "Start a radio in your voice channel"
+
+msgid "Lancez une radio ou un lien ci-dessous, ou un titre depuis l'onglet Bibliothèque."
+msgstr "Start a radio or a link below, or a track from the Library tab."
+
+msgid "Lancée par"
+msgstr "Started by"
+
+msgid "Le bot est hors ligne : impossible de lancer la lecture pour le moment."
+msgstr "The bot is offline: playback cannot be started right now."
+
+msgid "Le bot est hors ligne : l'état du lecteur n'est pas disponible et aucune lecture ne peut être lancée."
+msgstr "The bot is offline: the player state is unavailable and no playback can be started."
+
+msgid "Le bot rejoint le salon choisi et remplace la lecture en cours (la file d'attente est vidée)."
+msgstr "The bot joins the chosen channel and replaces the current playback (the queue is cleared)."
+
+msgid "Le bot reste dans ce salon même vide et relance la station au démarrage."
+msgstr "The bot stays in this channel even when empty and restarts the station on startup."
+
+msgid "Le lien doit commencer par http:// ou https://."
+msgstr "The link must start with http:// or https://."
+
+msgid "Le module Musique & radios est désactivé."
+msgstr "The Music & radio module is disabled."
+
+msgid "Le nom de la station est obligatoire."
+msgstr "The station name is required."
+
+#, python-format
+msgid "Le serveur a répondu HTTP %(status)s."
+msgstr "The server answered HTTP %(status)s."
+
+msgid "Lecteur"
+msgstr "Player"
+
+msgid "Lecture"
+msgstr "Playback"
+
+msgid "Lecture arrêtée"
+msgstr "Playback stopped"
+
+msgid "Lecture arrêtée."
+msgstr "Playback stopped."
+
+msgid "Lecture du lien impossible."
+msgstr "Could not play the link."
+
+msgid "Lecture en pause."
+msgstr "Playback paused."
+
+#, python-format
+msgid "Lecture impossible : %(err)s"
+msgstr "Playback failed: %(err)s"
+
+#, python-format
+msgid "Lecture lancée (%(n)s titre dans la file)."
+msgid_plural "Lecture lancée (%(n)s titres dans la file)."
+msgstr[0] "Playback started (%(n)s track in the queue)."
+msgstr[1] "Playback started (%(n)s tracks in the queue)."
+
+msgid "Lecture reprise."
+msgstr "Playback resumed."
+
+msgid "Les adresses locales ou privées sont refusées."
+msgstr "Local or private addresses are refused."
+
+msgid "Les liens avec identifiants ne sont pas acceptés."
+msgstr "Links with credentials are not accepted."
+
+#, python-format
+msgid "Les liens de flux libres sont réservés (%(who)s)."
+msgstr "Free stream links are restricted (%(who)s)."
+
+msgid "Lien introuvable dans l'historique."
+msgstr "Link not found in the history."
+
+#, python-format
+msgid "Lien lancé : %(title)s."
+msgstr "Link started: %(title)s."
+
+msgid "Lien libre"
+msgstr "Free link"
+
+msgid "Liens libres"
+msgstr "Free links"
+
+msgid "Lire la liste"
+msgstr "Play the playlist"
+
+#, python-format
+msgid "Liste créée : %(name)s."
+msgstr "Playlist created: %(name)s."
+
+msgid "Liste de lecture"
+msgstr "Playlist"
+
+msgid "Liste de lecture introuvable."
+msgstr "Playlist not found."
+
+msgid "Liste introuvable."
+msgstr "Playlist not found."
+
+#, python-format
+msgid "Liste renommée : %(name)s."
+msgstr "Playlist renamed: %(name)s."
+
+#, python-format
+msgid "Liste supprimée : %(name)s (les titres restent dans la bibliothèque)."
+msgstr "Playlist deleted: %(name)s (the tracks stay in the library)."
+
+msgid "Liste vide : ajoutez des titres via « Modifier les infos » dans la liste des titres."
+msgstr "Empty playlist: add tracks via \"Edit info\" in the track list."
+
+msgid "Lister les stations disponibles"
+msgstr "List the available stations"
+
+msgid "Listes de lecture"
+msgstr "Playlists"
+
+msgid "Listes de lecture imbriquées trop profondément."
+msgstr "Playlists nested too deeply."
+
+msgid "Logo (optionnel)"
+msgstr "Logo (optional)"
+
+msgid "Mettre en pause"
+msgstr "Pause"
+
+msgid "Mettre la lecture en pause"
+msgstr "Pause playback"
+
+msgid "Mode 24/7"
+msgstr "24/7 mode"
+
+msgid "Mode de répétition (vide : mode suivant)"
+msgstr "Repeat mode (empty: next mode)"
+
+msgid "Mode de répétition inconnu."
+msgstr "Unknown repeat mode."
+
+msgid "Modifier la liste"
+msgstr "Edit playlist"
+
+msgid "Modifier la station"
+msgstr "Edit the station"
+
+msgid "Modifier les infos"
+msgstr "Edit info"
+
+msgid "Modérateurs uniquement"
+msgstr "Moderators only"
+
+msgid "Monter"
+msgstr "Move up"
+
+#, python-format
+msgid "Monter %(name)s"
+msgstr "Move %(name)s up"
+
+msgid "Musique & radios"
+msgstr "Music & radio"
+
+msgid "Mélanger la file"
+msgstr "Shuffle the queue"
+
+msgid "Mélanger les titres à venir"
+msgstr "Shuffle the upcoming tracks"
+
+msgid "Nom"
+msgstr "Name"
+
+msgid "Nom de domaine introuvable."
+msgstr "Domain name not found."
+
+msgid "Nom de fichier stocké invalide."
+msgstr "Invalid stored file name."
+
+msgid "Nom de la liste"
+msgstr "Playlist name"
+
+msgid "Nom de la nouvelle liste"
+msgstr "Name of the new playlist"
+
+msgid "Nom invalide ou liste introuvable."
+msgstr "Invalid name or playlist not found."
+
+msgid "Nom ou catégorie de la station"
+msgstr "Station name or category"
+
+msgid "Nouveau nom"
+msgstr "New name"
+
+msgid "Par"
+msgstr "By"
+
+msgid ""
+"Par défaut, tout membre peut lancer la lecture. Quand d'autres écoutent, seuls la personne qui l'a lancée, "
+"le rôle DJ et les modérateurs peuvent l'arrêter ou la changer."
+msgstr ""
+"By default, any member can start playback. When others are listening, only the person who started it, the "
+"DJ role and moderators can stop or change it."
+
+msgid "Passer au suivant"
+msgstr "Skip to next"
+
+msgid "Passer au titre suivant"
+msgstr "Skip to the next track"
+
+msgid "Permission refusée : le bot doit pouvoir rejoindre et parler dans ce salon."
+msgstr "Permission denied: the bot must be able to join and speak in this channel."
+
+msgid "Port invalide."
+msgstr "Invalid port."
+
+msgid "Port refusé."
+msgstr "Port refused."
+
+msgid "Pour un lien de flux, utilise /radio url."
+msgstr "For a stream link, use /radio url."
+
+msgid ""
+"Qui peut jouer un lien de flux avec <code>/radio url</code>. Les adresses locales ou privées sont toujours "
+"refusées."
+msgstr "Who can play a stream link with <code>/radio url</code>. Local or private addresses are always refused."
+
+#, python-format
+msgid "Radio lancée : %(title)s."
+msgstr "Radio started: %(title)s."
+
+msgid "Radios, liens de flux et bibliothèque musicale dans un salon vocal, avec file d'attente et mode 24/7."
+msgstr "Radios, stream links and a music library in a voice channel, with a queue and 24/7 mode."
+
+msgid "Rechercher dans la bibliothèque"
+msgstr "Search the library"
+
+msgid "Rechercher un titre, un artiste, un album"
+msgstr "Search for a track, an artist, an album"
+
+msgid "Redirection invalide."
+msgstr "Invalid redirect."
+
+msgid "Rejoins d'abord un salon vocal."
+msgstr "Join a voice channel first."
+
+msgid "Remplacer la file en cours au lieu d'y ajouter"
+msgstr "Replace the current queue instead of adding to it"
+
+msgid "Renommer la liste"
+msgstr "Rename the playlist"
+
+msgid "Reprendre la lecture"
+msgstr "Resume playback"
+
+msgid "Retirer"
+msgstr "Remove"
+
+#, python-format
+msgid "Retirer %(name)s"
+msgstr "Remove %(name)s"
+
+#, python-format
+msgid "Retirer %(name)s de la liste"
+msgstr "Remove %(name)s from the playlist"
+
+msgid "Retirer de la file"
+msgstr "Remove from the queue"
+
+msgid "Retirer de la liste"
+msgstr "Remove from the playlist"
+
+msgid "Retirer tous les titres à venir ?"
+msgstr "Remove all upcoming tracks?"
+
+#, python-format
+msgid "Retiré de la file : %(label)s."
+msgstr "Removed from the queue: %(label)s."
+
+msgid "Rien"
+msgstr "Nothing"
+
+msgid "Réglages"
+msgstr "Settings"
+
+#, python-format
+msgid "Réglages enregistrés, mais le mode 24/7 n'a pas démarré : %(err)s"
+msgstr "Settings saved, but 24/7 mode did not start: %(err)s"
+
+msgid "Réglages enregistrés, mode 24/7 démarré."
+msgstr "Settings saved, 24/7 mode started."
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Réglages enregistrés. Choisissez un salon pour activer le mode 24/7."
+msgstr "Settings saved. Pick a channel to enable 24/7 mode."
+
+msgid "Régler le volume de la radio (0 à 150)"
+msgstr "Set the radio volume (0 to 150)"
+
+msgid "Répéter la file"
+msgstr "Repeat the queue"
+
+msgid "Répéter le titre"
+msgstr "Repeat the track"
+
+msgid "Répéter le titre, la file, ou rien"
+msgstr "Repeat the track, the queue, or nothing"
+
+msgid "Répétition"
+msgstr "Repeat"
+
+msgid "Réserver le lancement au rôle DJ et aux modérateurs"
+msgstr "Restrict starting playback to the DJ role and moderators"
+
+msgid "Rôle DJ"
+msgstr "DJ role"
+
+msgid "Rôle DJ et modérateurs"
+msgstr "DJ role and moderators"
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon 24/7"
+msgstr "24/7 channel"
+
+msgid "Salon 24/7 introuvable."
+msgstr "24/7 channel not found."
+
+msgid "Salon d'annonce"
+msgstr "Announcement channel"
+
+msgid "Salon de lecture"
+msgstr "Playback channel"
+
+msgid "Salon qui reçoit les lancements, changements et arrêts ; lecture du titre diffusé par la radio."
+msgstr "Channel that receives starts, changes and stops; reads the track broadcast by the radio."
+
+msgid "Salon vocal"
+msgstr "Voice channel"
+
+msgid "Salon vocal introuvable."
+msgstr "Voice channel not found."
+
+msgid "Sans répétition"
+msgstr "No repeat"
+
+msgid "Sans titre"
+msgstr "Untitled"
+
+msgid "Seuls le rôle DJ et les modérateurs peuvent lancer la musique."
+msgstr "Only the DJ role and moderators can start the music."
+
+msgid "Seuls le rôle DJ et les modérateurs peuvent piloter la musique."
+msgstr "Only the DJ role and moderators can control the music."
+
+msgid "Site (optionnel)"
+msgstr "Website (optional)"
+
+#, python-format
+msgid "Source inconnue : %(source)s"
+msgstr "Unknown source: %(source)s"
+
+msgid "Station"
+msgstr "Station"
+
+msgid "Station 24/7"
+msgstr "24/7 station"
+
+#, python-format
+msgid "Station ajoutée : %(name)s (catégorie %(cat)s)."
+msgstr "Station added: %(name)s (category %(cat)s)."
+
+#, python-format
+msgid "Station ajoutée : %(name)s."
+msgstr "Station added: %(name)s."
+
+#, python-format
+msgid "Station enregistrée : %(name)s."
+msgstr "Station saved: %(name)s."
+
+#, python-format
+msgid "Station introuvable : %(q)s"
+msgstr "Station not found: %(q)s"
+
+msgid "Station introuvable."
+msgstr "Station not found."
+
+#, python-format
+msgid "Station supprimée : %(name)s."
+msgstr "Station deleted: %(name)s."
+
+msgid "Stations"
+msgstr "Stations"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+#, python-format
+msgid "Supprimer %(name)s"
+msgstr "Delete %(name)s"
+
+#, python-format
+msgid "Supprimer définitivement %(name)s ?"
+msgstr "Permanently delete %(name)s?"
+
+msgid "Supprimer la liste"
+msgstr "Delete the playlist"
+
+#, python-format
+msgid "Supprimer la liste %(name)s"
+msgstr "Delete the playlist %(name)s"
+
+#, python-format
+msgid "Supprimer la liste %(name)s ? Les titres restent dans la bibliothèque."
+msgstr "Delete the playlist %(name)s? The tracks stay in the library."
+
+msgid "Supprimer la station"
+msgstr "Delete the station"
+
+#, python-format
+msgid "Supprimer la station %(name)s ?"
+msgstr "Delete the station %(name)s?"
+
+msgid "Supprimer le titre"
+msgstr "Delete the track"
+
+msgid "Taille maximale d'un fichier envoyé depuis le tableau de bord."
+msgstr "Maximum size of a file uploaded from the dashboard."
+
+msgid "Taille maximale par fichier (Mo)"
+msgstr "Maximum size per file (MB)"
+
+msgid "Tester le flux"
+msgstr "Test the feed"
+
+msgid "Titre"
+msgstr "Title"
+
+msgid "Titre en cours"
+msgstr "Current track"
+
+#, python-format
+msgid "Titre enregistré : %(title)s."
+msgstr "Track saved: %(title)s."
+
+#, python-format
+msgid "Titre introuvable dans la bibliothèque : %(q)s"
+msgstr "Track not found in the library: %(q)s"
+
+msgid "Titre introuvable."
+msgstr "Track not found."
+
+msgid "Titre ou liste introuvable."
+msgstr "Track or playlist not found."
+
+msgid "Titre retiré de la liste."
+msgstr "Track removed from the playlist."
+
+#, python-format
+msgid "Titre suivant : %(label)s."
+msgstr "Next track: %(label)s."
+
+#, python-format
+msgid "Titre supprimé : %(title)s."
+msgstr "Track deleted: %(title)s."
+
+msgid "Titre, artiste ou liste de lecture"
+msgstr "Title, artist or playlist"
+
+msgid "Titre, artiste, album, durée et pochette sont lus dans les fichiers"
+msgstr "Title, artist, album, duration and cover art are read from the files"
+
+msgid "Titres"
+msgstr "Tracks"
+
+msgid "Tout le monde"
+msgstr "Everyone"
+
+msgid "Trop de redirections."
+msgstr "Too many redirects."
+
+#, python-format
+msgid "Type de fichier refusé (%(ext)s) : mp3, ogg, opus, flac, m4a ou wav uniquement."
+msgstr "File type refused (%(ext)s): mp3, ogg, opus, flac, m4a or wav only."
+
+msgid "Une erreur est survenue."
+msgstr "An error occurred."
+
+msgid "Une file d'attente est en cours : lancer une radio la videra. Continuer ?"
+msgstr "A queue is in progress: starting a radio will clear it. Continue?"
+
+msgid "Une radio en direct ne se met pas en pause : utilise Arrêter."
+msgstr "A live radio cannot be paused: use Stop."
+
+msgid "Vider la file"
+msgstr "Clear the queue"
+
+msgid "Volume"
+msgstr "Volume"
+
+#, python-format
+msgid "Volume (0 à 150 %%)"
+msgstr "Volume (0 to 150 %%)"
+
+msgid "Volume de départ et délai avant que le bot quitte un salon vide."
+msgstr "Starting volume and delay before the bot leaves an empty channel."
+
+msgid "Volume en pourcentage, de 0 à 150"
+msgstr "Volume as a percentage, from 0 to 150"
+
+#, python-format
+msgid "Volume par défaut (%%)"
+msgstr "Default volume (%%)"
+
+#, python-format
+msgid "Volume réglé à %(vol)s %%."
+msgstr "Volume set to %(vol)s %%."
+
+msgid "adresse invalide"
+msgstr "invalid address"
+
+msgid "arrêtée depuis le tableau de bord"
+msgstr "stopped from the dashboard"
+
+msgid "boucle"
+msgstr "loop"
+
+msgid "déconnecté du salon vocal"
+msgstr "disconnected from the voice channel"
+
+msgid "délai dépassé"
+msgstr "timed out"
+
+#, python-format
+msgid "erreur : %(err)s"
+msgstr "error: %(err)s"
+
+#, python-format
+msgid "erreur réseau : %(err)s"
+msgstr "network error: %(err)s"
+
+msgid "ffmpeg n'est pas installé sur la machine : la musique ne peut pas être jouée."
+msgstr "ffmpeg is not installed on the machine: music cannot be played."
+
+msgid "file"
+msgstr "queue"
+
+msgid "fin de la file d'attente"
+msgstr "end of the queue"
+
+msgid "flux interrompu (3 essais de reconnexion)"
+msgstr "stream interrupted (3 reconnection attempts)"
+
+msgid "https://exemple.fr/live.mp3"
+msgstr "https://example.com/live.mp3"
+
+msgid "inconnu"
+msgstr "unknown"
+
+msgid "info"
+msgstr "info"
+
+msgid "jouer"
+msgstr "play"
+
+#, python-format
+msgid "la liste « %(name)s »"
+msgstr "the playlist \"%(name)s\""
+
+#, python-format
+msgid "le serveur a répondu HTTP %(status)s"
+msgstr "the server answered HTTP %(status)s"
+
+msgid "le tableau de bord"
+msgstr "the dashboard"
+
+msgid "lien"
+msgstr "link"
+
+msgid "liste"
+msgstr "list"
+
+msgid "melanger"
+msgstr "shuffle"
+
+msgid "mode"
+msgstr "mode"
+
+msgid "moins d'une minute"
+msgstr "less than a minute"
+
+msgid "musique"
+msgstr "music"
+
+msgid "niveau"
+msgstr "level"
+
+msgid "pause"
+msgstr "pause"
+
+msgid "personne"
+msgstr "nobody"
+
+msgid "plusieurs titres illisibles"
+msgstr "several unreadable tracks"
+
+msgid "radio"
+msgstr "radio"
+
+msgid "relance du flux impossible"
+msgstr "could not restart the stream"
+
+msgid "reprendre"
+msgstr "resume"
+
+#, python-format
+msgid "salon vide depuis %(n)s min"
+msgstr "channel empty for %(n)s min"
+
+msgid "sans extension"
+msgstr "no extension"
+
+msgid "station"
+msgstr "station"
+
+msgid "stop"
+msgstr "stop"
+
+msgid "suivant"
+msgstr "next"
+
+msgid "tableau de bord"
+msgstr "dashboard"
+
+msgid "titre"
+msgstr "title"
+
+#, python-format
+msgid "type inattendu (%(type)s)"
+msgstr "unexpected type (%(type)s)"
+
+msgid "type inconnu"
+msgstr "unknown type"
+
+msgid "url"
+msgstr "url"
+
+msgid "volume"
+msgstr "volume"
+
+#, python-brace-format
+msgid "{n} fichier sélectionné : cliquez sur « Envoyer les fichiers »"
+msgid_plural "{n} fichiers sélectionnés : cliquez sur « Envoyer les fichiers »"
+msgstr[0] "{n} file selected: click \"Upload files\""
+msgstr[1] "{n} files selected: click \"Upload files\""
+
+#, python-format
+msgid "À suivre (%(n)s)"
+msgstr "Up next (%(n)s)"
+
+msgid "Écouter la bibliothèque musicale du serveur"
+msgstr "Listen to the server's music library"
+
+msgid "Écouter le titre"
+msgstr "Listen to the track"
+
+msgid "Écouter une radio dans ton salon vocal"
+msgstr "Listen to a radio in your voice channel"
+
+msgid "État"
+msgstr "Status"
+
+msgid "— aucun —"
+msgstr "— none —"
+
+msgid "— aucune —"
+msgstr "— none —"
+
+msgid "— première station active —"
+msgstr "— first active station —"
+
+#, python-format
+msgid "… et %(n)s autre"
+msgid_plural "… et %(n)s autres"
+msgstr[0] "… and %(n)s other"
+msgstr[1] "… and %(n)s others"
+
+msgid "⏭️ Suivant"
+msgstr "⏭️ Next"
+
+#, python-format
+msgid "⏭️ Titre suivant : **%(label)s**."
+msgstr "⏭️ Next track: **%(label)s**."
+
+msgid "⏯️ Pause / lecture"
+msgstr "⏯️ Pause / play"
+
+msgid "⏸️ Lecture en pause."
+msgstr "⏸️ Playback paused."
+
+msgid "⏹️ Arrêter"
+msgstr "⏹️ Stop"
+
+msgid "⏹️ Fin de la file d'attente."
+msgstr "⏹️ End of the queue."
+
+msgid "⏹️ Lecture arrêtée"
+msgstr "⏹️ Playback stopped"
+
+msgid "⏹️ Lecture arrêtée."
+msgstr "⏹️ Playback stopped."
+
+#, python-format
+msgid "⏹️ Lecture de **%(label)s** arrêtée (%(reason)s)."
+msgstr "⏹️ Playback of **%(label)s** stopped (%(reason)s)."
+
+#, python-format
+msgid "⏹️ Lecture de **%(label)s** arrêtée par %(who)s."
+msgstr "⏹️ Playback of **%(label)s** stopped by %(who)s."
+
+#, python-format
+msgid "⏹️ Lecture de **%(label)s** arrêtée."
+msgstr "⏹️ Playback of **%(label)s** stopped."
+
+msgid "▶️ Lecture reprise."
+msgstr "▶️ Playback resumed."
+
+#, python-format
+msgid "⚠️ Le flux **%(title)s** s'est interrompu : lecture arrêtée."
+msgstr "⚠️ The stream **%(title)s** was interrupted: playback stopped."
+
+#, python-format
+msgid "➕ Ajouté à la file : %(label)s (%(count)s)."
+msgstr "➕ Added to the queue: %(label)s (%(count)s)."
+
+#, python-format
+msgid "🎵 **%(title)s** en lecture dans %(where)s."
+msgstr "🎵 **%(title)s** playing in %(where)s."
+
+#, python-format
+msgid "🎵 Lecture de %(label)s dans %(where)s."
+msgstr "🎵 Playing %(label)s in %(where)s."
+
+#, python-format
+msgid "🎵 Lecture de la bibliothèque dans %(where)s : **%(label)s** (par %(who)s)."
+msgstr "🎵 Playing the library in %(where)s: **%(label)s** (by %(who)s)."
+
+msgid "🎵 Lecture lancée"
+msgstr "🎵 Playback started"
+
+msgid "🎵 Radio"
+msgstr "🎵 Radio"
+
+msgid "🎵 Radio changée"
+msgstr "🎵 Radio changed"
+
+#, python-format
+msgid "🎵 Radio changée pour **%(title)s** dans %(where)s (par %(who)s)."
+msgstr "🎵 Radio changed to **%(title)s** in %(where)s (by %(who)s)."
+
+msgid "🎵 Radio lancée"
+msgstr "🎵 Radio started"
+
+#, python-format
+msgid "🎵 Radio lancée : **%(title)s** dans %(where)s (par %(who)s)."
+msgstr "🎵 Radio started: **%(title)s** in %(where)s (by %(who)s)."
+
+msgid "📜 File d'attente"
+msgstr "📜 Queue"
+
+msgid "📻 Stations disponibles"
+msgstr "📻 Available stations"
+
+#, python-format
+msgid "🔀 %(n)s titre à venir mélangé."
+msgid_plural "🔀 %(n)s titres à venir mélangés."
+msgstr[0] "🔀 %(n)s upcoming track shuffled."
+msgstr[1] "🔀 %(n)s upcoming tracks shuffled."
+
+msgid "🔀 Changer de station"
+msgstr "🔀 Change station"
+
+msgid "🔀 Mélanger"
+msgstr "🔀 Shuffle"
+
+#, python-format
+msgid "🔀 Station changée : **%(title)s**."
+msgstr "🔀 Station changed: **%(title)s**."
+
+msgid "🔁 Répétition"
+msgstr "🔁 Repeat"
+
+msgid "🔉 Baisser"
+msgstr "🔉 Lower"
+
+msgid "🔊 Monter"
+msgstr "🔊 Raise"
+
+#, python-format
+msgid "🔗 **%(title)s** en lecture dans %(where)s."
+msgstr "🔗 **%(title)s** playing in %(where)s."
+

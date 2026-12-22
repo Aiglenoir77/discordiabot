@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _("Accès au tableau de bord") }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{% set titles = {} %}{% for m in modules %}{% set _x = titles.update({m.name: m}) %}{% endfor %}
+{% set sel = editing.modules if editing else [] %}
+<style>
+  .acc-mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; }
+  .acc-target { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .acc-target .badge { flex: none; }
+  .acc-row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+  .acc-who { white-space: nowrap; }
+  .acc-when { white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .acc-kind { display: flex; gap: 16px; flex-wrap: wrap; }
+  .acc-rules .chip { white-space: nowrap; }
+  @media (max-width: 640px) {
+    .acc-rules thead { display: none; }
+    .acc-rules tr { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .acc-rules tr:first-child { border-top: 0; }
+    .acc-rules td { display: block; padding: 0; border: 0; }
+    .acc-row-actions { justify-content: flex-start; }
+  }
+</style>
+<header class="page-head">
+  <div style="display:flex;gap:14px;align-items:flex-start">
+    <span class="module-icon" style="width:44px;height:44px;font-size:22px;border-radius:12px">🔐</span>
+    <div>
+      <h1>{{ _("Accès au tableau de bord") }}</h1>
+      <p class="muted">{{ _("Qui peut ouvrir quels modules, et ce qui a été fait depuis le tableau de bord.") }}</p>
+    </div>
+  </div>
+</header>
+
+<div class="tabs" data-tabs="acces">
+  <button type="button" class="tab" data-tab="acces"><span class="lbl">{{ _("Accès") }}</span> <span class="tab-n">{{ rules|length }}</span></button>
+  <button type="button" class="tab" data-tab="journal"><span class="lbl">{{ _("Journal") }}</span></button>
+</div>
+
+<div data-tab-panel="acces">
+  <div class="card">
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Accès complet") }}</h3><p>{{ _("Toujours tous les modules, ainsi que cette page.") }}</p></div>
+      <div class="section-body">
+        <dl class="kv">
+          <dt>{{ _("Propriétaire du serveur") }}</dt><dd>{{ _("Tous les modules") }}</dd>
+          <dt>{{ _("Permission Administrateur") }}</dt><dd>{{ _("Tous les modules") }}</dd>
+          <dt>{{ _("Mot de passe de secours") }}</dt><dd>{{ _("Tous les modules (accès propriétaire)") }}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Connexion avec Discord") }}</h3><p>{{ _("Les rôles sont relus à chaque connexion puis toutes les 10 minutes.") }}</p></div>
+      <div class="section-body">
+        {% if core.settings.oauth_enabled %}
+        <p style="margin:0"><span class="badge ok">{{ _("Activée") }}</span></p>
+        {% else %}
+        <p style="margin:0"><span class="badge info">{{ _("Non configurée") }}</span> {{ _("Seul le mot de passe fonctionne : renseigner DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET dans .env.") }}</p>
+        {% endif %}
+        <p class="muted" style="margin:0">{% trans uri=core.settings.oauth_redirect_uri %}Redirect URI à déclarer dans le Developer Portal : <code>{{ uri }}</code>{% endtrans %}</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Langue du serveur") }}</h3><p>{{ _("Langue par défaut du tableau de bord, des sites publics et du bot. Chaque visiteur peut choisir la sienne.") }}</p></div>
+      <div class="section-body">
+        <form method="post" action="/access/locale" class="acc-kind">
+          <select name="locale" aria-label="{{ _('Langue du serveur') }}">
+            {% for code, name in locale_choices() %}<option value="{{ code }}" {{ 'selected' if code == core.locale }}>{{ name }}</option>{% endfor %}
+          </select>
+          <button class="btn small">{{ _("Enregistrer") }}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2>{{ _("Accès du staff") }}</h2><p>{{ _("Un rôle ou un membre, et les modules qu'il peut ouvrir. Les droits se cumulent.") }}</p></div>
+      {% if preset_id and not preset_present %}
+      <form method="post" action="/access/preset"><input type="hidden" name="role_id" value="{{ preset_id }}"><button class="btn small">{{ _("Appliquer le préréglage Modérateur") }}</button></form>
+      {% endif %}
+    </div>
+    {% if rules %}
+    <div class="table-wrap">
+      <table class="acc-rules">
+        <thead><tr><th>{{ _("Rôle ou membre") }}</th><th>{{ _("Modules autorisés") }}</th><th><span class="sr-only">{{ _("Actions") }}</span></th></tr></thead>
+        <tbody>
+        {% for r in rules %}
+          <tr>
+            <td><span class="acc-target"><span class="badge {{ 'accent' if r.kind == 'role' }}">{{ _('Rôle') if r.kind == 'role' else _('Membre') }}</span><span>{{ r.name }}</span></span></td>
+            <td>
+              {% if r.all %}<span class="badge ok">{{ _("Tous les modules") }}</span>
+              {% else %}<div class="chips">{% for n in r.modules %}<span class="chip" style="padding-right:10px">{% if n in titles %}{{ titles[n].icon }} {{ titles[n].title }}{% else %}<span class="muted">{{ _("%(name)s (non installé)", name=n) }}</span>{% endif %}</span>{% endfor %}</div>{% endif %}
+            </td>
+            <td>
+              <div class="acc-row-actions">
+                <a class="btn ghost small" href="/access?edit={{ r.id }}#acces">{{ _("Modifier") }}</a>
+                <form method="post" action="/access/rules/{{ r.id }}/delete"><button class="btn ghost danger small" aria-label="{{ _('Retirer les accès de %(name)s', name=r.name) }}" title="{{ _('Retirer les accès') }}">{{ _("Retirer") }}</button></form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">🛡️</div><h3>{{ _("Aucun accès défini") }}</h3><p>{{ _("Seuls le propriétaire et les administrateurs peuvent ouvrir le tableau de bord. Ajoutez un rôle ci-dessous ou appliquez le préréglage Modérateur.") }}</p></div>
+    {% endif %}
+  </div>
+
+  <form method="post" action="/access/rules" class="card" id="regle">
+    <div class="card-head"><div><h2>{% if editing %}{{ _("Modifier les accès de %(name)s", name=editing.name) }}{% else %}{{ _("Ajouter un accès") }}{% endif %}</h2>
+      <p>{{ _("Enregistrer pour un rôle ou un membre déjà présent remplace ses accès.") }}</p></div>
+      {% if editing %}<a class="btn ghost small" href="/access">{{ _("Annuler la modification") }}</a>{% endif %}
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Pour qui") }}</h3><p>{{ _("Un rôle du serveur, ou un membre précis par son identifiant (clic droit sur son pseudo → Copier l'identifiant).") }}</p></div>
+      <div class="section-body">
+        {% set kind = editing.kind if editing else 'role' %}
+        <div class="acc-kind">
+          <label class="check"><input type="radio" name="kind" value="role" {{ 'checked' if kind == 'role' }}> {{ _("Un rôle") }}</label>
+          <label class="check"><input type="radio" name="kind" value="user" {{ 'checked' if kind == 'user' }}> {{ _("Un membre") }}</label>
+        </div>
+        {{ ui.role_select("role_id", roles, editing.target_id if editing and editing.kind == 'role' else '', label=_("Rôle"), allow_empty=False) }}
+        <label>{{ _("Identifiant du membre") }} <input name="user_id" inputmode="numeric" pattern="[0-9]*" value="{{ editing.target_id if editing and editing.kind == 'user' else '' }}" placeholder="{{ _('18 à 20 chiffres') }}"></label>
+        <label>{{ _("Nom affiché si le bot est hors ligne") }} <input name="label" maxlength="80" value="{{ editing.label if editing else '' }}"></label>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _("Modules autorisés") }}</h3><p>{{ _("Ouvrir les réglages, les modifier et activer ou couper le module.") }}</p></div>
+      <div class="section-body">
+        {{ ui.checkbox("all", editing and editing.all, _("Tous les modules, y compris ceux ajoutés plus tard")) }}
+        <div class="acc-mods">
+          {% for m in modules|sort(attribute='title') %}
+          <label class="check"><input type="checkbox" name="modules" value="{{ m.name }}" {{ 'checked' if m.name in sel }}> {{ m.icon }} {{ m.title }}</label>
+          {% endfor %}
+          {% for n in sel if n not in titles and n != '*' %}
+          <label class="check"><input type="checkbox" name="modules" value="{{ n }}" checked> {{ n }} <span class="muted">{{ _("(non installé)") }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="actions" style="justify-content:flex-end;padding-top:16px;border-top:1px solid var(--border)"><button class="btn primary">{{ _('Enregistrer les accès') if editing else _("Ajouter l'accès") }}</button></div>
+  </form>
+</div>
+
+<div data-tab-panel="journal" hidden>
+  <div class="card">
+    <div class="card-head"><div><h2>{{ _("Journal") }}</h2><p>{{ _("Les 100 dernières actions faites depuis le tableau de bord, avec leur auteur.") }}</p></div></div>
+    {% if entries %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _("Date") }}</th><th>{{ _("Par") }}</th><th>{{ _("Action") }}</th><th>{{ _("Détails") }}</th></tr></thead>
+        <tbody>
+        {% for e in entries %}
+          <tr>
+            <td class="acc-when">{{ e.ts|localtime }}</td>
+            <td class="acc-who" {% if e.actor_id %}title="{{ e.actor_id }}"{% endif %}>{% if e.actor %}{{ e.actor }}{% else %}<span class="muted" title="{{ _("Action antérieure à l'identification des auteurs") }}">{{ _("non noté") }}</span>{% endif %}</td>
+            <td><code>{{ e.action }}</code></td>
+            <td class="muted">{{ e.details|truncate(140) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">📜</div><h3>{{ _("Journal vide") }}</h3><p>{{ _("Les connexions et les enregistrements apparaîtront ici.") }}</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

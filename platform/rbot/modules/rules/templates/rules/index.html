@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  /* Aperçu Discord : compléments de .dc-preview (socle) */
+  .dc-msg { display: flex; gap: 12px; align-items: flex-start; }
+  .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
+  .dc-main { flex: 1; min-width: 0; }
+  .dc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .dc-bot { background: var(--fluid-accent); color: #fff; font-size: 10px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
+  .dc-time { color: #949ba4; font-size: 12px; }
+  .dc-preview .dc-embed { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dc-embed-title { color: #f2f3f5; font-variation-settings: var(--w-semibold); white-space: normal; margin-bottom: 4px; }
+  .dc-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; margin-top: 8px; border-radius: 3px; background: #4e5058; color: #fff; font-size: 14px; }
+  .dc-btn.success { background: #248046; }
+</style>
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="rules">
+  <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
+  <button type="button" class="tab" data-tab="apercu"><span class="lbl">{{ _("Aperçu") }}</span></button>
+  <button type="button" class="tab" data-tab="validations"><span class="lbl">{{ _("Validations") }}</span> <span class="muted">{{ count }}</span></button>
+</div>
+
+<div data-tab-panel="reglages">
+  <form method="post" action="/modules/{{ module.name }}">
+    <div class="card">
+      <div class="section">
+        <div class="section-head"><h3>{{ _("Salon et rôle") }}</h3><p>{{ _("Où publier le règlement, et le rôle donné quand un membre clique sur le bouton.") }}</p></div>
+        <div class="section-body">
+          <div class="row">
+            {{ ui.channel_select("channel_id", channels, cfg.channel_id, _("Salon du règlement"), allow_empty=False) }}
+            {{ ui.role_select("role_id", roles, cfg.role_id, _("Rôle donné à la validation"), allow_empty=False) }}
+          </div>
+          {{ ui.checkbox("toggle_remove", cfg.toggle_remove, _("Retirer le rôle si le membre reclique sur le bouton")) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _("Message") }}</h3><p>{{ _("Embed publié dans le salon. Markdown Discord accepté.") }}</p></div>
+        <div class="section-body">
+          <div class="row">
+            {{ ui.input("title", cfg.title, _("Titre")) }}
+            {{ ui.input("color", cfg.color, _("Couleur de l'embed"), type="color") }}
+          </div>
+          {{ ui.textarea("text", cfg.text, _("Texte du règlement"), rows=12, hint=_("**gras**, *italique*, &lt;#id&gt; pour un salon. 4096 caractères au plus.")) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _("Bouton et confirmation") }}</h3><p>{{ _("Le bouton sous le message, et la réponse que seul le membre voit après avoir cliqué.") }}</p></div>
+        <div class="section-body">
+          {{ ui.input("button_label", cfg.button_label, _("Libellé du bouton"), hint=_("80 caractères au plus.")) }}
+          {{ ui.textarea("confirm_message", cfg.confirm_message, _("Message de confirmation"), rows=2) }}
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _("Publication") }}</h3><p>{{ _("« Publier » crée le message ; ensuite le même bouton le met à jour.") }}</p></div>
+        <div class="section-body">
+          {{ ui.input("message_id", cfg.message_id, _("Id du message publié"), hint=_("Rempli automatiquement à la publication. Vider pour publier un nouveau message.")) }}
+          {% if cfg.message_id %}<p class="muted" style="margin:0"><span class="badge ok">{{ _("Publié") }}</span> {{ _("Le message existe déjà sur Discord.") }}</p>
+          {% else %}<p class="muted" style="margin:0"><span class="badge">{{ _("Non publié") }}</span> {{ _("Aucun message n'a encore été envoyé.") }}</p>{% endif %}
+          {% if not core.connected %}<p class="muted" style="margin:0">{{ _("Bot hors ligne : la publication est indisponible.") }}</p>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="form-footer">
+      <button class="btn" formaction="/modules/{{ module.name }}/publish" {{ 'disabled' if not core.connected }}>{{ _("Mettre à jour le règlement") if cfg.message_id else _("Publier le règlement") }}</button>
+      <button class="btn primary">{{ _("Enregistrer les réglages") }}</button>
+    </div>
+  </form>
+</div>
+
+<div data-tab-panel="apercu" hidden>
+  <section class="card">
+    <h2>{{ _("Aperçu") }}</h2>
+    <p class="muted">{{ _("Rendu des réglages enregistrés, tel qu'il apparaîtra dans Discord.") }}</p>
+    <div class="dc-preview">
+      <div class="dc-msg">
+        <div class="dc-avatar" aria-hidden="true">{{ brand_name[:1] }}</div>
+        <div class="dc-main">
+          <div class="dc-head"><span class="dc-name">{{ brand_name }}</span><span class="dc-bot">BOT</span><span class="dc-time">{{ _("Aujourd'hui") }}</span></div>
+          <div class="dc-embed" style="--embed-color: {{ cfg.color }}">{% if cfg.title %}<div class="dc-embed-title">{{ cfg.title }}</div>{% endif %}{{ cfg.text }}</div>
+          <span class="dc-btn success">{{ cfg.button_label }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div data-tab-panel="validations" hidden>
+  <section class="card">
+    <h2>{{ _("Validations") }}</h2>
+    <p class="muted">{% trans count=count %}{{ count }} membre a accepté le règlement via le bouton.{% pluralize %}{{ count }} membres ont accepté le règlement via le bouton.{% endtrans %}</p>
+    {% if recent %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _("Date (UTC)") }}</th><th>{{ _("Membre") }}</th><th>{{ _("Id") }}</th></tr></thead>
+        <tbody>
+        {% for r in recent %}
+          <tr><td>{{ r.ts }}</td><td>{{ r.user_name }}</td><td><code>{{ r.user_id }}</code></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">✅</div>
+      <h3>{{ _("Aucune validation") }}</h3>
+      <p>{{ _("Publie le règlement depuis l'onglet Réglages : chaque clic sur le bouton apparaîtra ici.") }}</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

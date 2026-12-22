@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ g.prize }} · {{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{{ ui.module_header(module, enabled) }}
+<style>
+  .back { display: inline-block; margin-bottom: 16px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kv { display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 10px 16px; margin: 0; }
+  .kv dt { color: var(--muted-foreground); }
+  .kv dd { margin: 0; }
+  .tile .v small { font-size: var(--fs-caption); color: var(--muted-foreground); font-variation-settings: var(--w-normal); }
+  td small { display: block; }
+  @media (max-width: 600px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 8px; } }
+</style>
+<a class="back" href="/modules/giveaways">{{ _('← Tous les giveaways') }}</a>
+
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _('Participants') }}</div><div class="v">{{ participants|length }}</div></div>
+  <div class="tile"><div class="k">{{ _('Gagnants prévus') }}</div><div class="v">{{ g.winners_count }}</div></div>
+  <div class="tile"><div class="k">{{ _('Fin prévue') if g.status == 'running' else _('Fin') }}</div><div class="v" style="font-size:18px;line-height:32px">{{ (g.ended_at_utc or g.ends_at_utc)|localtime }}</div></div>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <h2>{{ g.prize }} <span class="badge {{ 'ok' if g.status == 'ended' else ('accent' if g.status == 'running' else '') }}">{{ g.status_text }}</span></h2>
+    <div class="actions">
+      {% if g.status == 'running' %}
+      <form method="post" action="/modules/giveaways/{{ g.id }}/cancel" data-confirm="{{ _('Annuler ce giveaway sans tirage ?') }}" onsubmit="return confirm(this.dataset.confirm);">
+        <button class="btn danger">{{ _('Annuler le giveaway') }}</button></form>
+      <form method="post" action="/modules/giveaways/{{ g.id }}/end" data-confirm="{{ _('Terminer maintenant et tirer les gagnants ?') }}" onsubmit="return confirm(this.dataset.confirm);">
+        <button class="btn primary" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Tirer les gagnants') }}</button></form>
+      {% elif g.status == 'ended' %}
+      <form method="post" action="/modules/giveaways/{{ g.id }}/reroll" class="actions" data-confirm="{{ _('Tirer de nouveaux gagnants ?') }}" onsubmit="return confirm(this.dataset.confirm);">
+        <input type="number" name="count" value="1" min="1" max="50" style="width:72px" aria-label="{{ _('Nombre de gagnants à tirer') }}">
+        <button class="btn" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Relancer le tirage') }}</button></form>
+      {% endif %}
+    </div>
+  </div>
+  {% if g.description %}<p class="muted">{{ g.description }}</p>{% endif %}
+  <dl class="kv">
+    <dt>{{ _('Salon') }}</dt><dd>{{ g.channel_text }}</dd>
+    <dt>{{ _('Fin prévue') if g.status == 'running' else _('Fin') }}</dt><dd>{{ g.ends_at_utc|localtime }}{% if g.ended_at_utc %} <span class="muted">{{ _('(terminé le %(date)s)', date=g.ended_at_utc|localtime) }}</span>{% endif %}</dd>
+    <dt>{{ _('Gagnants') }}</dt><dd>{{ g.winners_count }}{% if g.winner_names %} : <strong>{{ g.winner_names|join(', ') }}</strong>{% endif %}</dd>
+    <dt>{{ _('Conditions') }}</dt><dd>
+      {% if g.required_name %}{{ _('Rôle requis %(role)s', role=g.required_name) }}<br>{% endif %}
+      {% if g.min_level and levels_available %}{{ _('Niveau ≥ %(n)s', n=g.min_level) }}<br>{% endif %}
+      {% if g.min_account_age_days %}{{ ngettext('Compte de plus de %(num)s jour', 'Compte de plus de %(num)s jours', g.min_account_age_days|int) }}<br>{% endif %}
+      {% for b in g.bonus_names %}<span class="badge accent">{{ _('Bonus %(role)s +1 entrée', role=b) }}</span> {% endfor %}
+      {% if not (g.required_name or (g.min_level and levels_available) or g.min_account_age_days or g.bonus_names) %}<span class="muted">{{ _('Aucune') }}</span>{% endif %}
+    </dd>
+    <dt>{{ _('Créé le') }}</dt><dd>{{ g.created_at|localtime }}</dd>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>{{ _('Participants (%(n)s)', n=participants|length) }}</h2>
+  {% if participants %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ _('Membre') }}</th><th>{{ _('Entrées') }}</th><th>{{ _('Chance approx.') }}</th><th>{{ _('Inscrit le') }}</th></tr></thead>
+    <tbody>
+    {% for p in participants %}
+      <tr>
+        <td>{{ p.name }} {% if p.winner %}<span class="badge ok">{{ _('gagnant') }}</span>{% endif %}<small class="muted">{{ p.user_id }}</small></td>
+        <td>{{ p.weight }}</td>
+        <td>{{ p.chance }} %</td>
+        <td>{{ p.ts|localtime }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">{{ module.icon }}</div><h3>{{ _("Personne n'a encore participé") }}</h3>
+    <p>{{ _('Les membres participent avec le bouton du message publié sur Discord.') }}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

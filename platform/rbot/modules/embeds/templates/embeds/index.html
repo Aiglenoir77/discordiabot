@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .list-head p { margin: 0; }
+  .row-link { color: var(--foreground); }
+  .row-actions { display: flex; gap: 4px; justify-content: flex-end; white-space: nowrap; }
+  .row-actions form { display: contents; }
+  .eb-import { display: flex; gap: 8px; flex-wrap: wrap; }
+  .eb-import input { flex: 1; min-width: 240px; }
+  .btn.ghost.danger { color: var(--destructive); background: transparent; }
+  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
+</style>
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="embeds">
+  <button type="button" class="tab" data-tab="modeles"><span class="lbl">{{ _('Modèles') }}</span> <span class="muted">{{ templates|length }}</span></button>
+  <button type="button" class="tab" data-tab="publications"><span class="lbl">{{ _('Publications') }}</span> <span class="muted">{{ posts|length }}</span></button>
+</div>
+
+<div data-tab-panel="modeles">
+  <section class="card">
+    <div class="list-head">
+      <div><h2>{{ _('Modèles enregistrés') }}</h2><p class="muted">{{ _('Clique sur un modèle pour l\'éditer, le publier ou mettre à jour ses messages.') }}</p></div>
+      <a class="btn primary" href="/modules/embeds/new">{{ _('Créer un message') }}</a>
+    </div>
+    {% if templates %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _('Nom') }}</th><th>{{ _('Aperçu') }}</th><th>{{ _('Embeds') }}</th><th>{{ _('Publications') }}</th><th>{{ _('Modifié') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for t in templates %}
+          <tr data-href="/modules/embeds/{{ t.id }}/edit">
+            <td><a class="row-link" href="/modules/embeds/{{ t.id }}/edit"><strong>{{ t.name }}</strong></a></td>
+            <td class="muted">{{ t.summary or '—' }}</td>
+            <td>{{ t.embed_count }}</td>
+            <td>{% if t.posts %}<span class="badge accent">{{ t.posts }}</span>{% else %}<span class="muted">0</span>{% endif %}</td>
+            <td style="white-space:nowrap">{{ t.updated_at|localtime }}</td>
+            <td>
+              <div class="row-actions">
+                <form method="post" action="/modules/embeds/{{ t.id }}/duplicate"><button class="btn small ghost">{{ _('Dupliquer') }}</button></form>
+                <form method="post" action="/modules/embeds/{{ t.id }}/delete" data-confirm="{{ _('Supprimer le modèle « %(name)s » ? Les messages déjà publiés restent sur Discord.', name=t.name) }}" onsubmit="return confirm(this.dataset.confirm);">
+                  <button class="btn small ghost danger">{{ _('Supprimer') }}</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">🎨</div>
+      <h3>{{ _('Aucun modèle pour l\'instant') }}</h3>
+      <p>{{ _('Compose un message avec embeds et boutons-liens, puis publie-le dans le salon de ton choix.') }}</p>
+      <a class="btn primary" href="/modules/embeds/new">{{ _('Créer un message') }}</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="section">
+      <div class="section-head">
+        <h3>{{ _('Modifier un message existant du bot') }}</h3>
+        <p>{{ _('Dans Discord : clic droit sur le message, « Copier le lien du message ». Seuls les messages envoyés par le bot peuvent être modifiés.') }}</p>
+      </div>
+      <div class="section-body">
+        <form method="post" action="/modules/embeds/import-message" class="eb-import">
+          <input name="message_link" placeholder="https://discord.com/channels/…/…/…" aria-label="{{ _('Lien du message') }}" required>
+          <button class="btn" {{ 'disabled' if not connected }} {% if not connected %}title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Charger le message') }}</button>
+        </form>
+        {% if not connected %}<small class="muted">{{ _('Bot hors ligne : lecture des messages Discord impossible.') }}</small>{% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<div data-tab-panel="publications" hidden>
+  <section class="card">
+    <h2>{{ _('Dernières publications') }}</h2>
+    {% if posts %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Modèle') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Message') }}</th><th></th></tr></thead>
+        <tbody>
+        {% for p in posts %}
+          <tr>
+            <td style="white-space:nowrap">{{ p.ts|localtime }}</td>
+            <td>{% if p.template_id %}<a href="/modules/embeds/{{ p.template_id }}/edit">{{ p.template_name }}</a>{% else %}<span class="badge">{{ _('Modèle supprimé') }}</span>{% endif %}</td>
+            <td>{{ p.channel_text }}</td>
+            <td><a href="{{ p.link }}" target="_blank" rel="noopener">{{ _('Ouvrir dans Discord ↗') }}</a></td>
+            <td><div class="row-actions"><form method="post" action="/modules/embeds/posts/{{ p.id }}/forget"><button class="btn small ghost" title="{{ _('Retirer de cette liste (le message reste sur Discord)') }}">{{ _('Oublier') }}</button></form></div></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">📤</div>
+      <h3>{{ _('Aucun message publié') }}</h3>
+      <p>{{ _('Les messages publiés depuis le tableau de bord apparaîtront ici, avec un lien vers Discord.') }}</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

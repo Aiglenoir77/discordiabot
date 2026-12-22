@@ -1,8 +1,5 @@
 # Contribuer
 
-!!! info "Code source bientôt publié"
-    Le code n'est pas encore public. Cette page décrit le fonctionnement prévu à son ouverture.
-
 Merci de votre aide ! Le projet est sous AGPL-3.0 : toute contribution est publiée sous la même licence.
 
 1. Ouvrez une issue (bug, idée) ou commentez une issue existante pour éviter le travail en double.

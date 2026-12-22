@@ -1,0 +1,90 @@
+{% import "lol/public_macros.html" as m %}
+{% macro lv_player(p, side, i=0) %}
+{% set r = p.rank if p.rank is defined and p.rank else {} %}
+{% set c = p.champ if p.champ is defined and p.champ else {'name': '?', 'letter': '?', 'icon': None} %}
+{% set mem = p.member if p.member is defined and p.member else None %}
+<div class="lv-pl{% if mem %} me{% endif %}" style="--i: {{ i }}">
+  {{ m.champ(c, '' if side == 'blue' else 'loss', None, 'md') }}
+  {{ m.sr(p) }}
+  <span class="lv-nm">{% if mem %}<b class="gold">▸ {% if mem.url %}<a href="{{ mem.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</b>{% else %}<b>{{ p.name if p.name is defined else _('Joueur') }}</b>{% endif %}<small>{{ c.name }}</small></span>
+  <span class="lv-rk"><span class="tier {{ r.cls if r.cls is defined else 'unk' }}" title="{{ r.label if r.label is defined else _('Rang inconnu pour le moment') }}">{{ r.abbr if r.abbr is defined else '?' }}</span>{% if r.known %}<small class="num">{% if r.lp is defined and r.lp is not none %}{{ r.lp }} LP{% endif %}{% if r.wr is defined and r.wr is not none %}{{ ' · ' if r.lp is defined and r.lp is not none }}{{ r.wr }} %{% endif %}</small>{% endif %}</span>
+</div>
+{% endmacro %}
+{% macro lv_ban(c) %}<span class="bz-sr"><i class="rn"{% if c.tip is defined and c.tip %} tabindex="0" role="img" data-tip="{{ c.tip }}" aria-label="{{ _('Banni : %(name)s', name=c.name) }}"{% else %} title="{{ c.name if c.name is defined else '?' }}"{% endif %}>{% if c.icon is defined and c.icon %}<img src="{{ c.icon }}" alt="{{ c.name }}" loading="lazy">{% else %}<em>{{ c.letter if c.letter is defined else '?' }}</em>{% endif %}</i></span>{% endmacro %}
+{% macro lv_team(t, side, bans, rs=None) %}
+{% set won = rs and rs.win is sameas true %}{% set lost = rs and rs.win is sameas false %}
+<div class="lv-team {{ side }}{% if won %} win{% elif lost %} lose{% endif %}">
+  <div class="lv-th"><b>{{ _('Équipe bleue') if side == 'blue' else _('Équipe rouge') }}</b>
+    {% if won %}<span class="lv-rib win"><i aria-hidden="true"></i>{{ _('VICTOIRE') }}</span>{% elif lost %}<span class="lv-rib lose">{{ _('DÉFAITE') }}</span>{% endif %}
+    {% if rs %}<span class="lv-ts num"><b data-count="{{ rs.kills }}">{{ rs.kills }}</b> {{ _('kills ·') }} <b data-count="{{ rs.gold }}">{{ rs.gold_txt }}</b> or</span>
+    {% else %}<span class="muted">{{ _('moyenne %(avg_label)s', avg_label=t.avg_label if t.avg_label is defined else '?') }}</span>{% endif %}</div>
+  {% for p in (t.players if t.players is defined else []) %}{{ lv_player(p, side, loop.index0) }}{% endfor %}
+  {% if bans %}<div class="lv-bans"><span class="muted">{{ _('Bans') }}</span>{% for c in bans %}{{ lv_ban(c) }}{% endfor %}</div>{% endif %}
+</div>
+{% endmacro %}
+{% macro lv_res(g) %}
+{% set rs = g.res if g.res is defined and g.res else None %}
+{% if rs and rs.state == 'win' %}
+<div class="lv-res {{ rs.winner }}" role="status">
+  <div class="lv-rt"><span class="lv-crown" aria-hidden="true">♛</span><b>{{ rs.label }}</b></div>
+  <div class="lv-rs">
+    <span>{{ _('Durée finale') }} <b class="num">{{ rs.duration }}</b></span>
+    <span>{{ _('Kills') }} <b class="num blu">{{ rs.blue.kills }}</b> – <b class="num red">{{ rs.red.kills }}</b></span>
+    <span>Or <b class="num blu">{{ rs.blue.gold_txt }}</b> – <b class="num red">{{ rs.red.gold_txt }}</b></span>
+  </div>
+  {% if rs.members %}<div class="lv-rm">{% for m in rs.members %}<span class="bz-pill {{ 'win' if m.win else 'loss' }}">{{ _('Victoire de %(name)s', name=m.name) if m.win else _('Défaite de %(name)s', name=m.name) }}</span>{% endfor %}</div>{% endif %}
+</div>
+{% elif rs %}
+<div class="lv-res neutral" role="status"><div class="lv-rt"><b>{{ rs.detail }}</b></div>{% if rs.duration %}<div class="lv-rs"><span>{{ _('Durée') }} <b class="num">{{ rs.duration }}</b></span></div>{% endif %}</div>
+{% else %}
+<div class="lv-res neutral" role="status"><div class="lv-rt"><b>{{ _('Résultat en cours de récupération.') }}</b></div></div>
+{% endif %}
+{% endmacro %}
+{% macro lv_card(g, idx=0) %}
+{% set ended = g.ended is defined and g.ended %}
+{% set rs = g.res if g.res is defined and g.res else None %}
+<article class="bz-card lv-card{% if ended %} done{% endif %}" data-key="{{ g.key if g.key is defined else '' }}" data-state="{{ 'ended' if ended else 'live' }}" style="--ci: {{ idx }}">
+  <div class="lv-head">
+    <span class="lv-q">{{ g.queue if g.queue is defined else _('Partie') }}</span>
+    {% if g.badge is defined and g.badge %}<span class="fd-badge">{{ g.badge }}</span>{% endif %}
+    {% if ended %}<span class="bz-pill">{{ _('Partie terminée') }}</span>{% if g.url is defined and g.url %}<a class="btn-hx" href="{{ g.url }}">{{ _('Voir le détail') }}</a>{% endif %}
+    {% else %}<span class="lv-live" role="timer"><i class="bz-dot" aria-hidden="true"></i><span class="lv-tag">{{ _('EN DIRECT') }}</span><span class="lv-clock num" data-elapsed="{{ g.elapsed if g.elapsed is defined else 0 }}">{{ g.clock if g.clock is defined else '00:00' }}</span></span>{% endif %}
+  </div>
+  {% if ended %}{{ lv_res(g) }}{% endif %}
+  {% if g.odds is defined and g.odds is not none and not ended %}
+  <div class="lv-odds" title="{{ _('Estimation d\'après le rang moyen et le taux de victoire des joueurs (%(known)s/10 rangs connus), bornée entre 35 et 65 %%', known=g.pre.known if g.pre is defined and g.pre else '?') }}">
+    <span class="muted"><span class="ic ic-spark" aria-hidden="true"></span><span>{{ _('Chances de victoire') }} <em>{{ _('(estimation)') }}</em></span></span>
+    <div class="lv-bar" role="img" aria-label="{{ _('Estimation : équipe bleue %(odds)s %%, équipe rouge %(odds2)s %%', odds=g.odds, odds2=100 - g.odds) }}"><span style="--p: {{ g.odds / 100 }}"></span></div>
+    <span class="num"><b class="blu">{{ g.odds }} %</b> · <b class="red">{{ 100 - g.odds }} %</b></span>
+    <span class="ends" aria-hidden="true"><span class="blu">{{ _('Équipe bleue') }}</span><span class="red">{{ _('Équipe rouge') }}</span></span>
+  </div>
+  {% endif %}
+  <div class="lv-teams">
+    {{ lv_team(g.blue if g.blue is defined else {}, 'blue', g.bans_blue if g.bans_blue is defined else [], rs.blue if (ended and rs and rs.state == 'win') else None) }}
+    {{ lv_team(g.red if g.red is defined else {}, 'red', g.bans_red if g.bans_red is defined else [], rs.red if (ended and rs and rs.state == 'win') else None) }}
+  </div>
+</article>
+{% endmacro %}
+{% set lv = live if live is defined and live else {} %}
+{% set games = lv.games if lv.games is defined else [] %}
+{% set ended = lv.ended if lv.ended is defined else [] %}
+{% if games or ended %}
+<div class="lv-list">
+  {% for g in games %}{{ lv_card(g, loop.index0) }}{% endfor %}
+  {% for g in ended %}{{ lv_card(g, games|length + loop.index0) }}{% endfor %}
+</div>
+{% else %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-live" aria-hidden="true"></span><h3>{{ _('Personne n\'est en partie pour le moment') }}</h3><p>{{ _('Cette page se met à jour toute seule dès qu\'un membre lance une partie.') }}</p></div>
+{% endif %}
+{% if not games and (lv.recent is defined and lv.recent) %}
+<section class="lx-blk" style="margin-top:26px">
+  <div class="lx-sh"><h2>{{ _('Dernières parties terminées') }}</h2><span class="sub">{{ _('%(recent)s récente%(s)s', recent=lv.recent|length, s='s' if lv.recent|length > 1) }}</span></div>
+  <div class="lx-grid" style="--min:300px">
+    {% for g in lv.recent %}<a class="lx-card flat lv-rc" href="{{ g.url }}" style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 12px;align-items:center;border-left:4px solid {{ 'var(--bz-win)' if g.state == 'win' else ('var(--bz-loss)' if g.state == 'loss' else 'var(--hx-remake)') }}">
+      {{ m.champ(g.champ, g.state, None, 'md') }}
+      <span class="lv-nm"><b>{{ g.p.name }}</b><small>{{ g.champ.name }}{% if g.queue %} · {{ g.queue }}{% endif %}{% if g.badge %} · {{ g.badge }}{% endif %}</small></span>
+      <span style="display:grid;justify-items:end;gap:2px">{{ m.pill(g.state, g.result) }}<span class="muted" style="font-size:12px">{{ g.when }}</span></span></a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% if lv.bank is defined and lv.bank %}<div id="hx-tipbank" hidden>{% for k, h in lv.bank.items() %}<div data-k="{{ k }}">{{ h|safe }}</div>{% endfor %}</div>{% endif %}

@@ -1,0 +1,136 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Comparer des champions') }}{% endblock %}
+{% block head %}<style>
+  .cp-form { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--hx-line); border-radius: 14px; background: var(--hx-panel); }
+  .cp-sel { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end; }
+  .cp-sel label { display: grid; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--hx-muted); }
+  .cp-sel input[type=text], .cp-sel input[type=search] { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--hx-line); border-radius: 12px; background: var(--hx-panel-2); color: var(--hx-gold-hi); font: inherit; font-size: 15px; }
+  .cp-sel input:focus-visible, .cp-lv input:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-color: var(--hx-gold); }
+  .cp-vs { align-self: end; display: grid; place-items: center; min-height: 46px; padding: 0 4px; color: var(--hx-muted); font-weight: 800; letter-spacing: .08em; font-size: 12px; }
+  .cp-act { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .cp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--hx-gold); background: rgba(200, 170, 110, .18); color: #fff; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s var(--ui-ease), background-color .2s var(--ui-ease); }
+  .cp-btn.ghost { border-color: var(--hx-line); background: rgba(23, 35, 53, .7); }
+  .cp-btn:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .cp-btn:hover { transform: translateY(-1px); background-color: rgba(200, 170, 110, .28); } .cp-btn:active { transform: scale(.98); } }
+  .cp-note { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(232, 184, 74, .5); background: rgba(232, 184, 74, .1); color: #ffe3a0; font-size: 14px; }
+  .cp-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .cp-h { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 8px; align-content: end; min-height: 190px; padding: 16px; border-radius: 16px; border: 1px solid var(--hx-line); background: var(--ui-deep); }
+  .cp-h > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; z-index: -2; opacity: .6; }
+  .cp-h::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 18, 29, .1) 0, rgba(11, 18, 29, .8) 60%, #0b121d 100%); }
+  .cp-h .row { display: flex; align-items: center; gap: 12px; min-width: 0; } .cp-h .av { width: 56px; height: 56px; flex: none; }
+  .cp-h h2 { margin: 0; font-size: 24px; letter-spacing: -.01em; } .cp-h h2 a { color: #fff; text-decoration: none; } .cp-h h2 a:hover { text-decoration: underline; } .cp-h h2 a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .cp-h p { margin: 0; color: #c3ccdb; font-size: 13px; }
+  .cp-h .dl { display: inline-flex; align-items: center; gap: 5px; } .cp-h .dl i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #8493ad; } .cp-h .dl i.on { background: var(--hx-gold); border-color: var(--hx-gold); }
+  .cp-sec { margin-top: 22px; } .cp-sec > h2 { margin: 0 0 10px; font-size: 18px; } .cp-sec > h2 .sub { margin-left: 8px; font-size: 12.5px; font-weight: 500; color: var(--hx-muted); }
+  .cp-lv { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 10px; }
+  .cp-lv label { display: inline-flex; flex-direction: row; flex: none; white-space: nowrap; gap: 6px; align-items: baseline; font-weight: 700; font-size: 14px; } .cp-lv output { color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; }
+  .cp-lv input[type=range] { flex: 1 1 220px; min-height: 44px; accent-color: var(--hx-gold); }
+  .cp-tw { overflow-x: auto; border: 1px solid var(--hx-line); border-radius: 14px; background: var(--ui-deep); }
+  table.cp-t { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .cp-t th, .cp-t td { padding: 9px 12px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .cp-t tbody tr:last-child > * { border-bottom: 0; }
+  .cp-t thead th { font-size: 12.5px; color: var(--hx-muted); text-align: right; } .cp-t thead th:first-child { text-align: left; }
+  .cp-t tbody th { text-align: left; font-weight: 600; color: var(--hx-text); }
+  .cp-t td { vertical-align: middle; text-align: right; color: var(--hx-text); } .cp-t td b { font-weight: 700; } .cp-t td small { display: block; font-size: 11.5px; min-height: 14px; color: var(--hx-muted); }
+  .cp-t td.win { background: rgba(47, 196, 122, .12); } .cp-t td.win b { color: #7ff0b4; } .cp-t td.win b::before { content: "\25B2\00a0"; font-size: 10px; } .cp-t td.win small { color: #7ff0b4; }
+  .cp-sk { display: grid; gap: 10px; }
+  .cp-sk-r { display: grid; grid-template-columns: 38px repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+  .cp-sk-r > b { display: grid; place-items: center; border-radius: 10px; background: var(--hx-panel-2); color: var(--hx-gold-hi); font-size: 15px; }
+  .cp-sc { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid var(--hx-line); background: var(--ui-deep); }
+  .cp-sc .ic-i { grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: #0b121d; display: grid; place-items: center; color: var(--hx-muted); font-weight: 800; } .cp-sc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cp-sc strong { font-size: 14px; color: #fff; overflow-wrap: anywhere; }
+  .cp-sc small { color: #b4bfd0; font-size: 12px; line-height: 1.4; }
+  .cp-comm { display: grid; gap: 12px; }
+  .cp-duel { padding: 14px; border-radius: 14px; border: 1px solid var(--hx-line); background: var(--hx-panel); }
+  .cp-duel .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 10px 0 6px; background: #1b2a42; } .cp-duel .bar i { display: block; height: 100%; } .cp-duel .bar i.a { background: var(--hx-gold); } .cp-duel .bar i.b { background: var(--hx-blue); }
+  .cp-duel .lg { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .cp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .cp-sug { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) { .cp-btn { transition: none; transform: none !important; } }
+  @media (max-width: 640px) { .cp-sel { grid-template-columns: minmax(0, 1fr); } .cp-vs { display: none; } .cp-heads { grid-template-columns: minmax(0, 1fr); } .cp-h { min-height: 150px; }
+    .cp-sk-r { grid-template-columns: minmax(0, 1fr); } .cp-sk-r > b { justify-self: start; min-height: 30px; padding: 0 14px; } .cp-t th, .cp-t td { padding: 9px 8px; } .cp-t { font-size: 13.5px; } }
+</style>{% endblock %}
+{% set rail_left_title = _('Outils') %}{% set rail_right_title = _('À retenir') %}
+{% block top %}
+<header class="lx-head" style="--ha: rgba(79,168,255,.16)">
+  <div class="lx-head-in" style="padding-block: 14px"><div>
+    <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-swords" aria-hidden="true"></span>{{ _('Comparateur') }}</span>
+    <h1 class="lx-in" style="--i:1">{{ _('Comparer deux') }} <em>{{ _('champions') }}</em></h1>
+    <p class="lx-lede lx-in" style="--i:2">{{ _('Statistiques de base au niveau choisi, compétences au rang maximal, et ce que la communauté en a tiré.') }}</p>
+  </div></div>
+</header>
+{% endblock %}
+{% block rail_left %}<section class="lx-rc"><h2>{{ _('Navigation') }}</h2><nav class="lx-chips" aria-label="{{ _('Liens') }}"><a class="lx-c" href="{{ base }}/champions">{{ _('Tous les champions') }}</a><a class="lx-c" href="{{ base }}/rotation">{{ _('Rotation') }}</a><a class="lx-c" href="{{ base }}/patch">{{ _('Dernier patch') }}</a></nav></section>{% endblock %}
+{% block rail_right %}<section class="lx-rc"><h2>{{ _('Comment lire') }}</h2><p class="muted" style="margin:0;font-size:13px;line-height:1.5">{{ _('Le vert indique la meilleure valeur (arrondie comme à l\'affichage) et l\'écart en pourcentage du meilleur sur l\'autre. Les chiffres communautaires sont des corrélations observées sur nos parties, jamais des causes.') }}</p></section>{% endblock %}
+{% block content %}{% set C = cp if (cp is defined and cp) else None %}
+{% if not C %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-swords" aria-hidden="true"></span><h3>{{ _('Comparateur indisponible') }}</h3><p>{{ _('Rechargez la page dans quelques instants.') }}</p></div>
+{% else %}{% set va = C.sides[0] %}{% set vb = C.sides[1] %}
+<form class="cp-form" id="cp-form" method="get" action="{{ base }}/champions/comparer" aria-label="{{ _('Choisir les champions à comparer') }}">
+  <div class="cp-sel">
+    <label>{{ _('Premier champion') }}<input type="search" name="a" list="cp-names" value="{{ va.champ.name if va else C.raw[0] }}" autocomplete="off" placeholder="{{ _('Ahri, Lee Sin…') }}" maxlength="40" required></label>
+    <span class="cp-vs" aria-hidden="true">{{ _('CONTRE') }}</span>
+    <label>{{ _('Second champion') }}<input type="search" name="b" list="cp-names" value="{{ vb.champ.name if vb else C.raw[1] }}" autocomplete="off" placeholder="{{ _('Garen, Thresh…') }}" maxlength="40" required></label>
+  </div>
+  <datalist id="cp-names">{% for cid, nm in C.names %}<option value="{{ nm }}"></option>{% endfor %}</datalist>
+  <div class="cp-act"><button class="cp-btn" type="submit">{{ _('Comparer') }}</button>
+    {% if va or vb %}<a class="cp-btn ghost" href="?a={{ (vb.cid if vb else '')|urlencode }}&amp;b={{ (va.cid if va else '')|urlencode }}&amp;niveau={{ C.level }}" data-swap>{{ _('Échanger') }}</a>{% endif %}</div>
+</form>
+{% if C.unknown %}<p class="cp-note" role="alert">{{ _('Champion inconnu : « %(unknown)s ». Choisissez un nom dans la liste proposée.', unknown=C.unknown|join(' », « ')) }}</p>{% endif %}
+{% if not va and not vb and not C.unknown %}<p class="muted" style="margin:14px 2px 0;font-size:14px">{{ _('Choisissez deux champions pour les comparer.') }}</p>
+{% if C.suggest %}<div class="cp-sug" aria-label="{{ _('Comparaisons suggérées') }}">{% for a, b, na, nb in C.suggest %}<a class="lx-c" href="?a={{ a|urlencode }}&amp;b={{ b|urlencode }}">{{ _('%(na)s contre %(nb)s', na=na, nb=nb) }}</a>{% endfor %}</div>{% endif %}{% endif %}
+{% if va or vb %}
+<div class="cp-heads">{% for v in (va, vb) %}{% if v %}<article class="cp-h" aria-label="{{ v.champ.name }}">
+  {% if v.splash %}<img src="{{ v.splash }}" alt="" loading="eager" decoding="async">{% endif %}
+  <div class="row">{{ m.av(v.champ, 'round') }}<div style="min-width:0"><h2><a href="{{ v.champ.url or '#' }}">{{ v.champ.name }}</a></h2>{% if v.c and v.c.title %}<p>{{ v.c.title[:1]|upper ~ v.c.title[1:] }}</p>{% endif %}</div></div>
+  <p>{% if v.tags %}{{ v.tags|join(' · ') }}{% else %}{{ _('Classe inconnue') }}{% endif %}{% if v.c and v.c.partype %} · {{ v.c.partype }}{% endif %}</p>
+  {% if v.c and v.c.info.difficulty %}{% set dd = v.c.info.difficulty %}<p><span class="dl" role="img" aria-label="{{ _('Difficulté %(dd)s sur 10', dd=dd) }}">{% for i in (1, 2, 3) %}<i {% if i <= (1 if dd <= 3 else (2 if dd <= 7 else 3)) %}class="on"{% endif %}></i>{% endfor %}{{ _('&nbsp;Difficulté %(dd)s/10', dd=dd) }}</span></p>{% endif %}
+</article>{% else %}<article class="cp-h" style="align-content:center"><p>{{ _('Choisissez un champion.') }}</p></article>{% endif %}{% endfor %}</div>
+{% endif %}
+{% if C.missing_riot %}<p class="cp-note" style="margin-top:14px">{{ _('Les fiches Riot de ces champions ne sont pas encore chargées : les statistiques et les compétences apparaîtront dans quelques instants. Rechargez la page.') }}</p>{% endif %}
+{% if C.ready %}
+{% include "lol/public_statcalc_js.html" %}
+<section class="cp-sec" id="stats" data-cp aria-labelledby="cp-sh"><h2 id="cp-sh">{{ _('Statistiques') }} <span class="sub">{{ _('niveau') }} <span data-lv>{{ C.level }}</span></span></h2>
+  <div class="cp-lv"><label for="cp-n">{{ _('Niveau') }} <output for="cp-n" data-lv2>{{ C.level }}</output></label><input type="range" id="cp-n" name="niveau" form="cp-form" min="1" max="18" step="1" value="{{ C.level }}"><button class="cp-btn ghost" type="submit" form="cp-form" data-nojs>{{ _('Appliquer le niveau') }}</button></div>
+  <div class="cp-tw" tabindex="0" role="region" aria-label="{{ _('Tableau comparatif des statistiques, défilement horizontal') }}"><table class="cp-t">
+    <thead><tr><th scope="col">{{ _('Statistique') }}</th><th scope="col">{{ va.champ.name }}</th><th scope="col">{{ vb.champ.name }}</th></tr></thead>
+    <tbody>{% for r in C.stats %}<tr data-k="{{ r.k }}"><th scope="row">{{ r.label }}</th>
+      <td class="{{ 'win' if r.best == 'a' }}" data-a><b>{{ r.a }}</b><small>{% if r.best == 'a' and r.pct %}+{{ r.pct }}{% endif %}</small></td>
+      <td class="{{ 'win' if r.best == 'b' }}" data-b><b>{{ r.b }}</b><small>{% if r.best == 'b' and r.pct %}+{{ r.pct }}{% endif %}</small></td></tr>{% endfor %}</tbody></table></div>
+  <p class="muted" style="margin:8px 2px 0;font-size:12.5px">{{ _('Mêmes formules officielles de croissance que le calculateur de la fiche. La ressource n\'est comparée que si les deux champions utilisent la même.') }}</p>
+</section>
+<script type="application/json" id="cp-data">{{ C.conf|tojson }}</script>
+<script>(function(){var el=document.querySelector("[data-cp]"),C=window.LXCalc;if(!el||!C||el.__cp)return;var cfg;try{cfg=JSON.parse(document.getElementById("cp-data").textContent)}catch(e){return}el.__cp=1;
+var rng=document.getElementById("cp-n"),rows={},lv=el.querySelectorAll("[data-lv]"),lv2=el.querySelector("[data-lv2]");
+[].forEach.call(el.querySelectorAll("tr[data-k]"),function(t){rows[t.getAttribute("data-k")]=t});
+[].forEach.call(el.querySelectorAll("[data-nojs]"),function(b){b.hidden=true});
+function cell(td,txt,win,pc){td.className=win?"win":"";td.querySelector("b").textContent=txt;td.querySelector("small").textContent=win&&pc?"+"+pc:""}
+function set(n){n=Math.max(1,Math.min(18,Math.round(Number(n))||18));rng.value=n;[].forEach.call(lv,function(x){x.textContent=n});lv2.textContent=n;
+ cfg.forEach(function(s){var t=rows[s.k];if(!t)return;var va=s.a?C.val(s,s.a[0],s.a[1],n):null,vb=s.b?C.val(s,s.b[0],s.b[1],n):null,best="",pc="";
+  if(va!==null&&vb!==null&&s.cmp){var ra=C.rh(va,s.d),rb=C.rh(vb,s.d);if(ra!==rb){best=ra>rb?"a":"b";var lo=Math.min(ra,rb);if(lo>0)pc=Math.floor(100*Math.abs(ra-rb)/lo+0.5+1e-9)+" %"}}
+  cell(t.querySelector("[data-a]"),va===null?"—":C.fr(va,s.d)+s.u,best==="a",pc);cell(t.querySelector("[data-b]"),vb===null?"—":C.fr(vb,s.d)+s.u,best==="b",pc)});
+ try{var u=new URL(location.href);u.searchParams.set("niveau",n);history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}}
+rng.addEventListener("input",function(){set(rng.value)});
+var sw=document.querySelector("[data-swap]");if(sw)sw.addEventListener("click",function(){try{var u=new URL(sw.href,location.href);u.searchParams.set("niveau",rng.value);sw.href=u.pathname+u.search}catch(e){}});
+})();</script>
+<section class="cp-sec" id="competences" aria-labelledby="cp-ch"><h2 id="cp-ch">{{ _('Compétences') }} <span class="sub">{{ _('au rang maximal') }}</span></h2>
+  <div class="cp-sk">{% for sk in C.skills %}<div class="cp-sk-r"><b aria-label="{{ _('Passif') if sk.slot == 'P' else sk.slot }}">{{ sk.slot }}</b>
+    {% for x, nm in ((sk.a, va.champ.name), (sk.b, vb.champ.name)) %}<div class="cp-sc"><span class="ic-i">{% if x.icon %}<img src="{{ x.icon }}" alt="" width="44" height="44" loading="lazy" decoding="async">{% else %}{{ sk.slot }}{% endif %}</span><strong><span class="sr-only">{{ nm }} : </span>{{ x.name }}</strong>
+      <small>{% if sk.slot == 'P' %}{{ _('Passif') }}{% else %}{{ _('Récup. %(cooldown)s s · Coût %(cost)s · Portée %(range)s', cooldown=x.cooldown, cost=x.cost, range=x.range) }}{% endif %}</small></div>{% endfor %}</div>{% endfor %}</div>
+</section>
+<section class="cp-sec" id="communaute" aria-labelledby="cp-mh"><h2 id="cp-mh">{{ _('Communauté') }} <span class="sub">{{ _('nos parties suivies') }}</span></h2>
+  {% if C.comm %}<div class="cp-comm"><div class="cp-tw"><table class="cp-t"><thead><tr><th scope="col">{{ _('Mesure') }}</th><th scope="col">{{ va.champ.name }}</th><th scope="col">{{ vb.champ.name }}</th></tr></thead><tbody>
+    {% for r in C.comm.lines %}<tr><th scope="row">{{ r.label }}</th><td class="{{ 'win' if r.best == 'a' }}"><b>{{ r.a }}</b></td><td class="{{ 'win' if r.best == 'b' }}"><b>{{ r.b }}</b></td></tr>{% endfor %}</tbody></table></div>
+    {% if C.comm.low %}<p class="muted" style="margin:0;font-size:12.5px">{{ _('Échantillon faible : au moins un des deux champions a moins de 10 parties, ces chiffres peuvent beaucoup bouger.') }}</p>{% endif %}
+    {% set D = C.duel %}<div class="cp-duel"><b>{{ _('Confrontations directes') }}</b>
+      {% if D and D.ok %}<div class="bar" role="img" aria-label="{{ va.champ.name }} {{ D.a_pct }} %, {{ vb.champ.name }} {{ D.b_pct }} %"><i class="a" style="width:{{ D.a_pct }}%"></i><i class="b" style="width:{{ D.b_pct }}%"></i></div>
+      <div class="lg"><span>{{ _('%(name)s : %(a_wins)s victoire%(s)s (%(a_pct)s %%)', name=va.champ.name, a_wins=D.a_wins, s='s' if D.a_wins > 1, a_pct=D.a_pct) }}</span><span>{{ vb.champ.name }} : {{ D.b_wins }} ({{ D.b_pct }} %)</span></div>
+      <p class="muted" style="margin:8px 0 0;font-size:12.5px">{{ _('Sur %(v)s parties de la communauté où l\'un faisait face à l\'autre au même poste.', v=D.n) }}</p>
+      {% else %}<p class="muted" style="margin:8px 0 0;font-size:13px">{{ _('Pas assez de confrontations directes : %(v)s partie%(s)s sur %(min)s nécessaires.', v=D.n if D else 0, s='s' if D and D.n > 1, min=D.min if D else 3) }}</p>{% endif %}</div></div>
+  {% else %}<p class="muted" style="margin:0;font-size:14px">{{ _('La comparaison communautaire demande des parties avec les deux champions.') }} {% if va.sum and not va.sum.games %}{{ _('%(name)s n\'a pas encore été joué', name=va.champ.name) }}{% elif vb.sum and not vb.sum.games %}{{ _('%(name)s n\'a pas encore été joué', name=vb.champ.name) }}{% endif %}.</p>{% endif %}
+</section>
+<div class="cp-links"><a class="cp-btn ghost" href="{{ va.champ.url }}">{{ _('Fiche de %(name)s', name=va.champ.name) }}</a><a class="cp-btn ghost" href="{{ vb.champ.url }}">{{ _('Fiche de %(name)s', name=vb.champ.name) }}</a></div>
+{% endif %}
+{% endif %}
+{% endblock %}

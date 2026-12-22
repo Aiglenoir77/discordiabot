@@ -1,0 +1,9 @@
+title = "DiscordiaBot"
+
+[extend]
+useDefault = true
+
+# Faux positif connu, revu à la main.
+[[allowlists]]
+description = "Clé Riot factice des tests"
+paths = ['''platform/tests/test_lol_web_recap\.py''']

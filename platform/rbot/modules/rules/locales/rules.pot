@@ -1,0 +1,248 @@
+# Catalogue de traduction DiscordiaBot (domaine rules), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: rules 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(count)s membre a accepté le règlement via le bouton."
+msgid_plural "%(count)s membres ont accepté le règlement via le bouton."
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(mention)s (%(member)s) a accepté le règlement et reçu %(role)s."
+msgstr ""
+
+#, python-format
+msgid "%(mention)s (%(member)s) a recliqué : %(role)s retiré."
+msgstr ""
+
+msgid ""
+"**1.** Sois respectueux envers tous les membres : pas d'insultes, de harcèlement ni de discrimination.\n"
+"**2.** Pas de spam, de flood ni de publicité sans autorisation.\n"
+"**3.** Pas de contenu NSFW, choquant ou illégal.\n"
+"**4.** Utilise les bons salons pour chaque sujet.\n"
+"**5.** Les décisions de l'équipe de modération doivent être respectées.\n"
+"\n"
+"Clique sur le bouton ci-dessous pour accepter le règlement et accéder au serveur."
+msgstr ""
+
+msgid "**gras**, *italique*, &lt;#id&gt; pour un salon. 4096 caractères au plus."
+msgstr ""
+
+msgid "80 caractères au plus."
+msgstr ""
+
+msgid "Aperçu"
+msgstr ""
+
+msgid "Aucun message n'a encore été envoyé."
+msgstr ""
+
+msgid "Aucun rôle choisi : le bouton ne pourra rien attribuer."
+msgstr ""
+
+msgid "Aucun salon choisi pour le règlement."
+msgstr ""
+
+msgid "Aucune validation"
+msgstr ""
+
+msgid "Aujourd'hui"
+msgstr ""
+
+msgid "Bot hors ligne : la publication est indisponible."
+msgstr ""
+
+msgid "Bouton et confirmation"
+msgstr ""
+
+msgid "Ce bouton ne fonctionne que sur le serveur."
+msgstr ""
+
+msgid "Couleur de l'embed"
+msgstr ""
+
+msgid "Date (UTC)"
+msgstr ""
+
+msgid "Embed publié dans le salon. Markdown Discord accepté."
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+#, python-format
+msgid "Erreur Discord pendant la publication : %(error)s"
+msgstr ""
+
+msgid "Id"
+msgstr ""
+
+msgid "Id du message publié"
+msgstr ""
+
+#, python-format
+msgid "Id membre : %(id)s"
+msgstr ""
+
+msgid "Je n'ai pas la permission de te donner ce rôle. Préviens un administrateur."
+msgstr ""
+
+msgid "La validation du règlement est momentanément désactivée. Réessaie plus tard."
+msgstr ""
+
+msgid "Le bot est hors ligne : impossible de publier le message pour le moment."
+msgstr ""
+
+msgid "Le bouton sous le message, et la réponse que seul le membre voit après avoir cliqué."
+msgstr ""
+
+msgid "Le message existe déjà sur Discord."
+msgstr ""
+
+#, python-format
+msgid "Le rôle **%(role)s** t'a été retiré."
+msgstr ""
+
+msgid "Le rôle à attribuer est introuvable. Préviens un administrateur."
+msgstr ""
+
+msgid "Le texte du règlement est vide."
+msgstr ""
+
+#, python-format
+msgid "Le texte dépasse %(limit)s caractères : Discord le refusera."
+msgstr ""
+
+#, python-format
+msgid "Le texte dépasse la limite Discord de %(limit)s caractères."
+msgstr ""
+
+msgid "Libellé du bouton"
+msgstr ""
+
+msgid "Membre"
+msgstr ""
+
+msgid "Merci ! Le règlement est accepté, tu as maintenant accès au serveur. Bon jeu 🎮"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Message de confirmation"
+msgstr ""
+
+msgid "Message du règlement mis à jour."
+msgstr ""
+
+msgid "Message du règlement publié."
+msgstr ""
+
+msgid "Mettre à jour le règlement"
+msgstr ""
+
+msgid "Non publié"
+msgstr ""
+
+msgid "Où publier le règlement, et le rôle donné quand un membre clique sur le bouton."
+msgstr ""
+
+msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire et intégrer des liens."
+msgstr ""
+
+msgid "Publication"
+msgstr ""
+
+msgid "Publie le règlement avec un bouton « J'accepte » qui donne le rôle Membre."
+msgstr ""
+
+msgid "Publie le règlement depuis l'onglet Réglages : chaque clic sur le bouton apparaîtra ici."
+msgstr ""
+
+msgid "Publier le règlement"
+msgstr ""
+
+msgid "Publié"
+msgstr ""
+
+msgid "Rempli automatiquement à la publication. Vider pour publier un nouveau message."
+msgstr ""
+
+msgid "Rendu des réglages enregistrés, tel qu'il apparaîtra dans Discord."
+msgstr ""
+
+msgid "Retirer le rôle si le membre reclique sur le bouton"
+msgstr ""
+
+msgid "Règlement & validation"
+msgstr ""
+
+msgid "Règlement : retrait demandé par le membre"
+msgstr ""
+
+msgid "Règlement accepté"
+msgstr ""
+
+msgid "Règlement accepté, bienvenue !"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages du règlement enregistrés."
+msgstr ""
+
+msgid "Rôle donné à la validation"
+msgstr ""
+
+msgid "Salon du règlement"
+msgstr ""
+
+msgid "Salon du règlement introuvable : vérifie le salon choisi."
+msgstr ""
+
+msgid "Salon et rôle"
+msgstr ""
+
+msgid "Texte du règlement"
+msgstr ""
+
+msgid "Titre"
+msgstr ""
+
+msgid "Tu as déjà accepté le règlement 👍"
+msgstr ""
+
+msgid "Une erreur est survenue, réessaie dans un instant."
+msgstr ""
+
+msgid "Validations"
+msgstr ""
+
+msgid "« Publier » crée le message ; ensuite le même bouton le met à jour."
+msgstr ""
+
+msgid "⛔ Règlement accepté"
+msgstr ""
+
+msgid "⛔ Rôle du règlement retiré"
+msgstr ""
+
+msgid "✅ J'accepte le règlement"
+msgstr ""
+
+msgid "📜 Règlement du serveur"
+msgstr ""
+

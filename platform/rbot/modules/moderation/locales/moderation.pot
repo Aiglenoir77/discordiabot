@@ -1,0 +1,628 @@
+# Catalogue de traduction DiscordiaBot (domaine moderation), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: moderation 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "#%(channel)s : %(value)s"
+msgstr ""
+
+#, python-format
+msgid "%(action)s n° %(id)s enregistré."
+msgstr ""
+
+#, python-format
+msgid "%(action)s n° %(id)s révoqué."
+msgstr ""
+
+#, python-format
+msgid "%(label)s (terminé)"
+msgstr ""
+
+#, python-format
+msgid "%(label)s de %(duration)s"
+msgstr ""
+
+#, python-format
+msgid "%(member)s n'est pas exclu."
+msgstr ""
+
+#, python-format
+msgid "%(n)s au total"
+msgstr ""
+
+#, python-format
+msgid "%(n)s dernier(s) jour(s)"
+msgstr ""
+
+#, python-format
+msgid "%(n)s h"
+msgstr ""
+
+#, python-format
+msgid "%(n)s j"
+msgstr ""
+
+#, python-format
+msgid "%(n)s message(s) supprimé(s) dans #%(channel)s"
+msgstr ""
+
+#, python-format
+msgid "%(n)s min"
+msgstr ""
+
+#, python-format
+msgid "%(n)s s"
+msgstr ""
+
+#, python-format
+msgid "%(reason)s — par %(moderator)s"
+msgstr ""
+
+#, python-format
+msgid "%(warns)s avertissement(s) actif(s) · %(total)s entrée(s) au total"
+msgstr ""
+
+msgid "(Les messages de plus de 14 jours ne sont pas concernés.)"
+msgstr ""
+
+msgid "(MP envoyé)"
+msgstr ""
+
+msgid "(automatique)"
+msgstr ""
+
+msgid "15 entrées les plus récentes ; historique complet sur le tableau de bord."
+msgstr ""
+
+msgid "30 derniers jours"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Afficher l'historique de modération d'un membre"
+msgstr ""
+
+msgid "Ajouter l'entrée"
+msgstr ""
+
+msgid "Ajouter une entrée"
+msgstr ""
+
+msgid ""
+"Appliquées quand un membre atteint exactement le nombre d'avertissements actifs indiqué (les révoqués ne "
+"comptent pas). Vider le nombre pour supprimer un palier."
+msgstr ""
+
+msgid "Aucune action de modération sur cette période."
+msgstr ""
+
+msgid "Aucune entrée"
+msgstr ""
+
+#, python-format
+msgid "Aucune entrée pour %(member)s."
+msgstr ""
+
+msgid "Aucune entrée pour ces filtres"
+msgstr ""
+
+msgid "Aucune raison"
+msgstr ""
+
+msgid "Aucune raison précisée"
+msgstr ""
+
+msgid "Automatique"
+msgstr ""
+
+msgid "Avertir un membre"
+msgstr ""
+
+msgid "Avertissement"
+msgstr ""
+
+msgid "Avertissements"
+msgstr ""
+
+msgid "Avertissements actifs"
+msgstr ""
+
+msgid "Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques."
+msgstr ""
+
+msgid "Bannir un utilisateur du serveur"
+msgstr ""
+
+msgid "Bannissement"
+msgstr ""
+
+#, python-format
+msgid "Bannissement impossible : %(error)s"
+msgstr ""
+
+msgid ""
+"Ce membre a un rôle supérieur ou égal au mien : je ne peux pas agir (remonte mon rôle dans les paramètres "
+"du serveur)."
+msgstr ""
+
+msgid "Ce membre a un rôle supérieur ou égal au tien."
+msgstr ""
+
+msgid "Ces rôles ne reçoivent jamais de sanction automatique."
+msgstr ""
+
+msgid "Cet utilisateur n'est pas banni."
+msgstr ""
+
+msgid "Cette commande s'utilise uniquement sur un serveur."
+msgstr ""
+
+msgid "Cette entrée est déjà révoquée."
+msgstr ""
+
+msgid "Cible"
+msgstr ""
+
+msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+#, python-format
+msgid "Deux paliers pour %(warns)s avertissements."
+msgstr ""
+
+msgid "Durée"
+msgstr ""
+
+msgid "Durée (exclusion)"
+msgstr ""
+
+msgid "Durée : 10m, 2h, 1d, 1w, 1h30m…"
+msgstr ""
+
+#, python-format
+msgid "Durée invalide : « %(text)s ». %(examples)s"
+msgstr ""
+
+#, python-format
+msgid "Durée trop longue : maximum %(max)s."
+msgstr ""
+
+#, python-format
+msgid "Durée vide. %(examples)s"
+msgstr ""
+
+msgid "Débannissement"
+msgstr ""
+
+msgid "Délai entre deux messages, en secondes (0 à 21600)"
+msgstr ""
+
+msgid "Effacer les filtres"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Enregistré dans l'historique uniquement : aucune sanction n'est appliquée sur Discord."
+msgstr ""
+
+msgid "Entrée"
+msgstr ""
+
+msgid "Entrée introuvable."
+msgstr ""
+
+msgid "Envoyer un message privé au membre sanctionné"
+msgstr ""
+
+msgid "Exclure temporairement un membre (28 jours max)"
+msgstr ""
+
+msgid "Exclusion temporaire"
+msgstr ""
+
+msgid "Exemples : 10m, 2h, 1d, 1w, 1h30m."
+msgstr ""
+
+msgid "Expulser un membre du serveur"
+msgstr ""
+
+msgid "Expulsion"
+msgstr ""
+
+msgid "Filtrer l'historique"
+msgstr ""
+
+msgid "Fin d'exclusion"
+msgstr ""
+
+msgid "Historique"
+msgstr ""
+
+#, python-format
+msgid "Historique de %(member)s"
+msgstr ""
+
+msgid "Identifiant Discord de l'utilisateur banni"
+msgstr ""
+
+msgid "Identifiant Discord du membre"
+msgstr ""
+
+msgid "Identifiant du membre invalide (nombre attendu)."
+msgstr ""
+
+msgid "Identifiant invalide : il doit être numérique."
+msgstr ""
+
+msgid "Ids de rôles, séparés par des virgules (bot hors ligne)"
+msgstr ""
+
+msgid "Impossible d'agir sur le propriétaire du serveur."
+msgstr ""
+
+msgid "Impossible d'agir sur un bot."
+msgstr ""
+
+msgid "Impossible de nettoyer ce type de salon."
+msgstr ""
+
+msgid "Indique une raison."
+msgstr ""
+
+msgid "Je n'ai pas la permission d'exclure ce membre."
+msgstr ""
+
+msgid "Je n'ai pas la permission d'expulser ce membre."
+msgstr ""
+
+msgid "Je n'ai pas la permission de bannir cet utilisateur."
+msgstr ""
+
+msgid "Je n'ai pas la permission de consulter les bannissements."
+msgstr ""
+
+msgid "Je n'ai pas la permission de débannir."
+msgstr ""
+
+msgid "Je n'ai pas la permission de modifier ce membre."
+msgstr ""
+
+msgid "Je n'ai pas la permission de modifier ce salon."
+msgstr ""
+
+msgid "Je n'ai pas la permission de supprimer des messages ici."
+msgstr ""
+
+msgid "La durée doit être supérieure à zéro."
+msgstr ""
+
+msgid "Le mode lent n'est pas disponible dans ce salon."
+msgstr ""
+
+msgid "Le module Modération est désactivé."
+msgstr ""
+
+msgid "Les sanctions prises sur Discord ou ajoutées ici apparaîtront dans cet historique."
+msgstr ""
+
+msgid "Lever l'exclusion temporaire d'un membre"
+msgstr ""
+
+msgid "MP envoyé."
+msgstr ""
+
+msgid "MP impossible (messages privés fermés ?)."
+msgstr ""
+
+msgid "Membre"
+msgstr ""
+
+msgid "Membre (id ou nom)"
+msgstr ""
+
+msgid "Membre concerné"
+msgstr ""
+
+msgid "Membre à avertir"
+msgstr ""
+
+msgid "Membre à exclure"
+msgstr ""
+
+msgid "Membre à expulser"
+msgstr ""
+
+msgid "Message privé"
+msgstr ""
+
+msgid "Messages supprimés"
+msgstr ""
+
+msgid "Mode lent"
+msgstr ""
+
+msgid "Modèle du message privé"
+msgstr ""
+
+msgid "Modérateur"
+msgstr ""
+
+msgid "Modération"
+msgstr ""
+
+msgid "Ne plus compter cette entrée"
+msgstr ""
+
+msgid "Ne supprimer que les messages de ce membre"
+msgstr ""
+
+msgid "Nettoyage de messages"
+msgstr ""
+
+msgid "Nom (facultatif)"
+msgstr ""
+
+msgid "Nombre d'avertissements"
+msgstr ""
+
+msgid "Nombre de messages à supprimer (1 à 100)"
+msgstr ""
+
+msgid "Note"
+msgstr ""
+
+msgid "Note interne"
+msgstr ""
+
+msgid "N°"
+msgstr ""
+
+#, python-format
+msgid "Page %(p)s / %(n)s"
+msgstr ""
+
+#, python-format
+msgid "Palier %(i)s : %(err)s"
+msgstr ""
+
+#, python-format
+msgid "Palier %(i)s : action inconnue « %(action)s »."
+msgstr ""
+
+#, python-format
+msgid "Palier %(i)s : le nombre d'avertissements doit être au moins 1."
+msgstr ""
+
+#, python-format
+msgid "Palier %(i)s : nombre d'avertissements invalide."
+msgstr ""
+
+#, python-format
+msgid "Palier de %(count)s avertissements atteint, mais ce membre est exempté des sanctions automatiques."
+msgstr ""
+
+#, python-format
+msgid "Paliers non enregistrés : %(error)s"
+msgstr ""
+
+msgid "Prévenir le membre par message privé (avertissement)"
+msgstr ""
+
+#, python-brace-format
+msgid "Prévenir le membre sanctionné. Variables : {server}, {action}, {reason}, {duration}."
+msgstr ""
+
+msgid "Raison"
+msgstr ""
+
+msgid "Raison / contenu"
+msgstr ""
+
+msgid "Raison de l'avertissement"
+msgstr ""
+
+msgid "Raison de l'exclusion"
+msgstr ""
+
+msgid "Raison de l'expulsion"
+msgstr ""
+
+msgid "Raison du bannissement"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages de modération enregistrés."
+msgstr ""
+
+msgid "Régler le mode lent du salon (0 pour le désactiver)"
+msgstr ""
+
+msgid "Réinitialise les filtres pour revoir tout l'historique."
+msgstr ""
+
+msgid "Révoquer"
+msgstr ""
+
+msgid "Révoquer le bannissement d'un utilisateur"
+msgstr ""
+
+msgid "Révoqué"
+msgstr ""
+
+msgid "Rôles exemptés"
+msgstr ""
+
+msgid "Rôles exemptés des sanctions automatiques"
+msgstr ""
+
+#, python-format
+msgid "Sanction automatique : %(count)s avertissements"
+msgstr ""
+
+msgid "Sanctions automatiques"
+msgstr ""
+
+msgid "Seuls les avertissements et les notes peuvent être révoqués."
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+#, python-format
+msgid "Source : %(source)s"
+msgstr ""
+
+msgid "Suivant →"
+msgstr ""
+
+#, python-format
+msgid "Suppression interrompue : %(error)s"
+msgstr ""
+
+msgid "Supprimer des messages récents (moins de 14 jours)"
+msgstr ""
+
+msgid "Supprimer ses messages des N derniers jours (0 à 7)"
+msgstr ""
+
+msgid "Tableau de bord"
+msgstr ""
+
+msgid "Terminé"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Tu as reçu une sanction sur **{server}** : **{action}**.\n"
+"Durée : {duration}\n"
+"Raison : {reason}"
+msgstr ""
+
+msgid "Tu ne peux pas te sanctionner toi-même."
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Type d'entrée invalide."
+msgstr ""
+
+msgid "Un avertissement compte pour les paliers lors du prochain <code>/warn</code> ; une note reste interne."
+msgstr ""
+
+msgid "Une erreur est survenue pendant la commande."
+msgstr ""
+
+#, python-format
+msgid "Unité inconnue : « %(unit)s ». %(examples)s"
+msgstr ""
+
+msgid "Utilisateur à bannir (membre ou non)"
+msgstr ""
+
+msgid "durée"
+msgstr ""
+
+msgid "désactivé"
+msgstr ""
+
+msgid "ex. 1h, 1d, 1h30m"
+msgstr ""
+
+msgid "identifiant"
+msgstr ""
+
+msgid "membre"
+msgstr ""
+
+msgid "nombre"
+msgstr ""
+
+#, python-format
+msgid "n° %(id)s"
+msgstr ""
+
+msgid "raison"
+msgstr ""
+
+msgid "secondes"
+msgstr ""
+
+msgid "supprimer_messages"
+msgstr ""
+
+#, python-format
+msgid "~~%(label)s~~ (révoqué)"
+msgstr ""
+
+msgid "— toutes —"
+msgstr ""
+
+msgid "← Précédent"
+msgstr ""
+
+#, python-format
+msgid "⚙️ Sanction automatique (%(count)s avertissements) : %(label)s%(dm)s."
+msgstr ""
+
+#, python-format
+msgid "⚠️ %(member)s a été averti (n° %(id)s, %(count)s avertissement(s) actif(s))%(dm)s."
+msgstr ""
+
+#, python-format
+msgid "⚠️ Palier de %(count)s avertissements atteint, mais la sanction a échoué (%(error)s)."
+msgstr ""
+
+#, python-format
+msgid "⚠️ Palier de %(count)s avertissements atteint, mais mon rôle est trop bas pour sanctionner."
+msgstr ""
+
+#, python-format
+msgid "✅ %(user)s n'est plus banni."
+msgstr ""
+
+msgid "🐢 Mode lent désactivé."
+msgstr ""
+
+#, python-format
+msgid "🐢 Mode lent réglé sur %(duration)s."
+msgstr ""
+
+#, python-format
+msgid "👢 %(member)s a été expulsé (n° %(id)s)%(dm)s."
+msgstr ""
+
+#, python-format
+msgid "🔇 %(member)s est exclu pour %(duration)s (n° %(id)s)%(dm)s."
+msgstr ""
+
+#, python-format
+msgid "🔊 L'exclusion de %(member)s est levée."
+msgstr ""
+
+#, python-format
+msgid "🔨 %(member)s a été banni (n° %(id)s)%(dm)s."
+msgstr ""
+
+#, python-format
+msgid "🧹 %(n)s message(s) supprimé(s)."
+msgstr ""
+

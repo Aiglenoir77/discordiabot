@@ -1,0 +1,64 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Badges') }}{% endblock %}
+{% block head %}<style>
+  .bg-grid { --min: 270px; }
+  .bgc { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 16px; }
+  .bgc .bdg { grid-row: span 2; width: 64px; height: 72px; font-size: 28px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5)); }
+  .bgc .bdg.locked { filter: grayscale(1); opacity: .4; }
+  .bgc h3 { margin: 2px 0 0; font-size: 16px; color: #fff; letter-spacing: -.01em; }
+  .bgc p { margin: 0; color: var(--hx-muted); font-size: 13px; line-height: 1.45; }
+  .bgc .hold { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hx-line); }
+  .bgc .hold .chip { min-height: 28px; font-size: 12px; } .bgc .hold .chip a { color: inherit; text-decoration: none; }
+  .bgc .hold .none { color: var(--hx-muted); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .bgc.on { border-color: rgba(200, 170, 110, .3); }
+  .bgc.on.t-or { border-color: rgba(240, 205, 120, .5); box-shadow: 0 18px 36px -28px rgba(240, 205, 120, .6); }
+  .bgc.off { opacity: .88; }
+  .tier-t { display: inline-flex; align-items: center; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(255, 255, 255, .08); }
+  .tier-t.or { color: #f0cd78; } .tier-t.argent { color: #c9d3dc; } .tier-t.bronze { color: #d99a6e; }
+  .fam-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  @media (max-width: 640px) { .bg-grid { --min: 100%; } }
+</style>{% endblock %}
+{% set rail_left_title = _('Familles de badges') %}{% set rail_right_title = _('Badges obtenus') %}
+{% block top %}{% set total = families|map('last')|map('length')|sum %}
+{% set got = namespace(n=0) %}{% for label, items in families %}{% set got.n = got.n + (items|selectattr('holders')|list|length) %}{% endfor %}
+<header class="lx-head" style="--ha: rgba(232,184,74,.16)">
+  <div class="lx-head-in">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-medal" aria-hidden="true"></span>{{ _('League of Legends · succès') }}</span>
+      <h1 class="lx-in" style="--i:1">{{ _('Badges') }} <em>{{ guild_name }}</em></h1>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('Exploits, assiduité, maîtrise, progression, ligue interne : tout se débloque avec les parties suivies par le bot. Paliers bronze, argent et or.') }}</p>
+    </div>
+    <div class="lx-hero-tiles">
+      <div class="lx-tile lx-in" style="--i:3;--c:var(--hx-gold)"><span class="ic ic-medal" aria-hidden="true"></span><b class="num">{{ total }}</b><span>{{ _('badges à débloquer') }}</span></div>
+      <div class="lx-tile lx-in" style="--i:4;--c:var(--ui-ok)"><span class="ic ic-check" aria-hidden="true"></span><b class="num">{{ got.n }}</b><span>{{ _('déjà obtenu%(s)s', s='s' if got.n > 1) }}</span></div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}{% set total = families|map('last')|map('length')|sum %}
+{% set got = namespace(n=0) %}{% for label, items in families %}{% set got.n = got.n + (items|selectattr('holders')|list|length) %}{% endfor %}
+<nav class="lx-rc" aria-label="{{ _('Familles de badges') }}"><h2>{{ _('Familles') }} <span class="sub">{{ families|length }}</span></h2><div class="lx-chips">{% for label, items in families %}<a class="lx-c" href="#f{{ loop.index }}">{{ label }}</a>{% endfor %}</div></nav>{% endblock %}
+{% block rail_right %}{% set total = families|map('last')|map('length')|sum %}
+{% set got = namespace(n=0) %}{% for label, items in families %}{% set got.n = got.n + (items|selectattr('holders')|list|length) %}{% endfor %}
+{% if got.n %}<section class="lx-rc"><h2>{{ _('Déjà obtenus') }} <span class="sub">{{ got.n }} / {{ total }}</span></h2><ul class="lp-list" style="margin:0">{% for label, items in families %}{% for b in items if b.holders %}<li style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px"><span class="bdg {{ b.holders[0].tier if b.holders[0].tier else 'unique' }}" aria-hidden="true" style="flex:none;width:28px;height:31px;font-size:13px">{{ b.emoji }}</span><span style="min-width:0"><b style="color:var(--hx-gold-hi)">{{ b.name }}</b><br><small class="muted">{% for h in b.holders[:3] %}{{ h.p.name }}{{ ', ' if not loop.last }}{% endfor %}</small></span></li>{% endfor %}{% endfor %}</ul></section>{% endif %}{% endblock %}
+{% block content %}
+{% set total = families|map('last')|map('length')|sum %}
+{% set got = namespace(n=0) %}{% for label, items in families %}{% set got.n = got.n + (items|selectattr('holders')|list|length) %}{% endfor %}
+{% for label, items in families %}
+<section class="lx-blk" id="f{{ loop.index }}" aria-labelledby="h-f{{ loop.index }}">
+  <div class="lx-sh"><h2 id="h-f{{ loop.index }}">{{ label }}</h2><span class="sub">{{ _('%(items)s badge%(s)s · %(items2)s obtenu%(s2)s', items=items|length, s='s' if items|length > 1, items2=items|selectattr('holders')|list|length, s2='s' if items|selectattr('holders')|list|length > 1) }}</span></div>
+  <div class="lx-grid bg-grid">
+    {% for b in items %}
+    {% set best = b.holders[0].tier if b.holders else none %}
+    <article class="lx-card flat bgc {{ 'on' if b.holders else 'off' }}{{ ' t-or' if best == 'or' }}">
+      <span class="bdg {{ best if best else ('unique' if b.holders else 'locked') }}" aria-hidden="true">{{ b.emoji }}</span>
+      <h3>{{ b.name }}{% if best %}<span class="tier-t {{ best }}">{{ b.holders[0].tier_label }}</span>{% endif %}</h3>
+      <p>{{ b.desc }}</p>
+      <div class="hold">{% if b.holders %}{% for h in b.holders %}<span class="chip">{% if h.p.url %}<a href="{{ h.p.url }}">{{ h.p.name }}</a>{% else %}{{ h.p.name }}{% endif %}{% if h.tier_label %} · {{ h.tier_label }}{% endif %}</span>{% endfor %}{% else %}<span class="none"><span class="ic ic-lock" aria-hidden="true"></span>{{ _('Personne pour l\'instant') }}</span>{% endif %}</div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

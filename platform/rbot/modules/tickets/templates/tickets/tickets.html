@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _('Tickets') }} · {{ module.title }}{% endblock %}
+{% block content %}
+<style>
+  .tk-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .tk-filters label { min-width: 160px; flex: 1; }
+  .tk-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  .tk-actions form { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+  .tk-actions input { min-height: 28px !important; height: 28px; padding: 0 8px !important; font-size: var(--fs-caption); width: 150px !important; }
+  .back { display: inline-block; margin-bottom: 16px; }
+  td small { display: block; }
+</style>
+{{ ui.module_header(module, enabled) }}
+<a class="back" href="/modules/{{ module.name }}">{{ _('← Tickets de support') }}</a>
+
+<section class="card">
+  <form method="get" class="tk-filters">
+    <label>{{ _('Statut') }}
+      <select name="status">
+        <option value="" {{ 'selected' if not status }}>{{ _('Tous') }}</option>
+        <option value="open" {{ 'selected' if status == 'open' }}>{{ _('Ouverts') }}</option>
+        <option value="closed" {{ 'selected' if status == 'closed' }}>{{ _('Fermés') }}</option>
+      </select>
+    </label>
+    <label>{{ _('Catégorie') }}
+      <select name="category">
+        <option value="">{{ _('Toutes') }}</option>
+        {% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if category == c.id }}>{{ c.emoji }} {{ c.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label style="flex:2">{{ _('Recherche') }} <input name="q" value="{{ q }}" placeholder="{{ _('Pseudo, id, n°, raison') }}"></label>
+    <button class="btn primary">{{ _('Filtrer les tickets') }}</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>{{ ngettext('%(num)s ticket', '%(num)s tickets', tickets|length) }}</h2>
+  {% if not core.connected %}<div class="flash info"><span>{{ _('Bot hors ligne : fermeture depuis le web indisponible.') }}</span></div>{% endif %}
+  {% if tickets %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{{ _('N°') }}</th><th>{{ _('Catégorie') }}</th><th>{{ _('Auteur') }}</th><th>{{ _('Ouvert') }}</th><th>{{ _('Statut') }}</th><th>{{ _('Actions') }}</th></tr></thead>
+    <tbody>
+    {% for t in tickets %}
+      <tr>
+        <td>#{{ fmt(t.number) }}</td>
+        <td>{{ t.category_label }}</td>
+        <td>{{ t.author_name }}<small class="muted">{{ t.author_id }}</small></td>
+        <td>{{ t.opened_at|localtime }}{% if t.claimed_by_name %}<small class="muted">{{ _('pris en charge par %(name)s', name=t.claimed_by_name) }}</small>{% endif %}</td>
+        <td>{% if t.status == 'open' %}<span class="badge ok">{{ _('ouvert') }}</span>
+            {% if t.channel_id %} <a href="https://discord.com/channels/{{ guild_id }}/{{ t.channel_id }}" target="_blank" rel="noopener">{{ _('salon') }}</a>{% endif %}
+          {% else %}<span class="badge">{{ _('fermé') }}</span><small class="muted">{{ t.closed_at|localtime }}{% if t.closed_by_name %} · {{ t.closed_by_name }}{% endif %}</small>
+            {% if t.close_reason %}<small class="muted">« {{ t.close_reason }} »</small>{% endif %}{% endif %}</td>
+        <td class="tk-actions">
+          {% if t.has_transcript %}<a class="btn small ghost" href="/modules/{{ module.name }}/tickets/{{ t.id }}/transcript" target="_blank" rel="noopener">{{ _('Ouvrir la transcription') }}</a>{% endif %}
+          {% if t.status == 'open' %}
+          <form method="post" action="/modules/{{ module.name }}/tickets/{{ t.id }}/close" data-confirm="{{ _('Fermer ce ticket ? Le salon sera supprimé ou archivé.') }}" onsubmit="return confirm(this.dataset.confirm);">
+            <input name="reason" placeholder="{{ _('Raison (facultatif)') }}" maxlength="500">
+            <button class="btn small danger" {{ 'disabled' if not core.connected }}>{{ _('Fermer le ticket') }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">🔍</div><h3>{{ _('Aucun ticket ne correspond') }}</h3>
+    <p>{{ _('Modifie les filtres ou') }} <a href="/modules/{{ module.name }}/tickets">{{ _('affiche tous les tickets') }}</a>.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

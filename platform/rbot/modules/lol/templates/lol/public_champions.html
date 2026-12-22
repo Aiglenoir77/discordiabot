@@ -1,0 +1,184 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Champions') }}{% endblock %}
+{% block head %}<style>
+  /* --- liste des champions : filtres en puces, grille / tableau, filtrage client progressif --- */
+  .cl-i[hidden] { display: none !important; }
+  .cl-fg { border: 0; padding: 0; margin: 0; min-width: 0; } .cl-fg + .cl-fg { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hx-line); }
+  .cl-fg > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 12.5px; font-weight: 700; color: var(--hx-text); }
+  .cl-fg > summary::-webkit-details-marker { display: none; } .cl-fg > summary::marker { content: ""; }
+  .cl-fg > summary::before { content: "\25B8"; color: var(--hx-muted); font-size: 11px; width: 10px; } .cl-fg[open] > summary::before { content: "\25BE"; }
+  .cl-fg > summary:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 6px; }
+  .cl-fg .lx-chips { margin-top: 6px; }
+  a.cl-ch { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
+  a.cl-ch[aria-current="true"] { background: rgba(200, 170, 110, .22); border-color: var(--hx-gold); color: #fff; }
+  .cl-seg { display: inline-flex; margin-top: 6px; border: 1px solid var(--hx-line); border-radius: 999px; overflow: hidden; background: rgba(23, 35, 53, .7); }
+  .cl-seg a { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; color: var(--hx-text); text-decoration: none; font-size: 13px; font-weight: 700; line-height: 1.15; border-right: 1px solid var(--hx-line); }
+  .cl-seg a:last-child { border-right: 0; } .cl-seg a small { font-size: 12px; font-weight: 500; color: var(--hx-muted); }
+  .cl-seg a[aria-current="true"] { background: rgba(200, 170, 110, .22); color: #fff; box-shadow: inset 0 -2px 0 var(--hx-gold); } .cl-seg a[aria-current="true"] small { color: #d9cfae; }
+  .cl-fg .cl-seg { display: flex; width: 100%; } .cl-fg .cl-seg a { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+  .cl-seg a:hover { color: #fff; } .cl-seg a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: -2px; }
+  .cl-sel { display: block; width: 100%; margin-top: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hx-line); border-radius: 12px; background: var(--hx-panel-2); color: var(--hx-text); font: inherit; font-size: 14px; }
+  .cl-sel:focus-visible, .cl-q input[type=search]:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-color: var(--hx-gold); }
+  .cl-go { min-height: 44px; margin-top: 8px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hx-gold); background: rgba(200, 170, 110, .16); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .bz-js .cl-go { display: none; }
+  .cl-reset { display: inline-block; margin-top: 12px; font-size: 12.5px; }
+  .cl-reset[hidden] { display: none; }
+  .cl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 4px 0 14px; }
+  .cl-q { position: relative; flex: 1 1 240px; min-width: 0; max-width: 420px; }
+  .cl-q input[type=search] { width: 100%; height: 46px; padding: 0 14px 0 46px !important; border: 1px solid var(--hx-line); border-radius: 999px; background: var(--hx-panel-2); color: var(--hx-gold-hi); font: inherit; font-size: 15px; }
+  .cl-q .ic { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; font-size: 16px; line-height: 1; color: var(--hx-muted); pointer-events: none; }
+  .cl-bar .cl-srt { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 12.5px; color: var(--hx-muted); } .cl-srt .cl-sel { width: auto; margin: 0; min-height: 44px; }
+  .cl-n { margin: 0 0 0 auto; font-size: 14px; color: var(--hx-muted); } .cl-n b { color: var(--hx-gold-hi); font-size: 18px; font-variant-numeric: tabular-nums; }
+  .cl-none { display: none; margin: 18px 2px; } .cl-none.on { display: block; }
+  /* grille */
+  .cl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .cl-card { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; height: 100%; padding: 12px; border-radius: 14px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); text-decoration: none; transition: border-color .2s var(--ui-ease), transform .2s var(--ui-ease); }
+  .cl-card:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .cl-card .av { grid-row: 1 / span 2; width: 52px; height: 52px; }
+  .cl-id { min-width: 0; display: grid; } .cl-id b { color: #fff; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-id small { color: #b4bfd0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-meta { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 12px; color: #b4bfd0; } .cl-meta .res { color: #9fd4ff; }
+  .cl-ft { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 4px; font-size: 12px; color: #b4bfd0; }
+  .cl-dl { display: inline-flex; align-items: center; gap: 5px; } .cl-dl i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #6d7d99; } .cl-dl i.on { background: var(--hx-gold); border-color: var(--hx-gold); }
+  .cl-ft .cm { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .cl-bds { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cl-bds:empty { display: none; }
+  .cl-bd { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid; }
+  .cl-bd.rot { color: #9ff0c4; border-color: rgba(47, 196, 122, .55); background: rgba(47, 196, 122, .14); }
+  .cl-bd.pat { color: #ffd98a; border-color: rgba(232, 184, 74, .55); background: rgba(232, 184, 74, .13); }
+  .cl-bd.new { color: #9fd4ff; border-color: rgba(79, 168, 255, .55); background: rgba(79, 168, 255, .14); }
+  @media (hover: hover) and (pointer: fine) { .cl-card:hover { border-color: #3a4c6d; transform: translateY(-2px); } }
+  /* tableau dense */
+  .cl-scroll { overflow-x: auto; border: 1px solid var(--hx-line); border-radius: 14px; background: var(--ui-deep); }
+  table.cl-t { width: 100%; min-width: 780px; border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .cl-t th, .cl-t td { padding: 6px 9px; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .cl-t th:first-child, .cl-t td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #0f1826; }
+  .cl-t th.l, .cl-t td.l { text-align: left; }
+  .cl-t thead th { position: sticky; top: 0; background: #131f31; font-size: 12px; color: var(--hx-muted); font-weight: 700; }
+  .cl-t thead th:first-child { z-index: 2; background: #131f31; }
+  .cl-t th a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: inherit; text-decoration: none; }
+  .cl-t th[aria-sort="ascending"] a::after { content: "\25B2"; font-size: 9px; } .cl-t th[aria-sort="descending"] a::after { content: "\25BC"; font-size: 9px; }
+  .cl-t th[aria-sort="ascending"], .cl-t th[aria-sort="descending"] { color: var(--hx-gold-hi); }
+  .cl-t th a:focus-visible, .cl-t td a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .cl-t td a.nm { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; color: #fff; font-weight: 700; text-decoration: none; }
+  .cl-t td a.nm .av { width: 32px; height: 32px; }
+  .cl-t tbody tr { cursor: pointer; } .cl-t tbody tr:hover td { background: rgba(255, 255, 255, .04); } .cl-t tbody tr:hover td:first-child { background: #16233a; }
+  .cl-t .up { color: var(--ui-ok); } .cl-t .dn { color: var(--ui-ko); } .cl-t .mu { color: var(--hx-muted); }
+  /* rails */
+  .cl-th { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cl-th a { display: inline-flex; border-radius: 50%; transition: transform .2s var(--ui-ease); } .cl-th a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .cl-th .av { width: 40px; height: 40px; border: 2px solid transparent; } .cl-th.rot .av { border-color: rgba(47, 196, 122, .7); } .cl-th.pat .av { border-color: rgba(232, 184, 74, .7); }
+  @media (hover: hover) and (pointer: fine) { .cl-th a:hover { transform: translateY(-2px); } }
+  .cl-more { margin: 8px 0 0; font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) { .cl-card, .cl-th a,  }
+  @media (pointer: coarse) { a.cl-ch { min-height: 44px; } }
+  @media (max-width: 640px) { .cl-grid { grid-template-columns: minmax(0, 1fr); } .cl-n { margin-left: 0; width: 100%; } .cl-q { max-width: none; } }
+</style>{% endblock %}
+{% set rail_left_title = _('Filtres') %}{% set rail_right_title = _('À retenir') %}
+{% macro attrs(r) %}{{ _('data-cl-i data-n="%(nrm)s" data-t="%(tnrm)s" data-c="%(tag_ids)s" data-r="%(res)s" data-d="%(diff)s" data-g="%(games)s" data-f="%(valeur)s" data-p="%(valeur2)s" data-s-nom="%(nrm)s" data-s-parties="%(games2)s" data-s-winrate="%(winrate)s" data-s-difficulte="%(diff2)s" data-s-pv="%(hp)s" data-s-degats="%(ad)s" data-s-vitesse="%(ms)s" data-s-portee="%(range)s" data-s-classe="%(tags)s"', nrm=r.nrm, tnrm=r.tnrm, tag_ids=r.tag_ids|join(' '), res=r.res, diff=r.diff or 0, games=r.games, valeur=1 if r.free else 0, valeur2=1 if r.patched else 0, games2=r.games or '', winrate=r.winrate if r.winrate is not none else '', diff2=r.diff or '', hp=r.hp or '', ad=r.ad or '', ms=r.ms or '', range=r.range or '', tags=(r.tags[0]|lower) if r.tags else '') }}{% if not r.on %} {{ _('hidden') }}{% endif %}{% endmacro %}
+{% block top %}{% set L = cl if (cl is defined and cl) else None %}
+<header class="lx-head" style="--ha: rgba(232,184,74,.15)">
+  {% if L and L.art %}<img class="bg" src="{{ L.art }}" alt="" fetchpriority="high">{% endif %}
+  <div class="lx-head-in" style="padding-block: 14px">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-shield" aria-hidden="true"></span>{{ _('Arsenal') }}</span>
+      <h1 class="lx-in" style="--i:1">{{ _('Tous les') }} <em>{{ _('champions') }}</em></h1>
+      {% if L %}<p class="lx-lede lx-in" style="--i:2"><b class="num">{{ L.total }}</b> {{ _('champions ·') }} <b class="num">{{ L.played_n }}</b> {{ _('joué%(s)s par la communauté sur', s='s' if L.played_n > 1) }} <b class="num">{{ L.games_total }}</b> {{ _('partie%(s)s suivie%(s)s.', s='s' if L.games_total > 1) }}</p>{% endif %}
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}{% set L = cl if (cl is defined and cl) else None %}{% if L %}{% set st = L.st %}{% set href = L.href %}
+<section class="lx-rc" aria-label="{{ _('Filtres des champions') }}"><h2>{{ _('Filtres') }} <span class="sub">{{ L.n }} / {{ L.total }}</span></h2>
+  <details class="cl-fg" open><summary>{{ _('Classe') }}</summary><div class="lx-chips" role="group" aria-label="{{ _('Classe') }}">{% for cid, lab in L.classes %}<a class="lx-c cl-ch" href="{{ href(classe='' if st.classe == cid else cid) }}" data-k="classe" data-v="{{ cid }}" {% if st.classe == cid %}aria-current="true"{% endif %}>{{ lab }}</a>{% endfor %}</div></details>
+  <details class="cl-fg" open><summary>{{ _('Ressource') }}</summary><label class="sr-only" for="cl-res">{{ _('Ressource') }}</label><select class="cl-sel" id="cl-res" name="ressource" form="cl-form" data-cl-sel="ressource"><option value="">{{ _('Toutes les ressources') }}</option>{% for r in L.res %}<option value="{{ r.key }}" {% if st.ressource == r.key %}selected{% endif %}>{{ r.label }} ({{ r.n }})</option>{% endfor %}</select><button class="cl-go" type="submit" form="cl-form">{{ _('Appliquer') }}</button></details>
+  <details class="cl-fg" open><summary>{{ _('Difficulté') }}</summary><div class="cl-seg" role="group" aria-label="{{ _('Difficulté') }}">{% for dv, lab, sub in L.diffs %}<a href="{{ href(difficulte='' if st.difficulte == dv else dv) }}" data-k="difficulte" data-v="{{ dv }}" {% if st.difficulte == dv %}aria-current="true"{% endif %}>{{ lab }}<small>{{ sub }}</small></a>{% endfor %}</div></details>
+  <details class="cl-fg" open><summary>{{ _('Statut') }}</summary><div class="lx-chips" role="group" aria-label="{{ _('Statut') }}">{% for fv, lab in L.filters %}<a class="lx-c cl-ch" href="{{ href(filtre='' if st.filtre == fv else fv) }}" data-k="filtre" data-v="{{ fv }}" {% if st.filtre == fv %}aria-current="true"{% endif %}>{{ lab }}</a>{% endfor %}</div></details>
+  <a class="cl-reset" href="{{ href(classe='', ressource='', difficulte='', filtre='', q='') }}" data-k="reset" data-v="" {% if not L.active %}hidden{% endif %}>{{ _('Réinitialiser les filtres') }}</a>
+</section>
+<section class="lx-rc"><h2>{{ _('Outils') }}</h2><nav class="lx-chips" aria-label="{{ _('Outils') }}"><a class="lx-c" href="{{ base }}/champions/comparer">{{ _('Comparer deux champions') }}</a><a class="lx-c" href="{{ base }}/rotation">{{ _('Rotation') }}</a><a class="lx-c" href="{{ base }}/patch">{{ _('Dernier patch') }}</a></nav></section>
+{% endif %}{% endblock %}
+{% block rail_right %}{% set L = cl if (cl is defined and cl) else None %}{% if L %}
+<section class="lx-rc"><h2>{{ _('Gratuits cette semaine') }} <span class="sub">{{ L.free|length }}</span></h2>
+  {% if L.free %}<div class="cl-th rot">{% for r in L.free %}<a href="{{ r.url }}" title="{{ r.name }}" aria-label="{{ _('%(name)s, gratuit cette semaine', name=r.name) }}">{{ m.av({'icon': r.icon, 'letter': r.name[:1]}, 'round') }}</a>{% endfor %}</div><p class="cl-more"><a href="{{ base }}/rotation">{{ _('Voir la rotation') }}</a></p>
+  {% else %}<p class="muted" style="margin:0;font-size:13px">{{ _('Pas de rotation connue pour cette semaine.') }}</p>{% endif %}</section>
+<section class="lx-rc"><h2>{{ _('Modifiés au patch %(patch_short)s', patch_short=L.patch_short) }} <span class="sub">{{ L.patched|length }}</span></h2>
+  {% if L.patched %}<div class="cl-th pat">{% for r in L.patched[:24] %}<a href="{{ r.url }}" title="{{ r.name }}" aria-label="{{ _('%(name)s, modifié au dernier patch', name=r.name) }}">{{ m.av({'icon': r.icon, 'letter': r.name[:1]}, 'round') }}</a>{% endfor %}</div><p class="cl-more">{% if L.patched|length > 24 %}{{ _('+ %(patched)s autres ·', patched=L.patched|length - 24) }} {% endif %}<a href="{{ base }}/patch">{{ _('Voir le patch') }}</a></p>
+  {% else %}<p class="muted" style="margin:0;font-size:13px">{{ _('Aucun changement de champion enregistré.') }}</p>{% endif %}</section>
+{% if L.most %}<section class="lx-rc"><h2>{{ _('Les plus joués') }} <span class="sub">{{ _('communauté') }}</span></h2><div class="bz-rows">{% for c in L.most %}<div class="bz-row hov" style="grid-template-columns: 36px minmax(0, 1fr) auto; min-height: 46px"><span class="who">{{ m.av(c.champ, 'sm round') }}</span><span class="nm" style="min-width:0"><b>{% if c.champ.url %}<a href="{{ c.champ.url }}" style="color:inherit;text-decoration:none">{{ c.champ.name }}</a>{% else %}{{ c.champ.name }}{% endif %}</b>{% if c.best %}<small class="muted" style="display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ _('Meilleur joueur : %(name)s', name=c.best[0].p.name) }}</small>{% endif %}</span><span class="num muted">{{ c.games }} p.</span></div>{% endfor %}</div>
+  <p class="muted" style="margin:10px 0 0;font-size:12px">{{ _('Meilleurs joueurs : les membres qui ont le plus joué le champion.') }}</p></section>{% endif %}
+{% endif %}{% endblock %}
+{% block content %}{% set L = cl if (cl is defined and cl) else None %}
+{% if not L %}
+<div class="lx-empty" style="margin-top:22px"><span class="ic ic-shield" aria-hidden="true"></span><h3>{{ _('Liste en cours de mise à jour') }}</h3><p>{{ _('Rechargez la page dans quelques instants.') }}</p></div>
+{% else %}{% set st = L.st %}{% set href = L.href %}
+{# i18n: ok (clés de tri) #}<div data-cl data-st='{{ st|tojson|forceescape }}' data-desc='{{ ("parties winrate pv degats vitesse portee")|forceescape }}'>
+<h2 class="sr-only" id="cl-h">{{ _('Tous les champions') }}</h2>
+<form class="cl-bar" id="cl-form" method="get" action="{{ base }}/champions" role="search" aria-label="{{ _('Rechercher et trier les champions') }}">
+  <label class="cl-q"><span class="sr-only">{{ _('Rechercher un champion') }}</span><span class="ic ic-search" aria-hidden="true"></span><input type="search" name="q" value="{{ st.q }}" data-ac-q data-cl-q maxlength="40" placeholder="{{ _('Rechercher un champion') }}" autocomplete="off" enterkeyhint="search"></label>
+  {% for k in ('classe', 'difficulte', 'filtre', 'ordre') %}{% if st[k] %}<input type="hidden" name="{{ k }}" value="{{ st[k] }}" data-cl-h="{{ k }}">{% endif %}{% endfor %}{% if st.vue != 'grille' %}<input type="hidden" name="vue" value="{{ st.vue }}" data-cl-h="vue">{% endif %}
+  <label class="cl-srt">{{ _('Trier par') }} <select class="cl-sel" name="tri" data-cl-sel="tri">{% for k, v in L.sorts.items() %}<option value="{{ k }}" {% if st.tri == k %}selected{% endif %}>{{ v[0] }}</option>{% endfor %}</select></label>
+  <button class="cl-go" type="submit" style="margin:0">{{ _('Rechercher') }}</button>
+  <nav class="cl-seg" aria-label="{{ _('Affichage') }}" style="margin:0"><a href="{{ href(vue='grille') }}" data-k="vue" data-v="grille" {% if st.vue == 'grille' %}aria-current="true"{% endif %}>{{ _('Grille') }}</a><a href="{{ href(vue='tableau') }}" data-k="vue" data-v="tableau" {% if st.vue == 'tableau' %}aria-current="true"{% endif %}>{{ _('Tableau') }}</a></nav>
+  <p class="cl-n" role="status" aria-live="polite"><b data-cl-n>{{ L.n }}</b> {{ _('champion') }}<span data-cl-s>{{ 's' if L.n > 1 }}</span></p>
+</form>
+{% if st.vue == 'tableau' %}
+{% set cols = (('nom', _('Champion'), 'l'), ('classe', _('Classes'), 'l'), ('difficulte', _('Difficulté'), ''), ('pv', _('PV niv. 1'), ''), ('degats', _('Dégâts'), ''), ('vitesse', _('Vitesse'), ''), ('portee', _('Portée'), ''), ('parties', _('Parties'), ''), ('winrate', _('Winrate'), '')) %}
+<div class="cl-scroll" tabindex="0" role="region" aria-label="{{ _('Tableau des champions, défilement horizontal') }}"><table class="cl-t">
+  <thead><tr>{% for k, lab, al in cols %}<th scope="col" class="{{ al }}" data-cl-th="{{ k }}" aria-sort="{{ ('descending' if L.desc else 'ascending') if st.tri == k else 'none' }}"><a href="{{ href(tri=k, ordre=(('asc' if L.desc else 'desc') if st.tri == k else '')) }}" data-k="tri" data-v="{{ k }}">{{ lab }}</a></th>{% endfor %}</tr></thead>
+  <tbody data-cl-list>{% for r in L.rows %}<tr {{ attrs(r) }} data-href="{{ r.url }}"><td><a class="nm" href="{{ r.url }}">{{ m.av({'icon': r.icon, 'letter': r.name[:1]}, 'round') }}<span>{{ r.name }}</span></a></td><td class="l">{{ r.tags|join(', ') or '—' }}</td><td>{% if r.diff %}{{ r.diff }}/10{% else %}<span class="mu">—</span>{% endif %}</td><td>{{ r.hp|int if r.hp else '—' }}</td><td>{{ r.ad|int if r.ad else '—' }}</td><td>{{ r.ms|int if r.ms else '—' }}</td><td>{{ r.range|int if r.range else '—' }}</td><td>{% if r.games %}{{ r.games }}{% else %}<span class="mu">0</span>{% endif %}</td><td>{% if r.winrate is not none %}<span class="{{ 'up' if r.winrate >= 55 else ('dn' if r.winrate < 45) }}">{{ r.winrate }} %</span>{% else %}<span class="mu">—</span>{% endif %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<ul class="cl-grid" data-cl-list>{% for r in L.rows %}<li {{ attrs(r) }}>
+  <a class="cl-card" href="{{ r.url }}">
+    {{ m.av({'icon': r.icon, 'letter': r.name[:1]}, 'round') }}
+    <span class="cl-id"><b>{{ r.name }}</b><small>{{ r.title[:1]|upper ~ r.title[1:] if r.title else '' }}</small></span>
+    {% if r.winrate is not none %}{{ m.ring(r.winrate, '44px') }}{% else %}<span></span>{% endif %}
+    <span class="cl-meta"><span>{{ r.tags|join(' · ') or _('Classe inconnue') }}</span>{% if r.partype %}<span class="res">{{ r.partype }}</span>{% endif %}</span>
+    <span class="cl-ft">{% if r.diff %}<span class="cl-dl" role="img" aria-label="{{ _('Difficulté %(diff)s sur 10', diff=r.diff) }}">{% for i in (1, 2, 3) %}<i {% if i <= r.diff_lvl %}class="on"{% endif %}></i>{% endfor %}<span aria-hidden="true">{{ r.diff }}/10</span></span>{% endif %}<span class="cm">{% if r.games %}{{ _('%(games)s partie%(s)s · KDA %(kda)s', games=r.games, s='s' if r.games > 1, kda=r.kda) }}{% else %}{{ _('Jamais joué') }}{% endif %}</span></span>
+    <span class="cl-bds">{% if r.free %}<span class="cl-bd rot"><span class="ic ic-gift" aria-hidden="true"></span>{{ _('Gratuit cette semaine') }}</span>{% endif %}{% if r.patched %}<span class="cl-bd {{ 'new' if r.patch_new else 'pat' }}"><span class="ic ic-wrench" aria-hidden="true"></span>{{ _('Nouveau') if r.patch_new else _('Modifié au dernier patch') }}</span>{% endif %}</span>
+  </a></li>{% endfor %}</ul>
+{% endif %}
+<p class="muted cl-none{{ ' on' if L.n == 0 }}" data-cl-none role="status">{{ _('Aucun champion ne correspond à ces filtres.') }} <a href="{{ href(classe='', ressource='', difficulte='', filtre='', q='') }}" data-k="reset" data-v="">{{ _('Réinitialiser') }}</a></p>
+{% if not L.has_stats %}<p class="muted" style="font-size:12.5px;margin:12px 2px 0">{{ _('Les statistiques de base (PV, dégâts, vitesse, portée) arrivent dès que les fiches Riot sont chargées.') }}</p>{% endif %}
+</div>
+<script>(function(){var f=document.getElementById("cl-form"),root=document.querySelector("[data-cl]");if(!f||!root||f.__cl)return;f.__cl=1;
+var DEF={classe:"",ressource:"",difficulte:"",filtre:"",q:"",tri:"nom",ordre:"",vue:"grille"},ORD=["q","classe","ressource","difficulte","filtre","tri","ordre","vue"],DESC={parties:1,winrate:1,pv:1,degats:1,vitesse:1,portee:1},S;
+try{S=JSON.parse(root.getAttribute("data-st"))}catch(e){return}
+var list=root.querySelector("[data-cl-list]"),items=[].slice.call(list.querySelectorAll("[data-cl-i]")),nEl=root.querySelector("[data-cl-n]"),sEl=root.querySelector("[data-cl-s]"),none=root.querySelector("[data-cl-none]"),qi=f.querySelector("[data-cl-q]");
+function norm(s){s=String(s).toLowerCase();try{s=s.normalize("NFD").replace(/[̀-ͯ]/g,"")}catch(e){}return s.replace(/[^a-z0-9]/g,"")}
+function desc(s){return s.ordre?s.ordre==="desc":!!DESC[s.tri]}
+function qs(s,ch){var t={},k;for(k in s)t[k]=s[k];for(k in ch)t[k]=ch[k];if(ch.tri!==undefined&&ch.ordre===undefined)t.ordre="";if(t.ordre===(DESC[t.tri]?"desc":"asc"))t.ordre="";
+ var p=[];ORD.forEach(function(k){if(t[k]&&t[k]!==DEF[k])p.push(k+"="+encodeURIComponent(t[k]).replace(/%20/g,"+"))});return p.length?"?"+p.join("&"):"?"}
+function change(a){var k=a.getAttribute("data-k"),v=a.getAttribute("data-v"),c={};
+ if(k==="reset"){return{classe:"",ressource:"",difficulte:"",filtre:"",q:""}}
+ if(k==="tri"){c.tri=v;if(S.tri===v)c.ordre=desc(S)?"asc":"desc";return c}
+ c[k]=(k==="vue"||S[k]!==v)?v:"";return c}
+function ok(it,s){var q=norm(s.q);if(q&&it.getAttribute("data-n").indexOf(q)<0&&it.getAttribute("data-t").indexOf(q)<0)return false;
+ if(s.classe&&(" "+it.getAttribute("data-c")+" ").indexOf(" "+s.classe+" ")<0)return false;
+ if(s.ressource&&it.getAttribute("data-r")!==s.ressource)return false;
+ if(s.difficulte){var r=s.difficulte.split("-"),d=+it.getAttribute("data-d");if(!d||d<+r[0]||d>+r[1])return false}
+ var g=+it.getAttribute("data-g"),fl=s.filtre;if(fl==="jamais"&&g)return false;if(fl==="joue"&&!g)return false;if(fl==="gratuit"&&it.getAttribute("data-f")!=="1")return false;if(fl==="patch"&&it.getAttribute("data-p")!=="1")return false;return true}
+function sv(it,t){var v=it.getAttribute("data-s-"+t);if(v===""||v===null)return null;return(t==="nom"||t==="classe")?v:parseFloat(v)}
+function apply(){var s=S,n=0,d=desc(s),t=s.tri;
+ var rows=items.map(function(it){var on=ok(it,s);it.hidden=!on;if(on)n++;return it});
+ rows.sort(function(a,b){var x=sv(a,t),y=sv(b,t);if(x===null&&y!==null)return 1;if(y===null&&x!==null)return-1;if(x!==y&&x!==null){var c=x<y?-1:1;return d?-c:c}var an=a.getAttribute("data-n"),bn=b.getAttribute("data-n");return an<bn?-1:an>bn?1:0});
+ var fr=document.createDocumentFragment();rows.forEach(function(it){fr.appendChild(it)});list.appendChild(fr);
+ nEl.textContent=n;sEl.textContent=n>1?"s":"";none.classList.toggle("on",n===0);
+ [].forEach.call(document.querySelectorAll("a[data-k]"),function(a){var k=a.getAttribute("data-k"),c=change(a);a.setAttribute("href",qs(S,c));
+  if(k==="reset"){if(a.closest(".cl-reset")||a.parentNode.classList.contains("cl-reset"))a.hidden=!(S.q||S.classe||S.ressource||S.difficulte||S.filtre);return}
+  if(k==="tri")return;if(S[k]===a.getAttribute("data-v"))a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+ [].forEach.call(document.querySelectorAll("[data-cl-th]"),function(th){th.setAttribute("aria-sort",S.tri===th.getAttribute("data-cl-th")?(d?"descending":"ascending"):"none")});
+ [].forEach.call(document.querySelectorAll("[data-cl-sel]"),function(e){e.value=S[e.getAttribute("data-cl-sel")]});
+ [].forEach.call(f.querySelectorAll("[data-cl-h]"),function(e){var k=e.getAttribute("data-cl-h");e.disabled=!S[k]||S[k]===DEF[k];if(!e.disabled)e.value=S[k]});
+ if(qi&&qi.value!==S.q&&document.activeElement!==qi)qi.value=S.q;
+ try{history.replaceState(history.state,"",location.pathname+qs(S,{})+location.hash)}catch(e){}}
+f.addEventListener("submit",function(e){e.preventDefault();S.q=qi.value.replace(/\s+/g," ").trim().slice(0,40);apply()});
+if(qi)qi.addEventListener("input",function(){S.q=qi.value.replace(/\s+/g," ").trim().slice(0,40);apply()});
+[].forEach.call(document.querySelectorAll("[data-cl-sel]"),function(e){e.addEventListener("change",function(){var k=e.getAttribute("data-cl-sel");S[k]=e.value;if(k==="tri")S.ordre="";apply()})});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-k]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var k=a.getAttribute("data-k");if(k==="vue")return;if(!document.body.contains(a)||!root.contains(a)&&!a.closest(".lx-rail"))return;e.preventDefault();var c=change(a);for(var x in c)S[x]=c[x];apply()});
+apply()})();</script>
+{% endif %}
+{% endblock %}

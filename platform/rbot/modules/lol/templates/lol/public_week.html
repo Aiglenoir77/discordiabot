@@ -1,0 +1,206 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% set rail_left_title = _('Sommaire et semaines') %}{% set rail_right_title = _('À retenir') %}
+{% block title %}{% if w %}{{ w.title }} · {{ w.label }}{% else %}{{ _('Semaine') }}{% endif %}{% endblock %}
+{% block head %}<style>
+  /* --- résumé hebdomadaire : en-tête, tuiles, classements internes, progressions, soirées, champions, bilan IA --- */
+  .wk-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+  .wk-nav .lx-btn { min-height: 44px; }
+  .wk-nav .lx-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .wk-sub { color: #b4bfd0; font-size: 13px; line-height: 1.5; margin: 0 0 14px; }
+  .wk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; }
+  .wk-tiles .lx-tile b { font-size: clamp(24px, 2.6vw, 32px); } .wk-tiles .lx-tile span { color: #b4bfd0; line-height: 1.4; padding-right: 22px; }
+  .wk-tiles .lx-tile .wk-d { padding-right: 0; margin-top: 2px; font-size: 12px; font-weight: 700; }
+  .wk-tiles .lx-tile .wk-d.up, .wk-d.up { color: #2fc47a; } .wk-tiles .lx-tile .wk-d.dn, .wk-d.dn { color: #ff8b97; } .wk-tiles .lx-tile .wk-d.eq { color: #b4bfd0; }
+  .wk-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .wk-lines li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.55; color: #d5dce8; }
+  .wk-lines li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--hx-gold); }
+  .wk-rk { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+  .wk-rk .lx-card { display: grid; gap: 8px; align-content: start; }
+  .wk-rk .t { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b4bfd0; } .wk-rk .t .ic { font-size: 16px; color: var(--hx-gold); }
+  .wk-rk .v { font-size: 22px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .wk-rk .who { display: flex; align-items: center; gap: 10px; }
+  .wk-rk p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #b4bfd0; } .wk-rk a { color: var(--hx-gold-hi); }
+  .wk-tab { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; } .wk-tab th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #b4bfd0; padding: 6px 8px; border-bottom: 1px solid var(--hx-line); font-weight: 700; }
+  .wk-tab td { padding: 8px; border-bottom: 1px solid var(--hx-line); font-variant-numeric: tabular-nums; } .wk-tab th.rw { text-transform: none; letter-spacing: 0; font-size: 13px; color: #fff; font-weight: 600; padding: 8px; }
+  .wk-wrap { overflow-x: auto; }
+  .wk-lp { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .wk-lp li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: #d5dce8; line-height: 1.4; }
+  .wk-lp .muted { font-size: 12px; }
+  .wk-ev { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .wk-ev a { position: relative; display: grid; gap: 6px; height: 100%; padding: 12px 14px; border: 1px solid var(--hx-line); border-radius: 14px; background: var(--hx-panel-2); color: #fff; text-decoration: none; transition: border-color .2s var(--ui-ease), transform .2s var(--ui-ease); }
+  .wk-ev a b { font-size: 15px; } .wk-ev a span { font-size: 12.5px; color: #b4bfd0; line-height: 1.45; }
+  .wk-ev a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .wk-ev .star { color: var(--hx-gold-hi); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .wk-ch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .wk-ch li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--hx-line); border-radius: 999px; background: var(--ui-deep); font-size: 13px; }
+  .wk-ch small { color: #b4bfd0; font-size: 12px; }
+  .wk-toc { display: grid; gap: 4px; } .wk-toc a { display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 10px; color: var(--hx-text); text-decoration: none; font-size: 13px; font-weight: 600; } .wk-toc a:hover { background: rgba(255, 255, 255, .05); color: #fff; } .wk-toc a:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: -2px; }
+  .wk-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .wk-notes li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.55; color: #d5dce8; } .wk-notes li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--hx-gold); }
+  .wk-moment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; } .wk-moment .e { font-size: 34px; line-height: 1; } .wk-moment h3 { margin: 0 0 4px; font-size: 18px; color: #fff; } .wk-moment p { margin: 0; color: #b4bfd0; line-height: 1.5; font-size: 13.5px; } .wk-moment a { color: var(--hx-gold-hi); }
+  @media (hover: hover) and (pointer: fine) { .wk-ev a:hover { border-color: #3a4c6d; transform: translateY(-2px); } }
+  @media (prefers-reduced-motion: reduce) { .wk-ev a { transform: none !important; transition: none; } }
+  @media (max-width: 640px) { .wk-moment { grid-template-columns: minmax(0, 1fr); } .wk-nav .lx-btn { flex: 1 1 100%; justify-content: center; } }
+  /* --- bilan rédigé par le coach IA (même présentation que le résumé IA des champions) --- */
+  .co-band { padding: 12px var(--bz-pad, 16px) 16px; } .co-top h2 { margin: 0 0 12px; font-size: 15px; display: flex; align-items: center; gap: 8px; } .co-top h2 .sub { font-size: 12px; font-weight: 500; color: var(--hx-muted); }
+  .co-intro { margin: 0 0 12px; color: var(--hx-muted); font-size: 14px; line-height: 1.55; max-width: 62ch; }
+  .co-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; } .co-act form { margin: 0; } .co-act small { color: var(--hx-muted); font-size: 12px; }
+  .co-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; } .co-empty .co-intro { margin: 0; flex: 1 1 360px; }
+  .co-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .co-row { display: flex; flex-direction: column; gap: 6px; background: var(--ui-deep); border: 1px solid var(--hx-line); border-left: 3px solid var(--hx-gold); border-radius: var(--ui-r-sm); padding: 12px 16px; }
+  .co-row .lb { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hx-gold-hi); }
+  .co-row p { margin: 0; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+  .co-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: var(--hx-muted); font-size: 12px; } .co-meta form { margin: 0; }
+  .co-meta .ai { display: inline-flex; align-items: center; padding: 2px 10px; border: 1px solid var(--hx-line); border-radius: 999px; color: var(--hx-gold-hi); font-weight: 600; }
+  .co-wait { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--ui-deep); border: 1px solid var(--hx-line); border-radius: var(--ui-r-sm); font-size: 14px; line-height: 1.45; } .co-wt { flex: 1 1 auto; min-width: 0; }
+  .co-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--hx-line); } .co-prog i { display: block; height: 100%; width: 32%; background: var(--hx-gold); opacity: .8; margin-left: 34%; }
+  .co-dots { display: inline-flex; gap: 5px; } .co-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--hx-gold); opacity: .55; }
+  @media (prefers-reduced-motion: no-preference) { .co-prog i { margin-left: 0; animation: co-s 1.8s ease-in-out infinite; } .co-dots i { animation: co-b 1.2s var(--ui-ease) infinite; } .co-dots i:nth-child(2) { animation-delay: .15s; } .co-dots i:nth-child(3) { animation-delay: .3s; } }
+  @keyframes co-s { 0% { margin-left: -32%; } 100% { margin-left: 100%; } } @keyframes co-b { 0%, 100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(-3px); opacity: 1; } }
+</style>{% endblock %}
+{% macro delta(arrow, txt, label) %}{% if txt %}<span class="wk-d {{ 'up' if arrow == '▲' else ('dn' if arrow == '▼' else 'eq') }}" aria-label="{{ label }}"><span aria-hidden="true">{{ arrow }}</span> {{ txt }}</span>{% endif %}{% endmacro %}
+{% block top %}
+{% if w %}
+<header class="lx-head" style="--ha: rgba(200,170,110,.18)">
+  <div class="lx-head-in solo">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-calendar" aria-hidden="true"></span>{{ _('Semaine %(number)s · %(label)s', number=w.number, label=w.label) }}{% if is_current %} {{ _('· en cours') }}{% endif %}</span>
+      <h1 class="lx-in" style="--i:1">{{ w.title }}</h1>
+      <p class="lx-lede lx-in" style="--i:2"><b>{{ _('%(v)s partie%(s)s', v=w.n, s='s' if w.n > 1) }}</b> {{ _('pour') }} <b>{{ _('%(n_members)s membre%(s)s', n_members=w.n_members, s='s' if w.n_members > 1) }}</b> {{ _(': %(wins)s victoire%(s)s, %(losses)s défaite%(s2)s', wins=w.wins, s='s' if w.wins > 1, losses=w.losses, s2='s' if w.losses > 1) }}{% if w.winrate is not none %} ({{ w.winrate }} %){% endif %}{{ _(', %(play_text)s de jeu', play_text=w.play_text) }}{% if w.titles|length > 1 %} · {{ w.titles[1:]|join(' · ') }}{% endif %}.</p>
+      <nav class="wk-nav lx-in" style="--i:3" aria-label="{{ _('Changer de semaine') }}">
+        {% if w.older %}<a class="lx-btn ghost" href="{{ base }}/semaine?s={{ w.older }}" rel="prev"><span class="ic ic-arrow" aria-hidden="true" style="transform:scaleX(-1)"></span>{{ _('Semaine précédente · %(older_label)s', older_label=w.older_label) }}</a>{% endif %}
+        {% if w.newer %}<a class="lx-btn ghost" href="{{ base }}/semaine?s={{ w.newer }}" rel="next">{{ _('Semaine suivante · %(newer_label)s', newer_label=w.newer_label) }}<span class="ic ic-arrow" aria-hidden="true"></span></a>{% endif %}
+      </nav>
+    </div>
+  </div>
+</header>
+{% else %}
+<header class="lx-head" style="--ha: rgba(200,170,110,.18)"><div class="lx-head-in solo"><div>
+  <span class="lx-kick"><span class="ic ic-calendar" aria-hidden="true"></span>{{ _('Résumé hebdomadaire') }}</span>
+  <h1>{{ _('Pas encore de semaine à résumer') }}</h1>
+  <p class="lx-lede">{{ _('Dès que des parties de membres liés sont suivies, chaque semaine (du lundi au dimanche) obtient son bilan : parties, MVP, progressions et soirées.') }}</p>
+</div></div></header>
+{% endif %}
+{% endblock %}
+{% block rail_left %}{% if w %}
+<section class="lx-rc" aria-label="{{ _('Sommaire') }}"><h2>{{ _('Sur cette page') }}</h2>
+  <nav class="wk-toc" aria-label="{{ _('Sommaire de la semaine') }}"><a href="#bilan">{{ _('Bilan') }}</a><a href="#bilan-ia">{{ _('Bilan rédigé par l\'IA') }}</a>{% if w.enough %}<a href="#classements">{{ _('Classements') }}</a>{% endif %}{% if w.lp_moves %}<a href="#ligue">{{ _('Points de ligue') }}</a>{% endif %}{% if w.evenings %}<a href="#soirees">{{ _('Soirées') }}</a>{% endif %}{% if w.champions %}<a href="#champions">{{ _('Champions') }}</a>{% endif %}{% if w.moment %}<a href="#moment">{{ _('Moment fort') }}</a>{% endif %}</nav></section>
+<section class="lx-rc"><h2>{{ _('Naviguer') }}</h2>
+  <nav class="wk-toc" aria-label="{{ _('Autres pages') }}">{% if w.older %}<a href="{{ base }}/semaine?s={{ w.older }}">{{ _('Semaine précédente') }}</a>{% endif %}{% if w.newer %}<a href="{{ base }}/semaine?s={{ w.newer }}">{{ _('Semaine suivante') }}</a>{% endif %}<a href="{{ base }}/soirees">{{ _('Toutes les soirées') }}</a><a href="{{ base }}">{{ _('Classement') }}</a></nav></section>
+{% endif %}{% endblock %}
+{% block rail_right %}{% if w %}
+<section class="lx-rc" aria-label="{{ _('À retenir') }}"><h2>{{ _('À retenir') }}</h2>
+  <ul class="wk-notes">{% for n in w.notes %}<li>{{ n }}</li>{% else %}<li>{{ _('Rien de particulier à signaler.') }}</li>{% endfor %}</ul></section>
+{% if w.new_members %}<section class="lx-rc"><h2>{{ _('Nouveaux membres') }}</h2><p class="wk-sub" style="margin:0">{% for p in w.new_members %}{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{{ ', ' if not loop.last }}{% endfor %} {{ _('ont lié leur compte cette semaine.') if w.new_members|length > 1 else _('a lié son compte cette semaine.') }}</p></section>{% endif %}
+{% endif %}{% endblock %}
+{% block content %}
+{% if w %}
+<section class="lx-blk" id="bilan" style="margin-top:6px"><div class="lx-sh"><h2>{{ _('Bilan') }}</h2><span class="sub">{{ _('%(v)s partie%(s)s', v=w.n, s='s' if w.n > 1) }}{% if w.duels %} {{ _('dont %(duels)s duel%(s)s', duels=w.duels, s='s' if w.duels > 1) }}{% endif %}</span></div>
+  <div class="wk-tiles">
+    <div class="lx-tile lx-in" style="--c:#4fa8ff;--i:0"><span class="ic ic-swords" aria-hidden="true"></span><b>{{ w.n }}</b><span>{{ _('partie%(s)s jouée%(s)s', s='s' if w.n > 1) }}</span>{% if w.cmp %}{{ delta(w.cmp.n_arrow, w.cmp.n_txt, _('par rapport à la semaine précédente (%(n)s parties)', n=w.cmp.prev_n)) }}{% endif %}</div>
+    <div class="lx-tile lx-in" style="--c:#2fc47a;--i:1"><span class="ic ic-trophy" aria-hidden="true"></span><b>{{ w.wins }} – {{ w.losses }}</b><span>{{ _('victoires – défaites') }}</span></div>
+    <div class="lx-tile lx-in" style="--c:{{ '#2fc47a' if (w.winrate or 0) >= 55 else ('#ff6b7a' if w.winrate is not none and w.winrate < 45 else '#c8aa6e') }};--i:2"><span class="ic ic-target" aria-hidden="true"></span><b>{{ w.winrate ~ ' %' if w.winrate is not none else '—' }}</b><span>{{ _('de victoires') }}</span>{% if w.cmp and w.cmp.wr_txt %}{{ delta(w.cmp.wr_arrow, w.cmp.wr_txt ~ ' pt', _('points de taux de victoires par rapport à la semaine précédente (') ~ w.cmp.prev_winrate ~ ' %)') }}{% endif %}</div>
+    <div class="lx-tile lx-in" style="--c:#8793a8;--i:3"><span class="ic ic-clock" aria-hidden="true"></span><b>{{ w.play_text }}</b><span>{{ _('de temps de jeu') }}</span></div>
+    <div class="lx-tile lx-in" style="--c:#c8aa6e;--i:4"><span class="ic ic-flame" aria-hidden="true"></span><b>{{ w.evenings_n }}</b><span>{{ _('soirée%(s)s', s='s' if w.evenings_n > 1) }}</span></div>
+    <div class="lx-tile lx-in" style="--c:#e8b84a;--i:5"><span class="ic ic-users" aria-hidden="true"></span><b>{{ w.n_members }}</b><span>{{ _('membre%(s)s actif%(s)s', s='s' if w.n_members > 1) }}</span></div>
+  </div>
+  <h3 class="bz-sub">{{ _('En quelques lignes') }}</h3>
+  <ul class="wk-lines">{% for l in w.lines %}<li>{{ l }}</li>{% endfor %}</ul>
+</section>
+
+<section class="hx-panel co-band" id="bilan-ia" aria-labelledby="co-h">
+{% if ai %}{% set ru = base ~ '/semaine/bilan-ia' %}
+<div class="co-top"><h2 id="co-h"><span class="ic ic-bolt" aria-hidden="true"></span>{{ _('Bilan rédigé par le coach IA') }} <span class="sub">{{ _('à la demande') }}</span></h2></div>
+<div id="coach-box" data-state="{{ ai.state }}" data-poll="{{ ru }}/etat?s={{ w.key }}&amp;k={{ ai.key }}" data-post="{{ ru }}?s={{ w.key }}" data-limit="{{ ai.max }}">
+{% if ai.state == 'off' %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Le bilan IA n\'est pas activé') }}</h3><p>{{ _('Il rédige un court texte à partir des chiffres de cette page. Un administrateur peut l\'activer dans le tableau de bord.') }}</p></div>
+{% elif ai.state == 'nourl' %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Le bilan IA n\'est pas configuré') }}</h3><p>{{ _('Aucun serveur Ollama valide n\'est renseigné dans le tableau de bord.') }}</p></div>
+{% elif ai.state == 'few' %}
+  <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Semaine trop courte') }}</h3><p>{{ _('Il faut au moins 3 parties dans la semaine pour qu\'un bilan soit rédigé.') }}</p></div>
+{% elif ai.state == 'pending' %}
+  <div class="co-wait" role="status"><span class="co-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="co-wt">{{ _('Le bilan est en cours de rédaction… cela prend en général moins d\'une minute.') }}</span><span class="co-prog" aria-hidden="true"><i></i></span></div>
+  <noscript><p class="ui-note">{{ _('Actualisez la page dans un instant pour voir le bilan.') }}</p></noscript>
+{% elif ai.state == 'ready' %}
+  <div class="co-list">{% for g in ai.groups %}<div class="co-row"><span class="lb">{{ g.lb }}</span>{% for t in g.ps %}<p>{{ t }}</p>{% endfor %}</div>{% endfor %}</div>
+  <div class="co-meta"><span class="ai">{{ _('Généré par IA') }}</span><span>{{ _('À partir des chiffres de la semaine — modèle %(model)s — %(ago)s', model=ai.model, ago=ai.ago) }}</span>
+    {% if ai.can_regen %}<form method="post" action="{{ ru }}?s={{ w.key }}"><input type="hidden" name="force" value="1"><button class="lx-btn ghost" type="submit">{{ _('Régénérer le bilan') }}</button></form>
+    {% elif ai.wait_min %}<span>{{ _('Régénération possible dans %(wait_min)s min.', wait_min=ai.wait_min) }}</span>{% endif %}</div>
+  <p class="ui-note" style="margin:10px 0 0;line-height:1.5">{{ _('Reformulation automatique des chiffres de la page : elle peut se tromper et n\'explique rien. Les chiffres de la page restent la référence.') }}</p>
+{% else %}
+  {% if ai.state == 'error' %}<p class="alert" role="alert" style="margin:0 0 12px"><b>{{ _('Bilan indisponible.') }}</b> {{ ai.msg }}</p>{% endif %}
+  <div class="co-empty"><p class="co-intro">{{ _('Un court texte en français : le bilan de la semaine, les membres mis en avant et ce qu\'il y a à retenir. Il n\'utilise que les chiffres de cette page ; rien n\'est envoyé hors du serveur de la communauté.') }}</p>
+  <div class="co-act"><form method="post" action="{{ ru }}?s={{ w.key }}"><button class="lx-btn" type="submit"{{ ' disabled' if ai.limit }}>{{ _('Réessayer') if ai.state == 'error' else _('Générer le bilan IA') }}</button></form>
+    <small>{% if ai.limit %}{{ _('Limite horaire atteinte (%(max)s générations par heure).', max=ai.max) }}{% else %}{{ _('Génération en arrière-plan, sans quitter la page.') }}{% endif %}</small></div></div>
+{% endif %}
+</div>
+{% endif %}
+</section>
+{% if ai %}<script>(function(){var b=document.getElementById("coach-box");if(!b)return;
+var L={gen:{{ _('Générer le bilan IA')|tojson }},regen:{{ _('Régénérer le bilan')|tojson }}},poll=b.getAttribute("data-poll"),post=b.getAttribute("data-post"),MAX=110000,timer=0,t0=0,gen=0,secs=null;
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function icon(n){var s=el("span","ic ic-"+n);s.setAttribute("aria-hidden","true");return s}
+function formBtn(label,force,ghost,off){var f=el("form");f.method="post";f.action=post;if(force){var i=el("input");i.type="hidden";i.name="force";i.value="1";f.appendChild(i)}
+ var bt=el("button","lx-btn"+(ghost?" ghost":""),label);bt.type="submit";if(off)bt.disabled=true;f.appendChild(bt);return f}
+function empty(h,p){var d=el("div","lx-empty");d.appendChild(icon("chart"));d.appendChild(el("h3",null,h));d.appendChild(el("p",null,p));return d}
+function wait(txt){var w=el("div","co-wait");w.setAttribute("role","status");var d=el("span","co-dots");d.setAttribute("aria-hidden","true");for(var k=0;k<3;k++)d.appendChild(el("i"));
+ w.appendChild(d);secs=el("span","co-wt",txt||{{ _('Le bilan est en cours de rédaction… cela prend en général moins d\'une minute.')|tojson }});w.appendChild(secs);
+ var pr=el("span","co-prog");pr.setAttribute("aria-hidden","true");pr.appendChild(el("i"));w.appendChild(pr);return w}
+function show(nodes){gen++;secs=null;while(b.firstChild)b.removeChild(b.firstChild);nodes.forEach(function(n){b.appendChild(n)})}
+function render(j){var st=j.state;b.setAttribute("data-state",st);var n=[];
+ if(st==="pending"){n.push(wait())}
+ else if(st==="ready"){var l=el("div","co-list");(j.groups||[]).forEach(function(g){var r=el("div","co-row");r.appendChild(el("span","lb",g.lb||""));(g.ps||[]).forEach(function(t){r.appendChild(el("p",null,t))});l.appendChild(r)});n.push(l);
+  var m=el("div","co-meta");m.appendChild(el("span","ai",{{ _('Généré par IA')|tojson }}));m.appendChild(el("span",null,{{ _('À partir des chiffres de la semaine — modèle ')|tojson }}+(j.model||"")+" — "+(j.ago||{{ _('à l\'instant')|tojson }})));
+  if(j.can_regen)m.appendChild(formBtn(L.regen,true,true));else if(j.wait_min)m.appendChild(el("span",null,{{ _('Régénération possible dans ')|tojson }}+j.wait_min+" min."));
+  n.push(m);var nt=el("p","ui-note",{{ _('Reformulation automatique des chiffres de la page : elle peut se tromper et n\'explique rien. Les chiffres de la page restent la référence.')|tojson }});nt.style.margin="10px 0 0";nt.style.lineHeight="1.5";n.push(nt)}
+ else if(st==="off")n.push(empty({{ _('Le bilan IA n\'est pas activé')|tojson }},{{ _('Il rédige un court texte à partir des chiffres de cette page. Un administrateur peut l\'activer dans le tableau de bord.')|tojson }}));
+ else if(st==="nourl")n.push(empty({{ _('Le bilan IA n\'est pas configuré')|tojson }},{{ _('Aucun serveur Ollama valide n\'est renseigné dans le tableau de bord.')|tojson }}));
+ else{if(st==="error"){var a=el("p","alert");a.setAttribute("role","alert");a.style.margin="0 0 12px";a.appendChild(el("b",null,"Bilan indisponible."));a.appendChild(document.createTextNode(" "+(j.msg||"")));n.push(a)}
+  var e=el("div","co-empty");e.appendChild(el("p","co-intro",{{ _('Un court texte en français : le bilan de la semaine, les membres mis en avant et ce qu\'il y a à retenir. Il n\'utilise que les chiffres de cette page ; rien n\'est envoyé hors du serveur de la communauté.')|tojson }}));
+  var c=el("div","co-act");c.appendChild(formBtn(st==="error"?{{ _('Réessayer')|tojson }}:L.gen,false,false,!!j.limit));c.appendChild(el("small",null,j.limit?"Limite horaire atteinte ("+(j.max||b.getAttribute("data-limit"))+{{ _(' générations par heure).')|tojson }}:{{ _('Génération en arrière-plan, sans quitter la page.')|tojson }}));e.appendChild(c);n.push(e)}
+ show(n)}
+function late(){var w=b.querySelector(".co-wait");if(!w)return;if(secs)secs.textContent={{ _('Le bilan prend plus de temps que prévu. ')|tojson }};var a=el("button","lx-btn ghost",{{ _('Vérifier maintenant')|tojson }});a.type="button";a.addEventListener("click",function(){go(true)});w.appendChild(a)}
+function delay(ms){return ms<10000?2000:(ms<30000?3000:5000)}
+function once(){if(!b.isConnected)return;fetch(poll,{headers:{Accept:"application/json"},credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(j&&j.state&&j.state!=="pending"){render(j);return}next()}).catch(next)}
+function next(){if(!b.isConnected)return;var ms=Date.now()-t0;if(ms>=MAX){late();return}timer=setTimeout(once,delay(ms))}
+function go(reset){clearTimeout(timer);if(reset||!t0)t0=Date.now();if(reset&&!b.querySelector(".co-wait"))show([wait()]);timer=setTimeout(once,2000)}
+setInterval(function(){if(secs&&t0){var s=Math.round((Date.now()-t0)/1000);if(s>=5&&s<=Math.round(MAX/1000))secs.textContent={{ _('Le bilan est en cours de rédaction… ')|tojson }}+s+" s"}},1000);
+b.addEventListener("submit",function(e){var f=e.target;if(!f||f.tagName!=="FORM"||!window.fetch||!window.URLSearchParams)return;e.preventDefault();
+ var btn=f.querySelector("button");if(btn)btn.disabled=true;show([wait({{ _('Demande envoyée…')|tojson }})]);t0=Date.now();
+ fetch(f.action,{method:"POST",body:new URLSearchParams(new FormData(f)),credentials:"same-origin",redirect:"follow",cache:"no-store"}).then(function(){go(false)},function(){go(false)})});
+if(poll&&b.getAttribute("data-state")==="pending"){t0=Date.now();secs=b.querySelector(".co-wt");go(false)}
+})();</script>{% endif %}
+
+{% if w.enough %}<section class="lx-blk" id="classements"><div class="lx-sh"><h2>{{ _('Classements de la semaine') }}</h2><span class="sub">{{ _('entre les membres actifs') }}</span></div>
+  <div class="wk-rk">
+    {% if w.mvp %}<div class="lx-card flat"><span class="t"><span class="ic ic-crown" aria-hidden="true"></span>{{ _('MVP de la semaine') }}</span><span class="who">{{ m.av(w.mvp.p, 'sm round') }}<span class="v">{{ w.mvp.p.name }}</span></span><p>{{ _('Score de performance moyen %(avg)s sur %(games)s parties.', avg=w.mvp.avg, games=w.mvp.games) }}</p></div>{% endif %}
+    {% if w.kda %}<div class="lx-card flat"><span class="t"><span class="ic ic-target" aria-hidden="true"></span>{{ _('Plus gros KDA') }}</span><span class="v">{{ w.kda.kda_txt }}</span><p>{{ w.kda.p.name }}, {{ w.kda.champ.name }} · {{ w.kda.k }} / {{ w.kda.d }} / {{ w.kda.a }} · <a href="{{ w.kda.url }}">{{ _('voir la partie') }}</a></p></div>{% endif %}
+    {% if w.kills %}<div class="lx-card flat"><span class="t"><span class="ic ic-swords" aria-hidden="true"></span>{{ _('Plus de kills') }}</span><span class="v">{{ _('%(k)s kills', k=w.kills.k) }}</span><p>{{ w.kills.p.name }}, {{ w.kills.champ.name }} · <a href="{{ w.kills.url }}">{{ _('voir la partie') }}</a></p></div>{% endif %}
+    {% if w.streak %}<div class="lx-card flat"><span class="t"><span class="ic ic-flame" aria-hidden="true"></span>{{ _('Meilleure série') }}</span><span class="v">{{ _('%(v)s victoires', v=w.streak.n) }}</span><p>{{ _('%(name)s, de suite sur la semaine.', name=w.streak.p.name) }}</p></div>{% endif %}
+  </div>
+  <div class="wk-wrap"><table class="wk-tab"><caption class="sr-only">{{ _('Statistiques par membre sur la semaine') }}</caption><thead><tr><th scope="col">{{ _('Membre') }}</th><th scope="col">{{ _('Parties') }}</th><th scope="col">{{ _('Victoires') }}</th><th scope="col">{{ _('Taux') }}</th><th scope="col">{{ _('KDA') }}</th><th scope="col">{{ _('Score moyen') }}</th></tr></thead><tbody>
+    {% for r in w.rows %}<tr><th scope="row" class="rw"><span class="who">{{ m.av(r.p, 'xs round') }}<b>{% if r.p.url %}<a href="{{ r.p.url }}">{{ r.p.name }}</a>{% else %}{{ r.p.name }}{% endif %}</b>{% if r.mvp %} <span class="ui-tag ok">{{ _('MVP') }}</span>{% endif %}</span></th><td>{{ r.games }}</td><td>{{ r.wins }}</td><td>{{ r.winrate ~ ' %' if r.winrate is not none else '—' }}</td><td>{{ r.kda_txt }}</td><td>{{ r.avg or '—' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>{% endif %}
+
+{% if w.lp_moves %}<section class="lx-blk" id="ligue"><div class="lx-sh"><h2>{{ _('Points de ligue') }}</h2><span class="sub">{{ _('relevés quotidiens, solo/duo') }}</span></div>
+  <div class="lx-card flat"><ul class="wk-lp">{% for x in w.lp_moves %}<li>{{ m.av(x.p, 'xs round') }}<b>{{ x.p.name }}</b><span class="ui-tag {{ 'ok' if x.delta > 0 else 'ko' }}">{{ x.txt }} LP</span><span class="muted">{{ x.from }} → {{ x.to }}</span>{% if w.climb and w.climb.p.name == x.p.name and x.delta == w.climb.delta %}<span class="ui-tag ok">{{ _('plus forte progression') }}</span>{% endif %}{% if w.fall and w.fall.p.name == x.p.name and x.delta == w.fall.delta %}<span class="ui-tag ko">{{ _('plus forte chute') }}</span>{% endif %}</li>{% endfor %}</ul>
+  <p class="wk-sub" style="margin:12px 0 0;font-size:12px">{{ _('Variation entre deux relevés qui encadrent la semaine : elle couvre l\'intervalle entre ces relevés, pas seulement les parties.') }}</p></div>
+</section>{% endif %}
+
+{% if w.evenings %}<section class="lx-blk" id="soirees"><div class="lx-sh"><h2>{{ _('Soirées de la semaine') }}</h2><span class="sub">{{ _('%(evenings)s soirée%(s)s', evenings=w.evenings|length, s='s' if w.evenings|length > 1) }}</span></div>
+  <ul class="wk-ev">{% for e in w.evenings %}<li><a href="{{ e.url }}">{% if w.evening and w.evening.id == e.id %}<span class="star">{{ _('Soirée marquante · %(evening_why)s', evening_why=w.evening_why) }}</span>{% endif %}<b>{{ e.title }}</b><span>{{ _('%(date)s · %(v)s partie%(s)s · %(wins)s V – %(losses)s D · %(span_text)s', date=e.date, v=e.n, s='s' if e.n > 1, wins=e.wins, losses=e.losses, span_text=e.span_text) }}</span><span>{{ e.members|map(attribute='name')|join(', ') }}</span></a></li>{% endfor %}</ul>
+</section>{% endif %}
+
+{% if w.champions %}<section class="lx-blk" id="champions"><div class="lx-sh"><h2>{{ _('Champions') }}</h2><span class="sub">{{ _('les plus joués de la semaine') }}</span></div>
+  <ul class="wk-ch">{% for c in w.champions %}<li>{{ m.av(c.champ, 'sm round', true) }}<span>{{ c.champ.name }} <small>{{ _('×%(v)s · %(winrate)s %% de victoires', v=c.n, winrate=c.winrate) }}</small></span></li>{% endfor %}</ul>
+  <p class="wk-sub" style="margin:12px 0 0">{% if w.champ_top %}{{ _('Le plus joué :') }} <b>{{ w.champ_top.champ.name }}</b> {{ _('(%(v)s parties).', v=w.champ_top.n) }} {% endif %}{% if w.champ_wr %}{{ _('Meilleur taux de victoires (au moins 3 parties) :') }} <b>{{ w.champ_wr.champ.name }}</b>{{ _(', %(winrate)s %% sur %(v)s parties.', winrate=w.champ_wr.winrate, v=w.champ_wr.n) }}{% else %}{{ _('Pas assez de parties sur un même champion pour un taux de victoires.') }}{% endif %}</p>
+</section>{% endif %}
+
+{% if w.moment %}<section class="lx-blk" id="moment"><div class="lx-sh"><h2>{{ _('Moment fort') }}</h2><span class="sub">{{ _('exploit détecté') }}</span></div>
+  <div class="lx-card flat wk-moment"><span class="e" aria-hidden="true">{{ w.moment.emoji }}</span><div><h3>{{ w.moment.label }} · {{ w.moment.p.name }}</h3><p>{{ w.moment.detail or _('Exploit marquant de la semaine.') }}</p>{% if w.moment.url %}<p><a href="{{ w.moment.url }}">{{ _('Ouvrir la partie') }}</a></p>{% endif %}</div></div>
+</section>{% endif %}
+{% else %}
+<section class="lx-blk"><div class="lx-empty"><span class="ic ic-calendar" aria-hidden="true"></span><h3>{{ _('Aucune partie suivie') }}</h3><p>{{ _('Le résumé apparaîtra dès la première partie d\'un membre lié.') }} <a href="{{ base }}">{{ _('Retour au classement') }}</a></p></div></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+
+{% macro multi(name, items, selected, label, kind, hint="") %}
+<label>{{ label }}
+  {% if items %}
+  <select name="{{ name }}" multiple size="5">
+    {% for it in items %}
+    <option value="{{ it.id }}" {{ 'selected' if it.id in selected }}>{{ '@' if kind == 'role' else '#' }}{{ it.name }}</option>
+    {% endfor %}
+  </select>
+  <small class="muted">{{ hint or _("Ctrl/Cmd + clic pour en sélectionner plusieurs.") }}</small>
+  {% else %}
+  <input name="{{ name }}" value="{{ selected|join(', ') }}" placeholder="{{ _('Ids séparés par des virgules (bot hors ligne)') }}">
+  {% if hint %}<small class="muted">{{ hint }}</small>{% endif %}
+  {% endif %}
+</label>
+{% endmacro %}
+
+{% block content %}
+<style>
+  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
+  .table-wrap { width: 0; min-width: calc(100% + 16px); }
+  .form-footer { flex-wrap: wrap; }
+  .back-link { display: inline-flex; margin-bottom: 8px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
+  .back-link:hover { color: var(--foreground); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 16px; align-items: start; }
+  .split > aside { position: sticky; top: 16px; }
+  @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
+  .flash ul { margin: 4px 0 0; padding-left: 18px; }
+  .cc-vars { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
+  .cc-preview .stack { gap: 8px; }
+  #cc-invocation { margin: 0; font-size: var(--fs-caption); line-height: var(--lh-caption); }
+  /* Aperçu Discord : compléments de .dc-preview (socle) */
+  .dc-msg { display: flex; gap: 12px; align-items: flex-start; }
+  .dc-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--fluid-accent); color: #fff; font-variation-settings: var(--w-semibold); }
+  .dc-main { flex: 1; min-width: 0; }
+  .dc-head { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .dc-bot { background: var(--fluid-accent); color: #fff; font-size: 10px; line-height: 15px; padding: 0 4px; border-radius: 3px; font-variation-settings: var(--w-semibold); }
+  .dc-time { color: #949ba4; font-size: 12px; }
+  .dc-text, .dc-embed-desc { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dc-preview .dc-embed { display: grid; gap: 4px; }
+  .dc-embed-title { color: #f2f3f5; font-variation-settings: var(--w-semibold); }
+  .dc-embed img { max-width: 100%; border-radius: 4px; margin-top: 4px; display: block; }
+  .dc-embed-footer { color: #b5bac1; font-size: 12px; }
+  .split .section { grid-template-columns: 1fr; gap: 12px; }
+  [hidden] { display: none !important; }
+</style>
+
+<header class="page-head">
+  <div>
+    <a class="back-link" href="/modules/customcmds">← {{ module.title }}</a>
+    <h1>{{ _('Modifier « %(name)s »', name=cmd.name) if cmd.id else _('Nouvelle commande') }}</h1>
+    <p class="muted">{% if cmd.id %}{{ ngettext('Utilisée %(num)s fois.', 'Utilisée %(num)s fois.', cmd.uses) }}{% else %}{{ _('Réponse automatique à une commande slash ou à préfixe.') }}{% endif %}</p>
+  </div>
+  {% if cmd.id %}<span class="badge {{ 'ok' if cmd.enabled else '' }}">{{ _('Active') if cmd.enabled else _('Inactive') }}</span>{% endif %}
+</header>
+
+{% if errors %}
+<div class="flash error"><span><strong>{{ _('Commande non enregistrée :') }}</strong>
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></span>
+</div>
+{% endif %}
+
+<div class="split">
+<form method="post" action="/modules/customcmds/save" id="cc-form">
+  {% if cmd.id %}<input type="hidden" name="id" value="{{ cmd.id }}">{% endif %}
+
+  <div class="tabs" data-tabs="commande">
+    <button type="button" class="tab" data-tab="commande"><span class="lbl">{{ _('Commande') }}</span></button>
+    <button type="button" class="tab" data-tab="options"><span class="lbl">{{ _('Options et rôles') }}</span></button>
+  </div>
+
+  <div class="card" data-tab-panel="commande">
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Déclenchement') }}</h3><p>{{ _('Le nom de la commande et la façon de l\'appeler.') }}</p></div>
+      <div class="section-body">
+        <div class="row">
+          <label>{{ _('Nom') }}
+            <input name="name" value="{{ cmd.name }}" required maxlength="32" pattern="[\-_\p{L}\p{N}]{1,32}" placeholder="{{ _('ex. regles') }}" autocomplete="off">
+            <small class="muted">{{ _('Minuscules, chiffres, « - » ou « _ » ; 32 caractères au maximum.') }}</small>
+          </label>
+          <label>{{ _('Type') }}
+            <select name="trigger_type" id="cc-trigger">
+              {% for k, v in trigger_types.items() %}<option value="{{ k }}" {{ 'selected' if cmd.trigger_type == k }}>{{ v }}</option>{% endfor %}
+            </select>
+          </label>
+        </div>
+        <label data-show="slash">{{ _('Description (affichée dans Discord pour la commande slash)') }}
+          <input name="description" value="{{ cmd.description }}" maxlength="100" placeholder="{{ _('Commande personnalisée') }}">
+        </label>
+        <label data-show="prefix">{{ _('Alias (commande à préfixe)') }}
+          <input name="aliases" value="{{ cmd.aliases|join(', ') }}" placeholder="{{ _('ex. reglement, rules') }}">
+          <small class="muted">{{ _('Séparés par des virgules. Ex. avec le préfixe « %(prefix)s » : %(prefix)sreglement.', prefix=prefix) }}</small>
+        </label>
+        {{ ui.checkbox("enabled", cmd.enabled, _("Commande active")) }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Réponse') }}</h3><p>{{ _('Texte simple ou embed. Les variables sont remplacées à l\'envoi.') }}</p></div>
+      <div class="section-body">
+        <label>{{ _('Format') }}
+          <select name="response_type" id="cc-response">
+            {% for k, v in response_types.items() %}<option value="{{ k }}" {{ 'selected' if cmd.response_type == k }}>{{ v }}</option>{% endfor %}
+          </select>
+        </label>
+        <label><span id="cc-content-label">{{ _('Message') }}</span>
+          <textarea name="content" rows="5" maxlength="2000" data-preview>{{ cmd.content }}</textarea>
+          <small class="muted" data-show="embed">{{ _('En mode embed : texte facultatif affiché au-dessus de l\'embed.') }}</small>
+        </label>
+        <div class="stack" data-show="embed">
+          <div class="row">
+            <label>{{ _('Titre de l\'embed') }} <input name="embed_title" value="{{ cmd.embed_title }}" maxlength="256" data-preview></label>
+            <label>{{ _('Couleur') }} <input type="color" name="embed_color" value="{{ cmd.embed_color or '#6B97FF' }}" data-preview></label>
+          </div>
+          <label>{{ _('Description de l\'embed') }} <textarea name="embed_description" rows="5" maxlength="4096" data-preview>{{ cmd.embed_description }}</textarea></label>
+          <div class="row">
+            <label>{{ _('URL de l\'image') }} <input name="embed_image_url" value="{{ cmd.embed_image_url }}" placeholder="https://…" data-preview></label>
+            <label>{{ _('Pied de page') }} <input name="embed_footer" value="{{ cmd.embed_footer }}" maxlength="2048" data-preview></label>
+          </div>
+        </div>
+        <p class="cc-vars">
+          {% for k, v in variables.items() %}<span title="{{ v }}"><code>{{ '{' ~ k ~ '}' }}</code> {{ v }}</span>{% endfor %}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-tab-panel="options" hidden>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Options') }}</h3><p>{{ _('Comportement de la réponse et délai entre deux utilisations.') }}</p></div>
+      <div class="section-body">
+        <span data-show="prefix">{{ ui.checkbox("reply", cmd.reply, _("Répondre au message (commande à préfixe)")) }}</span>
+        <span data-show="prefix">{{ ui.checkbox("delete_trigger", cmd.delete_trigger, _("Supprimer le message de la commande (préfixe)")) }}</span>
+        <span data-show="slash">{{ ui.checkbox("ephemeral", cmd.ephemeral, _("Réponse visible uniquement par l'auteur (slash)")) }}</span>
+        {{ ui.checkbox("dm", cmd.dm, _("Envoyer la réponse en message privé")) }}
+        {{ ui.input("cooldown_seconds", cmd.cooldown_seconds, _("Délai de réutilisation par membre (secondes, 0 = aucun)"), type="number") }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Rôles de l\'auteur') }}</h3><p>{{ _('Le rôle du bot doit être au-dessus de ces rôles, avec la permission « Gérer les rôles ». Les utilisations sont notées dans le journal.') }}</p></div>
+      <div class="section-body">
+        {{ multi("add_role_ids", roles, cmd.add_role_ids, _("Ajouter"), "role") }}
+        {{ multi("remove_role_ids", roles, cmd.remove_role_ids, _("Retirer"), "role") }}
+        {{ multi("toggle_role_ids", roles, cmd.toggle_role_ids, _("Basculer (ajoute ou retire)"), "role") }}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Restrictions') }}</h3><p>{{ _('Qui peut utiliser la commande, et où.') }}</p></div>
+      <div class="section-body">
+        {{ multi("allowed_role_ids", roles, cmd.allowed_role_ids, _("Rôles autorisés"), "role", _("Aucun = tout le monde.")) }}
+        {{ multi("allowed_channel_ids", channels, cmd.allowed_channel_ids, _("Salons autorisés"), "channel", _("Aucun = tous les salons.")) }}
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <a class="btn ghost" href="/modules/customcmds">{{ _('Annuler') }}</a>
+    <button class="btn primary">{{ _('Enregistrer la commande') if cmd.id else _('Créer la commande') }}</button>
+  </div>
+</form>
+
+<aside class="card cc-preview">
+  <h2>{{ _('Aperçu') }}</h2>
+  <div class="stack">
+    <label>{{ _('Arguments de test') }}
+      <input id="cc-args" value="{{ _('bonjour tout le monde') }}">
+    </label>
+    <p class="muted" id="cc-invocation"></p>
+    <div class="dc-preview"><div class="dc-msg">
+      <div class="dc-avatar" aria-hidden="true">{{ brand_name[:1] }}</div>
+      <div class="dc-main">
+        <div class="dc-head"><span class="dc-name">{{ brand_name }}</span><span class="dc-bot">BOT</span><span class="dc-time">{{ _('Aujourd\'hui') }}</span></div>
+        <div class="dc-text" id="cc-pv-content"></div>
+        <div class="dc-embed" id="cc-pv-embed" hidden>
+          <div class="dc-embed-title" id="cc-pv-title"></div>
+          <div class="dc-embed-desc" id="cc-pv-desc"></div>
+          <img id="cc-pv-img" alt="" hidden>
+          <div class="dc-embed-footer" id="cc-pv-footer"></div>
+        </div>
+      </div>
+    </div></div>
+    <p class="caption muted" style="margin:0">{{ _('Valeurs d\'exemple à la place des variables.') }}</p>
+  </div>
+</aside>
+</div>
+
+<script>
+(() => {
+  const SAMPLES = {{ samples|tojson }};
+  const PREFIX = {{ prefix|tojson }};
+  const TXT = {
+    above: {{ _('Texte au-dessus de l’embed (facultatif)')|tojson }},
+    message: {{ _('Message')|tojson }},
+    name: {{ _('nom')|tojson }},
+    textOpt: {{ _('texte')|tojson }},
+    usage: {{ _('Utilisation :')|tojson }},
+    or: {{ _('ou')|tojson }},
+    none: {{ _('(aucune réponse : seules les actions de rôles seront exécutées)')|tojson }},
+  };
+  const form = document.getElementById('cc-form');
+  const $ = (id) => document.getElementById(id);
+  const field = (n) => form.elements[n];
+
+  function render(text, args) {
+    const words = args.trim() ? args.trim().split(/\s+/) : [];
+    const values = Object.assign({}, SAMPLES, { args: args.trim() });
+    return (text || '').replace(/\{(\w+)(?::([^{}]*))?\}/g, (m, key, opt) => {
+      if (key === 'random' && opt !== undefined) {
+        const c = opt.split('|');
+        return c[Math.floor(Math.random() * c.length)];
+      }
+      if (opt !== undefined) return m;
+      if (Object.prototype.hasOwnProperty.call(values, key)) return values[key];
+      const a = /^arg([1-9])$/.exec(key);
+      if (a) return words[Number(a[1]) - 1] || '';
+      return m;
+    });
+  }
+
+  function toggleSections() {
+    const t = field('trigger_type').value;
+    const embed = field('response_type').value === 'embed';
+    document.querySelectorAll('[data-show]').forEach((el) => {
+      const what = el.dataset.show;
+      let show = true;
+      if (what === 'slash') show = t === 'slash' || t === 'both';
+      else if (what === 'prefix') show = t === 'prefix' || t === 'both';
+      else if (what === 'embed') show = embed;
+      el.hidden = !show;
+    });
+    $('cc-content-label').textContent = embed ? TXT.above : TXT.message;
+  }
+
+  function preview() {
+    const args = $('cc-args').value;
+    const t = field('trigger_type').value;
+    const name = (field('name').value || TXT.name).trim().toLowerCase();
+    const forms = [];
+    if (t !== 'slash') forms.push(PREFIX + name + ' ' + args);
+    if (t !== 'prefix') forms.push('/' + name + ' ' + TXT.textOpt + ': ' + args);
+    $('cc-invocation').textContent = TXT.usage + ' ' + forms.join('  ' + TXT.or + '  ');
+    const content = render(field('content').value, args);
+    $('cc-pv-content').textContent = content;
+    $('cc-pv-content').hidden = !content;
+    const embed = field('response_type').value === 'embed';
+    $('cc-pv-embed').hidden = !embed;
+    if (embed) {
+      $('cc-pv-embed').style.borderColor = field('embed_color').value;
+      $('cc-pv-title').textContent = render(field('embed_title').value, args);
+      $('cc-pv-desc').textContent = render(field('embed_description').value, args);
+      $('cc-pv-footer').textContent = render(field('embed_footer').value, args);
+      const url = field('embed_image_url').value.trim();
+      const img = $('cc-pv-img');
+      if (/^https?:\/\//.test(url)) { img.src = url; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
+    }
+    if (!content && !embed) { $('cc-pv-content').hidden = false; $('cc-pv-content').textContent = TXT.none; }
+  }
+
+  form.addEventListener('input', preview);
+  form.addEventListener('change', () => { toggleSections(); preview(); });
+  $('cc-args').addEventListener('input', preview);
+  toggleSections();
+  preview();
+})();
+</script>
+{% endblock %}

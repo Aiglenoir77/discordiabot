@@ -1,8 +1,5 @@
 # Contributing
 
-!!! info "Source code to be published soon"
-    The code is not public yet. This page describes how things will work once it opens.
-
 Thank you for helping! The project is AGPL-3.0: every contribution is published under the same licence.
 
 1. Open an issue (bug, idea) or comment on an existing one to avoid duplicate work.

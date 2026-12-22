@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+{% set active = modules | selectattr("name", "in", enabled_modules) | list %}{% set enabled_count = active | length %}
+<header class="hero" data-enter>
+  <span class="badge {{ 'ok' if core.connected else 'error' }} enter-item" style="--i:0">{{ _('Bot en ligne') if core.connected else _('Bot hors ligne') }}</span>
+  <h1 style="margin-top:12px"><span>{{ core.community_name }}</span></h1>
+  <p class="muted enter-item" style="--i:1">
+    {% if guild %}{% set members_html %}<strong data-ticker="{{ guild.member_count or 0 }}">{{ guild.member_count or 0 }}</strong>{% endset %}{% trans members=members_html, enabled=enabled_count, total=modules|length %}Tableau de bord du serveur : {{ members }} membres, {{ enabled }} modules actifs sur {{ total }}.{% endtrans %}
+    {% else %}{{ _("Le bot est hors ligne : les réglages restent modifiables et s'appliquent à son retour.") }}{% endif %}
+  </p>
+  <div class="hero-meta">
+    {% if active | selectattr('name', 'equalto', 'stats') | list %}<a class="btn primary enter-item" style="--i:2" href="/modules/stats">{{ _("Voir les statistiques") }}</a>{% endif %}
+    {% if 'levels' in enabled_modules %}<a class="btn ghost enter-item" style="--i:3" href="/public/levels" target="_blank" rel="noopener">{{ _("Ouvrir le classement public") }}</a>{% endif %}
+  </div>
+</header>
+
+{% if setup_progress %}
+<section class="card" style="margin-bottom:16px" aria-labelledby="t-setup"><div class="card-head" style="margin:0"><div>
+  <h2 id="t-setup">{{ _("Première configuration") }}</h2>
+  <p>{{ _("%(ready)s étapes prêtes sur %(total)s", ready=setup_progress[0], total=setup_progress[1]) }}. {{ _("La page vous guide et vérifie chaque point.") }}</p>
+</div><a class="btn primary" href="/setup">{{ _("Continuer") }}</a></div></section>
+{% endif %}
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _("Membres") }}</div><div class="v">{{ guild.member_count if guild else '–' }}</div></div>
+  <div class="tile"><div class="k">{{ _("Modules actifs") }}</div><div class="v">{{ enabled_count }}<span class="muted" style="font-size:16px"> / {{ modules|length }}</span></div></div>
+  <div class="tile"><div class="k">{{ _("Salons") }}</div><div class="v">{{ guild.channels|length if guild else '–' }}</div></div>
+  <div class="tile"><div class="k">{{ _("Commandes slash") }}</div><div class="v">{{ slash_count }}</div></div>
+</div>
+
+<div class="page-head" style="margin:24px 0 12px"><div><h2>{{ _("Extensions actives") }}</h2></div><a class="btn ghost small" href="/extensions">{{ _("Gérer les extensions") }}</a></div>
+{% if active %}
+<div class="shortcuts">
+  {% for s in nav_sections %}{% for m in s.modules %}<a href="/modules/{{ m.name }}"><span class="module-icon" aria-hidden="true">{{ m.icon }}</span><span>{{ m.title }}</span></a>{% endfor %}{% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="empty-icon">🧩</div><h3>{{ _("Aucune extension active") }}</h3><p>{{ _("Choisissez celles dont votre serveur a besoin : le menu se remplit au fur et à mesure.") }}</p></div>
+{% endif %}
+{% endblock %}

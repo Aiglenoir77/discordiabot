@@ -1,0 +1,60 @@
+{% macro av(p, cls='', link=false) -%}
+{% if link and p.url is defined and p.url and p.tip is defined and p.tip %}<a class="av chl-av {{ cls }}" href="{{ p.url }}" data-tip="{{ p.tip }}" aria-label="{{ _('Fiche du champion %(name)s', name=p.name) }}">{% if p.icon %}<img src="{{ p.icon }}" alt="" loading="lazy" decoding="async">{% else %}{{ p.letter }}{% endif %}</a>
+{%- elif link and p.url is defined and p.url %}<a class="av chl-av {{ cls }}" href="{{ p.url }}" aria-label="{{ _('Fiche du champion %(name)s', name=p.name) }}">{% if p.icon %}<img src="{{ p.icon }}" alt="" loading="lazy" decoding="async">{% else %}{{ p.letter }}{% endif %}</a>
+{%- elif p.tip is defined and p.tip %}<span class="av {{ cls }}" tabindex="0" role="img" data-tip="{{ p.tip }}" aria-label="{{ p.name }}">{% if p.icon %}<img src="{{ p.icon }}" alt="" loading="lazy" decoding="async">{% else %}{{ p.letter }}{% endif %}</span>
+{%- else -%}<span class="av {{ cls }}" aria-hidden="true">{% if p.icon %}<img src="{{ p.icon }}" alt="" loading="lazy" decoding="async">{% else %}{{ p.letter }}{% endif %}</span>{%- endif %}
+{%- endmacro %}
+{% macro chlink(c) -%}{% if c.url %}<a class="chl" href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{%- endmacro %}
+{% macro lvav(p, cls='') -%}
+<span class="bz-lv {{ cls }}">{{ av(p, (cls ~ ' round') if cls else 'round') }}{% if p.level is defined and p.level %}<em class="num">{{ p.level }}</em>{% endif %}</span>
+{%- endmacro %}
+{% macro champ(c, state='', level=None, cls='md') -%}
+<span class="bz-lv bz-ring {{ state }}">{{ av(c, cls ~ ' round') }}{% if level %}<em class="num">{{ level }}</em>{% endif %}</span>
+{%- endmacro %}
+{% macro who(p, sub=None, cls='') -%}
+{% if p.url %}<a class="who" href="{{ p.url }}">{% else %}<span class="who">{% endif %}{{ av(p, cls ~ ' round') }}<span><b>{{ p.name }}</b>{% if sub %}<small>{{ sub }}</small>{% endif %}</span>{% if p.url %}</a>{% else %}</span>{% endif %}
+{%- endmacro %}
+{% macro form(results) -%}
+<span class="form" role="img" aria-label="{{ _('%(results)s victoire(s) sur %(results2)s', results=results|select|list|length, results2=results|length) }}">{% for w in results %}<i class="{{ 'w' if w }}"></i>{% endfor %}</span>
+{%- endmacro %}
+{% macro tier(tier_class, t, label) -%}
+<span class="tier {{ tier_class.get(t or '', '') }}">{{ label }}</span>
+{%- endmacro %}
+{% macro emblem(tier_class, t, label, size='') -%}
+{% set sig = {'IRON': 'F', 'BRONZE': 'B', 'SILVER': 'A', 'GOLD': 'O', 'PLATINUM': 'P', 'EMERALD': _('É'), 'DIAMOND': 'D', 'MASTER': 'M', 'GRANDMASTER': 'GM', 'CHALLENGER': 'C'} -%}
+{% if t and t in sig -%}
+{% set parts = (label or '').split(' ') -%}
+{% set div = parts[-1] if parts|length > 1 and parts[-1] in ['I', 'II', 'III', 'IV'] else '' -%}
+<span class="bz-em {{ tier_class.get(t, '') }} {{ size }}" role="img" aria-label="{{ label }}" title="{{ label }}"><b>{{ sig[t] }}</b>{% if div %}<i>{{ div }}</i>{% endif %}</span>
+{%- else -%}
+<span class="bz-em none {{ size }}" role="img" aria-label="{{ _('Non classé') }}" title="{{ _('Non classé') }}"><b>–</b></span>
+{%- endif %}
+{%- endmacro %}
+{% macro pill(state, text) -%}
+<span class="bz-pill {{ state }}">{{ text }}</span>
+{%- endmacro %}
+{% macro wrbar(w) -%}
+<div class="bar {{ 'good' if w >= 55 else ('bad' if w < 45) }}" role="img" aria-label="{{ _('%(w)s %% de victoires', w=w) }}"><span style="width: {{ w }}%"></span></div>
+{%- endmacro %}
+{% macro wrline(w, detail='') -%}
+<div class="bz-wr"><span><b class="num">{{ w }} %</b>{% if detail %}<em style="font-style:normal">{{ detail }}</em>{% endif %}</span>{{ wrbar(w) }}</div>
+{%- endmacro %}
+{% macro sr(g) -%}
+<span class="bz-sr">{% if g.spells is defined %}{% for s in g.spells %}<i title="{{ s.name }}">{% if s.icon %}<img src="{{ s.icon }}" alt="" loading="lazy">{% endif %}</i>{% endfor %}{% endif %}{% if g.runes is defined %}{% for s in g.runes %}<i class="rn" title="{{ s.title }}">{% if s.icon %}<img src="{{ s.icon }}" alt="" loading="lazy">{% endif %}</i>{% endfor %}{% endif %}</span>
+{%- endmacro %}
+{% macro items(g) -%}
+<span class="bz-it" aria-label="{{ _('Objets') }}">{% set icons = g.item_icons if g.item_icons is defined else [] %}{% for i in range(6) %}{% set ic = icons[i] if i < icons|length else None %}{% set nm = g.item_names[i] if (g.item_names is defined and i < g.item_names|length) else '' %}<i{% if ic %} title="{{ nm or _('Objet inconnu') }}"{% endif %}>{% if ic %}<img src="{{ ic }}" alt="{{ nm or _('Objet inconnu') }}" loading="lazy">{% endif %}</i>{% endfor %}<i>{% if g.trinket_icon is defined and g.trinket_icon %}<img src="{{ g.trinket_icon }}" alt="" loading="lazy">{% endif %}</i></span>
+{%- endmacro %}
+
+{% macro pas(results, cls='') -%}
+<span class="lx-pas {{ cls }}" role="img" aria-label="{{ _('%(wins)s victoire(s) sur %(total)s :', wins=results|select|list|length, total=results|length) }} {% for w in results %}{{ pgettext('bilan', 'V') if w else pgettext('bilan', 'D') }}{{ ' ' if not loop.last }}{% endfor %}">{% for w in results %}<i class="{{ 'w' if w }}" aria-hidden="true">{{ pgettext('bilan', 'V') if w else pgettext('bilan', 'D') }}</i>{% endfor %}</span>
+{%- endmacro %}
+{% macro ring(pct, size='64px', cls='') -%}
+{% set tone = 'hi' if pct >= 55 else ('lo' if pct < 45 else 'mid') -%}
+<span class="lx-ring {{ tone }} {{ cls }}" style="--p: {{ pct }}; --s: {{ size }}" role="img" aria-label="{{ _('%(pct)s %% de victoires', pct=pct) }}"><b>{{ pct }}<small style="font-size:max(.6em, 11px)">%</small></b></span>
+{%- endmacro %}
+{% macro duelcol(title, items, empty, icon, tone='') -%}
+<div class="lx-card flat dl {{ tone }}"><span class="dl-t"><span class="ic ic-{{ icon }}" aria-hidden="true"></span>{{ title }}</span>
+{% if items %}<ol class="dl-l">{% for x in items %}<li><span class="who">{% if x.champ is defined %}{{ av(x.champ, 'sm round', true) }}{% elif x.p is defined %}{{ av(x.p, 'sm round') }}{% endif %}<span><b>{% if x.champ is defined %}{{ chlink(x.champ) }}{% else %}{{ x.p.name }}{% endif %}</b><small class="num">{{ _('%(games)s partie%(s)s', games=x.games, s='s' if x.games > 1) }}</small></span></span>{{ wrline(x.winrate) }}</li>{% endfor %}</ol>
+{% else %}<p class="muted" style="margin:0;font-size:13px">{{ empty }}</p>{% endif %}</div>
+{%- endmacro %}

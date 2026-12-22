@@ -1,0 +1,49 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Recherche de joueur') }}{% endblock %}
+{% block head %}<style>
+  .sr-f { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; max-width: 560px; }
+  .sr-f .fld { position: relative; flex: 1 1 260px; min-width: 0; }
+  .sr-f .fld .ic { position: absolute; left: 16px; top: 50%; margin-top: -.5em; color: var(--hx-muted); font-size: 18px; pointer-events: none; }
+  .sr-f input[type=search] { width: 100%; height: 48px; padding: 0 16px 0 46px !important; border-radius: 999px; border: 1px solid var(--hx-line); background: rgba(19, 29, 45, .9); color: var(--hx-text); font: inherit; font-size: 15px; transition: border-color .18s var(--ui-ease), box-shadow .18s var(--ui-ease); }
+  .sr-f input[type=search]:focus { outline: none; border-color: var(--hx-gold); box-shadow: 0 0 0 3px rgba(200, 170, 110, .16); }
+  .sr-f .lx-btn { border: 1px solid rgba(200, 170, 110, .5); cursor: pointer; font-family: inherit; }
+  .sr-grid { --min: 300px; }
+  .sr-c { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+  .sr-c .who b { font-size: 16px; color: #fff; } .sr-c .who small { font-size: 13px; }
+  .sr-c .go { margin-left: auto; color: var(--hx-muted); font-size: 18px; transition: transform .2s var(--ui-ease), color .2s var(--ui-ease); }
+  a.sr-c:hover .go { color: var(--hx-gold-hi); transform: translateX(3px); }
+  @media (max-width: 640px) { .sr-grid { --min: 100%; } .sr-f input[type=search] { font-size: 16px; } }
+</style>{% endblock %}
+{% set rail_right_title = _('Parcourir') %}
+{% block top %}<header class="lx-head" style="--ha: rgba(79,168,255,.16)">
+  <div class="lx-head-in solo">
+    <div>
+      <span class="lx-kick"><span class="ic ic-search" aria-hidden="true"></span>{{ _('Recherche') }}</span>
+      <h1>{{ _('Recherche de') }} <em>{{ _('joueur') }}</em></h1>
+      <p class="lx-lede">{{ _('Entrez le pseudo ou le Riot ID d\'un membre lié pour ouvrir sa fiche.') }}</p>
+      <form class="sr-f" method="get" action="{{ base }}/recherche" role="search" aria-label="{{ _('Recherche de joueur') }}">
+        <label class="fld"><span class="sr-only">{{ _('Pseudo ou Riot ID') }}</span><span class="ic ic-search" aria-hidden="true"></span><input type="search" name="q" placeholder="{{ _('Pseudo ou Riot ID') }}" maxlength="40" autocomplete="off"{% if q %} value="{{ q }}"{% endif %}></label>
+        <button class="lx-btn" type="submit">{{ _('Chercher le joueur') }}</button>
+      </form>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block rail_right %}<section class="lx-rc"><h2>{{ _('Parcourir') }}</h2><div class="lx-chips"><a class="lx-c" href="{{ base }}">{{ _('Classement') }}</a><a class="lx-c" href="{{ base }}/champions">{{ _('Champions') }}</a><a class="lx-c" href="{{ base }}/ligue">{{ _('Ligue') }}</a><a class="lx-c" href="{{ base }}/stats">{{ _('Stats') }}</a></div></section>{% endblock %}
+{% block content %}
+<section class="lx-blk" aria-label="{{ _('Résultats') }}">
+  {% if not q %}
+  <div class="lx-empty"><span class="ic ic-search" aria-hidden="true"></span><h3>{{ _('Saisissez un pseudo') }}</h3><p>{{ _('Entrez le pseudo ou le Riot ID d\'un membre lié dans la barre de recherche.') }}</p></div>
+  {% elif results %}
+  <div class="lx-sh"><h2>{{ _('Plusieurs joueurs correspondent à « %(q)s »', q=q) }}</h2><span class="sub">{{ _('%(results)s résultat%(s)s', results=results|length, s='s' if results|length > 1) }}</span></div>
+  <div class="lx-grid sr-grid">
+    {% for r in results %}{% if r.url %}<a class="lx-card flat sr-c" href="{{ r.url }}">{{ m.who({'name': r.name, 'url': None, 'icon': r.icon, 'letter': r.letter}, r.riot_id, 'md') }}<span class="go ic ic-arrow" aria-hidden="true"></span></a>{% else %}<div class="lx-card flat sr-c">{{ m.who(r, r.riot_id, 'md') }}</div>{% endif %}{% endfor %}
+  </div>
+  {% else %}
+  <div class="lx-empty"><span class="ic ic-compass" aria-hidden="true"></span><h3>{{ _('Aucun joueur trouvé') }}</h3>
+    <p>{{ _('Aucun membre lié ne correspond à « %(q)s ». Vérifiez l\'orthographe ou essayez le début du pseudo.', q=q) }}</p>
+    <a class="lx-btn ghost" style="margin-top:10px" href="{{ base }}">{{ _('Ouvrir le classement') }}</a></div>
+  {% endif %}
+</section>
+{% endblock %}

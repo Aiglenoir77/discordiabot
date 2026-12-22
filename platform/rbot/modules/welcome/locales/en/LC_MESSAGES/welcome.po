@@ -1,0 +1,217 @@
+# Catalogue de traduction DiscordiaBot (domaine welcome), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: welcome 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-brace-format
+msgid "**{username}** a quitté {server}. Nous sommes maintenant {count}."
+msgstr "**{username}** has left {server}. We are now {count}."
+
+msgid "Afficher l'avatar du membre en vignette (embed)"
+msgstr "Show the member's avatar as a thumbnail (embed)"
+
+msgid "Aperçu"
+msgstr "Preview"
+
+msgid "Arrivée"
+msgstr "Arrival"
+
+msgid "Aujourd'hui"
+msgstr "Today"
+
+msgid "Bienvenue & départs"
+msgstr "Welcome & departures"
+
+#, python-brace-format
+msgid "Bienvenue sur **{server}**, {username} ! N'oublie pas d'accepter le règlement pour accéder au serveur."
+msgstr "Welcome to **{server}**, {username}! Don't forget to accept the rules to get access to the server."
+
+msgid "Bot hors ligne : ids séparés par des virgules."
+msgstr "Bot offline: comma-separated ids."
+
+msgid "Bot hors ligne : le message de test est indisponible."
+msgstr "Bot offline: the test message is unavailable."
+
+msgid "Bot hors ligne : test indisponible"
+msgstr "Bot offline: test unavailable"
+
+msgid "Couleur de l'embed"
+msgstr "Embed colour"
+
+msgid "Ctrl/Cmd + clic pour en choisir plusieurs."
+msgstr "Ctrl/Cmd + click to pick several."
+
+msgid "Départ"
+msgstr "Departure"
+
+msgid "Désactivé"
+msgstr "Disabled"
+
+msgid "Embed (encadré)"
+msgstr "Embed (box)"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+msgid "Envoyer un MP de bienvenue au nouveau membre"
+msgstr "Send a welcome DM to the new member"
+
+msgid "Envoyer un message de test"
+msgstr "Send a test message"
+
+msgid "Envoyer un message quand un membre quitte le serveur"
+msgstr "Send a message when a member leaves the server"
+
+msgid "Envoyer un message quand un membre rejoint le serveur"
+msgstr "Send a message when a member joins the server"
+
+msgid "Envoyé au nouveau membre, sauf s'il a fermé ses messages privés."
+msgstr "Sent to the new member, unless they closed their DMs."
+
+#, python-format
+msgid "Erreur Discord : %(error)s"
+msgstr "Discord error: %(error)s"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Ignorer les bots (pas de message ni de rôle)"
+msgstr "Ignore bots (no message and no role)"
+
+msgid "Impossible de récupérer le propriétaire du serveur."
+msgstr "Could not find the server owner."
+
+msgid "Laisser vide si la validation du règlement donne déjà le rôle Membre."
+msgstr "Leave empty if accepting the rules already gives the Member role."
+
+msgid "Le bot est hors ligne : impossible d'envoyer le test pour le moment."
+msgstr "The bot is offline: the test cannot be sent right now."
+
+msgid "Le message d'arrivée est vide."
+msgstr "The arrival message is empty."
+
+msgid "Message d'arrivée"
+msgstr "Arrival message"
+
+msgid "Message d'arrivée et de départ, MP de bienvenue et rôles automatiques."
+msgstr "Arrival and departure messages, welcome DM and automatic roles."
+
+msgid "Message de départ"
+msgstr "Departure message"
+
+#, python-format
+msgid "Message de test envoyé (au nom de %(name)s)."
+msgstr "Test message sent (as %(name)s)."
+
+msgid "Message privé"
+msgstr "Direct message"
+
+msgid "Mon Serveur"
+msgstr "My Server"
+
+msgid "Permission refusée : le bot doit pouvoir écrire dans le salon de bienvenue."
+msgstr "Permission denied: the bot must be able to write in the welcome channel."
+
+msgid "Poste le message d'arrivée comme si le propriétaire venait d'arriver"
+msgstr "Posts the arrival message as if the owner had just arrived"
+
+msgid "Publié quand un membre quitte le serveur."
+msgstr "Posted when a member leaves the server."
+
+msgid "Publié quand un membre rejoint le serveur."
+msgstr "Posted when a member joins the server."
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages de bienvenue enregistrés."
+msgstr "Welcome settings saved."
+
+msgid "Réglages enregistrés, avec des valeurs d'exemple à la place des variables."
+msgstr "Saved settings, with sample values in place of the variables."
+
+msgid "Rôles automatiques"
+msgstr "Automatic roles"
+
+msgid "Rôles automatiques à l'arrivée"
+msgstr "Automatic roles on arrival"
+
+msgid "Rôles donnés à l'arrivée"
+msgstr "Roles given on arrival"
+
+msgid "Rôles donnés à l'arrivée (ids)"
+msgstr "Roles given on arrival (ids)"
+
+msgid "Salon de bienvenue"
+msgstr "Welcome channel"
+
+msgid "Salon de bienvenue introuvable : vérifie le salon choisi."
+msgstr "Welcome channel not found: check the selected channel."
+
+msgid "Salon des départs"
+msgstr "Departures channel"
+
+#, python-brace-format
+msgid ""
+"Salut {user}, bienvenue parmi nous ! Tu es notre **{count}e** membre 🎉\n"
+"Pense à lire et accepter le règlement pour accéder à tout le serveur."
+msgstr ""
+"Hi {user}, welcome among us! You are our **#{count}** member 🎉\n"
+"Remember to read and accept the rules to access the whole server."
+
+msgid "Serveur introuvable."
+msgstr "Server not found."
+
+msgid "Texte"
+msgstr "Text"
+
+msgid "Texte du MP"
+msgstr "DM text"
+
+msgid "Texte simple"
+msgstr "Plain text"
+
+msgid "Titre de l'embed"
+msgstr "Embed title"
+
+msgid "Utilisables dans tous les textes ci-dessus."
+msgstr "Usable in all the texts above."
+
+msgid "Variables"
+msgstr "Variables"
+
+msgid "mention du membre (@pseudo)"
+msgstr "member mention (@name)"
+
+msgid "nom du membre, sans mention"
+msgstr "member name, without a mention"
+
+msgid "nom du serveur"
+msgstr "server name"
+
+msgid "nombre de membres du serveur"
+msgstr "number of server members"
+
+#, python-brace-format
+msgid "{user} n'a plus d'intérêt ici : préférer {username}."
+msgstr "{user} is not useful here: prefer {username}."
+
+msgid "« Envoyer un message de test » poste ce message comme si le propriétaire venait d'arriver."
+msgstr "\"Send a test message\" posts this message as if the owner had just arrived."
+
+#, python-brace-format
+msgid "👋 Bienvenue sur {server} !"
+msgstr "👋 Welcome to {server}!"
+

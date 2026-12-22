@@ -1,0 +1,430 @@
+# Catalogue de traduction DiscordiaBot (domaine stats), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: stats 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language: en\n"
+"Language-Team: DiscordiaBot contributors\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(joins)s arrivée(s) · %(leaves)s départ(s)"
+msgstr "%(joins)s join(s) · %(leaves)s leave(s)"
+
+#, python-format
+msgid "%(n)s membres sur le serveur"
+msgstr "%(n)s members on the server"
+
+#, python-format
+msgid "%(n)s message(s) récent(s) en attente d'écriture (toutes les 60 s)."
+msgstr "%(n)s recent message(s) waiting to be written (every 60 s)."
+
+msgid "1 an"
+msgstr "1 year"
+
+msgid "10 minutes minimum (limite Discord)."
+msgstr "10 minutes minimum (Discord limit)."
+
+msgid "30 jours"
+msgstr "30 days"
+
+msgid "7 jours"
+msgstr "7 days"
+
+msgid "90 jours"
+msgstr "90 days"
+
+#, python-format
+msgid "<#%(channel)s> (%(n)s messages)"
+msgstr "<#%(channel)s> (%(n)s messages)"
+
+msgid "Activité"
+msgstr "Activity"
+
+msgid "Activité par jour et par heure"
+msgstr "Activity by day and hour"
+
+msgid "Ajouter le compteur"
+msgstr "Add the counter"
+
+msgid "Arrêter de mettre à jour ce salon ? Il ne sera pas supprimé de Discord."
+msgstr "Stop updating this channel? It will not be deleted from Discord."
+
+msgid "Aucun salon compteur"
+msgstr "No counter channel"
+
+msgid "Aucun salon vocal disponible."
+msgstr "No voice channel available."
+
+msgid "Bot hors ligne"
+msgstr "Bot offline"
+
+msgid "Bot hors ligne : liste des salons indisponible."
+msgstr "Bot offline: channel list unavailable."
+
+msgid "Catégorie"
+msgstr "Category"
+
+msgid "Catégorie introuvable."
+msgstr "Category not found."
+
+msgid "Ce salon est déjà un compteur."
+msgstr "This channel is already a counter."
+
+msgid "Ce salon n'a pas été créé par le module : il ne sera pas supprimé."
+msgstr "This channel was not created by the module: it will not be deleted."
+
+msgid "Cette catégorie contient un salon protégé : choisissez-en une autre."
+msgstr "This category contains a protected channel: choose another one."
+
+msgid "Cette commande s'utilise uniquement sur un serveur."
+msgstr "This command can only be used in a server."
+
+msgid "Choisissez un salon vocal existant (hors catégorie Stats)."
+msgstr "Choose an existing voice channel (outside the Stats category)."
+
+msgid "Classements"
+msgstr "Rankings"
+
+msgid "Compteur ajouté : le salon sera renommé à la prochaine mise à jour."
+msgstr "Counter added: the channel will be renamed at the next update."
+
+msgid "Compteur introuvable."
+msgstr "Counter not found."
+
+msgid "Compteur retiré (le salon Discord est conservé)."
+msgstr "Counter removed (the Discord channel is kept)."
+
+msgid "Conservation"
+msgstr "Retention"
+
+msgid "Conservation des données (jours)"
+msgstr "Data retention (days)"
+
+msgid "Crée un salon compteur ci-dessous, ou transforme un salon vocal existant."
+msgstr "Create a counter channel below, or turn an existing voice channel into one."
+
+msgid "Créer un salon compteur"
+msgstr "Create a counter channel"
+
+msgid "Dernière mise à jour"
+msgstr "Last update"
+
+msgctxt "jour de la semaine"
+msgid "Dim"
+msgstr "Sun"
+
+#, python-format
+msgid "Du %(start)s au %(end)s"
+msgstr "From %(start)s to %(end)s"
+
+msgid "Enregistrer"
+msgstr "Save"
+
+msgid "Enregistrer les réglages"
+msgstr "Save settings"
+
+#, python-format
+msgid "Erreur Discord : %(err)s"
+msgstr "Discord error: %(err)s"
+
+msgid "Exemple :"
+msgstr "Example:"
+
+msgid "Exporter en CSV"
+msgstr "Export as CSV"
+
+msgid "Fréquence maximale des renommages."
+msgstr "Maximum renaming frequency."
+
+msgid "Intervalle des compteurs (minutes)"
+msgstr "Counter interval (minutes)"
+
+#, python-format
+msgid "Intervalle des compteurs : entre %(min)s et 1440 minutes (limite Discord des renommages)."
+msgstr "Counter interval: between %(min)s and 1440 minutes (Discord renaming limit)."
+
+msgctxt "jour de la semaine"
+msgid "Jeu"
+msgstr "Thu"
+
+msgid "Le bot est hors ligne : création impossible."
+msgstr "The bot is offline: creation is not possible."
+
+msgid "Le bot est hors ligne : liste des salons vocaux indisponible."
+msgstr "The bot is offline: voice channel list unavailable."
+
+msgid "Le bot est hors ligne : suppression impossible."
+msgstr "The bot is offline: deletion is not possible."
+
+msgid "Le module Statistiques est désactivé."
+msgstr "The Statistics module is disabled."
+
+#, python-format
+msgid "Le modèle de nom dépasse %(max)s caractères."
+msgstr "The name template exceeds %(max)s characters."
+
+msgid "Le modèle de nom est vide."
+msgstr "The name template is empty."
+
+msgid "Le salon est renommé à la prochaine mise à jour."
+msgstr "The channel is renamed at the next update."
+
+msgid "Les statistiques plus anciennes sont supprimées une fois par jour (7 à 3650)."
+msgstr "Older statistics are deleted once a day (7 to 3650)."
+
+msgctxt "jour de la semaine"
+msgid "Lun"
+msgstr "Mon"
+
+msgctxt "jour de la semaine"
+msgid "Mar"
+msgstr "Tue"
+
+#, python-format
+msgid "Membres (%(period)s)"
+msgstr "Members (%(period)s)"
+
+msgid "Membres actifs"
+msgstr "Active members"
+
+msgid "Membres sur le serveur"
+msgstr "Members on the server"
+
+msgctxt "jour de la semaine"
+msgid "Mer"
+msgstr "Wed"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Messages par jour"
+msgstr "Messages per day"
+
+#, python-format
+msgid "Messages par jour (%(period)s)"
+msgstr "Messages per day (%(period)s)"
+
+#, python-format
+msgid "Messages par jour de la semaine et par heure (%(period)s)"
+msgstr "Messages by day of the week and hour (%(period)s)"
+
+msgid "Messages sur la période"
+msgstr "Messages over the period"
+
+msgid "Messages, heure de Paris ; plus la case est intense, plus il y a d'activité"
+msgstr "Messages, Paris time; the more intense the cell, the more activity"
+
+msgid "Messages, vocal, arrivées et départs : tableau de bord graphique, export CSV et salons compteurs."
+msgstr "Messages, voice, joins and leaves: graphical dashboard, CSV export and counter channels."
+
+msgid "Minutes de vocal par jour"
+msgstr "Voice minutes per day"
+
+#, python-format
+msgid "Minutes de vocal par jour (%(period)s)"
+msgstr "Voice minutes per day (%(period)s)"
+
+msgid "Minutes sur la période"
+msgstr "Minutes over the period"
+
+msgid "Modèle de nom"
+msgstr "Name template"
+
+msgid "Modèle enregistré."
+msgstr "Template saved."
+
+msgid "Pas encore de données"
+msgstr "No data yet"
+
+msgid "Permission « Gérer les salons » manquante."
+msgstr "The “Manage Channels” permission is missing."
+
+msgid "Période"
+msgstr "Period"
+
+msgid "Retirer"
+msgstr "Remove"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Réglages enregistrés."
+msgstr "Settings saved."
+
+msgid "Résumé de l'activité du serveur sur les 7 derniers jours."
+msgstr "Summary of server activity over the last 7 days."
+
+#, python-format
+msgid "Rétention invalide : entre %(min)s et %(max)s jours."
+msgstr "Invalid retention: between %(min)s and %(max)s days."
+
+msgid "Salon"
+msgstr "Channel"
+
+msgid "Salon compteur (statistiques)"
+msgstr "Counter channel (statistics)"
+
+msgid "Salon compteur créé depuis le tableau de bord"
+msgstr "Counter channel created from the dashboard"
+
+msgid "Salon compteur supprimé depuis le tableau de bord"
+msgstr "Counter channel deleted from the dashboard"
+
+msgid "Salon compteur supprimé."
+msgstr "Counter channel deleted."
+
+#, python-format
+msgid "Salon compteur « %(name)s » créé."
+msgstr "Counter channel “%(name)s” created."
+
+msgid "Salon protégé : suppression refusée."
+msgstr "Protected channel: deletion refused."
+
+msgid "Salon vocal"
+msgstr "Voice channel"
+
+msgid "Salon vocal verrouillé : personne ne peut s'y connecter."
+msgstr "Locked voice channel: nobody can connect to it."
+
+msgid "Salons compteurs"
+msgstr "Counter channels"
+
+msgctxt "jour de la semaine"
+msgid "Sam"
+msgstr "Sat"
+
+msgid "Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des messages."
+msgstr "Only aggregated counters are stored (day, channel, member, count): never message content."
+
+msgid "Statistiques du serveur"
+msgstr "Server statistics"
+
+#, python-format
+msgid "Supprimer définitivement le salon « %(name)s » de Discord ?"
+msgstr "Permanently delete the channel “%(name)s” from Discord?"
+
+msgid "Supprimer le salon"
+msgstr "Delete the channel"
+
+msgid "Temps cumulé des membres connectés"
+msgstr "Combined time of connected members"
+
+msgid "Top 10 des membres"
+msgstr "Top 10 members"
+
+msgid "Top 10 des membres (messages)"
+msgstr "Top 10 members (messages)"
+
+msgid "Top 10 des salons"
+msgstr "Top 10 channels"
+
+msgid "Top 10 en vocal"
+msgstr "Top 10 in voice"
+
+msgid "Total en fin de journée"
+msgstr "Total at the end of the day"
+
+msgid "Tous salons confondus"
+msgstr "All channels combined"
+
+msgid "Un salon vocal dont le nom affiche une valeur du serveur. Variables :"
+msgstr "A voice channel whose name shows a server value. Variables:"
+
+msgid "Utiliser un salon vocal existant"
+msgstr "Use an existing voice channel"
+
+#, python-format
+msgid "Variable inconnue : %(vars)s"
+msgstr "Unknown variable: %(vars)s"
+
+msgid "Variation sur la période"
+msgstr "Change over the period"
+
+msgctxt "jour de la semaine"
+msgid "Ven"
+msgstr "Fri"
+
+msgid "Vocal"
+msgstr "Voice"
+
+msgid "au moins un message ou une minute de vocal"
+msgstr "at least one message or one voice minute"
+
+msgid "bots exclus"
+msgstr "bots excluded"
+
+msgid "compteur"
+msgstr "counter"
+
+msgid "créé par le bot"
+msgstr "created by the bot"
+
+msgid "jamais"
+msgstr "never"
+
+msgid "membres"
+msgstr "members"
+
+msgid "messages"
+msgstr "messages"
+
+msgid "min"
+msgstr "min"
+
+msgid "permission « Gérer les salons » manquante"
+msgstr "the “Manage Channels” permission is missing"
+
+msgid "salon AFK exclu"
+msgstr "AFK channel excluded"
+
+msgid "salon introuvable"
+msgstr "channel not found"
+
+msgid "salon protégé : ignoré"
+msgstr "protected channel: ignored"
+
+msgid "Évolution du nombre de membres"
+msgstr "Member count over time"
+
+msgid "— aucune —"
+msgstr "— none —"
+
+#, python-format
+msgid ""
+"— mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2"
+" par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés."
+msgstr ""
+"— updated at most every %(n)s min, only when the value changes (Discord limits renaming to 2 per 10 minutes"
+" per channel). Protected channels are never used."
+
+msgid "🏆 Salon le plus actif"
+msgstr "🏆 Most active channel"
+
+msgid "💬 Messages"
+msgstr "💬 Messages"
+
+#, python-format
+msgid "📈 Statistiques des %(days)s derniers jours"
+msgstr "📈 Statistics for the last %(days)s days"
+
+msgid "📤 Départs"
+msgstr "📤 Leaves"
+
+msgid "📥 Arrivées"
+msgstr "📥 Joins"
+
+msgid "🔊 Vocal"
+msgstr "🔊 Voice"
+
+msgid "🙋 Membres actifs"
+msgstr "🙋 Active members"
+

@@ -1,0 +1,523 @@
+# Catalogue de traduction DiscordiaBot (domaine alerts), licence AGPL-3.0.
+# Les msgids sont le texte français du code.
+msgid ""
+msgstr ""
+"Project-Id-Version: alerts 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-01-01 00:00+0000\n"
+"Last-Translator: DiscordiaBot contributors\n"
+"Language-Team: DiscordiaBot contributors\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid "%(n)s contrôles consécutifs ont échoué."
+msgstr ""
+
+#, python-format
+msgid "%(num)s dernier élément trouvé."
+msgid_plural "%(num)s derniers éléments trouvés."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "(sans titre)"
+msgstr ""
+
+msgid "@rôle"
+msgstr ""
+
+msgid "Abonnement"
+msgstr ""
+
+msgid "Abonnement actif"
+msgstr ""
+
+msgid "Abonnement introuvable."
+msgstr ""
+
+msgid "Abonnements"
+msgstr ""
+
+msgid "Activation"
+msgstr ""
+
+msgid "Activer"
+msgstr ""
+
+msgid "Activer l'abonnement"
+msgstr ""
+
+#, python-format
+msgid "Ajouter %(type)s"
+msgstr ""
+
+msgid "Ajouter un abonnement"
+msgstr ""
+
+msgid "Ajouter un embed (titre, miniature, couleur de la plateforme)"
+msgstr ""
+
+msgid ""
+"Ajoutez une chaîne YouTube, une chaîne Twitch ou un flux RSS : le bot publie chaque nouveauté dans le salon"
+" choisi."
+msgstr ""
+
+msgid "Alertes Twitch / YouTube / RSS"
+msgstr ""
+
+msgid "Annonce automatiquement les nouvelles vidéos YouTube, les lives Twitch et les articles de flux RSS."
+msgstr ""
+
+msgid "Annuler"
+msgstr ""
+
+msgid "Aperçu du message"
+msgstr ""
+
+msgid "Aucun abonnement pour l'instant"
+msgstr ""
+
+msgid "Aucune"
+msgstr ""
+
+msgid "Aucune publication pour l'instant"
+msgstr ""
+
+msgid "Bot hors ligne"
+msgstr ""
+
+msgid "Chaque alerte publiée (ou en erreur) sur Discord est consignée ici."
+msgstr ""
+
+msgid "Chaînes YouTube, Twitch et flux RSS surveillés par le bot."
+msgstr ""
+
+msgid "Choisissez le rôle à mentionner."
+msgstr ""
+
+msgid "Choisissez le salon où publier les alertes."
+msgstr ""
+
+msgid "Contrôle des flux"
+msgstr ""
+
+msgid "Créer l'abonnement"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Dernier contrôle"
+msgstr ""
+
+msgid "Désactiver"
+msgstr ""
+
+msgid "Désactiver l'abonnement"
+msgstr ""
+
+msgid "Détail"
+msgstr ""
+
+msgid "Effacer les identifiants Twitch enregistrés"
+msgstr ""
+
+msgid "En live actuellement."
+msgstr ""
+
+msgid "Enregistrer l'abonnement"
+msgstr ""
+
+msgid "Enregistrer les réglages"
+msgstr ""
+
+msgid "Erreur"
+msgstr ""
+
+msgid "Ex. le nom de la chaîne. Par défaut : la source."
+msgstr ""
+
+msgid "Historique"
+msgstr ""
+
+msgid "Identifiant d'abonnement invalide."
+msgstr ""
+
+msgid "Identifiant de chaîne (UC…), @nom ou URL de la chaîne (youtube.com/@nom)."
+msgstr ""
+
+msgid "Identifiants Twitch"
+msgstr ""
+
+msgid ""
+"Identifiants Twitch absents : cet abonnement restera inactif tant que le Client ID et le Client Secret ne "
+"sont pas renseignés dans les réglages du module."
+msgstr ""
+
+msgid ""
+"Identifiants Twitch absents : les alertes Twitch sont inactives. Renseignez le Client ID et le Client "
+"Secret dans l'onglet Réglages."
+msgstr ""
+
+msgid "Ignorer les Shorts"
+msgstr ""
+
+#, python-format
+msgid "Impossible de trouver la chaîne YouTube « %(src)s » : %(err)s."
+msgstr ""
+
+msgid "Intervalle de contrôle (minutes)"
+msgstr ""
+
+msgid "Jeu"
+msgstr ""
+
+msgid "L'URL du flux doit commencer par http:// ou https://."
+msgstr ""
+
+msgid "L'abonnement n'a pas été enregistré :"
+msgstr ""
+
+msgid "L'identifiant du salon est invalide."
+msgstr ""
+
+#, python-format
+msgid "L'intervalle doit être compris entre %(min)s et %(max)s minutes."
+msgstr ""
+
+msgid "L'intervalle doit être un nombre entier de minutes."
+msgstr ""
+
+msgid "La chaîne n'est pas en live : rien à publier."
+msgstr ""
+
+msgid "La chaîne n'est pas en live actuellement."
+msgstr ""
+
+msgid "La plateforme et la chaîne ou le flux à surveiller."
+msgstr ""
+
+msgid "La source est obligatoire."
+msgstr ""
+
+msgid "Laisser vide pour le modèle par défaut."
+msgstr ""
+
+msgid "Le bot est hors ligne : publication impossible."
+msgstr ""
+
+msgid "Le flux ne contient aucun élément."
+msgstr ""
+
+msgid "Le live est terminé"
+msgstr ""
+
+msgid "Le module est désactivé : activez-le pour publier."
+msgstr ""
+
+#, python-format
+msgid "Le modèle de message dépasse %(max)s caractères."
+msgstr ""
+
+msgid "Le salon qui reçoit les alertes et la mention éventuelle."
+msgstr ""
+
+msgid "Les flux YouTube et RSS sont mis à jour par leurs sites toutes les 5 à 15 minutes environ."
+msgstr ""
+
+msgid "Mention"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+#, python-format
+msgid "Minimum %(n)s minutes."
+msgstr ""
+
+msgid "Modifier l'abonnement"
+msgstr ""
+
+msgid "Modifier le message à la fin du live (« Le live est terminé »)"
+msgstr ""
+
+msgid "Modèle du message"
+msgstr ""
+
+msgid "Nom affiché"
+msgstr ""
+
+msgid "Nom de chaîne Twitch invalide (lettres, chiffres et _ uniquement)."
+msgstr ""
+
+msgid "Nom de la chaîne Twitch (ex. « zerator ») ou son URL."
+msgstr ""
+
+msgid "Non renseigné."
+msgstr ""
+
+msgid "Nouvel abonnement"
+msgstr ""
+
+msgid "Nécessaires pour les alertes Twitch. Créez une application sur"
+msgstr ""
+
+msgid "Par défaut :"
+msgstr ""
+
+msgid "Plateforme"
+msgstr ""
+
+msgid "Publication"
+msgstr ""
+
+msgid "Publier ce message sur Discord ?"
+msgstr ""
+
+msgid "Publier le dernier élément sur Discord"
+msgstr ""
+
+msgid "Renseignez les identifiants Twitch dans les réglages : sans eux, les alertes Twitch restent inactives."
+msgstr ""
+
+msgid "Récupération immédiate du flux, sans rien publier ni marquer comme vu."
+msgstr ""
+
+#, python-format
+msgid "Récupération impossible : %(err)s"
+msgstr ""
+
+msgid "Récupérer le flux et prévisualiser le message, avec publication possible"
+msgstr ""
+
+msgid "Réglages"
+msgstr ""
+
+msgid "Réglages enregistrés."
+msgstr ""
+
+msgid "Rôle à mentionner"
+msgstr ""
+
+msgid "Salon"
+msgstr ""
+
+msgid "Salon des alertes"
+msgstr ""
+
+msgid "Short"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Source YouTube invalide : indiquez un identifiant de chaîne (UC…), un @nom ou l'URL de la chaîne."
+msgstr ""
+
+msgid "Statut"
+msgstr ""
+
+msgid "Supprimer"
+msgstr ""
+
+#, python-format
+msgid "Supprimer définitivement l'abonnement « %(name)s » ?"
+msgstr ""
+
+#, python-format
+msgid "Test : %(name)s"
+msgstr ""
+
+msgid "Tester le flux"
+msgstr ""
+
+msgid "Type d'abonnement inconnu."
+msgstr ""
+
+msgid "URL de redirection :"
+msgstr ""
+
+msgid "URL du flux RSS ou Atom (https://…)."
+msgstr ""
+
+msgid "Un abonnement inactif est conservé mais n'est plus contrôlé."
+msgstr ""
+
+msgid "Un rôle…"
+msgstr ""
+
+msgid "Variables :"
+msgstr ""
+
+#, python-format
+msgid "XML illisible : %(err)s"
+msgstr ""
+
+msgid "catégorie « Chat Bot » ou « Other »), puis copiez le Client ID et générez un secret."
+msgstr ""
+
+msgid "ce document n'est ni un flux RSS ni un flux Atom"
+msgstr ""
+
+msgid "délai dépassé (15 s)"
+msgstr ""
+
+msgid "embed"
+msgstr ""
+
+msgid "en attente du premier contrôle"
+msgstr ""
+
+msgid "en live"
+msgstr ""
+
+msgid "erreur"
+msgstr ""
+
+#, python-format
+msgid "erreur (%(n)s×) : %(err)s"
+msgstr ""
+
+#, python-format
+msgid "erreur Discord %(status)s : %(text)s"
+msgstr ""
+
+#, python-format
+msgid "erreur inattendue : %(err)s"
+msgstr ""
+
+#, python-format
+msgid "erreur réseau : %(err)s"
+msgstr ""
+
+#, python-format
+msgid "flux refusé : %(err)s"
+msgstr ""
+
+msgid "identifiant de chaîne introuvable dans la page YouTube"
+msgstr ""
+
+msgid "identifiants Twitch manquants"
+msgstr ""
+
+msgid "identifiants Twitch manquants (voir les réglages)"
+msgstr ""
+
+msgid "identifiants Twitch refusés (Client ID ou secret incorrect)"
+msgstr ""
+
+msgid "inactif"
+msgstr ""
+
+msgid "jamais"
+msgstr ""
+
+#, python-format
+msgid "le serveur a répondu HTTP %(status)s"
+msgstr ""
+
+msgid "live terminé"
+msgstr ""
+
+msgid "non renseigné"
+msgstr ""
+
+#, python-format
+msgid "obtention du jeton Twitch impossible (HTTP %(status)s)"
+msgstr ""
+
+msgid "permissions insuffisantes dans le salon"
+msgstr ""
+
+msgid "publié"
+msgstr ""
+
+msgid "publié (test)"
+msgstr ""
+
+msgid "réponse trop volumineuse"
+msgstr ""
+
+msgid "salon introuvable"
+msgstr ""
+
+msgid "sans Shorts"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{mention} **{name}** a publié une nouvelle vidéo : **{title}**\n"
+"{url}"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{mention} **{name}** est en live sur Twitch : **{title}** ({game})\n"
+"{url}"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"{mention} Nouvel article sur **{name}** : **{title}**\n"
+"{url}"
+msgstr ""
+
+#, python-format
+msgid "« %(name)s » activé."
+msgstr ""
+
+#, python-format
+msgid ""
+"« %(name)s » ajouté. Au premier contrôle, les éléments existants sont marqués comme déjà vus : seules les "
+"nouveautés seront annoncées."
+msgstr ""
+
+#, python-format
+msgid "« %(name)s » désactivé."
+msgstr ""
+
+#, python-format
+msgid "« %(name)s » enregistré."
+msgstr ""
+
+#, python-format
+msgid "« %(name)s » supprimé."
+msgstr ""
+
+#, python-format
+msgid "« %(title)s » publié."
+msgstr ""
+
+msgid "Échec de la publication (voir l'historique)."
+msgstr ""
+
+#, python-format
+msgid "Échec de la récupération : %(err)s"
+msgstr ""
+
+msgid "Élément"
+msgstr ""
+
+msgid "•••• enregistré"
+msgstr ""
+
+msgid "•••• enregistré — laissez vide pour le conserver."
+msgstr ""
+
+msgid "← Retour à la liste"
+msgstr ""
+
+#, python-format
+msgid "📡 Alerte %(type)s : %(status)s"
+msgstr ""
+
+msgid "📡 Alerte en échec"
+msgstr ""
+
+#, python-format
+msgid "📴 Le live est terminé — **%(name)s**"
+msgstr ""
+

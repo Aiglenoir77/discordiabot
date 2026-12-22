@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  .tab-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+  .rm-actions { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; justify-content: flex-end; }
+  .rm-actions form { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+  .rm-actions label.check { font-size: var(--fs-caption); }
+  .rm-sub { display: block; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; }
+</style>
+{{ ui.module_header(module, enabled) }}
+{% if not core.connected %}<div class="flash info"><span>{{ _('Bot hors ligne : publication et suppression des messages indisponibles.') }}</span></div>{% endif %}
+
+<div class="tabs" data-tabs="rolemenus">
+  <button type="button" class="tab" data-tab="menus"><span class="lbl">{{ _("Menus") }}</span>{% if menus %}<span class="tab-n">{{ menus|length }}</span>{% endif %}</button>
+  <button type="button" class="tab" data-tab="aide"><span class="lbl">{{ _("Bon à savoir") }}</span></button>
+</div>
+
+<section class="card" data-tab-panel="menus">
+  <div class="card-head">
+    <div><h2>{{ _('Menus de rôles') }}</h2><small class="muted">{{ _('Clique sur un menu pour le modifier, puis publie-le dans un salon.') }}</small></div>
+    {% if menus %}<a class="btn primary" href="/modules/{{ module.name }}/new">{{ _("Créer un menu") }}</a>{% endif %}
+  </div>
+  {% if menus %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>{{ _('Nom') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Style') }}</th><th>{{ _('Options') }}</th><th>{{ _('Message') }}</th><th></th></tr></thead>
+      <tbody>
+      {% for m in menus %}
+        <tr data-href="/modules/{{ module.name }}/{{ m.id }}">
+          <td><a href="/modules/{{ module.name }}/{{ m.id }}"><strong>{{ m.name }}</strong></a>
+            {% if not m.enabled %}<span class="badge error">{{ _("inactif") }}</span>{% endif %}
+            <small class="muted rm-sub">{{ modes.get(m.mode, m.mode) }}</small></td>
+          <td>{% if m.channel_id %}#{{ m.channel_name or m.channel_id }}{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td>{{ styles.get(m.style, m.style) }}</td>
+          <td>{{ m.option_count }}</td>
+          <td>{% if m.message_id %}<span class="badge ok">{{ _("publié") }}</span>{% if m.link %} <a href="{{ m.link }}" target="_blank" rel="noopener">{{ _("voir") }}</a>{% endif %}
+              {% else %}<span class="badge info">{{ _("non publié") }}</span>{% endif %}</td>
+          <td>
+            <div class="rm-actions">
+              <form method="post" action="/modules/{{ module.name }}/{{ m.id }}/publish">
+                <button class="btn small" {{ 'disabled' if not core.connected }}>{{ _('Mettre à jour le message') if m.message_id else _('Publier le menu') }}</button>
+              </form>
+              <form method="post" action="/modules/{{ module.name }}/{{ m.id }}/duplicate"><button class="btn small ghost">{{ _("Dupliquer") }}</button></form>
+              <form method="post" action="/modules/{{ module.name }}/{{ m.id }}/delete" data-confirm="{{ _('Supprimer le menu « %(name)s » et son message Discord ?', name=m.name) if m.message_id else _('Supprimer le menu « %(name)s » ?', name=m.name) }}" onsubmit="return confirm(this.dataset.confirm);">
+                {% if m.message_id %}<input type="hidden" name="delete_message" value="on">{% endif %}
+                <button class="btn small danger">{{ _("Supprimer") }}</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">{{ module.icon }}</div>
+    <h3>{{ _('Aucun menu pour le moment') }}</h3>
+    <p>{{ _('Crée un menu, ajoute des rôles (boutons, menu déroulant ou réactions), puis publie-le dans un salon.') }}</p>
+    <a class="btn primary" href="/modules/{{ module.name }}/new">{{ _('Créer un menu') }}</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card" data-tab-panel="aide">
+  <div class="section">
+    <div class="section-head"><h3>{{ _('Permissions') }}</h3><p>{{ _('À vérifier une fois dans les réglages du serveur.') }}</p></div>
+    <div class="section-body">
+      <p class="muted" style="margin:0">{% trans %}Le bot a besoin de la permission <strong>Gérer les rôles</strong>, et son rôle doit être <strong>au-dessus</strong> des rôles proposés dans la liste des rôles du serveur.{% endtrans %}</p>
+      <p class="muted" style="margin:0">{% trans %}Style réactions : permission <strong>Ajouter des réactions</strong> (et <strong>Gérer les messages</strong> pour retirer les réactions en mode unique).{% endtrans %}</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h3>{{ _('Mises à jour') }}</h3><p>{{ _("Le message publié n'est pas modifié automatiquement.") }}</p></div>
+    <div class="section-body">
+      <p class="muted" style="margin:0">{% trans %}Après une modification, clique sur <strong>Mettre à jour</strong> pour rafraîchir le message publié. Les boutons existants restent fonctionnels.{% endtrans %}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
