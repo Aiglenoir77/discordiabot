@@ -1,0 +1,81 @@
+# Site de documentation (français, à la racine). Zensical ne gère qu'une langue par projet : une configuration par langue.
+# Construire les deux, dans cet ordre (le français vide site-build) :
+#   zensical build && zensical build -f zensical.en.toml
+[project]
+site_name = "DiscordiaBot"
+site_description = "Bot communautaire Discord open source avec tableau de bord web (AGPL-3.0)"
+site_url = "https://aiglenoir77.github.io/discordiabot/"
+extra_javascript = ["javascripts/zoom.js"]
+extra_css = ["stylesheets/extra.css"]
+copyright = "DiscordiaBot, AGPL-3.0"
+docs_dir = "docs-site/fr"
+site_dir = "site-build"
+strict = true
+nav = [
+  { "Accueil" = "index.md" },
+  { "Fonctions" = [
+    { "Tous les modules" = "modules.md" },
+    { "Modération et sécurité" = "features/moderation.md" },
+    { "Animation" = "features/engagement.md" },
+    { "Contenu et annonces" = "features/content.md" },
+    { "Vocal et support" = "features/voice-support.md" },
+    { "Statistiques" = "features/statistics.md" },
+    { "League of Legends" = "features/league-of-legends.md" },
+    { "Tableau de bord" = "dashboard.md" },
+    { "Commandes" = "commands.md" },
+  ] },
+  { "Installer" = [
+    { "Installation" = "getting-started.md" },
+    { "Configuration" = "configuration.md" },
+    { "Questions fréquentes" = "faq.md" },
+  ] },
+  { "Développer" = [
+    { "Écrire un module" = "writing-a-module.md" },
+    { "Contribuer" = "contributing.md" },
+  ] },
+  { "Confidentialité" = "privacy.md" },
+]
+
+[project.theme]
+language = "fr"
+logo = "assets/logo.svg"
+favicon = "assets/logo.svg"
+font = false  # aucune police distante : rien n'est chargé depuis un CDN
+features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "content.code.copy"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle = { icon = "lucide/sun", name = "Passer en mode sombre" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle = { icon = "lucide/moon", name = "Passer en mode clair" }
+
+[project.extra]
+generator = false
+
+[[project.extra.alternate]]
+name = "Français"
+link = "./"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "English"
+link = "./en/"
+lang = "en"
+
+[project.markdown_extensions.tables]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.md_in_html]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/Aiglenoir77/discordiabot"
+name = "GitHub"

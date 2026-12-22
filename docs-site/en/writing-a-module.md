@@ -1,0 +1,68 @@
+# Writing a module
+
+!!! info "Source code to be published soon"
+    The code is not public yet. This page describes how things will work once it opens.
+
+A module adds features to DiscordiaBot: slash commands, a dashboard page, a public page, SQLite tables. The smallest complete example is
+`examples/hello`; this guide summarises the contract. Only `rbot.api` is stable: anything not re-exported there may change.
+
+## 1. Skeleton
+
+```python
+from rbot.api import Module
+
+class MyModule(Module):
+    name = "my_module"                 # [a-z0-9_]{2,32}, same as the folder name
+    title = "My module"
+    description = "One sentence for the dashboard home page."
+    version = "1.0.0"                  # semver
+    requires_core = ">=1,<2"           # range compatible with rbot.__version__
+    default_config = {"message": "Hi {user}!"}
+    schema = "CREATE TABLE IF NOT EXISTS my_module_items (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL);"
+    migrations = ("ALTER TABLE my_module_items ADD COLUMN note TEXT;",)   # ordered, never edited once published
+    member_data = {"my_module_items": ("user_id",)}                       # personal data (see section 5)
+
+    def cog(self): ...            # discord.py: events and slash commands
+    def router(self): ...         # FastAPI, mounted under /modules/<name> (login required)
+    def public_router(self): ...  # optional, mounted under /public/<name> (no login)
+
+MODULE = MyModule
+```
+
+`validate()` checks this contract at load time: an invalid module, or one that raises, is skipped and the bot still starts.
+
+## 2. Loading a third-party module
+
+- folder: `RBOT_EXTRA_MODULES=/path/containing/my_module`;
+- pip package: an entry point in the `discordiabot.modules` group;
+- `RBOT_ALLOWED_MODULES=a,b` restricts the accepted list.
+
+A third-party module is **disabled by default**, its tables must be prefixed with `<name>_`, and it runs with all the bot's rights.
+
+## 3. Database and configuration
+
+- `self.core.db`: `execute`, `fetchone`, `fetchall` (async SQLite); `schema` is version 0, `migrations` come after.
+- `await self.get_config()` / `update_config(**changes)`: JSON configuration merged with `default_config`.
+- Text that comes from a form is never passed to `str.format` (use `replace`).
+
+## 4. Translations (fr/en)
+
+The French text in the code is the message identifier; the English catalogue is complete.
+
+- Python: `from rbot.i18n import _, ngettext, lazy_gettext`; use `lazy_gettext` for module constants (`title`, `description`).
+- Templates: `{{ _('Text') }}`, `ngettext` for plurals.
+- Create `locales/` in the module folder, run `python scripts/i18n.py update --init en`, fill in the English `.po` file and check with
+  `i18n.py check --require en`. The translation domain is the module name.
+- Ephemeral replies use the member's language (`self.member_locale(interaction)`); published messages and staff logs use the server's
+  (`self.server_locale()`).
+
+## 5. Personal data
+
+Declare in `member_data` every table that holds a member identifier (`{table: (column, ...)}`). They are then included in
+`/donnees exporter` and `/donnees effacer`. Keep a table on erasure only for a valid reason (`member_keep`, to be documented in your
+policy). For special logic, override `export_member` / `erase_member`.
+
+## 6. Testing
+
+`rbot.testing.make_core(tmp_path, [MyModule])` creates a `Core` without a Discord connection and with a temporary database (see
+`platform/tests/test_example_hello.py`). Tests never make real network calls.

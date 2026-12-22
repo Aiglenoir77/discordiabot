@@ -1,0 +1,28 @@
+# Statistiques du serveur
+
+<figure class="dx-window" markdown="span">
+[![Membres, messages, vocal et membres actifs sur la période choisie.](../assets/screens/stats.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/stats.webp)
+<figcaption>Membres, messages, vocal et membres actifs sur la période choisie.</figcaption>
+</figure>
+
+Le tableau de bord affiche l'activité sur 7 jours, 30 jours, 90 jours ou un an :
+
+- évolution du nombre de membres, arrivées et départs ;
+- messages et minutes de vocal par jour ;
+- carte de chaleur par jour et par heure, pour choisir le bon moment d'une annonce ;
+- classements des salons et des membres.
+
+<figure class="dx-window" markdown="span">
+[![Les salons et les membres les plus actifs.](../assets/screens/stats-rankings.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/stats-rankings.webp)
+<figcaption>Les salons et les membres les plus actifs.</figcaption>
+</figure>
+
+Toutes les données de la période s'exportent en CSV. Dans Discord, `/stats` résume les 7 derniers jours.
+
+## Salons compteurs
+
+Un salon vocal peut afficher une valeur du serveur dans son nom, par exemple « Membres : 248 ». Variables : `{members}`, `{humans}`, `{bots}`, `{online}`, `{boosts}` et `{voice}`. La mise à jour a lieu au plus toutes les 10 minutes, car Discord limite les renommages.
+
+## Ce qui est enregistré
+
+Uniquement des compteurs : un jour, un salon, un membre, un nombre. Le contenu des messages n'est jamais lu par ce module. Les bots et le salon AFK sont exclus. Vous choisissez la durée de conservation, de 7 jours à 10 ans.

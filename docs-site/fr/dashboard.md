@@ -1,0 +1,32 @@
+# Tableau de bord
+
+Tous les réglages passent par une interface web, sur ordinateur comme sur téléphone. Il n'y a pas de fichier de configuration à éditer pour la vie courante du bot.
+
+<figure class="dx-window" markdown="span">
+[![L'accueil : état du bot, chiffres du serveur et modules.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
+<figcaption>L'accueil : état du bot, chiffres du serveur et modules.</figcaption>
+</figure>
+
+## Se connecter
+
+- **Avec Discord** : le bot vérifie que la personne est membre du serveur et relit ses rôles toutes les 10 minutes.
+- **Avec un mot de passe** : un accès de secours, de 12 caractères au moins, qui donne tous les droits. Il peut être désactivé.
+
+## Donner accès à l'équipe
+
+<figure class="dx-window" markdown="span">
+[![L'accès complet, la connexion Discord, la langue et les accès de l'équipe.](assets/screens/access.webp){ loading=lazy width=1664 height=1275 }](assets/screens/access.webp)
+<figcaption>L'accès complet, la connexion Discord, la langue et les accès de l'équipe.</figcaption>
+</figure>
+
+Le propriétaire du serveur et les administrateurs ouvrent tous les modules. Pour les autres, vous associez un rôle ou un membre à une liste de modules. Un préréglage Modérateur ouvre la modération, l'AutoMod, le journal, les tickets, les giveaways, les sondages et les sessions.
+
+L'onglet **Journal** garde la trace des actions faites depuis le tableau de bord, pendant 365 jours par défaut.
+
+## Langue
+
+Vous choisissez la langue du serveur, français ou anglais. Chaque visiteur peut changer celle de son interface, et les réponses privées du bot suivent la langue Discord du membre.
+
+## Pages publiques
+
+Le classement des niveaux, celui de l'économie et le site League of Legends se consultent sans connexion. Ils peuvent être servis sur un port séparé, qui ne donne aucun accès au tableau de bord : voir `PUBLIC_PORT` dans la [configuration](configuration.md#site-public).

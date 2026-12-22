@@ -1,0 +1,32 @@
+# Dashboard
+
+Every setting goes through a web interface, on a computer or a phone. There is no configuration file to edit in daily use.
+
+<figure class="dx-window" markdown="span">
+[![The home page: bot status, server figures and modules.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
+<figcaption>The home page: bot status, server figures and modules.</figcaption>
+</figure>
+
+## Signing in
+
+- **With Discord**: the bot checks that the person is a member of the server and reads their roles again every 10 minutes.
+- **With a password**: a backup access of at least 12 characters that grants full rights. It can be disabled.
+
+## Giving access to the team
+
+<figure class="dx-window" markdown="span">
+[![Full access, Discord login, language and team access.](assets/screens/access.webp){ loading=lazy width=1664 height=1275 }](assets/screens/access.webp)
+<figcaption>Full access, Discord login, language and team access.</figcaption>
+</figure>
+
+The server owner and administrators open every module. For everyone else, you link a role or a member to a list of modules. A Moderator preset opens moderation, AutoMod, the log, tickets, giveaways, polls and sessions.
+
+The **Log** tab records actions made from the dashboard, for 365 days by default.
+
+## Language
+
+You choose the server language, English or French. Each visitor can change the language of their own interface, and the bot's private replies follow the member's Discord language.
+
+## Public pages
+
+The levels leaderboard, the economy leaderboard and the League of Legends site can be viewed without signing in. They can be served on a separate port that gives no access to the dashboard: see `PUBLIC_PORT` in the [configuration](configuration.md#public-site).

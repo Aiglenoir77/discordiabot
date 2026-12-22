@@ -1,0 +1,2 @@
+# Documentation (Zensical) : pip install -r requirements-docs.txt && zensical build && zensical build -f zensical.en.toml
+zensical==0.1.7

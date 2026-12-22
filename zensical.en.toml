@@ -1,0 +1,81 @@
+# Site de documentation (anglais, dans /en/). Zensical ne gère qu'une langue par projet : une configuration par langue.
+# Construire les deux, dans cet ordre (le français vide site-build) :
+#   zensical build && zensical build -f zensical.en.toml
+[project]
+site_name = "DiscordiaBot"
+site_description = "Open source Discord community bot with a web dashboard (AGPL-3.0)"
+site_url = "https://aiglenoir77.github.io/discordiabot/en/"
+extra_javascript = ["javascripts/zoom.js"]
+extra_css = ["stylesheets/extra.css"]
+copyright = "DiscordiaBot, AGPL-3.0"
+docs_dir = "docs-site/en"
+site_dir = "site-build/en"
+strict = true
+nav = [
+  { "Home" = "index.md" },
+  { "Features" = [
+    { "All modules" = "modules.md" },
+    { "Moderation and safety" = "features/moderation.md" },
+    { "Engagement" = "features/engagement.md" },
+    { "Content and announcements" = "features/content.md" },
+    { "Voice and support" = "features/voice-support.md" },
+    { "Statistics" = "features/statistics.md" },
+    { "League of Legends" = "features/league-of-legends.md" },
+    { "Dashboard" = "dashboard.md" },
+    { "Commands" = "commands.md" },
+  ] },
+  { "Install" = [
+    { "Installation" = "getting-started.md" },
+    { "Configuration" = "configuration.md" },
+    { "FAQ" = "faq.md" },
+  ] },
+  { "Develop" = [
+    { "Writing a module" = "writing-a-module.md" },
+    { "Contributing" = "contributing.md" },
+  ] },
+  { "Privacy" = "privacy.md" },
+]
+
+[project.theme]
+language = "en"
+logo = "assets/logo.svg"
+favicon = "assets/logo.svg"
+font = false  # aucune police distante : rien n'est chargé depuis un CDN
+features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "content.code.copy"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle = { icon = "lucide/sun", name = "Switch to dark mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle = { icon = "lucide/moon", name = "Switch to light mode" }
+
+[project.extra]
+generator = false
+
+[[project.extra.alternate]]
+name = "Français"
+link = "../"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "English"
+link = "./"
+lang = "en"
+
+[project.markdown_extensions.tables]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.md_in_html]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/Aiglenoir77/discordiabot"
+name = "GitHub"
