@@ -14,7 +14,9 @@ from rbot.api import Module
 class MyModule(Module):
     name = "my_module"                 # [a-z0-9_]{2,32}, same as the folder name
     title = "My module"
-    description = "One sentence for the dashboard home page."
+    description = "One sentence for the Extensions page."
+    icon = "🎮"
+    group = "Jeux"                     # section, by its internal name: Serveur, Communauté, Jeux (games), Contenu, Vocal & support, Analyse, or yours
     version = "1.0.0"                  # semver
     requires_core = ">=1,<2"           # range compatible with rbot.__version__
     default_config = {"message": "Hi {user}!"}

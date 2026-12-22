@@ -3,9 +3,13 @@
 Every setting goes through a web interface, on a computer or a phone. There is no configuration file to edit in daily use.
 
 <figure class="dx-window" markdown="span">
-[![The home page: bot status, server figures and modules.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
-<figcaption>The home page: bot status, server figures and modules.</figcaption>
+[![The home page: bot status, server figures and active extensions.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
+<figcaption>The home page: bot status, server figures and active extensions.</figcaption>
 </figure>
+
+## Choosing your extensions
+
+The **Extensions** page lists every module by section: games, server, community, content, voice and support, analytics. A switch turns each one on or off, and its settings are kept. The menu only shows active extensions.
 
 ## Signing in
 
