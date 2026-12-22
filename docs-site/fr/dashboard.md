@@ -3,7 +3,7 @@
 Tous les réglages passent par une interface web, sur ordinateur comme sur téléphone. Il n'y a pas de fichier de configuration à éditer pour la vie courante du bot.
 
 <figure class="dx-window" markdown="span">
-[![L'accueil : état du bot, chiffres du serveur et extensions actives.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
+[![L'accueil : état du bot, chiffres du serveur et extensions actives.](assets/screens/home.webp){ loading=lazy width=2040 height=1187 }](assets/screens/home.webp)
 <figcaption>L'accueil : état du bot, chiffres du serveur et extensions actives.</figcaption>
 </figure>
 

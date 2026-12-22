@@ -3,7 +3,7 @@
 Every setting goes through a web interface, on a computer or a phone. There is no configuration file to edit in daily use.
 
 <figure class="dx-window" markdown="span">
-[![The home page: bot status, server figures and active extensions.](assets/screens/home.webp){ loading=lazy width=2040 height=1275 }](assets/screens/home.webp)
+[![The home page: bot status, server figures and active extensions.](assets/screens/home.webp){ loading=lazy width=2040 height=1187 }](assets/screens/home.webp)
 <figcaption>The home page: bot status, server figures and active extensions.</figcaption>
 </figure>
 

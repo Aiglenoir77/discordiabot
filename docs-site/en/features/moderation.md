@@ -9,7 +9,7 @@ Five modules cover a member's path, from arrival to a possible sanction: welcome
 <figcaption>The current preset, activity over the last 7 days and the most triggered filters.</figcaption>
 </figure>
 
-Pick a preset to start, then adjust each filter.
+Pick a preset to start, then adjust each filter. The **Filters** tab fits on one page: one row per filter, a switch, and detailed settings that unfold when you need them. A single button saves everything.
 
 | Preset | Behaviour |
 |---|---|
@@ -24,11 +24,11 @@ Pick a preset to start, then adjust each filter.
 - links, Discord invites, capitals, mass mentions, spam, emojis and attachments.
 
 <figure class="dx-window" markdown="span">
-[![French and English dictionaries, the severity threshold and the matching actions.](../assets/screens/automod-dictionaries.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod-dictionaries.webp)
-<figcaption>French and English dictionaries, the severity threshold and the matching actions.</figcaption>
+[![French and English dictionaries, custom words and allowed words.](../assets/screens/automod-dictionaries.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod-dictionaries.webp)
+<figcaption>French and English dictionaries, custom words and allowed words.</figcaption>
 </figure>
 
-Each term has a severity from 1 to 3, and each severity has its actions: delete, warn in the channel, give a warning, time out or kick. You can disable a single term, add your own and exempt channels or roles.
+Each term has a severity from 1 to 3, and each severity has its actions: delete, warn in the channel, give a warning, time out or kick. In the **Banned words** tab, you can disable a single term, add your own and exempt channels or roles.
 
 !!! tip "Try before you apply"
     The **Tester** tab analyses a sentence with your settings and shows what would trigger, without touching the server.

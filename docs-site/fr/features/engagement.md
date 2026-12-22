@@ -5,7 +5,7 @@ Six modules pour faire participer les membres, chacun utilisable seul.
 ## Niveaux et XP
 
 <figure class="dx-window" markdown="span">
-[![Le podium, l'XP distribuée et les derniers passages de niveau.](../assets/screens/levels.webp){ loading=lazy width=1664 height=1104 }](../assets/screens/levels.webp)
+[![Le podium, l'XP distribuée et les derniers passages de niveau.](../assets/screens/levels.webp){ loading=lazy width=1664 height=1044 }](../assets/screens/levels.webp)
 <figcaption>Le podium, l'XP distribuée et les derniers passages de niveau.</figcaption>
 </figure>
 
@@ -26,6 +26,8 @@ Les membres gagnent de l'XP en écrivant et, si vous le souhaitez, en vocal. Un 
 [![La carte de rang se personnalise avec un aperçu immédiat.](../assets/screens/levels-card.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/levels-card.webp)
 <figcaption>La carte de rang se personnalise avec un aperçu immédiat.</figcaption>
 </figure>
+
+Dans le panneau, l'onglet **Réglages** règle les gains et les annonces, **Récompenses et carte** les rôles et la carte. L'XP boostée se lance depuis la **Vue d'ensemble**.
 
 La carte affichée par `/rank` accepte une couleur d'accent, six fonds et une image personnelle. Le classement peut aussi être publié sur une page web, sans connexion.
 
@@ -48,6 +50,8 @@ Une monnaie virtuelle, dont vous choisissez le nom et le symbole. Elle n'a aucun
 - **Mini-jeux** : pile ou face, dés, machine à sous, blackjack et duel, avec mises minimale et maximale. Ils sont coupés par défaut.
 - **Défi du jour** : une question gaming, une seule réponse par membre.
 - **Garde-fous** : taxe sur les paiements, âge minimum du compte et plafond d'envoi par jour.
+
+Les montants se règlent dans l'onglet **Gains**, avec un simulateur qui estime ce que gagne un membre actif par jour. L'onglet **Jeux et défis** réunit les mini-jeux, le défi du jour et sa banque de questions.
 
 <figure class="dx-window" markdown="span">
 [![La boutique : prix, stock et état de chaque article.](../assets/screens/economy-shop.webp){ loading=lazy width=1664 height=840 }](../assets/screens/economy-shop.webp)

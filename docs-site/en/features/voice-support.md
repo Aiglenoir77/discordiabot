@@ -38,7 +38,7 @@ Publish a panel with one or more categories. A click opens a private channel bet
 ## Music and radio
 
 <figure class="dx-window" markdown="span">
-[![The player, with the choice of channel and station.](../assets/screens/music.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/music.webp)
+[![The player, with the choice of channel and station.](../assets/screens/music.webp){ loading=lazy width=1664 height=1176 }](../assets/screens/music.webp)
 <figcaption>The player, with the choice of channel and station.</figcaption>
 </figure>
 
@@ -47,5 +47,7 @@ Publish a panel with one or more categories. A click opens a private channel bet
 - **Library**: upload your mp3, ogg, opus, flac, m4a or wav files. Title, artist and cover are read automatically.
 - **Queue**: pause, next, loop and shuffle.
 - **24/7 mode** and DJ role, both optional.
+
+To edit, test or move a radio, expand **Edit the station** in the **Stations** tab.
 
 Local or private addresses are refused, so the bot cannot be used to probe your network.

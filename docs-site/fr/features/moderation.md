@@ -9,7 +9,7 @@ Cinq modules couvrent la vie d'un membre, de son arrivée jusqu'à une éventuel
 <figcaption>Le préréglage en place, l'activité des 7 derniers jours et les filtres les plus déclenchés.</figcaption>
 </figure>
 
-Choisissez un préréglage pour démarrer, puis ajustez chaque filtre.
+Choisissez un préréglage pour démarrer, puis ajustez chaque filtre. L'onglet **Filtres** tient sur une page : une ligne par filtre, un interrupteur, et les réglages détaillés qui se déplient au besoin. Un seul bouton enregistre le tout.
 
 | Préréglage | Comportement |
 |---|---|
@@ -24,11 +24,11 @@ Choisissez un préréglage pour démarrer, puis ajustez chaque filtre.
 - liens, invitations Discord, majuscules, mentions de masse, spam, emojis et pièces jointes.
 
 <figure class="dx-window" markdown="span">
-[![Les dictionnaires français et anglais, le seuil de gravité et les actions associées.](../assets/screens/automod-dictionaries.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod-dictionaries.webp)
-<figcaption>Les dictionnaires français et anglais, le seuil de gravité et les actions associées.</figcaption>
+[![Les dictionnaires français et anglais, les mots personnalisés et les mots autorisés.](../assets/screens/automod-dictionaries.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod-dictionaries.webp)
+<figcaption>Les dictionnaires français et anglais, les mots personnalisés et les mots autorisés.</figcaption>
 </figure>
 
-Chaque terme a une gravité de 1 à 3, et chaque gravité a ses actions : supprimer, avertir dans le salon, donner un avertissement, exclure ou expulser. Vous pouvez désactiver un terme précis, ajouter les vôtres et exempter des salons ou des rôles.
+Chaque terme a une gravité de 1 à 3, et chaque gravité a ses actions : supprimer, avertir dans le salon, donner un avertissement, exclure ou expulser. Dans l'onglet **Mots interdits**, vous pouvez désactiver un terme précis, ajouter les vôtres et exempter des salons ou des rôles.
 
 !!! tip "Essayez avant d'appliquer"
     L'onglet **Testeur** analyse une phrase avec vos réglages et montre ce qui se déclencherait, sans toucher au serveur.

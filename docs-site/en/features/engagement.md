@@ -5,7 +5,7 @@ Six modules that get members involved. Each one works on its own.
 ## Levels and XP
 
 <figure class="dx-window" markdown="span">
-[![The podium, XP given and latest level-ups.](../assets/screens/levels.webp){ loading=lazy width=1664 height=1104 }](../assets/screens/levels.webp)
+[![The podium, XP given and latest level-ups.](../assets/screens/levels.webp){ loading=lazy width=1664 height=1044 }](../assets/screens/levels.webp)
 <figcaption>The podium, XP given and latest level-ups.</figcaption>
 </figure>
 
@@ -26,6 +26,8 @@ Members earn XP by writing and, if you want, in voice. A message earns XP only o
 [![The rank card is customised with an instant preview.](../assets/screens/levels-card.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/levels-card.webp)
 <figcaption>The rank card is customised with an instant preview.</figcaption>
 </figure>
+
+In the dashboard, the **Settings** tab covers earnings and announcements, and **Rewards and card** covers roles and the card. Start an XP boost from the **Overview** tab.
 
 The card shown by `/rank` accepts an accent colour, six backgrounds and your own image. The leaderboard can also be published on a web page that needs no login.
 
@@ -48,6 +50,8 @@ A virtual currency, with the name and symbol you choose. It has no real value an
 - **Mini-games**: coin flip, dice, slots, blackjack and duel, with minimum and maximum bets. They are off by default.
 - **Daily challenge**: one gaming question, one answer per member.
 - **Safeguards**: payment tax, minimum account age and daily sending limit.
+
+Amounts are set in the **Earnings** tab, with a simulator that estimates what an active member earns per day. The **Games and challenges** tab brings together mini-games, the daily challenge and its question bank.
 
 <figure class="dx-window" markdown="span">
 [![The shop: price, stock and status of each item.](../assets/screens/economy-shop.webp){ loading=lazy width=1664 height=840 }](../assets/screens/economy-shop.webp)
