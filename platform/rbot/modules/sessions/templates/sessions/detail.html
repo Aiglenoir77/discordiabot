@@ -2,10 +2,10 @@
 {% import "_macros.html" as ui %}
 {% block title %}{{ s.game }} · {{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
-{{ ui.module_header(module, enabled) }}
+{% call ui.sub_header(module, s.game, enabled=enabled) %}<span class="badge {{ s.badge }}">{{ s.status_text }}</span>{% if s.locked %} <span class="badge">{{ _('Inscriptions fermées') }}</span>{% endif %}
+    {% if jump %}<a class="btn small ghost" href="{{ jump }}" target="_blank" rel="noopener">{{ _('Ouvrir l\'annonce sur Discord') }}</a>{% endif %}
+{% endcall %}
 <style>
-  .card-head h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--c); box-shadow: inset 0 0 0 1px var(--border); }
   .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .people h3 { margin: 0 0 8px; display: flex; gap: 6px; align-items: baseline; }
   .people h3 small { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
@@ -17,8 +17,6 @@
   .manage .line label { flex: 1 1 180px; }
   @media (max-width: 600px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 8px; } }
 </style>
-<a class="back" href="/modules/sessions">← {{ _('Toutes les sessions') }}</a>
-
 <div class="tiles">
   <div class="tile"><div class="k">{{ _('Inscrits') }}</div><div class="v">{{ s.going }}<small class="muted"> / {{ s.slots }}</small></div></div>
   <div class="tile"><div class="k">{{ _('Liste d\'attente') }}</div><div class="v">{{ groups[1].people|length }}</div></div>
@@ -26,10 +24,6 @@
 </div>
 
 <section class="card">
-  <div class="card-head">
-    <h2><span class="swatch" style="--c: {{ s.color }}"></span>{{ s.game }} <span class="badge {{ s.badge }}">{{ s.status_text }}</span>{% if s.locked %} <span class="badge">{{ _('Inscriptions fermées') }}</span>{% endif %}</h2>
-    {% if jump %}<a class="btn small ghost" href="{{ jump }}" target="_blank" rel="noopener">{{ _('Ouvrir l\'annonce sur Discord') }}</a>{% endif %}
-  </div>
   {% if s.description %}<p class="muted">{{ s.description }}</p>{% endif %}
   <dl class="kv">
     <dt>{{ _('Début') }}</dt><dd>{{ s.start_label }}</dd>

@@ -578,9 +578,6 @@ msgstr "Minimum account age (days)"
 msgid "… ou date et heure de fin"
 msgstr "… or end date and time"
 
-msgid "← Tous les giveaways"
-msgstr "← All giveaways"
-
 msgid "⌛ Ce giveaway est terminé : les participations sont closes."
 msgstr "⌛ This giveaway has ended: entries are closed."
 

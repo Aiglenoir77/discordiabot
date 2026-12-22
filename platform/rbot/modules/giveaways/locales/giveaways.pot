@@ -576,9 +576,6 @@ msgstr ""
 msgid "… ou date et heure de fin"
 msgstr ""
 
-msgid "← Tous les giveaways"
-msgstr ""
-
 msgid "⌛ Ce giveaway est terminé : les participations sont closes."
 msgstr ""
 

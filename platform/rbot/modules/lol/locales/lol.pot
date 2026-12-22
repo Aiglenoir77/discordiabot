@@ -11799,9 +11799,6 @@ msgstr ""
 msgid "🆓 Champions gratuits de la semaine"
 msgstr ""
 
-msgid "🆓 Rotation gratuite"
-msgstr ""
-
 #, python-format
 msgid "🆕 Nouveaux champions (%(len)s)"
 msgstr ""
@@ -11851,9 +11848,6 @@ msgstr ""
 msgid "🏆 <@%(user_id)s> cherche une équipe pour le **Clash** (poste : %(get)s)"
 msgstr ""
 
-msgid "🏆 Clash"
-msgstr ""
-
 #, python-format
 msgid "🏆 Ligue interne · partie n° %(id)s"
 msgstr ""
@@ -11899,9 +11893,6 @@ msgstr ""
 
 #, python-format
 msgid "🛒 Objets modifiés (%(len)s)"
-msgstr ""
-
-msgid "🛠️ Notes de patch"
 msgstr ""
 
 msgid "🟥 a gagné"

@@ -528,9 +528,6 @@ msgstr ""
 msgid "•••• enregistré — laissez vide pour le conserver."
 msgstr ""
 
-msgid "← Retour à la liste"
-msgstr ""
-
 #, python-format
 msgid "📡 Alerte %(type)s : %(status)s"
 msgstr ""

@@ -98,7 +98,7 @@
     <div class="mu-now">
       <div class="mu-now-main">
         {% if state.artwork %}<img class="mu-cover big" src="{{ state.artwork }}" alt="">
-        {% else %}<span class="mu-cover big" aria-hidden="true">{{ '💿' if queue_mode else '📻' }}</span>{% endif %}
+        {% else %}<span class="mu-cover big" aria-hidden="true">{{ icon('disc' if queue_mode else 'radio') }}</span>{% endif %}
         <div>
           <h2 data-live="station">{{ state.station }}</h2>
           <p class="muted mu-title">
@@ -135,7 +135,7 @@
     </form>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">{{ module.icon }}</div>
+      <div class="empty-icon">{{ module_icon(module) }}</div>
       <h3>{{ _('Aucune lecture en cours') }}</h3>
       <p>{{ _('Lancez une radio ou un lien ci-dessous, ou un titre depuis l\'onglet Bibliothèque.') }}</p>
     </div>
@@ -196,7 +196,7 @@
             <label>{{ _('Salon vocal') }} {{ voice_select("channel_id", default_voice) }}</label>
             <label>{{ _('Station') }} {{ station_select("station_id", state.station_id if state.playing else cfg.always_on_station_id) }}</label>
           </div>
-          <div class="actions"><button class="btn primary">{{ _('Lancer la radio') }}</button></div>
+          <div class="actions end"><button class="btn primary">{{ _('Lancer la radio') }}</button></div>
         </form>
       </div>
     </div>
@@ -209,7 +209,7 @@
             <label>{{ _('Salon vocal') }} {{ voice_select("channel_id", default_voice) }}</label>
             <label>{{ _('Adresse du flux') }} <input type="url" name="url" placeholder="{{ _('https://exemple.fr/live.mp3') }}" required></label>
           </div>
-          <div class="actions"><button class="btn primary">{{ _('Jouer le lien') }}</button></div>
+          <div class="actions end"><button class="btn primary">{{ _('Jouer le lien') }}</button></div>
         </form>
         {% if history %}
         <div class="table-wrap" style="margin-top:12px">
@@ -258,7 +258,7 @@
             {{ ui.input("homepage", "", _("Site (optionnel)"), type="url") }}
             {{ ui.input("logo_url", "", _("Logo (optionnel)"), type="url") }}
           </div>
-          <div class="actions"><button class="btn primary">{{ _('Ajouter la station') }}</button></div>
+          <div class="actions end"><button class="btn primary">{{ _('Ajouter la station') }}</button></div>
         </form>
     </div>
   </details>
@@ -291,7 +291,7 @@
                       {{ ui.input("homepage", s.homepage, _("Site (optionnel)"), type="url") }}
                       {{ ui.input("logo_url", s.logo_url, _("Logo (optionnel)"), type="url") }}
                     </div>
-                    <div class="actions"><button class="btn primary small">{{ _('Enregistrer la station') }}</button></div>
+                    <div class="actions end"><button class="btn primary small">{{ _('Enregistrer la station') }}</button></div>
                   </form>
                 <div class="mu-row-actions">
                   <form method="post" action="/modules/music/stations/{{ s.id }}/test"><button class="btn small">{{ _('Tester le flux') }}</button></form>
@@ -317,7 +317,7 @@
       </div>
     </div>
     {% else %}
-    <div class="empty"><div class="empty-icon">📻</div><h3>{{ _('Aucune station') }}</h3><p>{{ _('Ajoutez une station avec l\'adresse directe de son flux audio.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('radio') }}</div><h3>{{ _('Aucune station') }}</h3><p>{{ _('Ajoutez une station avec l\'adresse directe de son flux audio.') }}</p></div>
     {% endfor %}
   </section>
 
@@ -336,7 +336,7 @@
         <span class="muted"><small>{{ _('%(ext)s · %(mb)s Mo maximum par fichier', ext=extensions|join(', ')|replace('.', ''), mb=cfg.max_upload_mb) }}</small></span>
         <input type="file" name="files" multiple accept="{{ extensions|join(',') }},audio/*" id="mu-files">
       </label>
-      <div class="actions"><button class="btn primary">{{ _('Envoyer les fichiers') }}</button></div>
+      <div class="actions end"><button class="btn primary">{{ _('Envoyer les fichiers') }}</button></div>
     </form>
     </div>
   </details>
@@ -360,7 +360,7 @@
             <td>
               <div class="mu-track">
                 {% if t.cover %}<img class="mu-cover" src="/modules/music/library/{{ t.id }}/cover" alt="" loading="lazy">
-                {% else %}<span class="mu-cover" aria-hidden="true">🎵</span>{% endif %}
+                {% else %}<span class="mu-cover" aria-hidden="true">{{ icon('music') }}</span>{% endif %}
                 <div>
                   <strong>{{ t.title }}</strong>
                   <small class="muted" style="display:block">{{ t.artist or _('Artiste inconnu') }}{% if t.album %} · {{ t.album }}{% endif %}</small>
@@ -375,7 +375,7 @@
                     {{ ui.input("album", t.album, _("Album")) }}
                   </div>
                   <small class="muted">{{ _("Fichier d'origine : %(f)s · %(mb)s Mo · ajouté le %(d)s", f=t.original_name, mb=t.size_mb, d=t.added_at|localtime) }}</small>
-                  <div class="actions"><button class="btn primary small">{{ _('Enregistrer le titre') }}</button></div>
+                  <div class="actions end"><button class="btn primary small">{{ _('Enregistrer le titre') }}</button></div>
                 </form>
                 {% if playlists %}
                 <form method="post" action="/modules/music/library/{{ t.id }}/to-playlist" class="mu-inline" style="margin-top:8px">
@@ -404,7 +404,7 @@
     </div>
     <p class="muted" data-search-empty="mu-tracks" hidden><small>{{ _('Aucun titre ne correspond à la recherche.') }}</small></p>
     {% else %}
-    <div class="empty"><div class="empty-icon">💿</div><h3>{{ _('Bibliothèque vide') }}</h3><p>{{ _('Envoyez des fichiers audio ci-dessus : titre, artiste, album, durée et pochette sont lus automatiquement.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('disc') }}</div><h3>{{ _('Bibliothèque vide') }}</h3><p>{{ _('Envoyez des fichiers audio ci-dessus : titre, artiste, album, durée et pochette sont lus automatiquement.') }}</p></div>
     {% endif %}
   </section>
 

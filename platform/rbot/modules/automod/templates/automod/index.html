@@ -121,7 +121,7 @@
       </table>
     </div>
     {% else %}
-    <div class="empty"><div class="empty-icon">✓</div><h3>{{ _('Déjà en place') }}</h3><p>{{ _('La configuration actuelle correspond exactement à ce préréglage.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Déjà en place') }}</h3><p>{{ _('La configuration actuelle correspond exactement à ce préréglage.') }}</p></div>
     {% endif %}
     <form method="post" action="/modules/automod/preset/{{ preview.id }}" class="actions" style="margin-top:12px">
       <button class="btn primary">{{ _('Appliquer le préréglage') }}</button>
@@ -194,7 +194,7 @@
       </table>
     </div>
     {% else %}
-    <div class="empty"><div class="empty-icon">📜</div><h3>{{ _('Journal vide') }}</h3><p>{{ _('Chaque message retiré par l\'AutoMod sera listé ici avec sa catégorie et sa gravité.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('list') }}</div><h3>{{ _('Journal vide') }}</h3><p>{{ _('Chaque message retiré par l\'AutoMod sera listé ici avec sa catégorie et sa gravité.') }}</p></div>
     {% endif %}
   </section>
     <div class="side">
@@ -210,7 +210,7 @@
         {% endfor %}
       </div>
       {% else %}
-      <div class="empty"><div class="empty-icon">🌿</div><h3>{{ _('Aucune détection') }}</h3><p>{{ _('Rien à signaler sur les 7 derniers jours.') }}</p></div>
+      <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Aucune détection') }}</h3><p>{{ _('Rien à signaler sur les 7 derniers jours.') }}</p></div>
       {% endif %}
     </section>
     <section class="card">
@@ -225,7 +225,7 @@
         {% endfor %}
       </div>
       {% else %}
-      <div class="empty"><div class="empty-icon">👥</div><h3>{{ _('Aucun membre signalé') }}</h3><p>{{ _('Les membres détectés apparaîtront ici.') }}</p></div>
+      <div class="empty"><div class="empty-icon">{{ icon('users') }}</div><h3>{{ _('Aucun membre signalé') }}</h3><p>{{ _('Les membres détectés apparaîtront ici.') }}</p></div>
       {% endif %}
     </section>
   </div>
@@ -511,7 +511,7 @@ va te faire voir;2') }}"></textarea>
         {{ ui.input("attachments", test.attachments if test else 0, _('Pièces jointes simulées'), type="number") }}
         {{ ui.input("repeat", test.repeat if test else 1, _('Envois répétés (toutes les 0,5 s)'), type="number", hint=_('Pour tester l\'anti-spam et les doublons (1 à 20).')) }}
       </div>
-      <div class="actions"><button class="btn primary">{{ _('Tester le message') }}</button></div>
+      <div class="actions end"><button class="btn primary">{{ _('Tester le message') }}</button></div>
     </form>
   </section>
   {% if test %}
@@ -540,7 +540,7 @@ va te faire voir;2') }}"></textarea>
     </div>
     {% endfor %}
     {% else %}
-    <div class="empty"><div class="empty-icon">✓</div><h3>{{ _('Aucun filtre déclenché') }}</h3><p>{{ _('Ce message passerait sans action.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Aucun filtre déclenché') }}</h3><p>{{ _('Ce message passerait sans action.') }}</p></div>
     {% endif %}
   </section>
   {% endif %}
@@ -587,7 +587,7 @@ va te faire voir;2') }}"></textarea>
       </table>
     </div>
     {% else %}
-    <div class="empty"><div class="empty-icon">📜</div><h3>{{ _('Aucune détection') }}</h3><p>{% if current_filter or current_category or current_user %}{{ _('Aucune détection pour ces critères.') }}{% else %}{{ _('Les messages retirés par l\'AutoMod apparaîtront ici.') }}{% endif %}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('list') }}</div><h3>{{ _('Aucune détection') }}</h3><p>{% if current_filter or current_category or current_user %}{{ _('Aucune détection pour ces critères.') }}{% else %}{{ _('Les messages retirés par l\'AutoMod apparaîtront ici.') }}{% endif %}</p></div>
     {% endif %}
   </section>
 </div>

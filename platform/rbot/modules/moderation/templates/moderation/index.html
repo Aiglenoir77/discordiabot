@@ -5,7 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
   .md-stats { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 16px; }
   .md-filter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 12px; }
   .md-filter .actions { flex-wrap: nowrap; }
@@ -13,8 +12,6 @@
   .md-steps th { padding-left: 0; }
   .md-history { min-width: 760px; }
   .md-pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 12px; }
-  .btn.ghost.danger { color: var(--destructive); background: transparent; }
-  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
   @media (max-width: 720px) { .md-filter { grid-template-columns: 1fr; } }
 </style>
 {{ ui.module_header(module, enabled) }}
@@ -90,7 +87,7 @@
     {% endif %}
     {% else %}
     <div class="empty">
-      <div class="empty-icon">🛡️</div>
+      <div class="empty-icon">{{ icon('shield') }}</div>
       <h3>{% if filters.user or filters.action %}{{ _('Aucune entrée pour ces filtres') }}{% else %}{{ _('Aucune entrée') }}{% endif %}</h3>
       <p>{% if filters.user or filters.action %}{{ _('Réinitialise les filtres pour revoir tout l\'historique.') }}{% else %}{{ _('Les sanctions prises sur Discord ou ajoutées ici apparaîtront dans cet historique.') }}{% endif %}</p>
     </div>

@@ -542,9 +542,6 @@ msgstr "•••• saved"
 msgid "•••• enregistré — laissez vide pour le conserver."
 msgstr "•••• saved — leave empty to keep it."
 
-msgid "← Retour à la liste"
-msgstr "← Back to the list"
-
 #, python-format
 msgid "📡 Alerte %(type)s : %(status)s"
 msgstr "📡 %(type)s alert: %(status)s"

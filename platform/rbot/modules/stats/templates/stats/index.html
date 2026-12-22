@@ -14,7 +14,7 @@
   .st-periods .btn.active { background: var(--surface-3); color: var(--foreground); box-shadow: var(--shadow-surface-2); font-variation-settings: var(--w-semibold); }
   .st-range { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   .tile .sub { color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); margin-top: 4px; }
-  .tile .v.up { color: var(--success); } .tile .v.down { color: var(--destructive); }
+  .tile .v.up { color: var(--good-text); } .tile .v.down { color: var(--danger-text); }
   .st-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .st-charts .card { margin: 0; min-width: 0; }
   .st-wide { grid-column: 1 / -1; }
@@ -108,7 +108,7 @@
       <tbody>
       {% for c in counters %}
         <tr>
-          <td>🔊 {{ c.channel_name }} {% if c.created %}<span class="badge">{{ _('créé par le bot') }}</span>{% endif %}
+          <td>{{ icon('speaker') }} {{ c.channel_name }} {% if c.created %}<span class="badge">{{ _('créé par le bot') }}</span>{% endif %}
             {% if c.last_error %}<small><span class="badge error">{{ c.last_error }}</span></small>{% endif %}</td>
           <td>
             <form method="post" action="/modules/stats/counters/{{ c.id }}/template">
@@ -139,7 +139,7 @@
     </table>
     </div>
     {% else %}
-    <div class="empty"><div class="empty-icon">🔢</div><h3>{{ _('Aucun salon compteur') }}</h3>
+    <div class="empty"><div class="empty-icon">{{ icon('hash') }}</div><h3>{{ _('Aucun salon compteur') }}</h3>
       <p>{{ _('Crée un salon compteur ci-dessous, ou transforme un salon vocal existant.') }}</p></div>
     {% endif %}
   </section>
@@ -160,7 +160,7 @@
             </label>
             {{ ui.input("template", default_template, _("Modèle de nom")) }}
           </div>
-          <div class="actions"><button class="btn primary" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Créer un salon compteur') }}</button></div>
+          <div class="actions end"><button class="btn primary" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Créer un salon compteur') }}</button></div>
         </form>
       </div>
     </div>

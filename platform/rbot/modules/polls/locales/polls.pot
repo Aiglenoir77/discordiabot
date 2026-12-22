@@ -48,10 +48,6 @@ msgid_plural "%(n)s votes"
 msgstr[0] ""
 msgstr[1] ""
 
-#, python-format
-msgid "<strong>%(voters)s</strong> votant(s), %(votes)s vote(s)."
-msgstr ""
-
 msgid "Afficher les résultats pendant le vote (sinon seulement à la fin)"
 msgstr ""
 
@@ -446,9 +442,6 @@ msgid "vote public"
 msgstr ""
 
 msgid "… ou date et heure de fin"
-msgstr ""
-
-msgid "← Tous les sondages"
 msgstr ""
 
 msgid "⌛ Ce sondage est terminé : les votes sont clos."

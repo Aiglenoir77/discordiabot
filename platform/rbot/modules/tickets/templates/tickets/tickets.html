@@ -8,12 +8,9 @@
   .tk-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
   .tk-actions form { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
   .tk-actions input { min-height: 28px !important; height: 28px; padding: 0 8px !important; font-size: var(--fs-caption); width: 150px !important; }
-  .back { display: inline-block; margin-bottom: 16px; }
   td small { display: block; }
 </style>
-{{ ui.module_header(module, enabled) }}
-<a class="back" href="/modules/{{ module.name }}">{{ _('← Tickets de support') }}</a>
-
+{{ ui.sub_header(module, _('Tickets'), enabled=enabled) }}
 <section class="card">
   <form method="get" class="tk-filters">
     <label>{{ _('Statut') }}
@@ -65,7 +62,7 @@
     </tbody>
   </table></div>
   {% else %}
-  <div class="empty"><div class="empty-icon">🔍</div><h3>{{ _('Aucun ticket ne correspond') }}</h3>
+  <div class="empty"><div class="empty-icon">{{ icon('search') }}</div><h3>{{ _('Aucun ticket ne correspond') }}</h3>
     <p>{{ _('Modifie les filtres ou') }} <a href="/modules/{{ module.name }}/tickets">{{ _('affiche tous les tickets') }}</a>.</p></div>
   {% endif %}
 </section>

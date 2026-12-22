@@ -2,15 +2,12 @@
 {% import "_macros.html" as ui %}
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
-{{ ui.module_header(module, enabled) }}
+{{ ui.sub_header(module, _('Modifier l\'abonnement') if v.id else _('Nouvel abonnement'), enabled=enabled) }}
 <style>
   #al-form [hidden] { display: none !important; }
   .al-vars code { margin-right: 4px; }
-  .back { display: inline-block; margin-bottom: 16px; }
   .flash ul { margin: 4px 0 0; padding-left: 18px; }
 </style>
-
-<a class="back" href="/modules/alerts">{{ _('← Retour à la liste') }}</a>
 
 {% if errors %}
 <div class="flash error"><span><strong>{{ _('L\'abonnement n\'a pas été enregistré :') }}</strong>
@@ -24,7 +21,6 @@
 <form method="post" action="/modules/alerts/save" id="al-form">
   <input type="hidden" name="id" value="{{ v.id or '' }}">
   <section class="card">
-    <h2>{{ _('Modifier l\'abonnement') if v.id else _('Nouvel abonnement') }}</h2>
     <div class="section">
       <div class="section-head"><h3>{{ _('Source') }}</h3><p>{{ _('La plateforme et la chaîne ou le flux à surveiller.') }}</p></div>
       <div class="section-body">

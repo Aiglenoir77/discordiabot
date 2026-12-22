@@ -52,7 +52,7 @@ def configure(c, **changes):
 def rows(c, key):
     """États des contrôles d'une étape, dans l'ordre affiché."""
     html = c.get("/setup").text.split(f'id="{key}"')[1].split("</section>")[0]
-    return [part.split('"')[0] for part in html.split('<span class="state ')[1:]], html
+    return [part.split('"')[0] for part in html.split('<span class="dot ')[1:]], html
 
 
 # --- page et droits ---------------------------------------------------------------------------

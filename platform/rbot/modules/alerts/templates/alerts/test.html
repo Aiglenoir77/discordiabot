@@ -2,14 +2,13 @@
 {% import "_macros.html" as ui %}
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
-{{ ui.module_header(module, enabled) }}
+{% call ui.sub_header(module, _('Test : %(name)s', name=feed.name), _('Récupération immédiate du flux, sans rien publier ni marquer comme vu.'), enabled) %}<span class="badge">{{ type_label }}</span>{% endcall %}
 <style>
   .al-item { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); }
   .al-item:first-of-type { border-top: 0; }
   .al-item img { width: 160px; border-radius: var(--radius); box-shadow: var(--image-ring); }
   .al-item p { margin: 4px 0 0; }
   @media (max-width: 600px) { .al-item { grid-template-columns: 1fr; } }
-  .back { display: inline-block; margin-bottom: 16px; }
   .card > h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   /* Aperçu Discord : couleurs Discord autorisées dans .dc-preview */
   .dc-preview .dc-content { white-space: pre-wrap; word-wrap: break-word; }
@@ -19,11 +18,7 @@
   .dc-preview .dc-small { color: #b5bac1; font-size: 12px; }
 </style>
 
-<a class="back" href="/modules/alerts">{{ _('← Retour à la liste') }}</a>
-
 <section class="card">
-  <h2>{{ _('Test : %(name)s', name=feed.name) }} <span class="badge">{{ type_label }}</span></h2>
-  <p class="muted">{{ _('Récupération immédiate du flux, sans rien publier ni marquer comme vu.') }}</p>
   {% if error %}
     <div class="flash error"><span>{{ _('Échec de la récupération : %(err)s', err=error) }}</span></div>
   {% elif not items %}

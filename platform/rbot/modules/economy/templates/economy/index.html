@@ -84,7 +84,7 @@
         {% endfor %}
       </ol>
       {% else %}
-      <div class="empty"><div class="empty-icon">🪙</div><h3>{{ _('Aucun portefeuille') }}</h3><p>{{ _('Les membres reçoivent leurs premières pièces en discutant, en vocal ou avec /daily une fois le module activé.') }}</p></div>
+      <div class="empty"><div class="empty-icon">{{ icon('coin') }}</div><h3>{{ _('Aucun portefeuille') }}</h3><p>{{ _('Les membres reçoivent leurs premières pièces en discutant, en vocal ou avec /daily une fois le module activé.') }}</p></div>
       {% endif %}
     </section>
 
@@ -99,7 +99,7 @@
         {% endfor %}
       </ul>
       {% else %}
-      <div class="empty"><div class="empty-icon">🧾</div><h3>{{ _('Aucune transaction') }}</h3><p>{{ _('Chaque gain, paiement, achat et mise apparaîtra ici.') }}</p></div>
+      <div class="empty"><div class="empty-icon">{{ icon('receipt') }}</div><h3>{{ _('Aucune transaction') }}</h3><p>{{ _('Chaque gain, paiement, achat et mise apparaîtra ici.') }}</p></div>
       {% endif %}
     </section>
   </div>
@@ -263,7 +263,7 @@
       </tbody>
     </table></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">🛒</div><h3>{{ _('Boutique vide') }}</h3><p>{{ _('Ajoutez un premier article : un rôle de couleur à 1 500 pièces ou un rôle VIP de 7 jours à 2 500 pièces conviennent aux gains par défaut.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('cart') }}</div><h3>{{ _('Boutique vide') }}</h3><p>{{ _('Ajoutez un premier article : un rôle de couleur à 1 500 pièces ou un rôle VIP de 7 jours à 2 500 pièces conviennent aux gains par défaut.') }}</p></div>
     {% endif %}
   </section>
 
@@ -299,7 +299,7 @@
       </div>
       {{ ui.role_select("required_role", roles, "", label=_("Rôle requis (facultatif)")) }}
       {{ ui.checkbox("enabled", True, _("En vente")) }}
-      <div class="actions" style="justify-content:flex-end">
+      <div class="actions end">
         <button type="button" class="btn ghost" data-item-cancel>{{ _('Annuler') }}</button>
         <button class="btn primary">{{ _('Enregistrer l\'article') }}</button>
       </div>
@@ -405,7 +405,7 @@
           <label><input type="radio" name="action" value="definir"> {{ _('Définir') }}</label>
         </div>
         <label>{{ _('Montant') }}<input type="number" name="amount" min="0" required value="100"></label>
-        <div><button class="btn primary">{{ _('Appliquer l\'ajustement') }}</button></div>
+        <div class="actions end"><button class="btn primary">{{ _('Appliquer l\'ajustement') }}</button></div>
         <small class="muted">{{ _('Journalisé, comme <code>/coins</code>. Retirer ne descend jamais sous 0.') }}</small>
       </form>
       {% if selected.inventory %}
@@ -423,7 +423,7 @@
         {% endfor %}
       </ul>
       {% else %}
-      <div class="empty"><div class="empty-icon">🧾</div><h3>{{ _('Aucune opération') }}</h3><p>{{ _('Rien n\'a encore été gagné ni dépensé par ce membre.') }}</p></div>
+      <div class="empty"><div class="empty-icon">{{ icon('receipt') }}</div><h3>{{ _('Aucune opération') }}</h3><p>{{ _('Rien n\'a encore été gagné ni dépensé par ce membre.') }}</p></div>
       {% endif %}
     </section>
   </div>
@@ -459,9 +459,9 @@
       </div></div>
     {% endif %}
     {% elif q %}
-    <div class="empty"><div class="empty-icon">🔎</div><h3>{{ _('Aucun résultat') }}</h3><p>{{ _('Aucun portefeuille ne correspond à « %(q)s ».', q=q) }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('search') }}</div><h3>{{ _('Aucun résultat') }}</h3><p>{{ _('Aucun portefeuille ne correspond à « %(q)s ».', q=q) }}</p></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">👛</div><h3>{{ _('Aucun portefeuille') }}</h3><p>{{ _('Un portefeuille se crée au premier gain d\'un membre.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('coin') }}</div><h3>{{ _('Aucun portefeuille') }}</h3><p>{{ _('Un portefeuille se crée au premier gain d\'un membre.') }}</p></div>
     {% endif %}
   </section>
 </div>

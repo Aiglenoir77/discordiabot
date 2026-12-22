@@ -58,7 +58,7 @@
   </div>
   {% else %}
   <div class="empty">
-    <div class="empty-icon">{{ module.icon }}</div>
+    <div class="empty-icon">{{ module_icon(module) }}</div>
     <h3>{{ _('Aucun menu pour le moment') }}</h3>
     <p>{{ _('Crée un menu, ajoute des rôles (boutons, menu déroulant ou réactions), puis publie-le dans un salon.') }}</p>
     <a class="btn primary" href="/modules/{{ module.name }}/new">{{ _('Créer un menu') }}</a>

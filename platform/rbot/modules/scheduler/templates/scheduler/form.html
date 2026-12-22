@@ -5,9 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
-  .back-link { display: inline-flex; margin-bottom: 8px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
-  .back-link:hover { color: var(--foreground); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 16px; align-items: start; }
   .split > aside { position: sticky; top: 16px; }
   @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
@@ -30,14 +27,7 @@
   [hidden] { display: none !important; }
 </style>
 
-<header class="page-head">
-  <div>
-    <a class="back-link" href="/modules/scheduler">← {{ module.title }}</a>
-    <h1>{{ _('Modifier le message') if v.id else _('Nouveau message') }}</h1>
-    <p class="muted">{{ v.title if v.id else _('Annonce texte ou embed, envoyée une fois ou de façon récurrente.') }}</p>
-  </div>
-  {% if v.id %}<span class="badge {{ 'ok' if v.enabled else '' }}">{{ _('Actif') if v.enabled else _('Inactif') }}</span>{% endif %}
-</header>
+{% call ui.sub_header(module, _('Modifier le message') if v.id else _('Nouveau message'), v.title if v.id else _('Annonce texte ou embed, envoyée une fois ou de façon récurrente.')) %}{% if v.id %}<span class="badge {{ 'ok' if v.enabled else '' }}">{{ _('Actif') if v.enabled else _('Inactif') }}</span>{% endif %}{% endcall %}
 {% if not enabled %}<div class="flash info"><span>{{ _('Le module est désactivé : le message sera enregistré mais pas envoyé.') }}</span></div>{% endif %}
 
 {% if errors %}

@@ -5,9 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
-  .back-link { display: inline-flex; margin-bottom: 8px; font-size: var(--fs-caption); line-height: var(--lh-caption); color: var(--muted-foreground); }
-  .back-link:hover { color: var(--foreground); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 460px); gap: 16px; align-items: start; }
   .split > aside { position: sticky; top: 16px; }
   @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
@@ -25,17 +22,17 @@
   .eb-item-head { display: flex; align-items: center; gap: 4px; font-variation-settings: var(--w-semibold); }
   .eb-item-head .eb-sp { flex: 1; }
   .eb-count { font-variation-settings: var(--w-normal); font-size: var(--fs-caption); color: var(--muted-foreground); margin-left: 6px; }
-  .eb-count.over { color: var(--destructive); font-variation-settings: var(--w-semibold); }
+  .eb-count.over { color: var(--danger-text); font-variation-settings: var(--w-semibold); }
   .eb-lbl { display: flex; justify-content: space-between; }
   .eb-color { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   #eb-editor .eb-color input[type=text] { width: 110px; }
   .icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius); background: transparent; color: var(--muted-foreground); cursor: pointer; font: inherit; font-size: var(--fs-caption); transition: background-color var(--fast) var(--ease-fast), color var(--fast) var(--ease-fast); }
   .icon-btn:hover { background: var(--hover); color: var(--foreground); }
-  .icon-btn.del:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
+  .icon-btn.del:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--danger-text); }
   .icon-btn.add { box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--foreground); }
   .eb-total { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: var(--fs-caption); color: var(--muted-foreground); }
   .eb-total b { color: var(--foreground); }
-  .eb-total b.over { color: var(--destructive); }
+  .eb-total b.over { color: var(--danger-text); }
   .eb-checks { display: flex; gap: 8px 20px; flex-wrap: wrap; }
   dialog { background: var(--surface-3); color: var(--foreground); border: 0; border-radius: var(--radius-outer); box-shadow: var(--shadow-surface-4); width: min(720px, calc(100vw - 32px)); padding: 20px; }
   dialog::backdrop { background: color-mix(in srgb, var(--background) 70%, transparent); }
@@ -75,14 +72,7 @@
   [hidden] { display: none !important; }
 </style>
 
-<header class="page-head">
-  <div>
-    <a class="back-link" href="/modules/embeds">← {{ module.title }}</a>
-    <h1>{{ _('Modifier « %(name)s »', name=tpl.name) if tpl.id else _('Nouveau message') }}</h1>
-    <p class="muted">{{ _('Texte, embeds et boutons-liens ; l\'aperçu se met à jour pendant la saisie.') }}</p>
-  </div>
-  {% if posts %}<span class="badge accent">{{ ngettext('Publié %(num)s fois', 'Publié %(num)s fois', posts|length) }}</span>{% endif %}
-</header>
+{% call ui.sub_header(module, _('Modifier « %(name)s »', name=tpl.name) if tpl.id else _('Nouveau message'), _('Texte, embeds et boutons-liens ; l\'aperçu se met à jour pendant la saisie.')) %}{% if posts %}<span class="badge accent">{{ ngettext('Publié %(num)s fois', 'Publié %(num)s fois', posts|length) }}</span>{% endif %}{% endcall %}
 {% if not enabled %}<div class="flash info"><span>{{ _('Le module est désactivé : le modèle sera enregistré, la publication reste possible.') }}</span></div>{% endif %}
 
 {% if errors %}
@@ -203,7 +193,7 @@
   <p class="muted">{{ _('Collez un objet %(sample)s (webhook Discord, Discohook) ou un embed seul. Le contenu actuel de l\'éditeur sera remplacé.', sample='{"content": …, "embeds": […]}') }}</p>
   <textarea id="import-text" rows="16" aria-label="{{ _('JSON à importer') }}" placeholder='{"content": "Bonjour", "embeds": [{"title": "Titre", "color": 5793266}]}'></textarea>
   <div class="flash error" id="import-errors" hidden style="margin:12px 0 0"></div>
-  <div class="actions" style="justify-content:flex-end">
+  <div class="actions end">
     <button type="button" class="btn ghost" data-close>{{ _('Annuler') }}</button>
     <button type="button" class="btn primary" id="import-go">{{ _('Importer') }}</button>
   </div>

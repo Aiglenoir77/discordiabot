@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% import "_macros.html" as ui %}
 {% block title %}{{ _("Connexions") }} · {{ brand_name }}{% endblock %}
 {% macro who(method, name, user_id="") %}{% if method == 'password' and not name %}{{ _("Mot de passe de secours") }}{% elif name or user_id %}<span {% if user_id %}title="{{ user_id }}"{% endif %}>{{ name or user_id }}</span>{% else %}<span class="muted">{{ _("Inconnu") }}</span>{% endif %}{% endmacro %}
 {% macro address(ip) %}{% if ip %}<code>{{ ip }}</code>{% else %}<span class="muted" title="{{ _("Connexion antérieure à l'enregistrement des adresses") }}">{{ _("non notée") }}</span>{% endif %}{% endmacro %}
-{% macro nothing() %}<div class="empty"><div class="empty-icon">👣</div><h3>{{ _("Aucune connexion") }}</h3><p>{{ _("Les prochaines connexions au tableau de bord apparaîtront ici.") }}</p></div>{% endmacro %}
+{% macro nothing() %}<div class="empty"><div class="empty-icon">{{ icon('door') }}</div><h3>{{ _("Aucune connexion") }}</h3><p>{{ _("Les prochaines connexions au tableau de bord apparaîtront ici.") }}</p></div>{% endmacro %}
 {% block content %}
 <style>
   .lg-when { white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
@@ -20,15 +21,7 @@
     .lg td[data-l]::before { content: attr(data-l) " "; color: var(--muted-foreground); }
   }
 </style>
-<header class="page-head">
-  <div style="display:flex;gap:14px;align-items:flex-start">
-    <span class="module-icon" style="width:44px;height:44px;font-size:22px;border-radius:12px">👣</span>
-    <div>
-      <h1>{{ _("Connexions") }}</h1>
-      <p class="muted">{{ ngettext("Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jour.", "Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jours.", days) }}</p>
-    </div>
-  </div>
-</header>
+{{ ui.page_header("door", _("Connexions"), ngettext("Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jour.", "Qui s'est connecté au tableau de bord, et depuis où. Tout est effacé au bout de %(num)s jours.", days)) }}
 
 {% if proxy_ignored %}<div class="flash info" role="status"><span>{{ _("Un proxy transmet les visites sans être déclaré : les adresses affichées sont les siennes. Ajoutez son adresse à TRUSTED_PROXY dans .env, puis redémarrez le bot.") }}</span></div>{% endif %}
 
@@ -68,7 +61,7 @@
       </table>
     </div>
     {% elif chosen == 'refus' %}
-    <div class="empty"><div class="empty-icon">🛡️</div><h3>{{ _("Aucune tentative refusée") }}</h3><p>{{ _("Les mots de passe incorrects et les comptes sans droit apparaîtront ici.") }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('shield') }}</div><h3>{{ _("Aucune tentative refusée") }}</h3><p>{{ _("Les mots de passe incorrects et les comptes sans droit apparaîtront ici.") }}</p></div>
     {% else %}{{ nothing() }}{% endif %}
   </div>
 </div>

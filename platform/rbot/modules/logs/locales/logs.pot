@@ -223,7 +223,9 @@ msgstr ""
 msgid "Journal (logs)"
 msgstr ""
 
-msgid "Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans 📋│logs."
+msgid ""
+"Journalise l'activité du serveur (arrivées, messages, rôles, vocal, sanctions…) dans le salon de votre "
+"choix."
 msgstr ""
 
 #, python-format

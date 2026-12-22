@@ -45,6 +45,20 @@ A third-party module is **disabled by default**, its tables must be prefixed wit
 - `await self.get_config()` / `update_config(**changes)`: JSON configuration merged with `default_config`.
 - Text that comes from a form is never passed to `str.format` (use `replace`).
 
+### Page header
+
+Three macros in `_macros.html` give every page the same header, with the module's icon (`glyph`):
+
+- `ui.module_header(module, enabled)`: main page, with the switch;
+- `ui.sub_header(module, title, hint, enabled)`: form or detail page, with the back link;
+- `ui.page_header(glyph, title, hint)`: page without a module.
+
+```html
+{% call ui.sub_header(module, "Edit the event", enabled=enabled) %}
+  <button class="btn primary" form="event">Save</button>
+{% endcall %}
+```
+
 ### Game page: five shared tabs
 
 A game module reuses the five shared tabs through the `game_tabs` macro, and provides the five panels:

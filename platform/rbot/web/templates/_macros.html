@@ -1,15 +1,38 @@
 {# Composants de formulaire communs. Usage : {% import "_macros.html" as ui %} #}
 
+{# Identité d'une page : icône, titre, phrase d'aide et lien de retour facultatif #}
+{% macro _head_id(glyph, title, hint="", back="", back_label="") %}
+<div class="head-id">
+    <span class="module-icon big" aria-hidden="true">{{ glyph }}</span>
+    <div>
+      {% if back %}<a class="back" href="{{ back }}">← {{ back_label }}</a>{% endif %}
+      <h1>{{ title }}</h1>
+      {% if hint %}<p class="muted">{{ hint }}</p>{% endif %}
+    </div>
+  </div>
+{% endmacro %}
+
+{# En-tête d'une page hors module. Badges et boutons : {% call ui.page_header('door', titre, aide) %}…{% endcall %} #}
+{% macro page_header(glyph, title, hint="") %}
+<header class="page-head">
+  {{ _head_id(icon(glyph), title, hint) }}
+  {% if caller is defined %}<div class="actions">{{ caller() }}</div>{% endif %}
+</header>
+{% endmacro %}
+
+{# En-tête d'une sous-page de module (formulaire, détail) : retour au module ; badges et boutons par {% call %} #}
+{% macro sub_header(module, title, hint="", enabled=True) %}
+<header class="page-head">
+  {{ _head_id(module_icon(module), title, hint, "/modules/" ~ module.name, module.title) }}
+  {% if caller is defined %}<div class="actions">{{ caller() }}</div>{% endif %}
+</header>
+{% if not enabled %}<div class="flash info"><span>{{ _("Ce module est désactivé : réglages conservés, aucune action sur Discord.") }}</span></div>{% endif %}
+{% endmacro %}
+
 {# En-tête de page de module avec bouton activer/désactiver #}
 {% macro module_header(module, enabled) %}
 <header class="page-head">
-  <div style="display:flex;gap:14px;align-items:flex-start">
-    <span class="module-icon" style="width:44px;height:44px;font-size:22px;border-radius:12px">{{ module.icon }}</span>
-    <div>
-      <h1>{{ module.title }}</h1>
-      <p class="muted">{{ module.description }}</p>
-    </div>
-  </div>
+  {{ _head_id(module_icon(module), module.title, module.description) }}
   <form method="post" action="/modules/{{ module.name }}/toggle" class="actions">
     <span class="badge {{ 'ok' if enabled else '' }}">{{ _('Actif') if enabled else _('Inactif') }}</span>
     <button class="switch {{ 'on' if enabled }}" role="switch" aria-checked="{{ 'true' if enabled else 'false' }}" aria-label="{{ _('Désactiver le module') if enabled else _('Activer le module') }}" title="{{ _('Désactiver le module') if enabled else _('Activer le module') }}"><span></span></button>
@@ -43,7 +66,7 @@
 {% endmacro %}
 {# state : ok, warn, error ou off. Usage : {% call ui.status_row('ok', titre) %}…{% endcall %} #}
 {% macro status_row(state, title) %}
-<div class="set-row"><span class="state {{ state }}" role="img" aria-label="{{ {'ok': _('En ordre'), 'warn': _('À compléter'), 'error': _('En erreur')}.get(state, _('Inactif')) }}"></span>{{ caller() }}</div>
+<div class="set-row"><span class="dot {{ state }}" role="img" aria-label="{{ {'ok': _('En ordre'), 'warn': _('À compléter'), 'error': _('En erreur')}.get(state, _('Inactif')) }}"></span>{{ caller() }}</div>
 {% endmacro %}
 {% macro fold_title(title, hint="") %}<span class="tx"><b>{{ title }}</b>{% if hint %}<small>{{ hint }}</small>{% endif %}</span>{% endmacro %}
 

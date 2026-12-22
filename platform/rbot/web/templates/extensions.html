@@ -1,10 +1,8 @@
 {% extends "base.html" %}
+{% import "_macros.html" as ui %}
 {% block title %}{{ _("Extensions") }} · {{ brand_name }}{% endblock %}
 {% block content %}
-<header class="page-head"><div>
-  <h1>{{ _("Extensions") }}</h1>
-  <p class="muted">{{ _("Activez ce dont votre serveur a besoin. Seules les extensions actives apparaissent dans le menu.") }}</p>
-</div></header>
+{{ ui.page_header("puzzle", _("Extensions"), _("Activez ce dont votre serveur a besoin. Seules les extensions actives apparaissent dans le menu.")) }}
 
 <nav class="pills" aria-label="{{ _('Filtrer par rubrique') }}">
   <a href="/extensions" {% if not group %}aria-current="true"{% endif %}>{{ _("Toutes") }}</a>
@@ -18,7 +16,7 @@
     {% for m in s.modules %}{% set on = m.name in enabled_modules %}
     <article class="card module {{ 'is-on' if on else 'is-off' }}" id="ext-{{ m.name }}">
       <div class="module-top">
-        <h3><span class="module-icon" aria-hidden="true">{{ m.icon }}</span><a href="/modules/{{ m.name }}">{{ m.title }}</a></h3>
+        <h3><span class="module-icon" aria-hidden="true">{{ module_icon(m) }}</span><a href="/modules/{{ m.name }}">{{ m.title }}</a></h3>
         <form method="post" action="/modules/{{ m.name }}/toggle">
           <input type="hidden" name="next" value="/extensions{{ '?groupe=' ~ group if group }}#ext-{{ m.name }}">
           <button class="switch {{ 'on' if on }}" role="switch" aria-checked="{{ 'true' if on else 'false' }}" aria-label="{{ m.title }}" title="{{ _('Désactiver') if on else _('Activer') }}"><span></span></button>
@@ -33,7 +31,7 @@
     {% endfor %}
     {% if s.slug == games_slug and is_manager %}
     <article class="module next-game">
-      <div class="module-top"><h3><span class="module-icon" aria-hidden="true">🎮</span>{{ _("Votre prochain jeu") }}</h3></div>
+      <div class="module-top"><h3><span class="module-icon" aria-hidden="true">{{ icon('pad') }}</span>{{ _("Votre prochain jeu") }}</h3></div>
       <p class="muted">{{ _("Un autre jeu s'ajoute sous forme de module, à développer ou à installer.") }}</p>
       <div class="module-foot"><span class="state">{{ _("Module à développer") }}</span><a class="btn ghost small" href="{{ module_guide_url }}" target="_blank" rel="noopener noreferrer">{{ _("Lire le guide") }}</a></div>
     </article>
@@ -41,6 +39,6 @@
   </div>
 </section>
 {% else %}
-<div class="empty"><div class="empty-icon">🧩</div><h3>{{ _("Aucun module installé") }}</h3></div>
+<div class="empty"><div class="empty-icon">{{ icon('puzzle') }}</div><h3>{{ _("Aucun module installé") }}</h3></div>
 {% endfor %}
 {% endblock %}

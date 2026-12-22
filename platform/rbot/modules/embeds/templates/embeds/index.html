@@ -5,7 +5,6 @@
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
   .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .form-footer { flex-wrap: wrap; }
   .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .list-head p { margin: 0; }
   .row-link { color: var(--foreground); }
@@ -13,8 +12,6 @@
   .row-actions form { display: contents; }
   .eb-import { display: flex; gap: 8px; flex-wrap: wrap; }
   .eb-import input { flex: 1; min-width: 240px; }
-  .btn.ghost.danger { color: var(--destructive); background: transparent; }
-  .btn.ghost.danger:hover { background: color-mix(in srgb, var(--destructive) 12%, transparent); color: var(--destructive); }
 </style>
 {{ ui.module_header(module, enabled) }}
 
@@ -56,7 +53,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">🎨</div>
+      <div class="empty-icon">{{ icon('layout') }}</div>
       <h3>{{ _('Aucun modèle pour l\'instant') }}</h3>
       <p>{{ _('Compose un message avec embeds et boutons-liens, puis publie-le dans le salon de ton choix.') }}</p>
       <a class="btn primary" href="/modules/embeds/new">{{ _('Créer un message') }}</a>
@@ -103,7 +100,7 @@
     </div>
     {% else %}
     <div class="empty">
-      <div class="empty-icon">📤</div>
+      <div class="empty-icon">{{ icon('send') }}</div>
       <h3>{{ _('Aucun message publié') }}</h3>
       <p>{{ _('Les messages publiés depuis le tableau de bord apparaîtront ici, avec un lien vers Discord.') }}</p>
     </div>
