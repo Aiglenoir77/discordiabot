@@ -101,13 +101,24 @@ def test_nom_de_membre_jamais_dans_du_javascript(web):
     evil = "x'); alert(1); ('"
     c.portal.call(lambda: mod.repo.upsert(
         "111", puuid="puuid-1", game_name="Ev'il", tag_line="EUW", platform="euw1", display_name=evil, linked_at=time.time()))
-    html = c.get("/modules/lol").text
-    assert "alert(1)" in html
-    handlers = re.findall(r'onsubmit="([^"]*)"', html)
-    assert handlers and set(handlers) == {"return confirm(this.dataset.confirm);"}
+    for page in ("/modules/lol", "/modules/lol/member/111"):
+        html = c.get(page).text
+        assert "alert(1)" in html
+        handlers = re.findall(r'onsubmit="([^"]*)"', html)
+        if page.endswith("/111"):
+            assert handlers and set(handlers) == {"return confirm(this.dataset.confirm);"}
+        else:
+            assert not handlers
 
 
 def test_meilleurs_champions_non_rognes():
     """Les lignes de la colonne latérale n'ont pas la marge négative prévue pour les grands panneaux."""
     css = (RBOT / "modules/lol/templates/lol/public_stats.html").read_text(encoding="utf-8")
     assert ".lx-rc .bz-rows { margin: 0; }" in css
+
+def test_membres_alleges_vers_fiche_dediee(web):
+    c, _ = web
+    panels = _panels(c.get("/modules/lol").text)
+    assert "lol-more" not in panels["membres"]
+    assert '/label"' not in panels["membres"]
+    assert c.get("/modules/lol/member/999999", follow_redirects=False).status_code == 303

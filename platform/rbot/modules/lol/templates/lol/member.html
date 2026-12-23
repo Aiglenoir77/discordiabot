@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ member.name }} · {{ module.title }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  .lol-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .lol-who img, .lol-who .ph { width: 36px; height: 36px; border-radius: 50%; flex: none; box-shadow: var(--image-ring); background: var(--surface-3); object-fit: cover; }
+  .lol-who .ph { display: inline-flex; align-items: center; justify-content: center; color: var(--muted-foreground); font-variation-settings: var(--w-semibold); }
+  .lol-acts { display: flex; align-items: center; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+  .lol-acts form, .lol-inline { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+  .lol-inline input { max-width: 140px; }
+  .lol-link-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+  @media (max-width: 720px) { .lol-acts { justify-content: flex-start; } }
+</style>
+
+{% set head_hint %}{{ ngettext('%(num)s compte Riot lié', '%(num)s comptes Riot liés', member.accounts_list|length) }}{% if member.roles_label %} · {{ member.roles_label }}{% endif %}{% endset %}
+{% call ui.sub_header(module, member.name, head_hint, enabled) %}
+  <form method="post" action="/modules/lol/member/{{ member.user_id }}/notify" class="actions">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <span class="muted caption">{{ _('Récaps') }}</span>
+    <button class="switch {{ 'on' if member.notify }}" role="switch" aria-checked="{{ 'true' if member.notify else 'false' }}" aria-label="{{ _('%(valeur)s les récaps de %(name)s', valeur=_('Couper') if member.notify else _('Activer'), name=member.name) }}"><span></span></button>
+  </form>
+  <form method="post" action="/modules/lol/member/{{ member.user_id }}/unlink" data-confirm="{{ _('Délier tous les comptes de %(name)s ?', name=member.name) }}" onsubmit="return confirm(this.dataset.confirm);">
+    <button class="btn ghost danger">{{ _('Délier le membre') }}</button>
+  </form>
+{% endcall %}
+
+{% if member.member_hidden %}
+<div class="flash info">
+  <span>{{ _('Ce membre est masqué du site public (/lol prive). Ses parties restent suivies.') }}</span>
+  <form method="post" action="/modules/lol/member/{{ member.user_id }}/unhide" style="margin-left:auto">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <button class="btn small">{{ _('Démasquer le membre') }}</button>
+  </form>
+</div>
+{% endif %}
+
+<section class="card">
+  <div class="list-head">
+    <div class="lol-who">
+      {% if member.avatar %}<img src="{{ member.avatar }}" alt="" width="36" height="36" referrerpolicy="no-referrer">{% else %}<span class="ph" aria-hidden="true">{{ (member.name or '?')[:1]|upper }}</span>{% endif %}
+      <div><h2>{{ _('Comptes Riot') }}</h2><p>{{ _('Le compte principal sert pour le rôle de rang et le classement.') }}</p></div>
+    </div>
+    <form method="post" action="/modules/lol/member/{{ member.user_id }}/refresh">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      <button class="btn small">{{ _('Actualiser tous les rangs') }}</button>
+    </form>
+  </div>
+  {% for c in member.accounts_list %}
+  <div class="set-row">
+    <span class="tx">
+      <b>{{ c.riot_id }}</b>
+      {% if c.is_main and member.accounts_list|length > 1 %} <span class="badge accent">{{ _('Principal') }}</span>{% endif %}
+      {% if c.label %} <span class="badge">{{ c.label }}</span>{% endif %}
+      {% if c.hidden %} <span class="badge info">{{ _('Masqué du site public') }}</span>{% endif %}
+      {% if c.relink %} <span class="badge error">{{ _('À re-lier') }}</span>{% endif %}
+      <small>{% if c.solo_tier %}{{ c.solo_label }} · {{ c.solo_lp }} LP · {{ c.solo_record }}{% else %}{{ _('Non classé') }}{% endif %} · {{ _('niv. %(summoner_level)s · flex : %(flex_label)s · mis à jour %(rank_ago)s', summoner_level=c.summoner_level or '?', flex_label=c.flex_label, rank_ago=c.rank_ago) }}</small>
+    </span>
+    <div class="lol-acts">
+      {% if c.relink %}
+      <form method="post" action="/modules/lol/account/{{ c.puuid }}/repair"><input type="hidden" name="next" value="{{ next_url }}"><button class="btn small primary">{{ _('Réparer') }}</button></form>
+      {% endif %}
+      {% if not c.is_main %}
+      <form method="post" action="/modules/lol/account/{{ c.puuid }}/main"><input type="hidden" name="next" value="{{ next_url }}"><button class="btn small">{{ _('Définir comme principal') }}</button></form>
+      {% endif %}
+      <form method="post" action="/modules/lol/account/{{ c.puuid }}/refresh"><input type="hidden" name="next" value="{{ next_url }}"><button class="btn small">{{ _('Mettre à jour le rang') }}</button></form>
+      <form method="post" action="/modules/lol/account/{{ c.puuid }}/hide"><input type="hidden" name="next" value="{{ next_url }}"><button class="btn small">{{ _('Afficher sur le site public') if c.hidden else _('Masquer du site public') }}</button></form>
+      <form method="post" action="/modules/lol/account/{{ c.puuid }}/label" class="lol-inline">
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <input name="label" value="{{ c.label }}" placeholder="{{ _('Étiquette') }}" maxlength="30" aria-label="{{ _('Étiquette de %(riot_id)s', riot_id=c.riot_id) }}">
+        <button class="btn small">{{ _('Enregistrer') }}</button>
+      </form>
+      <form method="post" action="/modules/lol/account/{{ c.puuid }}/unlink" data-confirm="{{ _('Délier %(riot_id)s ?', riot_id=c.riot_id) }}" onsubmit="return confirm(this.dataset.confirm);">
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <button class="btn ghost danger small">{{ _('Délier ce compte') }}</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{% if member.accounts_list|length < cfg.max_accounts %}
+<section class="card">
+  <div class="list-head"><div><h2>{{ _('Lier un autre compte') }}</h2><p>{{ _('Le Riot ID est vérifié auprès de Riot avant l\'enregistrement (%(n)s / %(max)s).', n=member.accounts_list|length, max=cfg.max_accounts) }}</p></div></div>
+  <form method="post" action="/modules/lol/link" class="lol-link-form">
+    <input type="hidden" name="user_id" value="{{ member.user_id }}">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <label>{{ _('Riot ID') }} <input name="riot_id" placeholder="{{ _('Nom#TAG') }}" autocomplete="off" required></label>
+    <label>{{ _('Étiquette (facultatif)') }} <input name="label" placeholder="{{ _('smurf') }}" maxlength="30" autocomplete="off"></label>
+    <button class="btn primary">{{ _('Lier le compte') }}</button>
+  </form>
+</section>
+{% endif %}
+
+<section class="card">
+  <div class="list-head"><div><h2>{{ _('Historique de ce membre') }}</h2><p>{{ _('Complète ou importe les anciennes parties de tous ses comptes sans publier d\'annonce.') }}</p></div>
+    <a class="btn small" href="/modules/lol#historique">{{ _('Voir la progression') }}</a></div>
+  <div class="actions">
+    <form method="post" action="/modules/lol/reload"><input type="hidden" name="user_id" value="{{ member.user_id }}"><input type="hidden" name="next" value="{{ next_url }}"><button class="btn">{{ _('Recharger l\'historique') }}</button></form>
+    <form method="post" action="/modules/lol/import"><input type="hidden" name="user_id" value="{{ member.user_id }}"><input type="hidden" name="next" value="{{ next_url }}"><button class="btn" title="{{ _('Importer les 100 dernières parties absentes') }}">{{ _('Importer l\'historique') }}</button></form>
+  </div>
+</section>
+{% endblock %}

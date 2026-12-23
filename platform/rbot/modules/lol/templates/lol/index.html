@@ -29,9 +29,6 @@
   .lol-accts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .lol-accts li { display: flex; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; align-items: center; min-width: 0; }
   .lol-accts small { display: block; color: var(--muted-foreground); }
-  .lol-more { margin-top: 6px; }
-  .lol-more > summary { font-size: var(--fs-caption); color: var(--muted-foreground); width: max-content; max-width: 100%; }
-  .lol-more .set-row .lol-acts { justify-content: flex-start; }
   .lol-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 16px; }
   .lol-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 12px; }
   .lol-picks label.check small { color: var(--muted-foreground); margin-left: 4px; }
@@ -154,7 +151,7 @@
 {# ================================================================== Membres #}
 <div data-tab-panel="membres">
   <section class="card">
-    <div class="list-head"><div><h2>{{ _('Membres liés') }}</h2><p>{{ _('Chaque membre peut lier jusqu\'à %(max_accounts)s comptes Riot (/lol lier Nom#TAG), dont un principal. Tu peux aussi gérer les comptes ici.', max_accounts=cfg.max_accounts) }} {{ _('Récaps activés : %(n)s sur %(total)s.', n=notify_count, total=accounts|length) }}</p></div>
+    <div class="list-head"><div><h2>{{ _('Membres liés') }}</h2><p>{{ _('Chaque membre peut lier jusqu\'à %(max_accounts)s comptes Riot (/lol lier Nom#TAG). Cliquez sur « Gérer » pour modifier ses comptes ou son historique.', max_accounts=cfg.max_accounts) }} {{ _('Récaps activés : %(n)s sur %(total)s.', n=notify_count, total=accounts|length) }}</p></div>
       <div class="actions">
         <form method="post" action="/modules/lol/verify"><button class="btn small" title="{{ _('Teste chaque compte (un appel léger) et répare les identifiants Riot devenus invalides') }}">{{ _('Vérifier les comptes') }}</button></form>
         <a class="btn small primary" href="#lier">{{ _('Lier un compte') }}</a>
@@ -173,33 +170,18 @@
               {% if c.relink %}<form method="post" action="/modules/lol/account/{{ c.puuid }}/repair"><button class="btn small primary">{{ _('Réparer') }}</button></form>{% endif %}</li>
             {% endfor %}
           </ul>
-          <form method="post" action="/modules/lol/member/{{ a.user_id }}/notify" class="rec"><span>{{ _('Récaps') }}{% if a.notify and a.checked %}<br>{{ _('contrôlé %(checked)s', checked=a.checked) }}{% endif %}</span>
-            <button class="switch {{ 'on' if a.notify }}" role="switch" aria-checked="{{ 'true' if a.notify else 'false' }}" aria-label="{{ _('%(valeur)s les récaps de %(name)s', valeur=_('Couper') if a.notify else _('Activer'), name=a.name) }}" title="{{ _('%(valeur)s les récaps', valeur=_('Couper') if a.notify else _('Activer')) }}"><span></span></button></form>
+          <div class="lol-acts">
+            <form method="post" action="/modules/lol/member/{{ a.user_id }}/notify" class="rec"><span>{{ _('Récaps') }}</span>
+              <button class="switch {{ 'on' if a.notify }}" role="switch" aria-checked="{{ 'true' if a.notify else 'false' }}" aria-label="{{ _('%(valeur)s les récaps de %(name)s', valeur=_('Couper') if a.notify else _('Activer'), name=a.name) }}" title="{{ _('%(valeur)s les récaps', valeur=_('Couper') if a.notify else _('Activer')) }}"><span></span></button></form>
+            <a class="btn small" href="/modules/lol/member/{{ a.user_id }}" aria-label="{{ _('Gérer %(name)s', name=a.name) }}">{{ _('Gérer') }}</a>
+          </div>
         </div>
-        <details class="lol-more"><summary aria-label="{{ _('Gérer %(name)s', name=a.name) }}">{{ _('Gérer') }}</summary>
-          {% for c in a.accounts_list %}
-          <div class="set-row"><span class="tx"><b>{{ c.riot_id }}</b></span>
-            <div class="lol-acts">
-              {% if not c.is_main %}<form method="post" action="/modules/lol/account/{{ c.puuid }}/main"><button class="btn small">{{ _('Définir comme principal') }}</button></form>{% endif %}
-              <form method="post" action="/modules/lol/account/{{ c.puuid }}/refresh"><button class="btn small">{{ _('Mettre à jour le rang') }}</button></form>
-              <form method="post" action="/modules/lol/account/{{ c.puuid }}/hide"><button class="btn small">{{ _('Afficher sur le site public') if c.hidden else _('Masquer du site public') }}</button></form>
-              <form method="post" action="/modules/lol/account/{{ c.puuid }}/label" class="lol-inline"><input name="label" value="{{ c.label }}" placeholder="{{ _('Étiquette') }}" maxlength="30" aria-label="{{ _('Étiquette de %(riot_id)s', riot_id=c.riot_id) }}"><button class="btn small">{{ _('Enregistrer') }}</button></form>
-              <form method="post" action="/modules/lol/account/{{ c.puuid }}/unlink" data-confirm="{{ _('Délier %(riot_id)s ?', riot_id=c.riot_id) }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn ghost danger small">{{ _('Délier ce compte') }}</button></form>
-            </div></div>
-          {% endfor %}
-          <div class="set-row"><span class="tx"><b>{{ _('Tous ses comptes') }}</b></span>
-            <div class="lol-acts">
-              <form method="post" action="/modules/lol/reload"><input type="hidden" name="user_id" value="{{ a.user_id }}"><button class="btn small">{{ _('Recharger l\'historique') }}</button></form>
-              <form method="post" action="/modules/lol/import"><input type="hidden" name="user_id" value="{{ a.user_id }}"><button class="btn small" title="{{ _('Importer les 100 dernières parties absentes') }}">{{ _('Importer l\'historique') }}</button></form>
-              <form method="post" action="/modules/lol/member/{{ a.user_id }}/unlink" data-confirm="{{ _('Délier tous les comptes de %(name)s ?', name=a.name) }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn ghost danger small">{{ _('Délier le membre') }}</button></form>
-            </div></div>
-        </details>
       </li>
       {% endfor %}
     </ul>
     {% else %}
     <div class="empty"><div class="empty-icon">{{ module_icon(module) }}</div><h3>{{ _('Aucun compte lié') }}</h3>
-      <p>{{ _('Invite les membres à taper /lol lier Nom#TAG, ou lie un compte avec le formulaire ci-dessous.') }}</p></div>
+      <p>{{ _('Invitez les membres à taper /lol lier Nom#TAG, ou liez un compte avec le formulaire ci-dessous.') }}</p></div>
     {% endif %}
   </section>
 
@@ -284,7 +266,7 @@
       <h2>{{ _('Rôles de rang') }}</h2>
       {{ ui.toggle_row("rank_roles_enabled", cfg.rank_roles_enabled, _('Attribuer un rôle selon le rang'), _('Rang solo/duo : le rôle du palier est ajouté, les autres rôles de rang sont retirés. Mise à jour chaque jour et à chaque changement. Le bot ne crée aucun rôle et doit être placé au-dessus d\'eux (permission Gérer les rôles).')) }}
       <details {{ 'open' if cfg.rank_roles_enabled and not role_map }}><summary>{{ _('Associer un rôle à chaque palier') }} <span class="badge">{{ role_map|length }}/{{ tiers|length }}</span></summary>
-        <p class="muted caption">{{ _('Choisis un rôle existant par palier ; un palier sans rôle est ignoré.') }}</p>
+        <p class="muted caption">{{ _('Choisissez un rôle existant par palier ; un palier sans rôle est ignoré.') }}</p>
         <div class="lol-tiers">
           {% for code, label in tiers %}{{ ui.role_select("role_" ~ code, roles, role_map.get(code, ''), label) }}{% endfor %}
         </div>
@@ -403,7 +385,7 @@
           <label class="check"><input type="checkbox" name="players" value="{{ a.user_id }}" {{ 'checked' if b and a.user_id in b.selected }}> {{ a.name }}<small>{{ a.solo_label }}</small></label>
           {% endfor %}
         </div></fieldset>
-      {% else %}<p class="muted" style="margin:0">{{ _('Aucun membre lié : ajoute les joueurs ci-dessous.') }}</p>{% endif %}
+      {% else %}<p class="muted" style="margin:0">{{ _('Aucun membre lié : ajoutez les joueurs ci-dessous.') }}</p>{% endif %}
       {{ ui.textarea("extra", b.extra if b else '', _('Joueurs non liés'), rows=3, hint=_('Un par ligne : « Pseudo, Or II », « Pseudo, 1500 » ou « Pseudo » (non classé).')) }}
       <div class="actions end"><button class="btn primary">{{ _('Calculer les équipes') }}</button></div>
     </form>
@@ -419,7 +401,7 @@
       <tbody>{% for r in L.standings %}<tr><td class="num">{{ r.rank }}</td><td><div class="lol-who">{{ avatar(r.avatar, r.name) }}<b>{{ r.name }}</b></div></td><td class="r num">{{ r.rating }}</td><td class="r num">{{ r.wins }}</td><td class="r num">{{ r.losses }}</td><td class="r num">{{ r.winrate }} %</td></tr>{% endfor %}</tbody>
     </table></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">{{ icon('trophy') }}</div><h3>{{ _('Aucun match de ligue cette saison') }}</h3><p>{{ _('Lance /lol equipes sur Discord puis enregistre le résultat avec le bouton du message.') }}</p></div>
+    <div class="empty"><div class="empty-icon">{{ icon('trophy') }}</div><h3>{{ _('Aucun match de ligue cette saison') }}</h3><p>{{ _('Lancez /lol equipes sur Discord puis enregistrez le résultat avec le bouton du message.') }}</p></div>
     {% endif %}
     {% if L.recent %}
     <details><summary>{{ _('Derniers matchs') }} <span class="badge">{{ L.recent|length }}</span></summary>
@@ -504,7 +486,7 @@
     <div class="actions" style="justify-content:space-between"><span class="muted caption">{{ _('Bonus « tout complété » : %(bonus)s · tirage n° %(redraw)s', bonus=C.week.bonus, redraw=C.week.redraw + 1) }}</span>
       <form method="post" action="/modules/lol/challenges/redraw"><button class="btn small">{{ _('Relancer le tirage') }}</button></form></div>
     {% else %}
-    <div class="empty"><div class="empty-icon">{{ icon('target') }}</div><h3>{{ _('Aucun tirage cette semaine') }}</h3><p>{{ _('Le tirage est automatique le lundi quand les défis sont actifs ; tu peux le forcer.') }}</p>
+    <div class="empty"><div class="empty-icon">{{ icon('target') }}</div><h3>{{ _('Aucun tirage cette semaine') }}</h3><p>{{ _('Le tirage est automatique le lundi quand les défis sont actifs ; vous pouvez le forcer.') }}</p>
       <form method="post" action="/modules/lol/challenges/draw"><button class="btn">{{ _('Tirer les défis maintenant') }}</button></form></div>
     {% endif %}
     {% if C.history %}
