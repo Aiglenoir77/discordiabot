@@ -714,10 +714,26 @@ msgid "%(n)s mort%(v)s ou moins par partie."
 msgstr ""
 
 #, python-format
+msgid "%(n)s objets de League of Legends : statistiques, recettes et taux de victoire de %(guild)s."
+msgstr ""
+
+#, python-format
+msgid "%(n)s p."
+msgstr ""
+
+#, python-format
 msgid "%(n)s partie"
 msgid_plural "%(n)s parties"
 msgstr[0] ""
 msgstr[1] ""
+
+#, python-format
+msgid "%(n)s partie%(s)s"
+msgstr ""
+
+#, python-format
+msgid "%(n)s partie%(s)s sur %(of)s"
+msgstr ""
 
 #, python-format
 msgid "%(n)s partie%(v)s"
@@ -783,6 +799,10 @@ msgid "%(name)s (%(champ)s) : suivre ce joueur"
 msgstr ""
 
 #, python-format
+msgid "%(name)s (%(tree)s) : effet et taux de victoire dans %(guild)s."
+msgstr ""
+
+#, python-format
 msgid "%(name)s (verrouillé)"
 msgstr ""
 
@@ -796,6 +816,10 @@ msgstr ""
 
 #, python-format
 msgid "%(name)s : premier match %(start)s. Fin des inscriptions %(reg)s."
+msgstr ""
+
+#, python-format
+msgid "%(name)s : recette, améliorations et statistiques de la communauté."
 msgstr ""
 
 #, python-format
@@ -816,6 +840,22 @@ msgstr ""
 
 #, python-format
 msgid "%(name)s · %(name2)s · %(kda_txt)s KDA"
+msgstr ""
+
+#, python-format
+msgid "%(name)s · Objets"
+msgstr ""
+
+#, python-format
+msgid "%(name)s · Objets · %(guild)s"
+msgstr ""
+
+#, python-format
+msgid "%(name)s · Runes"
+msgstr ""
+
+#, python-format
+msgid "%(name)s · Runes · %(guild)s"
 msgstr ""
 
 #, python-format
@@ -1724,7 +1764,13 @@ msgstr ""
 msgid "Accueil"
 msgstr ""
 
+msgid "Accélération"
+msgstr ""
+
 msgid "Achats chronométrés indisponibles (objets à jour en cours de chargement ou chronologie sans achats)."
+msgstr ""
+
+msgid "Actif"
 msgstr ""
 
 msgid "Actif cette semaine"
@@ -1838,6 +1884,9 @@ msgid "Affichage"
 msgstr ""
 
 msgid "Afficher sur le site public"
+msgstr ""
+
+msgid "Afficher tous les objets"
 msgstr ""
 
 msgid "Agressivité"
@@ -2003,6 +2052,16 @@ msgstr ""
 msgid "Arbre secondaire"
 msgstr ""
 
+msgid "Arbres"
+msgstr ""
+
+#, python-format
+msgid "Arbres de runes de League of Legends et choix les plus joués par %(guild)s."
+msgstr ""
+
+msgid "Arbres de runes en cours de préparation"
+msgstr ""
+
 msgid "Arbres secondaires"
 msgstr ""
 
@@ -2028,6 +2087,9 @@ msgid "Arrêter le rechargement"
 msgstr ""
 
 msgid "Arsenal"
+msgstr ""
+
+msgid "Arsenal League of Legends"
 msgstr ""
 
 msgid "Assassin"
@@ -2316,6 +2378,9 @@ msgstr ""
 msgid "Aucun objet modifié (coût ou statistiques)."
 msgstr ""
 
+msgid "Aucun objet ne correspond aux filtres"
+msgstr ""
+
 msgid "Aucun patch connu pour l'instant."
 msgstr ""
 
@@ -2386,6 +2451,9 @@ msgstr ""
 msgid "Aucune adresse de serveur Ollama n'est configurée."
 msgstr ""
 
+msgid "Aucune apparition récente."
+msgstr ""
+
 msgid "Aucune botte dans les inventaires finaux."
 msgstr ""
 
@@ -2408,6 +2476,9 @@ msgstr ""
 msgid ""
 "Aucune des %(recent)s dernières parties n'a de chronologie avec positions en cache. Les cartes apparaîtront"
 " avec les prochaines chronologies chargées ; les anciennes ne sont pas rechargées."
+msgstr ""
+
+msgid "Aucune description détaillée disponible."
 msgstr ""
 
 msgid "Aucune donnée pour ce champion."
@@ -2442,6 +2513,12 @@ msgid "Aucune partie de ligue en attente : lance d'abord `/lol equipes`."
 msgstr ""
 
 msgid "Aucune partie de ligue enregistrée cette saison. Lance `/lol equipes` puis enregistre le résultat."
+msgstr ""
+
+msgid "Aucune partie détaillée enregistrée avec cette rune."
+msgstr ""
+
+msgid "Aucune partie enregistrée avec cet objet."
 msgstr ""
 
 #, python-format
@@ -2923,6 +3000,12 @@ msgstr ""
 msgid "Camps"
 msgstr ""
 
+msgid "Caractéristiques & effets"
+msgstr ""
+
+msgid "Carte"
+msgstr ""
+
 msgid "Carte d'analyse"
 msgstr ""
 
@@ -2955,6 +3038,12 @@ msgid "Cartes de chaleur"
 msgstr ""
 
 msgid "Case vide"
+msgstr ""
+
+msgid "Catalogue des objets en cours de préparation"
+msgstr ""
+
+msgid "Catégories"
 msgstr ""
 
 msgid "Ce compte Riot est déjà lié à un autre membre du serveur."
@@ -3102,6 +3191,9 @@ msgid "Champions gratuits de la semaine"
 msgstr ""
 
 msgid "Champions joués"
+msgstr ""
+
+msgid "Champions les plus fréquents"
 msgstr ""
 
 msgid "Champions les plus joués"
@@ -3593,6 +3685,9 @@ msgstr ""
 msgid "Compétition"
 msgstr ""
 
+msgid "Configuration de runes"
+msgstr ""
+
 msgid "Configurer"
 msgstr ""
 
@@ -3600,6 +3695,9 @@ msgid "Confrontations"
 msgstr ""
 
 msgid "Confrontations directes"
+msgstr ""
+
+msgid "Consommable"
 msgstr ""
 
 msgid "Constats sur les parties suivies, sans lien de cause établi."
@@ -3795,6 +3893,12 @@ msgstr ""
 msgid "Dernières parties"
 msgstr ""
 
+msgid "Dernières parties avec cet objet"
+msgstr ""
+
+msgid "Dernières parties avec cette rune"
+msgstr ""
+
 msgid "Dernières parties de la communauté"
 msgstr ""
 
@@ -3869,6 +3973,9 @@ msgid "DiscordiaBot · semaine calculée sur les parties suivies"
 msgstr ""
 
 msgid "DiscordiaBot · soirée calculée sur les parties suivies"
+msgstr ""
+
+msgid "Disponibilité"
 msgstr ""
 
 #, python-format
@@ -4130,6 +4237,10 @@ msgstr ""
 msgid "Démasquer le membre"
 msgstr ""
 
+msgctxt "lol"
+msgid "Départ"
+msgstr ""
+
 msgid "Départ en force"
 msgstr ""
 
@@ -4190,6 +4301,12 @@ msgid "Effectif utilisé pour cette section."
 msgstr ""
 
 msgid "Effectifs par tranche"
+msgstr ""
+
+msgid "Effet de la rune"
+msgstr ""
+
+msgid "Effet à l'impact"
 msgstr ""
 
 msgid "Elo"
@@ -4407,6 +4524,9 @@ msgstr ""
 msgid "Fiche joueur"
 msgstr ""
 
+msgid "Fiche objet"
+msgstr ""
+
 msgid "File"
 msgstr ""
 
@@ -4416,7 +4536,13 @@ msgstr ""
 msgid "Files"
 msgstr ""
 
+msgid "Filtrer"
+msgstr ""
+
 msgid "Filtrer les parties"
+msgstr ""
+
+msgid "Filtrer par arbre de runes"
 msgstr ""
 
 msgid "Filtres"
@@ -4561,6 +4687,9 @@ msgid "Globale"
 msgstr ""
 
 msgid "Grand Maître"
+msgstr ""
+
+msgid "Gratuit"
 msgstr ""
 
 msgid "Gratuit cette semaine"
@@ -4766,6 +4895,9 @@ msgid "Inactif depuis 30 jours"
 msgstr ""
 
 msgid "Inarrêtable"
+msgstr ""
+
+msgid "Inclure objets spéciaux"
 msgstr ""
 
 msgid "Indicateurs fins"
@@ -5510,6 +5642,12 @@ msgid "Les chronologies se chargent à l'ouverture de la page d'une partie ou pa
 msgstr ""
 
 #, python-format
+msgid ""
+"Les cinq arbres de runes et les choix de la communauté (calculés sur %(wp)s partie%(s)s détaillée%(s)s sur "
+"%(tot)s)."
+msgstr ""
+
+#, python-format
 msgid "Les compétences de %(name)s sont récupérées en arrière-plan. Rechargez la page dans quelques instants."
 msgstr ""
 
@@ -5517,6 +5655,11 @@ msgid "Les constats apparaîtront dès que le calcul est terminé."
 msgstr ""
 
 msgid "Les courbes d'écart d'or et d'expérience sont dans la vue d'ensemble."
+msgstr ""
+
+msgid ""
+"Les données Data Dragon sont en cours de récupération en tâche de fond. Rechargez la page dans quelques "
+"instants."
 msgstr ""
 
 msgid ""
@@ -6084,6 +6227,9 @@ msgstr ""
 msgid "Mitigés"
 msgstr ""
 
+msgid "Mobilité & Accélération"
+msgstr ""
+
 msgid "Mode de cote"
 msgstr ""
 
@@ -6462,19 +6608,35 @@ msgstr ""
 msgid "Objectifs, avance d'or et pics de puissance"
 msgstr ""
 
+msgid "Objet de base (aucun composant)."
+msgstr ""
+
+msgid "Objet final (aucune amélioration)."
+msgstr ""
+
 msgid "Objet inconnu"
 msgstr ""
 
 msgid "Objets"
 msgstr ""
 
+msgid "Objets affichés"
+msgstr ""
+
 msgid "Objets de départ conservés"
+msgstr ""
+
+msgid "Objets de la même catégorie"
 msgstr ""
 
 msgid "Objets finaux fréquents"
 msgstr ""
 
 msgid "Objets les plus joués"
+msgstr ""
+
+#, python-format
+msgid "Objets · %(guild)s"
 msgstr ""
 
 msgid "Observations"
@@ -6499,6 +6661,9 @@ msgid "Océan"
 msgstr ""
 
 msgid "Océanie (OCE)"
+msgstr ""
+
+msgid "Omnivampirisme"
 msgstr ""
 
 msgid "Onglets"
@@ -6606,10 +6771,16 @@ msgstr ""
 msgid "PARTIE"
 msgstr ""
 
+msgid "PO"
+msgstr ""
+
 msgid "POINT FORT"
 msgstr ""
 
 msgid "PV"
+msgstr ""
+
+msgid "PV & Résistances"
 msgstr ""
 
 msgid "PV niv. 1"
@@ -6647,6 +6818,19 @@ msgid "Pages"
 msgstr ""
 
 msgid "Pagination"
+msgstr ""
+
+#, python-format
+msgid "Palier %(n)s"
+msgstr ""
+
+msgid "Palier 1"
+msgstr ""
+
+msgid "Palier 2"
+msgstr ""
+
+msgid "Palier 3"
 msgstr ""
 
 msgid "Palmarès de la semaine"
@@ -6795,8 +6979,14 @@ msgstr ""
 msgid "Parties"
 msgstr ""
 
+msgid "Parties analysées"
+msgstr ""
+
 #, python-format
 msgid "Parties avec %(name)s"
+msgstr ""
+
+msgid "Parties avec runes"
 msgstr ""
 
 msgid "Parties de ligue interne (10 · 30 · 60)"
@@ -6991,6 +7181,9 @@ msgstr ""
 msgid "Pas encore joué"
 msgstr ""
 
+msgid "Pas encore joué dans la communauté"
+msgstr ""
+
 #, python-format
 msgid "Passer moins de %(tgt_txt)s de la partie mort."
 msgstr ""
@@ -7053,6 +7246,9 @@ msgid "Performance par poste"
 msgstr ""
 
 msgid "Performances très stables d'une partie à l'autre."
+msgstr ""
+
+msgid "Permet de construire"
 msgstr ""
 
 msgid "Personnalisée"
@@ -7317,6 +7513,9 @@ msgstr ""
 msgid "Polyvalent"
 msgstr ""
 
+msgid "Popularité"
+msgstr ""
+
 msgid "Port invalide."
 msgstr ""
 
@@ -7464,7 +7663,15 @@ msgid "Principal"
 msgstr ""
 
 #, python-format
+msgid "Principal : %(p)s"
+msgstr ""
+
+#, python-format
 msgid "Priorité de maîtrise %(key)s"
+msgstr ""
+
+msgctxt "lol"
+msgid "Prix"
 msgstr ""
 
 msgid "Probabilité de victoire"
@@ -7597,6 +7804,12 @@ msgstr ""
 msgid "Pénalité par poste non couvert (points)"
 msgstr ""
 
+msgid "Pénétration d'armure"
+msgstr ""
+
+msgid "Pénétration magique"
+msgstr ""
+
 msgid "Période"
 msgstr ""
 
@@ -7645,6 +7858,9 @@ msgid "Radar du joueur face à la communauté"
 msgstr ""
 
 msgid "Radar à 8 axes : "
+msgstr ""
+
+msgid "Ralentissement"
 msgstr ""
 
 msgid "Rang"
@@ -7710,6 +7926,17 @@ msgstr ""
 msgid "Rattrapage des parties repris."
 msgstr ""
 
+msgid "Recette & améliorations"
+msgstr ""
+
+#, python-format
+msgid "Recette : %(c)s PO"
+msgstr ""
+
+#, python-format
+msgid "Recettes, caractéristiques et taux de victoire observés sur %(games)s parties de la communauté."
+msgstr ""
+
 msgid "Recevoir les mentions de recherche de duo"
 msgstr ""
 
@@ -7747,6 +7974,9 @@ msgid "Rechercher un champion"
 msgstr ""
 
 msgid "Rechercher un joueur"
+msgstr ""
+
+msgid "Rechercher un objet"
 msgstr ""
 
 msgid "Recommandations"
@@ -7787,6 +8017,9 @@ msgid "Relancer le tirage"
 msgstr ""
 
 msgid "Relevés quotidiens : la variation couvre l'intervalle entre deux relevés."
+msgstr ""
+
+msgid "Relique"
 msgstr ""
 
 msgid "Relève-défis"
@@ -7848,6 +8081,9 @@ msgstr ""
 msgid "Retour au classement"
 msgstr ""
 
+msgid "Retour aux runes"
+msgstr ""
+
 msgid "Retour à l'accueil"
 msgstr ""
 
@@ -7861,6 +8097,10 @@ msgid ""
 "Retélécharge chez Riot les parties déjà enregistrées pour compléter les champs récents (objets, exploits), "
 "sans doublon. Le limiteur et la réserve de requêtes sont respectés ; aucune annonce n'est publiée ; l'arrêt"
 " est propre et la reprise se fait où elle s'est arrêtée. Commande Discord : /lol recharger."
+msgstr ""
+
+#, python-format
+msgid "Revente : %(s)s PO"
 msgstr ""
 
 msgid "Revient et gagne même quand la lane tourne mal."
@@ -7960,7 +8200,13 @@ msgstr ""
 msgid "Rubriques de l'analyse"
 msgstr ""
 
+msgid "Rune"
+msgstr ""
+
 msgid "Rune clé"
+msgstr ""
+
+msgid "Rune fondamentale"
 msgstr ""
 
 msgid "Runes"
@@ -7969,7 +8215,17 @@ msgstr ""
 msgid "Runes clés"
 msgstr ""
 
+msgid "Runes clés les plus jouées"
+msgstr ""
+
+msgid "Runes du même palier"
+msgstr ""
+
 msgid "Runes non disponibles"
+msgstr ""
+
+#, python-format
+msgid "Runes · %(guild)s"
 msgstr ""
 
 msgid "Récap automatique · /lol notifications pour l'activer ou le couper"
@@ -8460,6 +8716,10 @@ msgstr ""
 msgid "Second champion"
 msgstr ""
 
+#, python-format
+msgid "Secondaire : %(s)s"
+msgstr ""
+
 msgid "Sections de l'analyse"
 msgstr ""
 
@@ -8839,6 +9099,9 @@ msgstr ""
 msgid "Support et utilité"
 msgstr ""
 
+msgid "Support, Vision & Départ"
+msgstr ""
+
 #, python-format
 msgid ""
 "Sur %(games)s parties, aucun écart assez marqué entre deux situations comparables. C'est plutôt bon signe :"
@@ -9060,6 +9323,9 @@ msgstr ""
 msgid "Tous les"
 msgstr ""
 
+msgid "Tous les arbres"
+msgstr ""
+
 msgid "Tous les builds"
 msgstr ""
 
@@ -9073,6 +9339,9 @@ msgid "Tous les défis de la semaine"
 msgstr ""
 
 msgid "Tous les modes"
+msgstr ""
+
+msgid "Tous les objets"
 msgstr ""
 
 msgid "Tout"
@@ -9100,6 +9369,9 @@ msgid "Tout le patch"
 msgstr ""
 
 msgid "Toutes"
+msgstr ""
+
+msgid "Toutes les cartes"
 msgstr ""
 
 msgid "Toutes les files"
@@ -9162,6 +9434,9 @@ msgid "Types de dragons indisponibles pour cette partie."
 msgstr ""
 
 msgid "Télécharge à l'avance les images des champions et des objets"
+msgstr ""
+
+msgid "Ténacité"
 msgstr ""
 
 msgid "Ultime"
@@ -9422,6 +9697,9 @@ msgstr ""
 
 #, python-format
 msgid "Vitesse d'attaque %(u)s"
+msgstr ""
+
+msgid "Vitesse d'attaque & Critique"
 msgstr ""
 
 msgid "Vitesse d'attaque/niveau"
@@ -10697,6 +10975,10 @@ msgid "novembre"
 msgstr ""
 
 msgid "objectifs"
+msgstr ""
+
+#, python-format
+msgid "objet%(s)s"
 msgstr ""
 
 #, python-format

@@ -19,6 +19,7 @@ from rbot.i18n import _, lazy_gettext, localize_number
 log = logging.getLogger(__name__)
 
 TIPS_FILE = "tips_fr.json"
+TIPS_SCHEMA = 2
 CHAMPS_FILE = "champions_tips_fr.json"
 REFRESH = 24 * 3600
 RETRY = 900
@@ -105,10 +106,18 @@ def parse_items(raw: Any) -> dict[str, dict[str, Any]]:
             continue
         g = it.get("gold") if isinstance(it.get("gold"), dict) else {}
         stats = {k: v for k, v in (it.get("stats") or {}).items() if k in STAT_LABELS and isinstance(v, (int, float)) and v}
-        out[str(iid)] = {"n": str(it["name"])[:80], "d": str(it.get("description") or "")[:DESC_MAX],
-                         "t": plain(it.get("plaintext"), 200), "c": _int(g.get("total")), "b": _int(g.get("base")),
-                         "s": _int(g.get("sell")), "f": [str(x) for x in (it.get("from") or []) if str(x).isdigit()][:6],
-                         "st": stats}
+        raw_maps = it.get("maps")
+        maps = sorted(k for k, v in raw_maps.items() if v and k in ("11", "12")) if isinstance(raw_maps, dict) else ["11", "12"]
+        out[str(iid)] = {
+            "n": str(it["name"])[:80], "d": str(it.get("description") or "")[:DESC_MAX],
+            "t": plain(it.get("plaintext"), 200), "c": _int(g.get("total")), "b": _int(g.get("base")),
+            "s": _int(g.get("sell")), "f": [str(x) for x in (it.get("from") or []) if str(x).isdigit()][:6],
+            "i": [str(x) for x in (it.get("into") or []) if str(x).isdigit()][:16],
+            "tg": [str(x)[:30] for x in (it.get("tags") or []) if isinstance(x, str)][:8],
+            "m": maps, "buy": bool(g.get("purchasable", True) and it.get("inStore", True)),
+            "dp": _int(it.get("depth")) or 1, "rq": str(it.get("requiredChampion") or "")[:40],
+            "sp": bool(it.get("specialRecipe")), "st": stats,
+        }
     return out
 
 
@@ -117,12 +126,21 @@ def parse_runes(raw: Any) -> dict[str, dict[str, Any]]:
     for tree in raw if isinstance(raw, list) else []:
         if not isinstance(tree, dict) or "id" not in tree:
             continue
-        out[str(tree["id"])] = {"n": str(tree.get("name") or "")[:60], "tree": True}
-        for slot in tree.get("slots") or []:
-            for r in slot.get("runes") or []:
+        tid = str(tree["id"])
+        slots: list[list[str]] = []
+        for s_idx, slot in enumerate(tree.get("slots") or []):
+            ids: list[str] = []
+            for r in (slot.get("runes") or []) if isinstance(slot, dict) else []:
                 if isinstance(r, dict) and "id" in r:
-                    out[str(r["id"])] = {"n": str(r.get("name") or "")[:60], "sh": str(r.get("shortDesc") or "")[:600],
-                                         "lg": str(r.get("longDesc") or "")[:DESC_MAX], "tr": str(tree.get("name") or "")[:60]}
+                    rid = str(r["id"])
+                    ids.append(rid)
+                    out[rid] = {"n": str(r.get("name") or "")[:60], "sh": str(r.get("shortDesc") or "")[:600],
+                                "lg": str(r.get("longDesc") or "")[:DESC_MAX], "tr": str(tree.get("name") or "")[:60],
+                                "tr_id": tid, "sl": s_idx}
+            if ids:
+                slots.append(ids)
+        out[tid] = {"n": str(tree.get("name") or "")[:60], "tree": True,
+                    "key": str(tree.get("key") or "")[:40], "slots": slots}
     return out
 
 
@@ -173,6 +191,7 @@ class TipData:
         self.spells: dict[str, dict[str, Any]] = {}
         self.version = ""
         self.fetched_at = 0.0
+        self.schema = 0
         self.tried_at = -1e12
         self.task: asyncio.Task | None = None
         self.loaded = False
@@ -188,6 +207,7 @@ class TipData:
             data = json.loads(self.path.read_text("utf-8"))  # type: ignore[union-attr]
             self.items, self.runes, self.spells = (data.get(k) or {} for k in ("items", "runes", "spells"))
             self.version, self.fetched_at = str(data.get("v") or ""), float(data.get("at") or 0)
+            self.schema = int(data.get("schema") or 1)
             return bool(self.items)
         except (OSError, ValueError, AttributeError, TypeError):
             return False
@@ -198,7 +218,11 @@ class TipData:
 
     @property
     def stale(self) -> bool:
-        return not self.items or self.clock() - self.fetched_at >= REFRESH
+        return not self.items or self.schema < TIPS_SCHEMA or self.clock() - self.fetched_at >= REFRESH
+
+    @property
+    def loading(self) -> bool:
+        return bool(self.task and not self.task.done())
 
     def save(self) -> None:
         p = self.path
@@ -207,8 +231,9 @@ class TipData:
         try:
             p.parent.mkdir(parents=True, exist_ok=True)
             tmp = p.with_suffix(".tmp")
-            tmp.write_text(json.dumps({"v": self.version, "at": self.fetched_at, "items": self.items, "runes": self.runes,
-                                       "spells": self.spells}, ensure_ascii=False, separators=(",", ":")), "utf-8")
+            tmp.write_text(json.dumps({"schema": TIPS_SCHEMA, "v": self.version, "at": self.fetched_at,
+                                       "items": self.items, "runes": self.runes, "spells": self.spells},
+                                      ensure_ascii=False, separators=(",", ":")), "utf-8")
             tmp.replace(p)
         except OSError:
             log.warning("lol : écriture du cache d'infobulles impossible")
@@ -230,7 +255,7 @@ class TipData:
             if not items:
                 raise ValueError("item.json vide")
             self.items, self.runes, self.spells = items, runes, spells
-            self.version, self.fetched_at = version, self.clock()
+            self.version, self.fetched_at, self.schema = version, self.clock(), TIPS_SCHEMA
             self.save()
             return True
         except Exception as exc:  # noqa: BLE001 — hors ligne : on garde le cache disque
@@ -388,6 +413,12 @@ def item_name(td: TipData | None, iid: Any) -> str:
     return (it or {}).get("n") or _("Objet inconnu")
 
 
+def item_stats(it: dict[str, Any]) -> list[tuple[Any, str]]:
+    """Statistiques formatées d'un objet : ``[(libellé, valeur_formatée), ...]``."""
+    return [(STAT_LABELS[k][0], _fmt_stat(v, STAT_LABELS[k][1]))
+            for k, v in (it.get("st") or {}).items() if k in STAT_LABELS]
+
+
 def item_tip(td: TipData, iid: Any, icon_of: Any) -> str:
     """HTML de l'infobulle d'un objet, ou '' si inconnu. ``icon_of(kind, name)`` renvoie l'URL locale d'icône."""
     it = td.items.get(str(iid))
@@ -400,8 +431,7 @@ def item_tip(td: TipData, iid: Any, icon_of: Any) -> str:
     parts = [_head(icon_of("item", iid), it["n"], cost)]
     if it.get("t"):
         parts.append(f'<p class="tp-sub">{_e(it["t"])}</p>')
-    stats = [f'<li><b>+{_fmt_stat(v, STAT_LABELS[k][1])}</b> {_e(STAT_LABELS[k][0])}</li>'
-             for k, v in (it.get("st") or {}).items() if k in STAT_LABELS]
+    stats = [f'<li><b>+{_e(val)}</b> {_e(lbl)}</li>' for lbl, val in item_stats(it)]
     if stats and "<stats" not in str(it.get("d") or "").lower():  # sinon la description les liste déjà
         parts.append(f'<ul class="tp-stats">{"".join(stats)}</ul>')
     if it.get("d"):

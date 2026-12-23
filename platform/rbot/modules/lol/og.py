@@ -236,7 +236,7 @@ def robots_text(public_url: str = "") -> str:
 
 def sitemap_xml(base: str, site: "Site") -> str:
     """Accueil, joueurs visibles, champions, ligue, stats, soirées : membres et comptes masqués exclus (déjà filtrés)."""
-    paths = ["", "/joueurs", "/champions", "/ligue", "/stats", "/soirees", "/semaine", "/defis", "/rotation", "/patch", "/badges"]
+    paths = ["", "/joueurs", "/champions", "/objets", "/runes", "/ligue", "/stats", "/soirees", "/semaine", "/defis", "/rotation", "/patch", "/badges"]
     if site.profiles:
         paths += [f"/joueur/{site.slugs[u]}" for u in sorted(site.by_uid, key=lambda u: site.slugs[u])]
     body = "".join(f"<url><loc>{xml_escape(base + BASE + p)}</loc></url>" for p in paths)

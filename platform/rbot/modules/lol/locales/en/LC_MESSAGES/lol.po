@@ -737,10 +737,26 @@ msgid "%(n)s mort%(v)s ou moins par partie."
 msgstr "%(n)s death%(v)s or fewer per game."
 
 #, python-format
+msgid "%(n)s objets de League of Legends : statistiques, recettes et taux de victoire de %(guild)s."
+msgstr "%(n)s League of Legends items: stats, build paths and win rates in %(guild)s."
+
+#, python-format
+msgid "%(n)s p."
+msgstr "%(n)s g."
+
+#, python-format
 msgid "%(n)s partie"
 msgid_plural "%(n)s parties"
 msgstr[0] "%(n)s game"
 msgstr[1] "%(n)s games"
+
+#, python-format
+msgid "%(n)s partie%(s)s"
+msgstr "%(n)s game%(s)s"
+
+#, python-format
+msgid "%(n)s partie%(s)s sur %(of)s"
+msgstr "%(n)s game%(s)s out of %(of)s"
 
 #, python-format
 msgid "%(n)s partie%(v)s"
@@ -807,6 +823,10 @@ msgid "%(name)s (%(champ)s) : suivre ce joueur"
 msgstr "%(name)s (%(champ)s): follow this player"
 
 #, python-format
+msgid "%(name)s (%(tree)s) : effet et taux de victoire dans %(guild)s."
+msgstr "%(name)s (%(tree)s): effect and win rate in %(guild)s."
+
+#, python-format
 msgid "%(name)s (verrouillé)"
 msgstr "%(name)s (locked)"
 
@@ -821,6 +841,10 @@ msgstr "%(name)s: analysis"
 #, python-format
 msgid "%(name)s : premier match %(start)s. Fin des inscriptions %(reg)s."
 msgstr "%(name)s: first match %(start)s. Registration closes %(reg)s."
+
+#, python-format
+msgid "%(name)s : recette, améliorations et statistiques de la communauté."
+msgstr "%(name)s: build path, upgrades and community stats."
 
 #, python-format
 msgid "%(name)s n'a pas encore été joué"
@@ -841,6 +865,22 @@ msgstr "%(name)s · %(k)s/%(d)s/%(a)s · score %(score_txt)s — it happens, nex
 #, python-format
 msgid "%(name)s · %(name2)s · %(kda_txt)s KDA"
 msgstr "%(name)s · %(name2)s · %(kda_txt)s KDA"
+
+#, python-format
+msgid "%(name)s · Objets"
+msgstr "%(name)s · Items"
+
+#, python-format
+msgid "%(name)s · Objets · %(guild)s"
+msgstr "%(name)s · Items · %(guild)s"
+
+#, python-format
+msgid "%(name)s · Runes"
+msgstr "%(name)s · Runes"
+
+#, python-format
+msgid "%(name)s · Runes · %(guild)s"
+msgstr "%(name)s · Runes · %(guild)s"
 
 #, python-format
 msgid "%(name)s · champion"
@@ -1782,8 +1822,14 @@ msgstr "ARAM"
 msgid "Accueil"
 msgstr "Home"
 
+msgid "Accélération"
+msgstr "Ability Haste"
+
 msgid "Achats chronométrés indisponibles (objets à jour en cours de chargement ou chronologie sans achats)."
 msgstr "Timed purchases unavailable (items still loading or timeline without purchases)."
+
+msgid "Actif"
+msgstr "Active"
 
 msgid "Actif cette semaine"
 msgstr "Active this week"
@@ -1897,6 +1943,9 @@ msgstr "Display"
 
 msgid "Afficher sur le site public"
 msgstr "Show on public site"
+
+msgid "Afficher tous les objets"
+msgstr "Show all items"
 
 msgid "Agressivité"
 msgstr "Aggression"
@@ -2059,6 +2108,16 @@ msgstr "Primary tree"
 msgid "Arbre secondaire"
 msgstr "Secondary tree"
 
+msgid "Arbres"
+msgstr "Trees"
+
+#, python-format
+msgid "Arbres de runes de League of Legends et choix les plus joués par %(guild)s."
+msgstr "League of Legends rune trees and top community picks in %(guild)s."
+
+msgid "Arbres de runes en cours de préparation"
+msgstr "Rune trees are loading"
+
 msgid "Arbres secondaires"
 msgstr "Secondary trees"
 
@@ -2085,6 +2144,9 @@ msgstr "Stop the reload"
 
 msgid "Arsenal"
 msgstr "Arsenal"
+
+msgid "Arsenal League of Legends"
+msgstr "League of Legends Arsenal"
 
 msgid "Assassin"
 msgstr "Assassin"
@@ -2376,6 +2438,9 @@ msgstr "No completed item found for players in the same position in this game."
 msgid "Aucun objet modifié (coût ou statistiques)."
 msgstr "No item changed (cost or stats)."
 
+msgid "Aucun objet ne correspond aux filtres"
+msgstr "No items match these filters"
+
 msgid "Aucun patch connu pour l'instant."
 msgstr "No known patch for now."
 
@@ -2446,6 +2511,9 @@ msgstr "No address: bot messages contain no link"
 msgid "Aucune adresse de serveur Ollama n'est configurée."
 msgstr "No Ollama server address is configured."
 
+msgid "Aucune apparition récente."
+msgstr "No recent games."
+
 msgid "Aucune botte dans les inventaires finaux."
 msgstr "No boots in the final inventories."
 
@@ -2471,6 +2539,9 @@ msgid ""
 msgstr ""
 "None of the latest %(recent)s games has a timeline with positions in the cache. Maps will appear with the next "
 "timelines loaded; older ones are not reloaded."
+
+msgid "Aucune description détaillée disponible."
+msgstr "No detailed description available."
 
 msgid "Aucune donnée pour ce champion."
 msgstr "No data for this champion."
@@ -2505,6 +2576,12 @@ msgstr "No league game pending: run `/lol equipes` first."
 
 msgid "Aucune partie de ligue enregistrée cette saison. Lance `/lol equipes` puis enregistre le résultat."
 msgstr "No league game recorded this season. Run `/lol equipes` then record the result."
+
+msgid "Aucune partie détaillée enregistrée avec cette rune."
+msgstr "No detailed game recorded with this rune."
+
+msgid "Aucune partie enregistrée avec cet objet."
+msgstr "No game recorded with this item."
 
 #, python-format
 msgid "Aucune partie exploitable sur %(scope_text)s."
@@ -2989,6 +3066,12 @@ msgstr "Calibration by favorite percentage bracket"
 msgid "Camps"
 msgstr "Jungle camps"
 
+msgid "Caractéristiques & effets"
+msgstr "Stats & effects"
+
+msgid "Carte"
+msgstr "Map"
+
 msgid "Carte d'analyse"
 msgstr "Analysis card"
 
@@ -3020,6 +3103,12 @@ msgstr "Heatmaps"
 
 msgid "Case vide"
 msgstr "Empty slot"
+
+msgid "Catalogue des objets en cours de préparation"
+msgstr "Item catalog is loading"
+
+msgid "Catégories"
+msgstr "Categories"
 
 msgid "Ce compte Riot est déjà lié à un autre membre du serveur."
 msgstr "This Riot account is already linked to another server member."
@@ -3174,6 +3263,9 @@ msgstr "Free champions of the week"
 
 msgid "Champions joués"
 msgstr "Champions played"
+
+msgid "Champions les plus fréquents"
+msgstr "Most frequent champions"
 
 msgid "Champions les plus joués"
 msgstr "Most played champions"
@@ -3675,6 +3767,9 @@ msgstr "Abilities unavailable"
 msgid "Compétition"
 msgstr "Competition"
 
+msgid "Configuration de runes"
+msgstr "Rune setup"
+
 msgid "Configurer"
 msgstr "Configure"
 
@@ -3683,6 +3778,9 @@ msgstr "Matchups"
 
 msgid "Confrontations directes"
 msgstr "Direct matchups"
+
+msgid "Consommable"
+msgstr "Consumable"
 
 msgid "Constats sur les parties suivies, sans lien de cause établi."
 msgstr "Findings on tracked games, with no established cause."
@@ -3879,6 +3977,12 @@ msgstr "Last evening and method"
 msgid "Dernières parties"
 msgstr "Latest games"
 
+msgid "Dernières parties avec cet objet"
+msgstr "Recent games with this item"
+
+msgid "Dernières parties avec cette rune"
+msgstr "Recent games with this rune"
+
 msgid "Dernières parties de la communauté"
 msgstr "Latest community games"
 
@@ -3957,6 +4061,9 @@ msgstr "DiscordiaBot · week computed on tracked games"
 
 msgid "DiscordiaBot · soirée calculée sur les parties suivies"
 msgstr "DiscordiaBot · evening computed on tracked games"
+
+msgid "Disponibilité"
+msgstr "Availability"
 
 #, python-format
 msgid "Disponible dès %(min)s parties avec statistiques fines"
@@ -4221,6 +4328,10 @@ msgstr "Unhide %(riot_id)s"
 msgid "Démasquer le membre"
 msgstr "Unhide the member"
 
+msgctxt "lol"
+msgid "Départ"
+msgstr "Starter"
+
 msgid "Départ en force"
 msgstr "Strong start"
 
@@ -4284,6 +4395,12 @@ msgstr "Sample size used for this section."
 
 msgid "Effectifs par tranche"
 msgstr "Sample size per bracket"
+
+msgid "Effet de la rune"
+msgstr "Rune effect"
+
+msgid "Effet à l'impact"
+msgstr "On-hit"
 
 msgid "Elo"
 msgstr "Elo"
@@ -4507,6 +4624,9 @@ msgstr "Champion page of %(name)s"
 msgid "Fiche joueur"
 msgstr "Player profile"
 
+msgid "Fiche objet"
+msgstr "Item details"
+
 msgid "File"
 msgstr "Queue"
 
@@ -4516,8 +4636,14 @@ msgstr "Queue"
 msgid "Files"
 msgstr "Queues"
 
+msgid "Filtrer"
+msgstr "Filter"
+
 msgid "Filtrer les parties"
 msgstr "Filter games"
+
+msgid "Filtrer par arbre de runes"
+msgstr "Filter by rune tree"
 
 msgid "Filtres"
 msgstr "Filters"
@@ -4662,6 +4788,9 @@ msgstr "Global"
 
 msgid "Grand Maître"
 msgstr "Grandmaster"
+
+msgid "Gratuit"
+msgstr "Free"
 
 msgid "Gratuit cette semaine"
 msgstr "Free this week"
@@ -4879,6 +5008,9 @@ msgstr "Inactive for 30 days"
 
 msgid "Inarrêtable"
 msgstr "Unstoppable"
+
+msgid "Inclure objets spéciaux"
+msgstr "Include special items"
 
 msgid "Indicateurs fins"
 msgstr "Fine indicators"
@@ -5634,6 +5766,10 @@ msgid "Les chronologies se chargent à l'ouverture de la page d'une partie ou pa
 msgstr "Timelines load when a game page is opened or by the background catch-up"
 
 #, python-format
+msgid "Les cinq arbres de runes et les choix de la communauté (calculés sur %(wp)s partie%(s)s détaillée%(s)s sur %(tot)s)."
+msgstr "The five rune trees and community picks (based on %(wp)s detailed game%(s)s out of %(tot)s)."
+
+#, python-format
 msgid "Les compétences de %(name)s sont récupérées en arrière-plan. Rechargez la page dans quelques instants."
 msgstr "The abilities of %(name)s are fetched in the background. Reload the page in a few moments."
 
@@ -5642,6 +5778,9 @@ msgstr "Findings will appear once the calculation is done."
 
 msgid "Les courbes d'écart d'or et d'expérience sont dans la vue d'ensemble."
 msgstr "Gold and experience gap curves are in the overview."
+
+msgid "Les données Data Dragon sont en cours de récupération en tâche de fond. Rechargez la page dans quelques instants."
+msgstr "Data Dragon data is being fetched in the background. Reload the page in a moment."
 
 msgid ""
 "Les données d'objectifs ne sont pas encore en cache pour ces parties : elles ne sont stockées que dans le détail "
@@ -6225,6 +6364,9 @@ msgstr "Update impossible: %(error_text)s"
 msgid "Mitigés"
 msgstr "Mitigated"
 
+msgid "Mobilité & Accélération"
+msgstr "Mobility & Haste"
+
 msgid "Mode de cote"
 msgstr "Odds mode"
 
@@ -6605,20 +6747,36 @@ msgstr "Objectives and gold"
 msgid "Objectifs, avance d'or et pics de puissance"
 msgstr "Objectives, gold lead and power spikes"
 
+msgid "Objet de base (aucun composant)."
+msgstr "Base item (no components)."
+
+msgid "Objet final (aucune amélioration)."
+msgstr "Final item (no further upgrades)."
+
 msgid "Objet inconnu"
 msgstr "Unknown item"
 
 msgid "Objets"
 msgstr "Items"
 
+msgid "Objets affichés"
+msgstr "Items shown"
+
 msgid "Objets de départ conservés"
 msgstr "Starting items kept"
+
+msgid "Objets de la même catégorie"
+msgstr "Items in the same category"
 
 msgid "Objets finaux fréquents"
 msgstr "Frequent final items"
 
 msgid "Objets les plus joués"
 msgstr "Most played items"
+
+#, python-format
+msgid "Objets · %(guild)s"
+msgstr "Items · %(guild)s"
 
 msgid "Observations"
 msgstr "Observations"
@@ -6643,6 +6801,9 @@ msgstr "Ocean"
 
 msgid "Océanie (OCE)"
 msgstr "Oceania (OCE)"
+
+msgid "Omnivampirisme"
+msgstr "Omnivamp"
 
 msgid "Onglets"
 msgstr "Tabs"
@@ -6749,11 +6910,17 @@ msgstr "Where you place your wards"
 msgid "PARTIE"
 msgstr "GAME"
 
+msgid "PO"
+msgstr "G"
+
 msgid "POINT FORT"
 msgstr "STRENGTH"
 
 msgid "PV"
 msgstr "HP"
+
+msgid "PV & Résistances"
+msgstr "Health & Resistances"
 
 msgid "PV niv. 1"
 msgstr "HP lvl. 1"
@@ -6791,6 +6958,19 @@ msgstr "Pages"
 
 msgid "Pagination"
 msgstr "Pagination"
+
+#, python-format
+msgid "Palier %(n)s"
+msgstr "Row %(n)s"
+
+msgid "Palier 1"
+msgstr "Row 1"
+
+msgid "Palier 2"
+msgstr "Row 2"
+
+msgid "Palier 3"
+msgstr "Row 3"
 
 msgid "Palmarès de la semaine"
 msgstr "Weekly honours"
@@ -6938,9 +7118,15 @@ msgstr "Game finished: %(outcome)s"
 msgid "Parties"
 msgstr "Games"
 
+msgid "Parties analysées"
+msgstr "Games analyzed"
+
 #, python-format
 msgid "Parties avec %(name)s"
 msgstr "Games with %(name)s"
+
+msgid "Parties avec runes"
+msgstr "Games with runes"
 
 msgid "Parties de ligue interne (10 · 30 · 60)"
 msgstr "Internal league games (10 · 30 · 60)"
@@ -7136,6 +7322,9 @@ msgstr "Nobody registered yet"
 msgid "Pas encore joué"
 msgstr "Not played yet"
 
+msgid "Pas encore joué dans la communauté"
+msgstr "Not played yet in the community"
+
 #, python-format
 msgid "Passer moins de %(tgt_txt)s de la partie mort."
 msgstr "Spend less than %(tgt_txt)s of the game dead."
@@ -7199,6 +7388,9 @@ msgstr "Performance by position"
 
 msgid "Performances très stables d'une partie à l'autre."
 msgstr "Very stable performances from one game to the next."
+
+msgid "Permet de construire"
+msgstr "Builds into"
 
 msgid "Personnalisée"
 msgstr "Custom"
@@ -7462,6 +7654,9 @@ msgstr "Versatility"
 msgid "Polyvalent"
 msgstr "Versatile"
 
+msgid "Popularité"
+msgstr "Popularity"
+
 msgid "Port invalide."
 msgstr "Invalid port."
 
@@ -7614,8 +7809,16 @@ msgid "Principal"
 msgstr "Main"
 
 #, python-format
+msgid "Principal : %(p)s"
+msgstr "Primary: %(p)s"
+
+#, python-format
 msgid "Priorité de maîtrise %(key)s"
 msgstr "Mastery priority %(key)s"
+
+msgctxt "lol"
+msgid "Prix"
+msgstr "Cost"
 
 msgid "Probabilité de victoire"
 msgstr "Win probability"
@@ -7747,6 +7950,12 @@ msgstr "True"
 msgid "Pénalité par poste non couvert (points)"
 msgstr "Penalty per uncovered position (points)"
 
+msgid "Pénétration d'armure"
+msgstr "Armor Penetration"
+
+msgid "Pénétration magique"
+msgstr "Magic Penetration"
+
 msgid "Période"
 msgstr "Period"
 
@@ -7796,6 +8005,9 @@ msgstr "Player radar against the community"
 
 msgid "Radar à 8 axes : "
 msgstr "8-axis radar: "
+
+msgid "Ralentissement"
+msgstr "Slow"
 
 msgid "Rang"
 msgstr "Rank"
@@ -7861,6 +8073,17 @@ msgstr "Game catch-up paused."
 msgid "Rattrapage des parties repris."
 msgstr "Game catch-up resumed."
 
+msgid "Recette & améliorations"
+msgstr "Build path & upgrades"
+
+#, python-format
+msgid "Recette : %(c)s PO"
+msgstr "Combine: %(c)s G"
+
+#, python-format
+msgid "Recettes, caractéristiques et taux de victoire observés sur %(games)s parties de la communauté."
+msgstr "Build paths, stats and win rates observed across %(games)s community games."
+
 msgid "Recevoir les mentions de recherche de duo"
 msgstr "Receive duo search mentions"
 
@@ -7899,6 +8122,9 @@ msgstr "Search for a champion"
 
 msgid "Rechercher un joueur"
 msgstr "Search for a player"
+
+msgid "Rechercher un objet"
+msgstr "Search for an item"
 
 msgid "Recommandations"
 msgstr "Recommendations"
@@ -7941,6 +8167,9 @@ msgstr "Reroll"
 
 msgid "Relevés quotidiens : la variation couvre l'intervalle entre deux relevés."
 msgstr "Daily snapshots: the change covers the interval between two snapshots."
+
+msgid "Relique"
+msgstr "Trinket"
 
 msgid "Relève-défis"
 msgstr "Challenge crusher"
@@ -8001,6 +8230,9 @@ msgstr "Remove one of your linked Riot accounts"
 msgid "Retour au classement"
 msgstr "Back to the ranking"
 
+msgid "Retour aux runes"
+msgstr "Back to runes"
+
 msgid "Retour à l'accueil"
 msgstr "Back to home"
 
@@ -8018,6 +8250,10 @@ msgstr ""
 "Re-downloads from Riot the games already recorded to fill in recent fields (items, feats), without duplicates. The "
 "rate limiter and request reserve are respected; no announcement is posted; stopping is clean and resuming picks up "
 "where it stopped. Discord command: /lol recharger."
+
+#, python-format
+msgid "Revente : %(s)s PO"
+msgstr "Sell: %(s)s G"
 
 msgid "Revient et gagne même quand la lane tourne mal."
 msgstr "Comes back and wins even when the lane goes wrong."
@@ -8116,8 +8352,14 @@ msgstr "Red won"
 msgid "Rubriques de l'analyse"
 msgstr "Analysis sections"
 
+msgid "Rune"
+msgstr "Rune"
+
 msgid "Rune clé"
 msgstr "Keystone rune"
+
+msgid "Rune fondamentale"
+msgstr "Keystone"
 
 msgid "Runes"
 msgstr "Runes"
@@ -8125,8 +8367,18 @@ msgstr "Runes"
 msgid "Runes clés"
 msgstr "Keystone runes"
 
+msgid "Runes clés les plus jouées"
+msgstr "Most played keystones"
+
+msgid "Runes du même palier"
+msgstr "Runes in the same row"
+
 msgid "Runes non disponibles"
 msgstr "Runes not available"
+
+#, python-format
+msgid "Runes · %(guild)s"
+msgstr "Runes · %(guild)s"
 
 msgid "Récap automatique · /lol notifications pour l'activer ou le couper"
 msgstr "Automatic recap · /lol notifications to turn it on or off"
@@ -8618,6 +8870,10 @@ msgstr "Built from"
 msgid "Second champion"
 msgstr "Second champion"
 
+#, python-format
+msgid "Secondaire : %(s)s"
+msgstr "Secondary: %(s)s"
+
 msgid "Sections de l'analyse"
 msgstr "Analysis sections"
 
@@ -8995,6 +9251,9 @@ msgstr "Support"
 msgid "Support et utilité"
 msgstr "Support and utility"
 
+msgid "Support, Vision & Départ"
+msgstr "Support, Vision & Starter"
+
 #, python-format
 msgid ""
 "Sur %(games)s parties, aucun écart assez marqué entre deux situations comparables. C'est plutôt bon signe : le jeu "
@@ -9212,6 +9471,9 @@ msgstr "All"
 msgid "Tous les"
 msgstr "All"
 
+msgid "Tous les arbres"
+msgstr "All trees"
+
 msgid "Tous les builds"
 msgstr "All builds"
 
@@ -9226,6 +9488,9 @@ msgstr "All challenges of the week"
 
 msgid "Tous les modes"
 msgstr "All modes"
+
+msgid "Tous les objets"
+msgstr "All items"
 
 msgid "Tout"
 msgstr "All"
@@ -9253,6 +9518,9 @@ msgstr "The whole patch"
 
 msgid "Toutes"
 msgstr "All"
+
+msgid "Toutes les cartes"
+msgstr "All maps"
 
 msgid "Toutes les files"
 msgstr "All queues"
@@ -9317,6 +9585,9 @@ msgstr "Dragon types unavailable for this game."
 
 msgid "Télécharge à l'avance les images des champions et des objets"
 msgstr "Downloads champion and item images in advance"
+
+msgid "Ténacité"
+msgstr "Tenacity"
 
 msgid "Ultime"
 msgstr "Ultimate"
@@ -9594,6 +9865,9 @@ msgstr "Attack speed"
 #, python-format
 msgid "Vitesse d'attaque %(u)s"
 msgstr "Attack speed %(u)s"
+
+msgid "Vitesse d'attaque & Critique"
+msgstr "Attack Speed & Crit"
 
 msgid "Vitesse d'attaque/niveau"
 msgstr "Attack speed/level"
@@ -10888,6 +11162,10 @@ msgstr "November"
 
 msgid "objectifs"
 msgstr "objectives"
+
+#, python-format
+msgid "objet%(s)s"
+msgstr "item%(s)s"
 
 #, python-format
 msgid "objet%(s)s modifié%(s)s"

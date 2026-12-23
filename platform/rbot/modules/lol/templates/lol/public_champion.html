@@ -8,7 +8,7 @@
   .rr:first-child { border-top: 0; }
   .itl { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; min-width: 0; }
   .itl i { width: 34px; height: 34px; display: block; flex: none; background: #0f1826; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .07); }
-  .itl i.rn { border-radius: 50%; } .itl i img { width: 100%; height: 100%; display: block; }
+  .itl i.rn { border-radius: 50%; } .itl a.itm-lk { display: inline-flex; text-decoration: none; border-radius: 8px; } .itl a.itm-lk:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; } .itl i img { width: 100%; height: 100%; display: block; }
   .itl .nm { margin-left: 6px; font-weight: 600; color: var(--hx-gold-hi); min-width: 0; }
   .cols2 { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
   .cols2 > .hx-panel { margin-top: 14px; }
@@ -263,8 +263,8 @@
   @media (prefers-reduced-motion: reduce) { .an-mix i, .an-pend i { animation: none; } .an-rc a { transition: none; transform: none !important; } }
 </style>{% endblock %}
 {% macro lowtag(n) %}{% if n < 10 %}<span class="an-low" title="{{ _('Moins de 10 parties : ce chiffre peut beaucoup changer avec quelques parties de plus') }}">{{ _('échantillon faible') }}</span>{% endif %}{% endmacro %}
-{% macro itm(i) %}<i {% if i.tip %}tabindex="0" data-tip="{{ i.tip }}" aria-label="{{ i.name }}"{% else %}title="{{ i.name }}"{% endif %}>{% if i.icon %}<img src="{{ i.icon }}" alt="{{ i.name }}" loading="lazy" width="32" height="32">{% endif %}</i>{% endmacro %}
-{% macro rn(i, cls='rn') %}<i class="{{ cls }}" {% if i.tip %}tabindex="0" data-tip="{{ i.tip }}" aria-label="{{ i.name }}"{% else %}title="{{ i.name }}"{% endif %}>{% if i.icon %}<img src="{{ i.icon }}" alt="{{ i.name }}" loading="lazy" width="32" height="32">{% endif %}</i>{% endmacro %}
+{% macro itm(i) %}{% if i.url is defined and i.url %}<a class="itm-lk" href="{{ i.url }}"{% if i.tip %} data-tip="{{ i.tip }}"{% endif %} aria-label="{{ i.name }}">{% endif %}<i {% if not (i.url is defined and i.url) %}{% if i.tip %}tabindex="0" data-tip="{{ i.tip }}" aria-label="{{ i.name }}"{% else %}title="{{ i.name }}"{% endif %}{% endif %}>{% if i.icon %}<img src="{{ i.icon }}" alt="{{ i.name }}" loading="lazy" width="32" height="32">{% endif %}</i>{% if i.url is defined and i.url %}</a>{% endif %}{% endmacro %}
+{% macro rn(i, cls='rn') %}{% if i.url is defined and i.url %}<a class="itm-lk" href="{{ i.url }}"{% if i.tip %} data-tip="{{ i.tip }}"{% endif %} aria-label="{{ i.name }}">{% endif %}<i class="{{ cls }}" {% if not (i.url is defined and i.url) %}{% if i.tip %}tabindex="0" data-tip="{{ i.tip }}" aria-label="{{ i.name }}"{% else %}title="{{ i.name }}"{% endif %}{% endif %}>{% if i.icon %}<img src="{{ i.icon }}" alt="{{ i.name }}" loading="lazy" width="32" height="32">{% endif %}</i>{% if i.url is defined and i.url %}</a>{% endif %}{% endmacro %}
 {% set rail_left_title = _('Sommaire') %}{% set rail_right_title = _('Profil et stats') %}
 {% block top %}{% if v is defined and v and v.champ is defined %}{% set r = v.riot if v.riot is defined else {'state': 'pending'} %}{% set fl = v.flags if v.flags is defined and v.flags else {} %}
 <header class="lx-head ch-hero" id="identite">

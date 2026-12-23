@@ -107,6 +107,18 @@ def _perks(raw: Any) -> tuple[int, int, int] | None:
     return (tree, key, sub) if tree and key and sub else None
 
 
+def _perks_detail(raw: Any) -> tuple[int, int, tuple[int, ...]] | None:
+    """(arbre principal, arbre secondaire, toutes les runes choisies) ou None."""
+    if not isinstance(raw, dict):
+        return None
+    p = [_i(x) for x in (raw.get("p") or []) if _i(x)]
+    s = [_i(x) for x in (raw.get("s") or []) if _i(x)]
+    if len(p) < 2 or not s:
+        return None
+    runes = tuple(dict.fromkeys(p[1:] + s[1:]))
+    return (p[0], s[0], runes) if runes else None
+
+
 def build_rows(games: Iterable[dict[str, Any]], data_by_match: dict[str, dict[str, Any]],
                full_by_match: dict[str, dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     """Une ligne par partie de membre visible (remakes exclus). ``games`` : {"user_id","match_id","puuid","s"}."""
@@ -159,7 +171,8 @@ def build_rows(games: Iterable[dict[str, Any]], data_by_match: dict[str, dict[st
             "queue": s.get("queue") or _("Partie"), "queue_id": s.get("queue_id"), "end_ts": ts,
             "hour": local.hour if local else None, "weekday": local.weekday() if local else None,
             "items": items, "spells": tuple(sorted(x for x in (_i(me.get("summoner1Id")), _i(me.get("summoner2Id"))) if x)),
-            "perks": _perks(fp.get("perks")), "full": bool(full), "fine": fp.get("fine"), "opp": opp, "allies": allies,
+            "trinket": _i(me.get("item6")), "perks": _perks(fp.get("perks")),
+            "perks_detail": _perks_detail(fp.get("perks")), "full": bool(full), "fine": fp.get("fine"), "opp": opp, "allies": allies,
             "first_blood": fb, "first_tower": ft, "first_dragon": fd,
             "gold_min": _i(me.get("goldEarned")) / minutes if me.get("goldEarned") is not None else None,
             "damage": dmg, "dmg_share": (dmg / team_dmg) if team_dmg > 0 and me else None,

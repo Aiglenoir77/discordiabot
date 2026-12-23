@@ -1,0 +1,97 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('%(name)s · Runes', name=v.name) }}{% endblock %}
+{% block head %}{% include "lol/public_tipcss.html" %}<style>
+  .rnd-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--hx-gold-hi); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .rnd-back:hover { text-decoration: underline; }
+  .rnd-id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .rnd-ic { width: 72px; height: 72px; flex: none; border-radius: 50%; overflow: hidden; background: #0b121d; border: 2px solid rgba(200, 170, 110, .48); display: grid; place-items: center; font-size: 28px; font-weight: 800; color: var(--hx-gold-hi); }
+  .rnd-ic img { width: 100%; height: 100%; display: block; }
+  .rnd-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .rnd-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--hx-line); background: rgba(19, 29, 45, .75); color: var(--hx-text); text-decoration: none; }
+  .rnd-pill img { width: 16px; height: 16px; border-radius: 50%; }
+  .rnd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .rnd-desc { font-size: 14px; line-height: 1.55; color: var(--hx-text); }
+  .rnd-peers { display: grid; gap: 8px; }
+  .rnd-peer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); text-decoration: none; }
+  .rnd-peer[aria-current="page"] { border-color: var(--hx-gold); background: rgba(200, 170, 110, .14); color: #fff; }
+  .rnd-peer img { width: 28px; height: 28px; border-radius: 50%; }
+  .rnd-row { display: grid; grid-template-columns: minmax(0, 1.4fr) 88px minmax(100px, 1fr); gap: 10px; align-items: center; min-height: 48px; padding: 6px var(--bz-pad); border-top: 1px solid var(--hx-line); }
+  .rnd-row:first-child { border-top: 0; }
+</style>{% endblock %}
+{% block top %}
+<a class="rnd-back" href="{{ v.tree_url }}">← {{ _('Retour aux runes') }}</a>
+<header class="lx-head">
+  <div class="lx-head-in">
+    <div class="rnd-id">
+      <span class="rnd-ic">{% if v.icon %}<img src="{{ v.icon }}" alt="{{ v.name }}" width="72" height="72">{% else %}{{ v.name[:1] }}{% endif %}</span>
+      <div style="min-width:0">
+        <span class="lx-eyebrow">{{ v.slot_label or _('Rune') }}</span>
+        <h1>{{ v.name }}</h1>
+        <div class="rnd-pills">
+          {% if v.tree_name %}<a class="rnd-pill" href="{{ v.tree_url }}">{% if v.tree_icon %}<img src="{{ v.tree_icon }}" alt="">{% endif %}<span>{{ v.tree_name }}</span></a>{% endif %}
+          {% if v.community.of %}<span class="rnd-pill num">{{ _('%(n)s partie%(s)s sur %(of)s', n=v.community.games, of=v.community.of, s='s' if v.community.games > 1 else '') }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="lx-tiles">
+      <div class="lx-tile"><b>{{ v.community.games }}</b><span>{{ _('Parties jouées') }}</span></div>
+      <div class="lx-tile"><b>{% if v.community.winrate is not none %}{{ v.community.winrate }} %{% else %}—{% endif %}</b><span>{{ _('Victoires') }}</span></div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+<div class="rnd-grid">
+  <section class="hx-panel">
+    <h2>{{ _('Effet de la rune') }}</h2>
+    {% if v.long_html %}<div class="rnd-desc tp-rich">{{ v.long_html|safe }}</div>{% else %}<p class="muted">{{ _('Aucune description détaillée disponible.') }}</p>{% endif %}
+  </section>
+  {% if v.peers %}
+  <section class="hx-panel">
+    <h2>{{ _('Runes du même palier') }}</h2>
+    <div class="rnd-peers">
+      {% for pr in v.peers %}
+      <a class="rnd-peer" href="{{ pr.url }}" {% if pr.active %}aria-current="page"{% endif %}>
+        <span style="display:flex;align-items:center;gap:10px">{% if pr.icon %}<img src="{{ pr.icon }}" alt="">{% endif %}<b>{{ pr.name }}</b></span>
+        <span class="num muted">{% if pr.games %}{{ pr.games }} · {{ pr.winrate }} %{% else %}—{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+<div class="rnd-grid">
+  <section class="hx-panel">
+    <h2>{{ _('Champions les plus fréquents') }}</h2>
+    {% if v.champs %}
+    <div class="bz-rows">
+      {% for ch in v.champs %}
+      <div class="rnd-row">{{ m.who(ch.champ) }}<span class="num muted">{{ _('%(n)s partie%(s)s', n=ch.games, s='s' if ch.games > 1 else '') }}</span>{{ m.wrline(ch.winrate) }}</div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucune partie détaillée enregistrée avec cette rune.') }}</p>{% endif %}
+  </section>
+  <section class="hx-panel">
+    <h2>{{ _('Dernières parties avec cette rune') }}</h2>
+    {% if v.recent %}
+    <div class="bz-rows">
+      {% for r in v.recent %}
+      <div class="rnd-row">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          {{ m.av(r.champ, 'sm round', true) }}
+          <div style="min-width:0">
+            {% if r.player and r.player.url %}<a href="{{ r.player.url }}" style="color:var(--hx-gold-hi);font-weight:600;text-decoration:none">{{ r.player.name }}</a>{% elif r.player %}<b style="color:var(--hx-gold-hi)">{{ r.player.name }}</b>{% else %}<b style="color:var(--hx-gold-hi)">{{ r.champ.name }}</b>{% endif %}
+            <small class="muted" style="display:block">{{ r.k }}/{{ r.d }}/{{ r.a }}{% if r.ago %} · {{ r.ago }}{% endif %}</small>
+          </div>
+        </div>
+        <span class="{{ 'win' if r.win else 'loss' }}" style="font-weight:700;color:{{ 'var(--bz-win)' if r.win else 'var(--bz-loss)' }}">{{ _('Victoire') if r.win else _('Défaite') }}</span>
+        <a href="{{ r.url }}" style="justify-self:end;font-size:13px">{{ _('Voir la partie') }}</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucune apparition récente.') }}</p>{% endif %}
+  </section>
+</div>
+{% include "lol/public_tipjs.html" %}
+{% endblock %}

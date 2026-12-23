@@ -24,7 +24,7 @@ from rbot.web.deps import render
 from rbot.i18n import _, current_locale, lazy_gettext
 from .module import clean_public_url
 
-from . import analysis, analytics, assets, card, og, champai, champdata, champlist, champstats, coach, builds as bl, community, detail, directory, elo, evenings, fine, heat, insights, lane, live, logic, mastery as mast, matchview, predictions, profile as prof, progress, radar, ranks, season, soirees, statsview, tips, weekly
+from . import analysis, analytics, assets, card, og, champai, champdata, champlist, champstats, coach, codex, builds as bl, community, detail, directory, elo, evenings, fine, heat, insights, lane, live, logic, mastery as mast, matchview, predictions, profile as prof, progress, radar, ranks, season, soirees, statsview, tips, weekly
 
 if TYPE_CHECKING:
     from .module import LolModule
@@ -1296,6 +1296,77 @@ def build_public_router(module: "LolModule") -> APIRouter:
             return Response(status_code=404)
         v = await coach.of(module).view(await module.get_config(), k, champai.scope_of(cid), insufficient=False)
         return Response(json.dumps(coach.poll_payload(v), default=str), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+    @router.get("/objets")
+    async def items_page(request: Request):
+        site = await Site(module).load()
+        td = tips.of(module.dd)
+        try:
+            td.schedule_refresh()
+        except Exception:  # noqa: BLE001
+            pass
+        rows = await site.rows()
+        view = codex.build_items_catalog(td, rows, site, request.query_params)
+        guild = _guild_name(module)
+        desc = _("%(n)s objets de League of Legends : statistiques, recettes et taux de victoire de %(guild)s.",
+                 n=view["total_catalog"] or len(view["items"]), guild=guild)
+        return page(request, site, "lol/public_items.html", "objets", v=view,
+                    og={"title": _("Objets · %(guild)s", guild=guild), "description": desc})
+
+    @router.get("/objet/{iid}")
+    async def item_detail_page(request: Request, iid: str):
+        site = await Site(module).load()
+        td = tips.of(module.dd)
+        try:
+            td.schedule_refresh()
+        except Exception:  # noqa: BLE001
+            pass
+        rows = await site.rows()
+        view = codex.item_detail_view(td, iid, rows, site)
+        if view is None:
+            return page(request, site, "lol/public_404.html", "", status_code=404)
+        guild = _guild_name(module)
+        desc = view["short"] or _("%(name)s : recette, améliorations et statistiques de la communauté.", name=view["name"])
+        return page(request, site, "lol/public_item.html", "objets", v=view,
+                    og={"title": _("%(name)s · Objets · %(guild)s", name=view["name"], guild=guild),
+                        "description": desc, "image": view["icon"].split("?")[0] if view.get("icon") else None})
+
+    @router.get("/runes")
+    async def runes_page(request: Request, arbre: str = ""):
+        site = await Site(module).load()
+        td = tips.of(module.dd)
+        try:
+            td.schedule_refresh()
+        except Exception:  # noqa: BLE001
+            pass
+        rows = await site.rows()
+        view = codex.build_runes_view(td, module.dd, rows, site, active_tree=arbre)
+        guild = _guild_name(module)
+        desc = _("Arbres de runes de League of Legends et choix les plus joués par %(guild)s.", guild=guild)
+        return page(request, site, "lol/public_runes.html", "runes", v=view,
+                    og={"title": _("Runes · %(guild)s", guild=guild), "description": desc})
+
+    @router.get("/rune/{rid}")
+    async def rune_detail_page(request: Request, rid: str):
+        site = await Site(module).load()
+        td = tips.of(module.dd)
+        try:
+            td.schedule_refresh()
+        except Exception:  # noqa: BLE001
+            pass
+        if rid.isdigit() and (td.runes.get(rid) or {}).get("tree"):
+            return RedirectResponse(f"{BASE}/runes?arbre={rid}", status_code=302)
+        rows = await site.rows()
+        view = codex.rune_detail_view(td, module.dd, rid, rows, site)
+        if view is None:
+            return page(request, site, "lol/public_404.html", "", status_code=404)
+        guild = _guild_name(module)
+        desc = _("%(name)s (%(tree)s) : effet et taux de victoire dans %(guild)s.",
+                 name=view["name"], tree=view["tree_name"] or "Runes", guild=guild)
+        return page(request, site, "lol/public_rune.html", "runes", v=view,
+                    og={"title": _("%(name)s · Runes · %(guild)s", name=view["name"], guild=guild),
+                        "description": desc, "image": view["icon"].split("?")[0] if view.get("icon") else None})
 
     @router.get("/stats")
     async def stats_page(request: Request):

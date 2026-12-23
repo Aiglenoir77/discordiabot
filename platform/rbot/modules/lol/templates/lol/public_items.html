@@ -1,0 +1,147 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Objets') }}{% endblock %}
+{% block head %}{% include "lol/public_tipcss.html" %}<style>
+  .it-fg { border: 0; padding: 0; margin: 0; min-width: 0; } .it-fg + .it-fg { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hx-line); }
+  .it-fg > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 12.5px; font-weight: 700; color: var(--hx-text); }
+  .it-fg > summary::-webkit-details-marker { display: none; } .it-fg > summary::marker { content: ""; }
+  .it-fg > summary::before { content: "\25B8"; color: var(--hx-muted); font-size: 11px; width: 10px; } .it-fg[open] > summary::before { content: "\25BE"; }
+  .it-fg .lx-chips { margin-top: 6px; }
+  a.it-ch { min-height: 34px; padding: 0 11px; font-size: 12.5px; }
+  a.it-ch[aria-current="true"] { background: rgba(200, 170, 110, .22); border-color: var(--hx-gold); color: #fff; }
+  .it-sel { display: block; width: 100%; margin-top: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hx-line); border-radius: 12px; background: var(--hx-panel-2); color: var(--hx-text); font: inherit; font-size: 14px; }
+  .it-go { min-height: 44px; margin-top: 8px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hx-gold); background: rgba(200, 170, 110, .16); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .it-reset { display: inline-block; margin-top: 12px; font-size: 12.5px; }
+  .it-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 4px 0 14px; }
+  .it-q { position: relative; flex: 1 1 240px; min-width: 0; max-width: 420px; }
+  .it-q input[type=search] { width: 100%; height: 46px; padding: 0 14px 0 46px !important; border: 1px solid var(--hx-line); border-radius: 999px; background: var(--hx-panel-2); color: var(--hx-gold-hi); font: inherit; font-size: 15px; }
+  .it-q .ic { position: absolute; left: 16px; top: 50%; width: 16px; height: 16px; margin-top: -8px; font-size: 16px; line-height: 1; color: var(--hx-muted); pointer-events: none; }
+  .it-n { margin: 0 0 0 auto; font-size: 14px; color: var(--hx-muted); } .it-n b { color: var(--hx-gold-hi); font-size: 18px; font-variant-numeric: tabular-nums; }
+  .it-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .it-card { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px 12px; align-items: start; height: 100%; padding: 12px; border-radius: 14px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); text-decoration: none; transition: border-color .2s var(--ui-ease), transform .2s var(--ui-ease); }
+  .it-card:hover { border-color: rgba(200, 170, 110, .48); transform: translateY(-1px); }
+  .it-card:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; }
+  .it-ic { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: #0f1826; border: 1px solid rgba(200, 170, 110, .24); display: grid; place-items: center; color: var(--hx-gold-hi); font-weight: 800; font-size: 18px; }
+  .it-ic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .it-hd { min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .it-hd b { color: #fff; font-size: 15px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .it-cost { flex: none; color: #f0c04a; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .it-sub { margin: 3px 0 0; color: var(--hx-muted); font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .it-meta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .05); font-size: 12px; color: var(--hx-muted); }
+  .it-meta .bz-wr { width: 110px; }
+  .it-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .it-tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hx-line); color: var(--hx-muted); }
+  @media (prefers-reduced-motion: reduce) { .it-card { transition: none; transform: none !important; } }
+</style>{% endblock %}
+{% set rail_left_title = _('Filtres') %}
+{% block top %}
+<header class="lx-head">
+  <div class="lx-head-in">
+    <div>
+      <span class="lx-eyebrow">{{ _('Arsenal League of Legends') }}</span>
+      <h1>{{ _('Objets') }}</h1>
+      <p class="lx-sub">{{ _('Recettes, caractéristiques et taux de victoire observés sur %(games)s parties de la communauté.', games=v.total_games) }}</p>
+    </div>
+    <div class="lx-tiles">
+      <div class="lx-tile"><b>{{ v.count }}</b><span>{{ _('Objets affichés') }}</span></div>
+      <div class="lx-tile"><b>{{ v.total_games }}</b><span>{{ _('Parties analysées') }}</span></div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block rail_left %}
+<form method="get" action="{{ base }}/objets">
+  <input type="hidden" name="q" value="{{ v.st.q }}">
+  <input type="hidden" name="tri" value="{{ v.st.tri }}">
+  <details class="it-fg" open>
+    <summary>{{ _('Catégories') }}</summary>
+    <div class="lx-chips">
+      {% for c in v.cats %}
+      <a class="lx-chip it-ch" href="{{ base }}/objets{{ c.href }}" {% if c.active %}aria-current="true"{% endif %}>{{ c.label }} <span class="muted">({{ c.count }})</span></a>
+      {% endfor %}
+    </div>
+  </details>
+  <details class="it-fg" open>
+    <summary>{{ _('Carte') }}</summary>
+    <div class="lx-chips">
+      {% for mp in v.maps %}
+      <a class="lx-chip it-ch" href="{{ base }}/objets{{ mp.href }}" {% if mp.active %}aria-current="true"{% endif %}>{{ mp.label }}</a>
+      {% endfor %}
+    </div>
+  </details>
+  <details class="it-fg">
+    <summary>{{ _('Disponibilité') }}</summary>
+    <div class="lx-chips">
+      <a class="lx-chip it-ch" href="{{ base }}/objets{{ v.all_href }}" {% if v.st.filtre %}aria-current="true"{% endif %}>{{ _('Inclure objets spéciaux') }}</a>
+    </div>
+  </details>
+  <details class="it-fg" open>
+    <summary>{{ _('Trier par') }}</summary>
+    <div class="lx-chips">
+      {% for s in v.sorts %}
+      <a class="lx-chip it-ch" href="{{ base }}/objets{{ s.href }}" {% if s.active %}aria-current="true"{% endif %}>{{ s.label }}</a>
+      {% endfor %}
+    </div>
+  </details>
+  {% if v.has_filters %}<a class="it-reset" href="{{ base }}/objets">{{ _('Réinitialiser les filtres') }}</a>{% endif %}
+</form>
+{% endblock %}
+{% block content %}
+{% if not v.ready %}
+<section class="hx-panel">
+  <div class="lx-empty">
+    <span class="ic ic-book" aria-hidden="true"></span>
+    <h3>{{ _('Catalogue des objets en cours de préparation') }}</h3>
+    <p>{{ _('Les données Data Dragon sont en cours de récupération en tâche de fond. Rechargez la page dans quelques instants.') }}</p>
+  </div>
+</section>
+{% else %}
+<section class="hx-panel">
+  <form class="it-bar" method="get" action="{{ base }}/objets">
+    <label class="it-q">
+      <span class="ic ic-search" aria-hidden="true"></span>
+      <input type="search" name="q" value="{{ v.st.q }}" maxlength="40" placeholder="{{ _('Rechercher un objet') }}" autocomplete="off">
+    </label>
+    {% if v.st.cat %}<input type="hidden" name="cat" value="{{ v.st.cat }}">{% endif %}
+    {% if v.st.carte != '11' %}<input type="hidden" name="carte" value="{{ v.st.carte }}">{% endif %}
+    {% if v.st.filtre %}<input type="hidden" name="filtre" value="{{ v.st.filtre }}">{% endif %}
+    {% if v.st.tri != 'popularite' %}<input type="hidden" name="tri" value="{{ v.st.tri }}">{% endif %}
+    <button type="submit" class="it-go" style="margin-top:0">{{ _('Filtrer') }}</button>
+    <p class="it-n"><b>{{ v.count }}</b> {{ _('objet%(s)s', s='s' if v.count > 1 else '') }}</p>
+  </form>
+  {% if v['items'] %}
+  <ul class="it-grid">
+    {% for it in v['items'] %}
+    <li>
+      <a class="it-card" href="{{ it.url }}"{% if it.tip %} data-tip="{{ it.tip }}"{% endif %}>
+        <span class="it-ic">{% if it.icon %}<img src="{{ it.icon }}" alt="" loading="lazy" width="48" height="48">{% else %}{{ it.name[:1] }}{% endif %}</span>
+        <div style="min-width:0">
+          <div class="it-hd"><b>{{ it.name }}</b><span class="it-cost">{{ it.cost_txt }}</span></div>
+          {% if it.short %}<p class="it-sub">{{ it.short }}</p>{% endif %}
+          {% if it.stats or it.tags %}
+          <div class="it-tags">{% for s in it.stats[:2] %}<span class="it-tag">{{ s }}</span>{% endfor %}{% if not it.stats %}{% for tg in it.tags[:2] %}<span class="it-tag">{{ tg }}</span>{% endfor %}{% endif %}</div>
+          {% endif %}
+        </div>
+        <div class="it-meta">
+          {% if it.games %}
+          <span class="num">{{ _('%(n)s partie%(s)s', n=it.games, s='s' if it.games > 1 else '') }} · {{ it.pick }} %</span>
+          {{ m.wrline(it.winrate) }}
+          {% else %}
+          <span class="muted">{{ _('Pas encore joué dans la communauté') }}</span>
+          {% endif %}
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="lx-empty">
+    <span class="ic ic-search" aria-hidden="true"></span>
+    <h3>{{ _('Aucun objet ne correspond aux filtres') }}</h3>
+    <p><a href="{{ base }}/objets">{{ _('Afficher tous les objets') }}</a></p>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% include "lol/public_tipjs.html" %}
+{% endblock %}
