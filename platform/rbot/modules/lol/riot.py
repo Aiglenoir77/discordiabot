@@ -412,6 +412,14 @@ class RiotClient:
     async def platform_status(self, platform: str) -> dict | None:
         return await self.get(f"{logic.platform_host(platform)}/lol/status/v4/platform-data")
 
+    async def challenge_configs(self, platform: str, **kw) -> list[dict]:
+        url = f"{logic.platform_host(platform)}/lol/challenges/v1/challenges/config"
+        return await self._cached(("chal_cfg", platform), TTL_ROTATION, url, **kw) or []
+
+    async def player_challenges(self, puuid: str, platform: str, **kw) -> dict | None:
+        url = f"{logic.platform_host(platform)}/lol/challenges/v1/player-data/{quote(puuid, safe='')}"
+        return await self._cached(("chal_p", puuid, platform), TTL_MASTERY, url, **kw)
+
 
 # --- Data Dragon -----------------------------------------------------------------------------------
 DDRAGON = "https://ddragon.leagueoflegends.com"

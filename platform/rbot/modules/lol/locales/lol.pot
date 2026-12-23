@@ -253,6 +253,12 @@ msgid "%(cn)s · champion · %(guild)s"
 msgstr ""
 
 #, python-format
+msgid "%(cnt)s kill"
+msgid_plural "%(cnt)s kills"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(correct)s favori%(s)s gagnant%(s)s sur %(v)s"
 msgstr ""
 
@@ -957,6 +963,10 @@ msgid "%(p)s de victoires sur 15 parties d'un champion"
 msgstr ""
 
 #, python-format
+msgid "%(pct)s %%"
+msgstr ""
+
+#, python-format
 msgid "%(pct)s %% %(what)s (%(n)s sur %(len)s) se situent en « %(lower)s »"
 msgstr ""
 
@@ -966,6 +976,14 @@ msgstr ""
 
 #, python-format
 msgid "%(pct)s %% du défi"
+msgstr ""
+
+#, python-format
+msgid "%(pct)s %% du maximum"
+msgstr ""
+
+#, python-format
+msgid "%(pct)s %% vers le palier suivant"
 msgstr ""
 
 #, python-format
@@ -1045,6 +1063,12 @@ msgstr ""
 #, python-format
 msgid "%(rows)s mesure%(s)s"
 msgstr ""
+
+#, python-format
+msgid "%(shown)s affiché sur %(total)s"
+msgid_plural "%(shown)s affichés sur %(total)s"
+msgstr[0] ""
+msgstr[1] ""
 
 #, python-format
 msgid ""
@@ -2302,6 +2326,9 @@ msgstr ""
 msgid "Aucun duo n'a encore joué %(min_duo)s parties ensemble dans la même équipe."
 msgstr ""
 
+msgid "Aucun défi ne correspond à ces filtres."
+msgstr ""
+
 msgid "Aucun exploit pour l'instant"
 msgstr ""
 
@@ -3046,6 +3073,9 @@ msgstr ""
 msgid "Catalogue des objets en cours de préparation"
 msgstr ""
 
+msgid "Catégorie"
+msgstr ""
+
 msgid "Catégories"
 msgstr ""
 
@@ -3316,6 +3346,12 @@ msgstr ""
 msgid "Chercher plus de combats utiles : rester en vie dans les combats d'équipe augmente les dégâts."
 msgstr ""
 
+msgid "Chercher un défi"
+msgstr ""
+
+msgid "Chercher un défi…"
+msgstr ""
+
 msgid "Chercher un partenaire de duo parmi les membres liés"
 msgstr ""
 
@@ -3502,7 +3538,35 @@ msgstr ""
 msgid "Code source AGPL-3.0"
 msgstr ""
 
+msgid "Collection"
+msgstr ""
+
+#, python-format
+msgid "Collection de %(name)s"
+msgstr ""
+
+#, python-format
+msgid "Collection de %(name)s : %(pts)s points de défis Riot"
+msgstr ""
+
+#, python-format
+msgid "Collection de %(name)s · %(guild)s"
+msgstr ""
+
+msgid "Collection et défis Riot"
+msgstr ""
+
+#, python-format
+msgid "Collection et défis Riot de %(name)s"
+msgstr ""
+
 msgid "Combat"
+msgstr ""
+
+msgid "Combats"
+msgstr ""
+
+msgid "Combats :"
 msgstr ""
 
 msgid "Combattant"
@@ -3728,6 +3792,9 @@ msgid "Copier le lien"
 msgstr ""
 
 msgid "Copier le lien de l'analyse"
+msgstr ""
+
+msgid "Copier un lien vers cet instant du replay"
 msgstr ""
 
 msgid "Correction : ta réponse précédente contenait des éléments faux ou interdits : "
@@ -4145,6 +4212,15 @@ msgstr ""
 msgid "Défis (complétés)"
 msgstr ""
 
+msgid "Défis Riot"
+msgstr ""
+
+msgid "Défis Riot (Collection)"
+msgstr ""
+
+msgid "Défis Riot en cours de chargement"
+msgstr ""
+
 msgid "Défis de la semaine"
 msgstr ""
 
@@ -4167,6 +4243,12 @@ msgid "Défis hebdomadaires"
 msgstr ""
 
 msgid "Défis hebdomadaires complétés (5 · 15 · 40)"
+msgstr ""
+
+msgid "Défis mis en avant"
+msgstr ""
+
+msgid "Défis suivis"
 msgstr ""
 
 msgid "Dégâts"
@@ -4339,6 +4421,9 @@ msgstr ""
 msgid "En attente de validation"
 msgstr ""
 
+msgid "En bref"
+msgstr ""
+
 msgid "En direct"
 msgstr ""
 
@@ -4392,6 +4477,9 @@ msgid "Entrez le pseudo ou le Riot ID d'un membre lié pour ouvrir sa fiche."
 msgstr ""
 
 msgid "Erreur du coach IA."
+msgstr ""
+
+msgid "Esprit d'équipe"
 msgstr ""
 
 msgid "Essayer un champion que vous n'avez pas joué sur ces parties."
@@ -4458,6 +4546,9 @@ msgid "Expérience cumulée : équipe bleue contre équipe rouge"
 msgstr ""
 
 msgid "Expérience du joueur et de son adversaire direct"
+msgstr ""
+
+msgid "Extrait copié."
 msgstr ""
 
 #, python-format
@@ -4552,6 +4643,9 @@ msgid "Files"
 msgstr ""
 
 msgid "Filtrer"
+msgstr ""
+
+msgid "Filtrer le journal"
 msgstr ""
 
 msgid "Filtrer les parties"
@@ -4781,6 +4875,9 @@ msgstr ""
 msgid "Hérauts de la Faille abattus, utiles pour faire tomber les tours."
 msgstr ""
 
+msgid "Héritage"
+msgstr ""
+
 msgid "Hôte manquant."
 msgstr ""
 
@@ -4876,6 +4973,9 @@ msgid "Images du jeu"
 msgstr ""
 
 msgid "Images déjà en cache (ou Data Dragon indisponible)."
+msgstr ""
+
+msgid "Imagination"
 msgstr ""
 
 msgid "Immobilisations d'adversaires"
@@ -5687,6 +5787,14 @@ msgid ""
 "détail complet d'une partie, qui se charge quand on ouvre sa page."
 msgstr ""
 
+msgid ""
+"Les défis Riot du compte se chargent en arrière-plan (dans la limite du budget Riot) et apparaîtront à une "
+"prochaine visite."
+msgstr ""
+
+msgid "Les défis Riot se chargent progressivement en arrière-plan."
+msgstr ""
+
 msgid "Les défis de la semaine sont déjà tirés (utilise « Relancer le tirage »)."
 msgstr ""
 
@@ -6037,6 +6145,9 @@ msgstr ""
 msgid "Maître et +"
 msgstr ""
 
+msgid "Maître ou plus"
+msgstr ""
+
 msgid "Maîtrise"
 msgstr ""
 
@@ -6046,6 +6157,9 @@ msgstr ""
 msgid ""
 "Maîtrise indisponible pour le moment : elle se charge en arrière-plan (au plus toutes les quelques heures) "
 "et apparaîtra à une prochaine visite."
+msgstr ""
+
+msgid "Maîtrise indisponible pour le moment : elle se charge en arrière-plan et apparaîtra à une prochaine visite."
 msgstr ""
 
 msgid "Meilleur"
@@ -6850,6 +6964,9 @@ msgstr ""
 msgid "Pagination"
 msgstr ""
 
+msgid "Palier"
+msgstr ""
+
 #, python-format
 msgid "Palier %(n)s"
 msgstr ""
@@ -6930,6 +7047,9 @@ msgid "Part des dégâts d'équipe"
 msgstr ""
 
 msgid "Part des dégâts d'équipe encaissés"
+msgstr ""
+
+msgid "Partager"
 msgstr ""
 
 msgid "Participants"
@@ -7384,6 +7504,15 @@ msgid ""
 "(une seule fois par partie, en tâche de fond ou sur clic). 0 désactive le chargement."
 msgstr ""
 
+msgid "Plaque de tourelle prise (côté bleu)"
+msgstr ""
+
+msgid "Plaque de tourelle prise (côté rouge)"
+msgstr ""
+
+msgid "Plaques"
+msgstr ""
+
 msgid "Plaques de tourelle"
 msgstr ""
 
@@ -7537,6 +7666,9 @@ msgstr ""
 msgid "Points de vie"
 msgstr ""
 
+msgid "Points totaux"
+msgstr ""
+
 msgid "Polyvalence"
 msgstr ""
 
@@ -7569,6 +7701,9 @@ msgid "Position dans la communauté"
 msgstr ""
 
 msgid "Position non disponible pour cet axe : pas assez de membres ont une note sur cet axe."
+msgstr ""
+
+msgid "Position serveur"
 msgstr ""
 
 msgid "Positions pas encore enregistrées pour cette partie"
@@ -7720,6 +7855,10 @@ msgid "Probabilité indisponible pour cette partie."
 msgstr ""
 
 msgid "Prochain départ"
+msgstr ""
+
+#, python-format
+msgid "Prochain palier : %(lv)s (%(v)s)"
 msgstr ""
 
 #, python-format
@@ -7891,6 +8030,9 @@ msgid "RIOT_API_KEY dans platform/.env prime sur cette clé. Elle n'est jamais r
 msgstr ""
 
 msgid "RM/niveau"
+msgstr ""
+
+msgid "Raccourcis vers les combats"
 msgstr ""
 
 msgid "Radar de comparaison entre deux joueurs"
@@ -8757,7 +8899,13 @@ msgstr ""
 msgid "Score des équipes : %(kills)s contre %(kills2)s kills"
 msgstr ""
 
+msgid "Score global et catégories"
+msgstr ""
+
 msgid "Score moyen"
+msgstr ""
+
+msgid "Score total des défis Riot"
 msgstr ""
 
 #, python-format
@@ -9325,6 +9473,14 @@ msgstr ""
 msgid "Ton poste"
 msgstr ""
 
+#, python-format
+msgid "Top %(pct)s %%"
+msgstr ""
+
+#, python-format
+msgid "Top %(pct)s %% de la région"
+msgstr ""
+
 msgid "Total équipe"
 msgstr ""
 
@@ -9389,6 +9545,9 @@ msgstr ""
 msgid "Tous les comptes"
 msgstr ""
 
+msgid "Tous les défis"
+msgstr ""
+
 msgid "Tous les défis de la semaine"
 msgstr ""
 
@@ -9396,6 +9555,9 @@ msgid "Tous les modes"
 msgstr ""
 
 msgid "Tous les objets"
+msgstr ""
+
+msgid "Tous les paliers"
 msgstr ""
 
 msgid "Tout"
@@ -9426,6 +9588,9 @@ msgid "Toutes"
 msgstr ""
 
 msgid "Toutes les cartes"
+msgstr ""
+
+msgid "Toutes les catégories"
 msgstr ""
 
 msgid "Toutes les files"
@@ -9926,6 +10091,9 @@ msgid "Vérifier les comptes"
 msgstr ""
 
 msgid "Vérifier maintenant"
+msgstr ""
+
+msgid "Vétérance"
 msgstr ""
 
 msgid "Week-ends"
@@ -10462,6 +10630,9 @@ msgstr ""
 
 #, python-format
 msgid "défi %(v)s"
+msgstr ""
+
+msgid "défis Riot"
 msgstr ""
 
 msgid "dégâts infligés aux champions par minute"

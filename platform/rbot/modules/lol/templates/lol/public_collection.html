@@ -1,0 +1,200 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Collection de %(name)s', name=p.name) }}{% endblock %}
+{% block head %}{% include "lol/public_tipcss.html" %}<style>
+  html { scroll-padding-top: 126px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .cl-sec, .lx-rc { scroll-margin-top: 126px; }
+  .cl-top { margin-top: 12px; } .cl-head { display: flex; align-items: center; gap: 14px; padding: 12px var(--bz-pad); }
+  .cl-head h1 { margin: 2px 0 0; font-size: clamp(20px, 3vw, 26px); } .cl-head .sub { margin: 2px 0 0; color: var(--hx-muted); font-size: 13px; line-height: 1.4; }
+  .cl-bar { position: sticky; top: 58px; z-index: 30; margin: 6px 0 12px; }
+  .cl-bar .bz-tabs { margin: 0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .cl-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--bz-pad) 12px; }
+  .cl-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr); gap: 14px; align-items: stretch; }
+  .cl-tot { padding: 16px; border-radius: var(--ui-r); border: 1px solid var(--hx-line); background: linear-gradient(160deg, rgba(23, 35, 53, .9), rgba(13, 21, 34, .9)); display: flex; flex-direction: column; gap: 8px; }
+  .cl-tot b { font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .cl-tot small { color: var(--hx-muted); font-size: 12.5px; }
+  .cl-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+  .cl-cat { padding: 12px 14px; border-radius: var(--ui-r); border: 1px solid var(--hx-line); background: var(--ui-deep); display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; transition: border-color var(--ui-fast) var(--ui-ease); }
+  .cl-cat:hover, .cl-cat:focus-visible { border-color: var(--hx-gold); outline: none; }
+  .cl-cat-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 700; color: var(--hx-text); }
+  .cl-cat-n { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--hx-muted); } .cl-cat-n b { color: var(--hx-text); }
+  .cl-tier { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid currentColor; width: max-content; }
+  .cl-tier.none { color: var(--hx-muted); } .cl-tier.iron { color: #9ea8b8; } .cl-tier.bronze { color: #d99a6e; }
+  .cl-tier.silver { color: #c9d3dc; } .cl-tier.gold { color: #f0cd78; } .cl-tier.platinum { color: #5cc9b8; }
+  .cl-tier.emerald { color: #3fd28a; } .cl-tier.diamond { color: #7cb6ff; }
+  .cl-tier.master { color: #f29ec8; } .cl-tier.grandmaster { color: #ff7e88; } .cl-tier.challenger { color: #ffe58f; }
+  .cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .cl-card { padding: 14px 16px; border-radius: var(--ui-r); border: 1px solid var(--hx-line); background: var(--ui-deep); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .cl-card.featured { border-color: rgba(200, 170, 110, .45); background: linear-gradient(165deg, rgba(200, 170, 110, .09), var(--ui-deep) 65%); }
+  .cl-card-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .cl-card h3 { margin: 0; font-size: 15px; line-height: 1.3; color: var(--hx-text); }
+  .cl-card p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--hx-muted); }
+  .cl-card-v { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: auto; }
+  .cl-card-v b { font-size: 16px; color: var(--hx-gold-hi); }
+  .cl-card-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; color: var(--hx-muted); }
+  .cl-flt { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+  .cl-flt select, .cl-flt input[type="search"] { padding: 7px 10px; border-radius: var(--ui-r-sm); border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); font: inherit; font-size: 13px; }
+  .cl-flt input[type="search"] { flex: 1 1 200px; min-width: 0; }
+  .cl-ms { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .cl-ms th { text-align: left; padding: 6px 8px; font-size: 11px; font-weight: 700; color: var(--hx-muted); border-bottom: 1px solid var(--hx-line); }
+  .cl-ms td { padding: 8px; border-top: 1px solid var(--hx-line); vertical-align: middle; }
+  .cl-ms .r { text-align: right; }
+  .cl-qs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cl-qs > div { padding: 8px 10px; border-radius: 10px; background: var(--ui-deep); border: 1px solid var(--hx-line); min-width: 0; }
+  .cl-qs b { display: block; font-size: 18px; color: var(--hx-gold-hi); font-variant-numeric: tabular-nums; } .cl-qs span { font-size: 11.5px; color: var(--hx-muted); }
+  .cl-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .cl-toc a { display: block; padding: 6px 8px; border-radius: 8px; color: var(--hx-text); text-decoration: none; font-size: 13px; }
+  .cl-toc a:hover, .cl-toc a:focus-visible { background: rgba(255, 255, 255, .06); outline: none; }
+  @media (max-width: 899px) { .cl-bar { top: 56px; } html { scroll-padding-top: 168px; } .cl-sec, .lx-rc { scroll-margin-top: 168px; } .cl-hero { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .cl-grid { grid-template-columns: minmax(0, 1fr); } .cl-flt { flex-direction: column; align-items: stretch; } }
+</style>{% endblock %}
+{% set rail_left_title = _('Sommaire') %}{% set rail_right_title = _('En bref') %}
+{% block top %}
+<header class="hx-panel cl-top">
+  <div class="cl-head">
+    {{ m.lvav(p, 'md') }}
+    <div style="min-width:0">
+      <span class="eyebrow">{{ _('Collection et défis Riot') }}</span>
+      <h1>{{ p.name }}</h1>
+      <p class="sub">{{ p.riot_id }}{% if level %} {{ _('· niveau %(level)s', level=level) }}{% endif %}</p>
+    </div>
+  </div>
+  {% if accounts|length > 1 %}
+  <nav class="cl-chips" aria-label="{{ _('Comptes du joueur') }}">
+    <a class="chip {{ 'on' if selected == '' }}" href="{{ u(compte='') }}" {{ 'aria-current=page' if selected == '' }}>{{ _('Compte principal') }}</a>
+    {% for a in accounts %}<a class="chip {{ 'on' if selected == a.slug }}" href="{{ u(compte=a.slug) }}" {{ 'aria-current=page' if selected == a.slug }}>{{ a.riot_id }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+</header>
+<div class="cl-bar"><nav class="bz-tabs sg" aria-label="{{ _('Sections de la fiche') }}">
+  <a href="{{ p.url }}{{ ('?compte=' ~ selected) if selected }}"><span class="ic ic-swords" aria-hidden="true"></span>{{ _('Parties') }}</a>
+  <a href="{{ p.url }}/analyse{{ ('?compte=' ~ selected) if selected }}"><span class="ic ic-spark" aria-hidden="true"></span>{{ _('Analyse') }}</a>
+  <a href="{{ p.url }}/saison{{ ('?compte=' ~ selected) if selected }}"><span class="ic ic-calendar" aria-hidden="true"></span>{{ _('Saison') }}{% if season_n %}<em class="sg-n">{{ season_n }}<span class="sr-only"> {{ _('parties cette saison') }}</span></em>{% endif %}</a>
+  <a href="{{ p.url }}/collection{{ ('?compte=' ~ selected) if selected }}" aria-current="page"><span class="ic ic-trophy" aria-hidden="true"></span>{{ _('Collection') }}{% if col.loaded and col.counts.total %}<em class="sg-n">{{ col.counts.total }}<span class="sr-only"> {{ _('défis Riot') }}</span></em>{% endif %}</a>
+</nav></div>
+{% endblock %}
+{% block rail_left %}
+<nav class="lx-rc" aria-label="{{ _('Sommaire de la page') }}"><h2>{{ _('Sommaire') }}</h2>
+  <ol class="cl-toc">
+    <li><a href="#totaux">{{ _('Score global et catégories') }}</a></li>
+    {% if col.featured %}<li><a href="#favoris">{{ _('Défis mis en avant') }}</a></li>{% endif %}
+    <li><a href="#defis">{{ _('Défis Riot') }}</a></li>
+    <li><a href="#maitrise">{{ _('Maîtrise des champions') }}</a></li>
+  </ol>
+</nav>
+{% if col.loaded and col.categories %}
+<section class="lx-rc"><h2>{{ _('Catégories') }}</h2>
+  <div class="lx-chips">
+    <a class="lx-c {{ 'on' if not col.cat }}" href="{{ u(cat='') }}">{{ _('Toutes') }}</a>
+    {% for c in col.categories %}<a class="lx-c {{ 'on' if col.cat == c.key }}" href="{{ u(cat=c.key) }}">{{ c.label }}</a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block rail_right %}
+<section class="lx-rc"><h2>{{ _('En bref') }}</h2>
+  {% if col.loaded and col.total %}
+  <div class="cl-qs">
+    <div><b>{{ col.total.cur_txt }}</b><span>{{ _('Points totaux') }}</span></div>
+    <div><b>{{ col.counts.master_plus }}</b><span>{{ _('Maître ou plus') }}</span></div>
+    <div><b>{{ col.counts.total }}</b><span>{{ _('Défis suivis') }}</span></div>
+    <div><b>{% if col.total.pct is not none %}{{ _('Top %(pct)s %%', pct=col.total.pct) }}{% else %}—{% endif %}</b><span>{{ _('Position serveur') }}</span></div>
+  </div>
+  {% else %}
+  <p class="muted" style="margin:0">{{ _('Les défis Riot se chargent progressivement en arrière-plan.') }}</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block content %}
+<section class="hx-panel cl-sec" id="totaux">
+  <h2>{{ _('Défis Riot (Collection)') }}</h2>
+  {% if col.loaded and col.total %}
+  <div class="cl-hero">
+    <div class="cl-tot">
+      <span class="cl-tier {{ col.total.tier_cls }}">{{ col.total.level_label }}</span>
+      <b>{{ col.total.cur_txt }} {% if col.total.max %}<span style="font-size:15px;color:var(--hx-muted);font-weight:500">/ {{ col.total.max_txt }}</span>{% endif %}</b>
+      <span class="lx-meter gd" role="img" aria-label="{{ _('%(pct)s %% du maximum', pct=col.total.ratio) }}" style="--p: {{ col.total.ratio }}"><i></i></span>
+      <small>{% if col.total.pct is not none %}{{ _('Top %(pct)s %% de la région', pct=col.total.pct) }}{% else %}{{ _('Score total des défis Riot') }}{% endif %}</small>
+    </div>
+    <div class="cl-cats">
+      {% for c in col.categories %}
+      <a class="cl-cat" href="{{ u(cat='' if col.cat == c.key else c.key) }}#defis">
+        <div class="cl-cat-top"><span>{{ c.label }}</span><span class="cl-tier {{ c.tier_cls }}">{{ c.level_label }}</span></div>
+        <div class="cl-cat-n"><b>{{ c.cur_txt }}</b>{% if c.max %} / {{ c.max_txt }}{% endif %}</div>
+        <span class="lx-meter" role="img" aria-label="{{ _('%(pct)s %%', pct=c.ratio) }}" style="--p: {{ c.ratio }}"><i></i></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="lx-empty"><span class="ic ic-trophy" aria-hidden="true"></span><h3>{{ _('Défis Riot en cours de chargement') }}</h3>
+    <p>{{ _('Les défis Riot du compte se chargent en arrière-plan (dans la limite du budget Riot) et apparaîtront à une prochaine visite.') }}</p></div>
+  {% endif %}
+</section>
+
+{% if col.loaded and col.featured %}
+<section class="hx-panel cl-sec" id="favoris">
+  <h2>{{ _('Défis mis en avant') }}</h2>
+  <div class="cl-grid">
+    {% for it in col.featured %}
+    <article class="cl-card featured">
+      <div class="cl-card-h"><h3>{{ it.name }}</h3><span class="cl-tier {{ it.tier_cls }}">{{ it.level_label }}</span></div>
+      {% if it.desc %}<p>{{ it.desc }}</p>{% endif %}
+      <div class="cl-card-v"><b>{{ it.val_txt }}</b>{% if it.next_label %}<span>{{ _('Prochain palier : %(lv)s (%(v)s)', lv=it.next_label, v=it.next_val_txt) }}</span>{% endif %}</div>
+      <span class="lx-meter gd" role="img" aria-label="{{ _('%(pct)s %% vers le palier suivant', pct=it.prog) }}" style="--p: {{ it.prog }}"><i></i></span>
+      <div class="cl-card-meta"><span>{{ it.cat_label }}</span>{% if it.pct is not none %}<span>{{ _('Top %(pct)s %%', pct=it.pct) }}</span>{% endif %}{% if it.pos %}<span>#{{ it.pos }}</span>{% endif %}</div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if col.loaded %}
+<section class="hx-panel cl-sec" id="defis">
+  <h2>{{ _('Tous les défis') }} <span class="sub">{{ ngettext('%(shown)s affiché sur %(total)s', '%(shown)s affichés sur %(total)s', col.counts.shown, shown=col.counts.shown, total=col.counts.total) }}</span></h2>
+  <form class="cl-flt" method="get" action="{{ p.url }}/collection#defis">
+    {% if selected %}<input type="hidden" name="compte" value="{{ selected }}">{% endif %}
+    <select name="cat" aria-label="{{ _('Catégorie') }}">
+      <option value="">{{ _('Toutes les catégories') }}</option>
+      {% for ck, cl in cat_options %}<option value="{{ ck }}" {{ 'selected' if col.cat == ck }}>{{ cl }}</option>{% endfor %}
+    </select>
+    <select name="tier" aria-label="{{ _('Palier') }}">
+      <option value="">{{ _('Tous les paliers') }}</option>
+      {% for tk, tl in tier_options %}<option value="{{ tk }}" {{ 'selected' if col.tier == tk }}>{{ tl }}</option>{% endfor %}
+    </select>
+    <input type="search" name="q" value="{{ col.q }}" maxlength="40" placeholder="{{ _('Chercher un défi…') }}" aria-label="{{ _('Chercher un défi') }}">
+    <button class="lx-btn" type="submit">{{ _('Filtrer') }}</button>
+    {% if col.cat or col.tier or col.q %}<a class="lx-btn ghost" href="{{ u(cat='', tier='', q='') }}#defis">{{ _('Réinitialiser') }}</a>{% endif %}
+  </form>
+  {% if col.list %}
+  <div class="cl-grid">
+    {% for it in col.list %}
+    <article class="cl-card">
+      <div class="cl-card-h"><h3>{{ it.name }}</h3><span class="cl-tier {{ it.tier_cls }}">{{ it.level_label }}</span></div>
+      {% if it.desc %}<p>{{ it.desc }}</p>{% endif %}
+      <div class="cl-card-v"><b>{{ it.val_txt }}</b>{% if it.next_val_txt %}<span>/ {{ it.next_val_txt }} ({{ it.next_label }})</span>{% endif %}</div>
+      <span class="lx-meter" role="img" aria-label="{{ _('%(pct)s %%', pct=it.prog) }}" style="--p: {{ it.prog }}"><i></i></span>
+      <div class="cl-card-meta"><span>{{ it.cat_label }}</span>{% if it.pct is not none %}<span>{{ _('Top %(pct)s %%', pct=it.pct) }}</span>{% endif %}{% if it.pos %}<span>#{{ it.pos }}</span>{% endif %}{% if it.when %}<span>{{ it.when }}</span>{% endif %}</div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted" style="margin:0">{{ _('Aucun défi ne correspond à ces filtres.') }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="hx-panel cl-sec" id="maitrise">
+  <h2>{{ _('Maîtrise des champions') }}</h2>
+  {% if mastery.rows %}
+  <div style="overflow-x:auto"><table class="cl-ms"><thead><tr><th scope="col">{{ _('Champion') }}</th><th scope="col">{{ _('Niveau') }}</th><th scope="col" class="r">{{ _('Points') }}</th><th scope="col" class="r">{{ _('Dernière partie') }}</th></tr></thead>
+    <tbody>{% for r in mastery.rows %}<tr><th scope="row"><span style="display:inline-flex;align-items:center;gap:8px">{{ m.av(r.champ, 'sm round', true) }}{{ m.chlink(r.champ) }}</span></th>
+      <td><span class="num">{{ r.level }}</span></td><td class="num r">{{ r.points }}</td><td class="r">{{ r.last }}</td></tr>{% endfor %}</tbody></table></div>
+  {% elif mastery.loaded %}<p class="muted" style="margin:0">{{ _('Aucune maîtrise de champion enregistrée pour ce compte.') }}</p>
+  {% else %}<p class="muted" style="margin:0">{{ _('Maîtrise indisponible pour le moment : elle se charge en arrière-plan et apparaîtra à une prochaine visite.') }}</p>{% endif %}
+</section>
+
+<div class="back"><a class="btn-hx" href="{{ p.url }}{{ ('?compte=' ~ selected) if selected }}">{{ _('Retour à la fiche joueur') }}</a></div>
+{% include "lol/public_tipjs.html" %}
+{% endblock %}

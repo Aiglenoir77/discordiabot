@@ -271,6 +271,12 @@ msgid "%(cn)s · champion · %(guild)s"
 msgstr "%(cn)s · champion · %(guild)s"
 
 #, python-format
+msgid "%(cnt)s kill"
+msgid_plural "%(cnt)s kills"
+msgstr[0] "%(cnt)s kill"
+msgstr[1] "%(cnt)s kills"
+
+#, python-format
 msgid "%(correct)s favori%(s)s gagnant%(s)s sur %(v)s"
 msgstr "%(correct)s favorite%(s)s won out of %(v)s"
 
@@ -981,6 +987,10 @@ msgid "%(p)s de victoires sur 15 parties d'un champion"
 msgstr "%(p)s win rate over 15 games on a champion"
 
 #, python-format
+msgid "%(pct)s %%"
+msgstr "%(pct)s%%"
+
+#, python-format
 msgid "%(pct)s %% %(what)s (%(n)s sur %(len)s) se situent en « %(lower)s »"
 msgstr "%(pct)s %% %(what)s (%(n)s out of %(len)s) fall in “%(lower)s”"
 
@@ -991,6 +1001,14 @@ msgstr "%(pct)s %% win rate"
 #, python-format
 msgid "%(pct)s %% du défi"
 msgstr "%(pct)s %% of the challenge"
+
+#, python-format
+msgid "%(pct)s %% du maximum"
+msgstr "%(pct)s%% of maximum"
+
+#, python-format
+msgid "%(pct)s %% vers le palier suivant"
+msgstr "%(pct)s%% toward next tier"
 
 #, python-format
 msgid ""
@@ -1071,6 +1089,12 @@ msgstr "%(role_unknown)s game%(s)s without a known position not counted here."
 #, python-format
 msgid "%(rows)s mesure%(s)s"
 msgstr "%(rows)s measurement%(s)s"
+
+#, python-format
+msgid "%(shown)s affiché sur %(total)s"
+msgid_plural "%(shown)s affichés sur %(total)s"
+msgstr[0] "%(shown)s shown of %(total)s"
+msgstr[1] "%(shown)s shown of %(total)s"
 
 #, python-format
 msgid ""
@@ -2358,6 +2382,9 @@ msgstr "No marked style criterion."
 msgid "Aucun duo n'a encore joué %(min_duo)s parties ensemble dans la même équipe."
 msgstr "No duo has played %(min_duo)s games together on the same team yet."
 
+msgid "Aucun défi ne correspond à ces filtres."
+msgstr "No challenge matches these filters."
+
 msgid "Aucun exploit pour l'instant"
 msgstr "No feats yet"
 
@@ -3110,6 +3137,9 @@ msgstr "Empty slot"
 msgid "Catalogue des objets en cours de préparation"
 msgstr "Item catalog is loading"
 
+msgid "Catégorie"
+msgstr "Category"
+
 msgid "Catégories"
 msgstr "Categories"
 
@@ -3395,6 +3425,12 @@ msgstr "Search for the player"
 msgid "Chercher plus de combats utiles : rester en vie dans les combats d'équipe augmente les dégâts."
 msgstr "Aim for more useful fights: staying alive in team fights increases damage."
 
+msgid "Chercher un défi"
+msgstr "Search for a challenge"
+
+msgid "Chercher un défi…"
+msgstr "Search for a challenge…"
+
 msgid "Chercher un partenaire de duo parmi les membres liés"
 msgstr "Look for a duo partner among linked members"
 
@@ -3581,8 +3617,36 @@ msgstr "AI coach (Ollama)"
 msgid "Code source AGPL-3.0"
 msgstr "AGPL-3.0 source code"
 
+msgid "Collection"
+msgstr "Collection"
+
+#, python-format
+msgid "Collection de %(name)s"
+msgstr "%(name)s's Collection"
+
+#, python-format
+msgid "Collection de %(name)s : %(pts)s points de défis Riot"
+msgstr "%(name)s's Collection: %(pts)s Riot challenge points"
+
+#, python-format
+msgid "Collection de %(name)s · %(guild)s"
+msgstr "%(name)s's Collection · %(guild)s"
+
+msgid "Collection et défis Riot"
+msgstr "Collection & Riot challenges"
+
+#, python-format
+msgid "Collection et défis Riot de %(name)s"
+msgstr "%(name)s's Collection & Riot challenges"
+
 msgid "Combat"
 msgstr "Fight"
+
+msgid "Combats"
+msgstr "Fights"
+
+msgid "Combats :"
+msgstr "Fights:"
 
 msgid "Combattant"
 msgstr "Fighter"
@@ -3811,6 +3875,9 @@ msgstr "Copy the link"
 
 msgid "Copier le lien de l'analyse"
 msgstr "Copy the analysis link"
+
+msgid "Copier un lien vers cet instant du replay"
+msgstr "Copy a link to this moment in the replay"
 
 msgid "Correction : ta réponse précédente contenait des éléments faux ou interdits : "
 msgstr "Correction: your previous answer contained false or forbidden elements: "
@@ -4236,6 +4303,15 @@ msgstr "Challenges"
 msgid "Défis (complétés)"
 msgstr "Challenges (completed)"
 
+msgid "Défis Riot"
+msgstr "Riot challenges"
+
+msgid "Défis Riot (Collection)"
+msgstr "Riot challenges (Collection)"
+
+msgid "Défis Riot en cours de chargement"
+msgstr "Riot challenges loading"
+
 msgid "Défis de la semaine"
 msgstr "Challenges of the week"
 
@@ -4259,6 +4335,12 @@ msgstr "Weekly challenges"
 
 msgid "Défis hebdomadaires complétés (5 · 15 · 40)"
 msgstr "Weekly challenges completed (5 · 15 · 40)"
+
+msgid "Défis mis en avant"
+msgstr "Featured challenges"
+
+msgid "Défis suivis"
+msgstr "Tracked challenges"
 
 msgid "Dégâts"
 msgstr "Damage"
@@ -4432,6 +4514,9 @@ msgstr "In 10 seconds"
 msgid "En attente de validation"
 msgstr "Awaiting confirmation"
 
+msgid "En bref"
+msgstr "At a glance"
+
 msgid "En direct"
 msgstr "Live"
 
@@ -4487,6 +4572,9 @@ msgstr "Enter the name or Riot ID of a linked member to open their profile."
 
 msgid "Erreur du coach IA."
 msgstr "AI coach error."
+
+msgid "Esprit d'équipe"
+msgstr "Teamwork"
 
 msgid "Essayer un champion que vous n'avez pas joué sur ces parties."
 msgstr "Try a champion you have not played in these games."
@@ -4557,6 +4645,9 @@ msgstr "Cumulative experience: blue team vs red team"
 
 msgid "Expérience du joueur et de son adversaire direct"
 msgstr "Experience of the player and their direct opponent"
+
+msgid "Extrait copié."
+msgstr "Clip link copied."
 
 #, python-format
 msgid "Face aux %(prev_games)s parties précédentes : "
@@ -4653,6 +4744,9 @@ msgstr "Queues"
 
 msgid "Filtrer"
 msgstr "Filter"
+
+msgid "Filtrer le journal"
+msgstr "Filter the log"
 
 msgid "Filtrer les parties"
 msgstr "Filter games"
@@ -4881,6 +4975,9 @@ msgstr "Heralds (participations)"
 msgid "Hérauts de la Faille abattus, utiles pour faire tomber les tours."
 msgstr "Rift Heralds slain, useful for taking down turrets."
 
+msgid "Héritage"
+msgstr "Legacy"
+
 msgid "Hôte manquant."
 msgstr "Missing host."
 
@@ -4985,6 +5082,9 @@ msgstr "Game images"
 
 msgid "Images déjà en cache (ou Data Dragon indisponible)."
 msgstr "Images already cached (or Data Dragon unavailable)."
+
+msgid "Imagination"
+msgstr "Imagination"
 
 msgid "Immobilisations d'adversaires"
 msgstr "Enemy immobilizations"
@@ -5811,6 +5911,16 @@ msgstr ""
 "Objective data is not yet cached for these games: it is only stored in a game's full detail, which loads when its "
 "page is opened."
 
+msgid ""
+"Les défis Riot du compte se chargent en arrière-plan (dans la limite du budget Riot) et apparaîtront à une prochaine "
+"visite."
+msgstr ""
+"The account's Riot challenges are loading in the background (within the Riot rate limit) and will appear on a future "
+"visit."
+
+msgid "Les défis Riot se chargent progressivement en arrière-plan."
+msgstr "Riot challenges load progressively in the background."
+
 msgid "Les défis de la semaine sont déjà tirés (utilise « Relancer le tirage »)."
 msgstr "The week's challenges are already drawn (use “Reroll the draw”)."
 
@@ -6167,6 +6277,9 @@ msgstr "Master"
 msgid "Maître et +"
 msgstr "Master and above"
 
+msgid "Maître ou plus"
+msgstr "Master+"
+
 msgid "Maîtrise"
 msgstr "Mastery"
 
@@ -6177,6 +6290,9 @@ msgid ""
 "Maîtrise indisponible pour le moment : elle se charge en arrière-plan (au plus toutes les quelques heures) et "
 "apparaîtra à une prochaine visite."
 msgstr "Mastery unavailable for now: it loads in the background (at most every few hours) and will appear on a later visit."
+
+msgid "Maîtrise indisponible pour le moment : elle se charge en arrière-plan et apparaîtra à une prochaine visite."
+msgstr "Mastery is unavailable for now: it is loading in the background and will appear on a future visit."
 
 msgid "Meilleur"
 msgstr "Best"
@@ -6991,6 +7107,9 @@ msgstr "Pages"
 msgid "Pagination"
 msgstr "Pagination"
 
+msgid "Palier"
+msgstr "Tier"
+
 #, python-format
 msgid "Palier %(n)s"
 msgstr "Row %(n)s"
@@ -7072,6 +7191,9 @@ msgstr "Share of team damage"
 
 msgid "Part des dégâts d'équipe encaissés"
 msgstr "Share of team damage taken"
+
+msgid "Partager"
+msgstr "Share"
 
 msgid "Participants"
 msgstr "Participants"
@@ -7527,6 +7649,15 @@ msgstr ""
 "Hourly caps on Riot loads for the public site: full detail of a game, then timeline (once per game, in the background"
 " or on click). 0 disables loading."
 
+msgid "Plaque de tourelle prise (côté bleu)"
+msgstr "Turret plate taken (blue side)"
+
+msgid "Plaque de tourelle prise (côté rouge)"
+msgstr "Turret plate taken (red side)"
+
+msgid "Plaques"
+msgstr "Plates"
+
 msgid "Plaques de tourelle"
 msgstr "Turret plates"
 
@@ -7680,6 +7811,9 @@ msgstr "League points"
 msgid "Points de vie"
 msgstr "Health"
 
+msgid "Points totaux"
+msgstr "Total points"
+
 msgid "Polyvalence"
 msgstr "Versatility"
 
@@ -7713,6 +7847,9 @@ msgstr "Position in the community"
 
 msgid "Position non disponible pour cet axe : pas assez de membres ont une note sur cet axe."
 msgstr "Position not available for this axis: not enough members have a score on this axis."
+
+msgid "Position serveur"
+msgstr "Regional standing"
 
 msgid "Positions pas encore enregistrées pour cette partie"
 msgstr "Positions not recorded yet for this game"
@@ -7869,6 +8006,10 @@ msgstr "Probability unavailable for this game."
 
 msgid "Prochain départ"
 msgstr "Next start"
+
+#, python-format
+msgid "Prochain palier : %(lv)s (%(v)s)"
+msgstr "Next tier: %(lv)s (%(v)s)"
 
 #, python-format
 msgid "Prochain rappel : %(next)s"
@@ -8040,6 +8181,9 @@ msgstr "RIOT_API_KEY in platform/.env takes precedence over this key. It is neve
 
 msgid "RM/niveau"
 msgstr "MR/level"
+
+msgid "Raccourcis vers les combats"
+msgstr "Jump to fights"
 
 msgid "Radar de comparaison entre deux joueurs"
 msgstr "Radar comparing two players"
@@ -8913,8 +9057,14 @@ msgstr "Vision score per game"
 msgid "Score des équipes : %(kills)s contre %(kills2)s kills"
 msgstr "Team score: %(kills)s vs %(kills2)s kills"
 
+msgid "Score global et catégories"
+msgstr "Overall score & categories"
+
 msgid "Score moyen"
 msgstr "Average score"
+
+msgid "Score total des défis Riot"
+msgstr "Total Riot challenges score"
 
 #, python-format
 msgid "Scores sur 100 (50 = la référence) · %(games)s parties, %(lane_games)s avec chronologie"
@@ -9475,6 +9625,14 @@ msgstr "Your Riot ID, for example Caps#EUW"
 msgid "Ton poste"
 msgstr "Your position"
 
+#, python-format
+msgid "Top %(pct)s %%"
+msgstr "Top %(pct)s%%"
+
+#, python-format
+msgid "Top %(pct)s %% de la région"
+msgstr "Top %(pct)s%% in region"
+
 msgid "Total équipe"
 msgstr "Team total"
 
@@ -9539,6 +9697,9 @@ msgstr "All champions"
 msgid "Tous les comptes"
 msgstr "All accounts"
 
+msgid "Tous les défis"
+msgstr "All challenges"
+
 msgid "Tous les défis de la semaine"
 msgstr "All challenges of the week"
 
@@ -9547,6 +9708,9 @@ msgstr "All modes"
 
 msgid "Tous les objets"
 msgstr "All items"
+
+msgid "Tous les paliers"
+msgstr "All tiers"
 
 msgid "Tout"
 msgstr "All"
@@ -9577,6 +9741,9 @@ msgstr "All"
 
 msgid "Toutes les cartes"
 msgstr "All maps"
+
+msgid "Toutes les catégories"
+msgstr "All categories"
 
 msgid "Toutes les files"
 msgstr "All queues"
@@ -10097,6 +10264,9 @@ msgstr "Check the accounts"
 
 msgid "Vérifier maintenant"
 msgstr "Check now"
+
+msgid "Vétérance"
+msgstr "Veterancy"
 
 msgid "Week-ends"
 msgstr "Weekends"
@@ -10649,6 +10819,9 @@ msgstr "loss%(s)s in a row at worst"
 #, python-format
 msgid "défi %(v)s"
 msgstr "challenge %(v)s"
+
+msgid "défis Riot"
+msgstr "Riot challenges"
 
 msgid "dégâts infligés aux champions par minute"
 msgstr "damage dealt to champions per minute"

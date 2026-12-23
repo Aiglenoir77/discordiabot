@@ -233,7 +233,7 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
         db = self.core.db
         puuids = [r["puuid"] for r in await db.fetchall("SELECT puuid FROM lol_accounts WHERE user_id = ?", (user_id,))]
         done: dict[str, int] = {}
-        for table in ("lol_rank_cache", "lol_mastery"):
+        for table in ("lol_rank_cache", "lol_mastery", "lol_riot_challenges"):
             n = 0
             for puuid in puuids:
                 n += await db.execute_count(f"DELETE FROM {table} WHERE puuid = ?", (puuid,))

@@ -4,6 +4,8 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 
 ## [Non publié]
 ### Ajouté
+- LoL : replay de partie amélioré (icônes vectorielles d'objectifs et dragons, plaques de tourelle comptées et affichées, raccourcis vers les combats, filtre du journal et liens d'extraits partageables `?t=...#replay`).
+- LoL : page Collection du joueur (`/public/lol/joueur/{slug}/collection`) avec les défis Riot (`lol-challenges-v1`), catégories, paliers, filtres et maîtrise des champions, chargés en tâche de fond.
 - LoL : « Demandez à vos statistiques » sur la page Analyse (question libre ou suggérée au coach IA sur les faits calculés de la page, avec garde-fous anti-injection et cache partagé).
 - Pages publiques League of Legends **Objets** (`/public/lol/objets`, `/public/lol/objet/{id}`) et **Runes** (`/public/lol/runes`, `/public/lol/rune/{id}`) : catalogue filtrable, recettes et améliorations, arbres à 4 paliers et statistiques communautaires.
 - Page publique de la communauté (`/public`) et ses réglages dans le tableau de bord (`/community`) : désactivée par défaut, sections choisies (sessions, giveaways, classements XP/économie, activité sur 7 jours, liens publics) sans données privées.

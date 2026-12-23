@@ -295,6 +295,18 @@
   .js .rp-log li.fut button { opacity: .45; } .rp-log li.now button { background: rgba(200, 170, 110, .16); color: #fff; } .rp-log li.mine button { box-shadow: inset 3px 0 0 #f0e6d2; }
   .rp-log .c { font-variant-numeric: tabular-nums; color: var(--hx-muted); } .rp-log .m { display: inline-flex; width: 20px; height: 20px; border-radius: 6px; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; background: #3a4660; } .rp-log .blue .m { background: #1f6fb8; } .rp-log .red .m { background: #b8323f; }
   .rp-note { font-size: 12px; color: var(--hx-muted); margin: 0; } label.rp-ctl { justify-content: flex-start; min-height: 32px; cursor: pointer; }
+  .rp-fights { display: none; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .js .rp-fights { display: flex; }
+  .rp-fights-l { font-size: 11.5px; color: var(--hx-muted); font-weight: 600; margin-right: 2px; }
+  .rp-fb { min-height: 30px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--hx-line); background: rgba(20, 33, 58, .8); color: var(--hx-text); font: 600 12px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .rp-fb.blue { border-color: rgba(79, 168, 255, .45); } .rp-fb.red { border-color: rgba(255, 93, 108, .45); }
+  .rp-fb:hover, .rp-fb.on { border-color: var(--hx-gold); background: rgba(200, 170, 110, .18); color: #fff; }
+  .rp-fb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .rp-lflt { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rp-lflt button { min-height: 28px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--hx-line); background: transparent; color: var(--hx-muted); font: 600 12px Inter, system-ui, sans-serif; cursor: pointer; }
+  .rp-lflt button[aria-pressed="true"] { border-color: var(--hx-gold); color: #fff; background: rgba(200, 170, 110, .15); }
+  .rp-share-st { font-size: 12px; color: var(--hx-gold-hi); }
+  .rp-fx .plate { stroke: #f0cd78; stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
   @media (max-width: 520px) { .rp-b { min-width: 44px; padding: 0 8px; } .rp-time { flex: 1 1 100%; margin-left: 0; text-align: right; } .rp-teams { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .rp-fx .fade { animation: none; } }
 </style>
@@ -594,18 +606,26 @@ step()})()</script>{% endif %}{% endif %}
         <button type="button" class="rp-b go" id="rp-play" aria-label="{{ _('Lecture') }}">{{ _('Lecture') }}</button>
         <button type="button" class="rp-b" id="rp-next" aria-label="{{ _('Événement suivant') }}" title="{{ _('Événement suivant') }}">▶▶</button>
         <span class="rp-sp" role="group" aria-label="{{ _('Vitesse (×1 = 10 secondes de jeu par seconde)') }}">{% for sp in (1, 2, 4, 8) %}<button type="button" class="rp-b" data-sp="{{ sp }}" aria-pressed="{{ 'true' if sp == 2 else 'false' }}">×{{ sp }}</button>{% endfor %}</span>
+        <button type="button" class="rp-b" id="rp-share" title="{{ _('Copier un lien vers cet instant du replay') }}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9.5a3.2 3.2 0 0 0 4.5 0l2-2a3.2 3.2 0 0 0-4.5-4.5l-1 1"/><path d="M9.5 6.5a3.2 3.2 0 0 0-4.5 0l-2 2a3.2 3.2 0 0 0 4.5 4.5l1-1"/></svg>{{ _('Partager') }}</button>
+        <span class="rp-share-st" id="rp-share-st" role="status" aria-live="polite"></span>
         <span class="rp-time" id="rp-time" aria-hidden="true">0:00 <span>/ {{ rp.dur_clock }}</span></span>
       </div>
-      <div class="rp-track"><input type="range" id="rp-range" min="0" max="{{ rp.dur }}" step="1" value="0" aria-label="{{ _('Temps de la partie') }}" aria-valuetext="0:00">{% if rp.band %}<span class="rp-band" style="{{ rp.band_style }}" aria-hidden="true"></span><p class="rp-band-l">{{ _('★ Point de bascule estimé : %(band_text)s', band_text=rp.band_text) }}</p>{% endif %}</div>
+      <div class="rp-track"><input type="range" id="rp-range" min="0" max="{{ rp.dur }}" step="1" value="{{ rp.init_t or 0 }}" aria-label="{{ _('Temps de la partie') }}" aria-valuetext="0:00">{% if rp.band %}<span class="rp-band" style="{{ rp.band_style }}" aria-hidden="true"></span><p class="rp-band-l">{{ _('★ Point de bascule estimé : %(band_text)s', band_text=rp.band_text) }}</p>{% endif %}</div>
+      {% if rp.fights %}<div class="rp-fights" id="rp-fights" role="group" aria-label="{{ _('Raccourcis vers les combats') }}"><span class="rp-fights-l">{{ _('Combats :') }}</span>{% for f in rp.fights %}<button type="button" class="rp-fb {{ f.cls }}" data-t="{{ f.t }}" data-t0="{{ f.t0 }}" data-t1="{{ f.t1 }}">{{ f.clock }} · {{ f.label }}</button>{% endfor %}</div>{% endif %}
       <noscript><p class="rp-note">{{ _('Le replay animé demande JavaScript : la carte montre les positions au début de la partie, le journal liste les événements.') }}</p></noscript>
       <p class="rp-nojs rp-note">{{ _('JavaScript est désactivé : la carte montre les positions au début de la partie, le journal liste les événements.') }}</p>
       <nav class="rp-chips" aria-label="{{ _('Joueur à suivre') }}">{% for c in rp.chips %}<a class="{{ c.cls }}{{ ' on' if c.on }}" href="{{ c.url }}" data-pid="{{ c.pid }}" aria-pressed="{{ 'true' if c.on else 'false' }}">{{ c.name }} · {{ c.champ }}</a>{% endfor %}</nav>
       <p class="rp-note">{{ _('Positions relevées une fois par minute : les déplacements entre deux relevés sont estimés par interpolation. Vitesse ×1 = 10 secondes de jeu par seconde. Cliquez sur un joueur pour suivre sa trajectoire et surligner ses kills (cercle) et morts (croix).') }}</p>
     </div>
     <div class="rp-side">
-      <div class="rp-teams" id="rp-teams">{% for t in rp.teams %}<div class="rp-t {{ t.cls }}" data-team="{{ t.cls }}"><h3>{{ t.name }}</h3><dl><dt>{{ _('Or') }}</dt><dd data-f="gold">{{ '{:,}'.format(t.gold)|localnum }}</dd><dt>{{ _('Kills') }}</dt><dd data-f="kills">{{ t.kills }}</dd><dt>{{ _('Tours restantes') }}</dt><dd data-f="towers">{{ t.towers }}</dd><dt>{{ _('Inhibiteurs restants') }}</dt><dd data-f="inhibs">{{ t.inhibs }}</dd></dl></div>{% endfor %}</div>
+      <div class="rp-teams" id="rp-teams">{% for t in rp.teams %}<div class="rp-t {{ t.cls }}" data-team="{{ t.cls }}"><h3>{{ t.name }}</h3><dl><dt>{{ _('Or') }}</dt><dd data-f="gold">{{ '{:,}'.format(t.gold)|localnum }}</dd><dt>{{ _('Kills') }}</dt><dd data-f="kills">{{ t.kills }}</dd><dt>{{ _('Tours restantes') }}</dt><dd data-f="towers">{{ t.towers }}</dd><dt>{{ _('Plaques') }}</dt><dd data-f="plates">{{ t.plates }}</dd><dt>{{ _('Inhibiteurs restants') }}</dt><dd data-f="inhibs">{{ t.inhibs }}</dd></dl></div>{% endfor %}</div>
       {% if rp.svg %}<div>{{ rp.svg|safe }}<p class="rp-note" style="margin-top:4px">{{ _('Écart d\'or entre les équipes (au-dessus de la ligne : équipe bleue devant)') }}{% if rp.band %} {{ _('· zone dorée : point de bascule') }}{% endif %}.</p></div>{% endif %}
-      <ol class="rp-log" id="rp-log" aria-label="{{ _('Journal des événements') }}">{% for e in rp.log %}<li class="{{ e.cls }}{{ ' mine' if e.mine }}" data-i="{{ e.i }}" data-t="{{ e.t }}"><button type="button"><span class="c">{{ e.clock }}</span><span class="m" aria-hidden="true">{{ e.mark }}</span><span>{{ e.text }}</span></button></li>{% endfor %}</ol>
+      <div class="rp-lflt js-only" id="rp-lflt" role="group" aria-label="{{ _('Filtrer le journal') }}">
+        <button type="button" data-grp="all" aria-pressed="true">{{ _('Tout') }}</button>
+        <button type="button" data-grp="fight" aria-pressed="false">{{ _('Combats') }}</button>
+        <button type="button" data-grp="obj" aria-pressed="false">{{ _('Objectifs') }}</button>
+      </div>
+      <ol class="rp-log" id="rp-log" aria-label="{{ _('Journal des événements') }}">{% for e in rp.log %}<li class="{{ e.cls }}{{ ' mine' if e.mine }}" data-i="{{ e.i }}" data-t="{{ e.t }}" data-grp="{{ e.grp }}"><button type="button"><span class="c">{{ e.clock }}</span><span class="m" aria-hidden="true">{{ e.mark }}</span><span>{{ e.text }}</span></button></li>{% endfor %}</ol>
       <p id="rp-live" class="sr-only" aria-live="off" role="status"></p>
       <label class="rp-note rp-ctl" for="rp-ann"><input type="checkbox" id="rp-ann"> {{ _('Annoncer les événements aux lecteurs d\'écran') }}</label>
     </div>
@@ -617,7 +637,8 @@ var $=function(i){return document.getElementById(i)},fx=$("rp-fx"),range=$("rp-r
 var N=D.pp.length,LT=D.lt,FT=[];for(var i=0;i<N;i++)FT.push(i*60);if(N>=2&&LT>FT[N-2])FT[N-1]=LT;
 var P={},els={};D.p.forEach(function(q){P[q[0]]={team:q[1],name:q[2],champ:q[3],icon:q[4],letter:q[5]}});
 root.querySelectorAll(".rp-p").forEach(function(b){els[b.dataset.pid]=b});
-var EV=D.ev,t=0,sel=D.sel||0,playing=false,speed=2,last=0,lastDraw=-9,lastPast=-1,KT=[];
+var EV=D.ev,t=Math.min(Math.max(D.t0||0,0),LT),sel=D.sel||0,playing=false,speed=2,last=0,lastDraw=-9,lastPast=-1,KT=[];
+var DC={1:"#ff6b4a",2:"#4ecdc4",3:"#d4a459",4:"#b8d4ff",5:"#5cc9ff",6:"#6bd968",7:"#ffd666"};
 EV.forEach(function(e){if(e[1]!=="p"&&KT.indexOf(e[0])<0)KT.push(e[0])});KT.sort(function(a,b){return a-b});
 function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function px(x){return Math.min(Math.max(x/MAPX*100,0),100)}function py(y){return Math.min(Math.max(100-y/MAPX*100,0),100)}
@@ -633,14 +654,20 @@ if(!pos){b.classList.add("hid");continue}b.classList.remove("hid");b.style.left=
 if(Math.abs(tt-lastDraw)>=0.25||tt<lastDraw){lastDraw=tt;overlay(tt)}
 range.value=Math.round(tt);range.setAttribute("aria-valuetext",fmt(tt));timeEl.firstChild.nodeValue=fmt(tt)+" ";
 var cur=$("rp-cur");if(cur){var x=(tt/Math.max(LT,1)*300).toFixed(1);cur.setAttribute("x1",x);cur.setAttribute("x2",x)}
-stats(tt);logSync(tt)}
+stats(tt);logSync(tt);
+var fb=document.getElementById("rp-fights");if(fb)fb.querySelectorAll(".rp-fb").forEach(function(b){var on=tt>=+b.dataset.t0-4&&tt<=+b.dataset.t1+4;b.classList.toggle("on",on)})}
 function overlay(tt){while(fx.firstChild)fx.removeChild(fx.firstChild);
 var defs=mk("defs",{});var cp=mk("clipPath",{id:"rp-cl",clipPathUnits:"objectBoundingBox"});cp.appendChild(mk("circle",{cx:.5,cy:.5,r:.5}));defs.appendChild(cp);fx.appendChild(defs);
 var fade=reduce?"":" fade";
 if(sel){var pts=[];for(var i=0;i<N&&FT[i]<=tt;i++){var a=D.pp[i][sel-1];if(a[0]>=0)pts.push(px(a[0]).toFixed(2)+","+py(a[1]).toFixed(2))}
 var c=at(sel,tt);if(c)pts.push(px(c[0]).toFixed(2)+","+py(c[1]).toFixed(2));if(pts.length>1)fx.appendChild(mk("polyline",{"class":"tr",points:pts.join(" ")}))}
-EV.forEach(function(e){var k=e[1],te=e[0];if(te>tt||k==="p")return;var x=px(e[2]),y=py(e[3]),age=tt-te,g,team;
-if(k==="t"||k==="i"){team=cls(e[5]);var s=k==="i"?2.4:1.8;g=mk("g",{"class":team});g.appendChild(mk("rect",{"class":"ruin "+team,x:x-s,y:y-s,width:s*2,height:s*2,rx:.5}));g.appendChild(mk("line",{"class":"ruin-x "+team,x1:x-s*1.3,y1:y-s*1.3,x2:x+s*1.3,y2:y+s*1.3}));fx.appendChild(g)}
+EV.forEach(function(e){var k=e[1],te=e[0];if(te>tt)return;var x=px(e[2]),y=py(e[3]),age=tt-te,g,team;
+if(k==="p"){if(age<15){team=e[4]===100?"red":"blue";g=mk("g",{"class":team+(age<1.2?fade:""),opacity:(1-age/15).toFixed(2)});
+g.appendChild(mk("path",{"class":"plate "+team,d:"M"+(x-1.6)+","+(y-1.8)+" H"+(x+1.6)+" V"+(y+.3)+" L"+x+","+(y+2)+" L"+(x-1.6)+","+(y+.3)+" Z"}));fx.appendChild(g)}return}
+if(k==="t"||k==="i"){team=cls(e[5]);var s=k==="i"?2.3:1.8;g=mk("g",{"class":team});
+if(k==="t"){g.appendChild(mk("path",{"class":"ruin "+team,d:"M"+(x-s)+","+(y+s)+" V"+(y-.6)+" H"+(x-s*.4)+" V"+(y-s)+" H"+(x+s*.4)+" V"+(y-.6)+" H"+(x+s)+" V"+(y+s)+" Z"}))}
+else{g.appendChild(mk("polygon",{"class":"ruin "+team,points:x+","+(y-s)+" "+(x+s)+","+y+" "+x+","+(y+s)+" "+(x-s)+","+y}))}
+g.appendChild(mk("line",{"class":"ruin-x "+team,x1:x-s*1.2,y1:y-s*1.2,x2:x+s*1.2,y2:y+s*1.2}));fx.appendChild(g)}
 else if(k==="k"){var mine=sel&&(e[4]===sel||e[5]===sel);
 if(age<12){team=cls(P[e[4]]?(P[e[4]].team?200:100):(P[e[5]]&&P[e[5]].team?100:200));g=mk("g",{"class":team+(age<1.2?fade:""),opacity:(1-age/12).toFixed(2)});
 var kp=P[e[4]]?at(e[4],te):null;if(kp)g.appendChild(mk("line",{"class":"kl "+team,x1:px(kp[0]),y1:py(kp[1]),x2:x,y2:y}));
@@ -649,13 +676,22 @@ var pk=P[e[4]];if(pk&&pk.icon)g.appendChild(mk("image",{href:pk.icon,x:x+1.8,y:y
 fx.appendChild(g)}
 if(mine){if(e[4]===sel)fx.appendChild(mk("circle",{"class":"mk",cx:x,cy:y,r:2.6}));else{fx.appendChild(mk("line",{"class":"md",x1:x-2,y1:y-2,x2:x+2,y2:y+2}));fx.appendChild(mk("line",{"class":"md",x1:x+2,y1:y-2,x2:x-2,y2:y+2}))}}}
 else if(age<25){team=e[5]===200?"red":"blue";g=mk("g",{"class":team+(age<1.5?fade:""),opacity:(1-Math.max(age-15,0)/10).toFixed(2)});
-g.appendChild(mk("rect",{"class":"ep "+team,x:x-3,y:y-3,width:6,height:6,rx:1.3,transform:"rotate(45 "+x+" "+y+")"}));g.appendChild(mk("text",{x:x,y:y},{d:"D",b:"B",h:"H",v:"V",a:"A"}[k]));fx.appendChild(g)}})}
+var fillCol=(k==="d"&&e.length>6&&DC[e[6]])?DC[e[6]]:null;
+var badge=mk("rect",{"class":"ep "+team,x:x-3.1,y:y-3.1,width:6.2,height:6.2,rx:1.4,transform:"rotate(45 "+x+" "+y+")"});
+if(fillCol)badge.setAttribute("style","fill:"+fillCol);
+g.appendChild(badge);
+if(k==="d"){g.appendChild(mk("path",{d:"M"+(x-1.6)+","+(y-.6)+" L"+x+","+(y-1.8)+" L"+(x+1.6)+","+(y-.6)+" L"+x+","+(y+1.6)+" Z",fill:"#0b1320",stroke:"none"}))}
+else if(k==="b"){g.appendChild(mk("path",{d:"M"+(x-1.7)+","+(y+1.1)+" L"+(x-1.7)+","+(y-.8)+" L"+(x-.7)+","+(y+.2)+" L"+x+","+(y-1.5)+" L"+(x+.7)+","+(y+.2)+" L"+(x+1.7)+","+(y-.8)+" L"+(x+1.7)+","+(y+1.1)+" Z",fill:"#fff",stroke:"none"}))}
+else if(k==="h"){g.appendChild(mk("circle",{cx:x,cy:y,r:1.4,fill:"#fff",stroke:"none"}));g.appendChild(mk("circle",{cx:x,cy:y,r:.6,fill:"#0b1320",stroke:"none"}))}
+else if(k==="v"){g.appendChild(mk("circle",{cx:x-1,cy:y+.6,r:.7,fill:"#fff",stroke:"none"}));g.appendChild(mk("circle",{cx:x+1,cy:y+.6,r:.7,fill:"#fff",stroke:"none"}));g.appendChild(mk("circle",{cx:x,cy:y-.9,r:.7,fill:"#fff",stroke:"none"}))}
+else{g.appendChild(mk("text",{x:x,y:y},"A"))}
+fx.appendChild(g)}})}
 function stats(tt){var s=seg(tt),i=s[0];var gold=[D.gb,D.gr].map(function(a){return Math.round(a[i]+(a[i+1]-a[i])*s[1])});
-var c={blue:{k:0,t:D.tot,i:D.ti},red:{k:0,t:D.tot,i:D.ti}};
-EV.forEach(function(e){if(e[0]>tt)return;if(e[1]==="k"){var cr=credit(e);if(cr)c[cr===100?"blue":"red"].k++}else if(e[1]==="t"){c[cls(e[5])].t--}else if(e[1]==="i"){c[cls(e[5])].i--}});
+var c={blue:{k:0,t:D.tot,i:D.ti,p:0},red:{k:0,t:D.tot,i:D.ti,p:0}};
+EV.forEach(function(e){if(e[0]>tt)return;if(e[1]==="k"){var cr=credit(e);if(cr)c[cr===100?"blue":"red"].k++}else if(e[1]==="t"){c[cls(e[5])].t--}else if(e[1]==="i"){c[cls(e[5])].i--}else if(e[1]==="p"){c[e[4]===100?"red":"blue"].p++}});
 ["blue","red"].forEach(function(tm,n){var box=root.querySelector('[data-team="'+tm+'"]');if(!box)return;
 box.querySelector('[data-f="gold"]').textContent=gold[n].toLocaleString({{ current_locale()|tojson }});box.querySelector('[data-f="kills"]').textContent=c[tm].k;
-box.querySelector('[data-f="towers"]').textContent=Math.max(c[tm].t,0);box.querySelector('[data-f="inhibs"]').textContent=Math.max(c[tm].i,0)})}
+box.querySelector('[data-f="towers"]').textContent=Math.max(c[tm].t,0);var pl=box.querySelector('[data-f="plates"]');if(pl)pl.textContent=c[tm].p;box.querySelector('[data-f="inhibs"]').textContent=Math.max(c[tm].i,0)})}
 var items=[].slice.call(log.children);
 function logSync(tt){var cur=-1;items.forEach(function(li,n){var past=+li.dataset.t<=tt;li.classList.toggle("fut",!past);if(past)cur=n});
 items.forEach(function(li,n){li.classList.toggle("now",n===cur)});
@@ -680,6 +716,12 @@ root.addEventListener("keydown",function(ev){var tg=ev.target,tag=tg.tagName;if(
 if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){ev.preventDefault();setT(t+(ev.key==="ArrowRight"?10:-10))}
 else if((ev.key===" "||ev.code==="Space")&&tag!=="BUTTON"&&tag!=="A"){ev.preventDefault();toggle()}});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&playing)stop()});
+var fWrap=$("rp-fights");if(fWrap)fWrap.querySelectorAll(".rp-fb").forEach(function(b){b.addEventListener("click",function(){setT(+b.dataset.t)})});
+var lf=$("rp-lflt");if(lf)lf.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){var g=b.dataset.grp;lf.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});items.forEach(function(li){li.hidden=g!=="all"&&li.dataset.grp!==g})})});
+var sh=$("rp-share"),shSt=$("rp-share-st");if(sh)sh.addEventListener("click",function(){var u=new URL(location.href);u.searchParams.set("t",String(Math.round(t)));if(sel)u.searchParams.set("j",String(sel));else u.searchParams.delete("j");u.hash="replay";var s=u.toString();
+function ok(){if(shSt){shSt.textContent={{ _('Extrait copié.')|tojson }};setTimeout(function(){shSt.textContent=""},2400)}}
+function fb(){var i=document.createElement("input");i.value=s;document.body.appendChild(i);i.select();try{document.execCommand("copy");ok()}catch(e){if(shSt)shSt.textContent=s}document.body.removeChild(i)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(ok,fb)}else fb()});
 paint()})()</script>
   {% elif rp and rp.state == 'pending' %}
   <div class="lx-empty"><span class="ic ic-chart" aria-hidden="true"></span><h3>{{ _('Positions pas encore enregistrées pour cette partie') }}</h3><p>{{ _('Cette partie a été enregistrée avant le replay : le rattrapage les ajoute progressivement, en fond et dans la limite du budget Riot.') }}{% if rp.catchup and rp.catchup.total %} {{ _('Avancement : %(done)s/%(total)s parties.', done=rp.catchup.done, total=rp.catchup.total) }}{% endif %}{% if rp.loading %} {{ _('Le rechargement de cette partie est en cours : actualisez dans un instant.') }}{% else %} {{ _('La page recharge la chronologie une seule fois à l\'ouverture : actualisez dans quelques minutes.') }}{% endif %}</p></div>
