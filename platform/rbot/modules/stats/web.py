@@ -78,15 +78,15 @@ def build_router(module: "StatsModule") -> APIRouter:
         if retention is None or not logic.RETENTION_MIN <= retention <= logic.RETENTION_MAX:
             flash(request, _("Rétention invalide : entre %(min)s et %(max)s jours.",
                              min=logic.RETENTION_MIN, max=logic.RETENTION_MAX), "error")
-            return redirect(BASE)
+            return redirect(BASE + "#reglages")
         if interval is None or interval < logic.MIN_COUNTER_INTERVAL or interval > 1440:
             flash(request, _("Intervalle des compteurs : entre %(min)s et 1440 minutes (limite Discord des renommages).",
                              min=logic.MIN_COUNTER_INTERVAL), "error")
-            return redirect(BASE)
+            return redirect(BASE + "#reglages")
         await module.update_config(retention_days=retention, counter_interval_minutes=interval)
         await module.core.db.audit("stats_config", f"retention={retention} interval={interval}")
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(BASE + "#reglages")
 
     @router.post("/counters/add")
     async def add_counter(request: Request):

@@ -154,7 +154,9 @@ msgid "Commandes slash : modification appliquée au prochain démarrage du bot."
 msgstr ""
 
 #, python-format
-msgid "Commandes slash actives : %(count)s / %(limit)s (limite Discord du serveur, commandes du bot comprises)."
+msgid ""
+"Commandes slash actives : %(count)s / %(limit)s (limite Discord du serveur, commandes du bot comprises). "
+"Cliquez sur une commande pour la modifier, la dupliquer ou la supprimer."
 msgstr ""
 
 #, python-format
@@ -172,19 +174,19 @@ msgid "Comportement de la réponse et délai entre deux utilisations."
 msgstr ""
 
 #, python-format
-msgid "Copie « %(name)s » créée (désactivée) : modifie-la puis active-la."
+msgid "Copie « %(name)s » créée (désactivée) : modifiez-la puis activez-la."
 msgstr ""
 
 msgid "Couleur"
-msgstr ""
-
-msgid "Crée une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles."
 msgstr ""
 
 msgid "Créer la commande"
 msgstr ""
 
 msgid "Créer une commande"
+msgstr ""
+
+msgid "Créez une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles."
 msgstr ""
 
 msgid "Description (affichée dans Discord pour la commande slash)"

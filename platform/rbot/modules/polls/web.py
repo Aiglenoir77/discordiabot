@@ -136,9 +136,9 @@ def build_router(module: "PollsModule") -> APIRouter:
         cid = str(form.get("default_channel_id") or "").strip()
         if cid and not cid.isdigit():
             flash(request, _("Salon invalide."), "error")
-            return redirect(BASE)
+            return redirect(BASE + "#reglages")
         await module.update_config(allow_everyone=form_bool(form, "allow_everyone"), default_channel_id=cid)
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(BASE + "#reglages")
 
     return router

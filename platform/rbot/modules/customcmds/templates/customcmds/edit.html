@@ -4,8 +4,6 @@
 
 {% block content %}
 <style>
-  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
-  .table-wrap { width: 0; min-width: calc(100% + 16px); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 16px; align-items: start; }
   .split > aside { position: sticky; top: 16px; }
   @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
@@ -24,7 +22,9 @@
 </style>
 
 {% set head_hint %}{% if cmd.id %}{{ ngettext('Utilisée %(num)s fois.', 'Utilisée %(num)s fois.', cmd.uses) }}{% else %}{{ _('Réponse automatique à une commande slash ou à préfixe.') }}{% endif %}{% endset %}
-{% call ui.sub_header(module, _('Modifier « %(name)s »', name=cmd.name) if cmd.id else _('Nouvelle commande'), head_hint) %}{% if cmd.id %}<span class="badge {{ 'ok' if cmd.enabled else '' }}">{{ _('Active') if cmd.enabled else _('Inactive') }}</span>{% endif %}{% endcall %}
+{% call ui.sub_header(module, _('Modifier « %(name)s »', name=cmd.name) if cmd.id else _('Nouvelle commande'), head_hint) %}{% if cmd.id %}<span class="badge {{ 'ok' if cmd.enabled else '' }}">{{ _('Active') if cmd.enabled else _('Inactive') }}</span>
+  <form method="post" action="/modules/customcmds/{{ cmd.id }}/duplicate"><button class="btn ghost">{{ _('Dupliquer') }}</button></form>
+  <form method="post" action="/modules/customcmds/{{ cmd.id }}/delete" data-confirm="{{ _('Supprimer définitivement la commande « %(name)s » ?', name=cmd.name) }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn ghost danger">{{ _('Supprimer') }}</button></form>{% endif %}{% endcall %}
 
 {% if errors %}
 <div class="flash error"><span><strong>{{ _('Commande non enregistrée :') }}</strong>

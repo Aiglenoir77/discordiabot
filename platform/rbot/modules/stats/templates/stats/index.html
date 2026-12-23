@@ -98,7 +98,7 @@
     <h2>{{ _('Salons compteurs') }}</h2>
     <p class="muted"><small>{{ _('Un salon vocal dont le nom affiche une valeur du serveur. Variables :') }}
       {% for v in counter_vars %}<code>{{ '{' ~ v ~ '}' }}</code> {% endfor %}
-      {{ _('— mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2 par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés.', n=config.counter_interval_minutes) }}
+      {{ _('Mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2 par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés.', n=config.counter_interval_minutes) }}
       {% if preview %}{{ _('Exemple :') }} <strong>{{ preview }}</strong>{% endif %}</small></p>
 
     {% if counters %}
@@ -128,7 +128,7 @@
               <form method="post" action="/modules/stats/counters/{{ c.id }}/delete-channel"
                     data-confirm="{{ _('Supprimer définitivement le salon « %(name)s » de Discord ?', name=c.channel_name) }}"
                     onsubmit="return confirm(this.dataset.confirm);">
-                <button class="btn small danger" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Supprimer le salon') }}</button>
+                <button class="btn small danger" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Supprimer le salon') }}</button>
               </form>
               {% endif %}
             </div>
@@ -140,7 +140,7 @@
     </div>
     {% else %}
     <div class="empty"><div class="empty-icon">{{ icon('hash') }}</div><h3>{{ _('Aucun salon compteur') }}</h3>
-      <p>{{ _('Crée un salon compteur ci-dessous, ou transforme un salon vocal existant.') }}</p></div>
+      <p>{{ _('Créez un salon compteur ci-dessous, ou transformez un salon vocal existant.') }}</p></div>
     {% endif %}
   </section>
 
@@ -160,7 +160,7 @@
             </label>
             {{ ui.input("template", default_template, _("Modèle de nom")) }}
           </div>
-          <div class="actions end"><button class="btn primary" {{ ('disabled title="' ~ _('Bot hors ligne') ~ '"')|safe if not core.connected }}>{{ _('Créer un salon compteur') }}</button></div>
+          <div class="actions end"><button class="btn primary" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Créer un salon compteur') }}</button></div>
         </form>
       </div>
     </div>
@@ -180,7 +180,7 @@
           <p class="muted" style="margin:0">{{ _('Aucun salon vocal disponible.') if core.connected else _('Bot hors ligne : liste des salons indisponible.') }}</p>
           {% endif %}
           {{ ui.input("template", default_template, _("Modèle de nom")) }}
-          <div class="actions"><button class="btn" {{ 'disabled' if not voice_choices }}>{{ _('Ajouter le compteur') }}</button></div>
+          <div class="actions end"><button class="btn" {{ 'disabled' if not voice_choices }}>{{ _('Ajouter le compteur') }}</button></div>
         </form>
       </div>
     </div>

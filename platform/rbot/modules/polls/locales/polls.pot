@@ -209,7 +209,7 @@ msgstr ""
 msgid "Personne n'a voté."
 msgstr ""
 
-msgid "Pose une question à la communauté : le bot publie les options en boutons et compte les votes."
+msgid "Posez une question à la communauté : le bot publie les options en boutons et compte les votes."
 msgstr ""
 
 msgid "Proposé à la création d'un sondage."

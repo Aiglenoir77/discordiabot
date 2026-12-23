@@ -252,7 +252,7 @@ msgstr ""
 msgid "Les membres enregistrent leur date d'anniversaire ; le bot la fête chaque année dans le salon choisi."
 msgstr ""
 
-msgid "Les membres utilisent <code>/anniversaire définir</code>, ou ajoute-les toi-même."
+msgid "Les membres utilisent <code>/anniversaire définir</code>, ou ajoutez-les vous-même."
 msgstr ""
 
 #, python-format

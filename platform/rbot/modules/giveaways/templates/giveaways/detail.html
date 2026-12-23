@@ -11,7 +11,7 @@
         <button class="btn primary" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Tirer les gagnants') }}</button></form>
       {% elif g.status == 'ended' %}
       <form method="post" action="/modules/giveaways/{{ g.id }}/reroll" class="actions" data-confirm="{{ _('Tirer de nouveaux gagnants ?') }}" onsubmit="return confirm(this.dataset.confirm);">
-        <input type="number" name="count" value="1" min="1" max="50" style="width:72px" aria-label="{{ _('Nombre de gagnants à tirer') }}">
+        <input type="number" name="count" value="1" min="1" max="50" class="gw-reroll-count" aria-label="{{ _('Nombre de gagnants à tirer') }}">
         <button class="btn" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Relancer le tirage') }}</button></form>
       {% endif %}
 {% endcall %}
@@ -21,12 +21,14 @@
   .kv dd { margin: 0; }
   .tile .v small { font-size: var(--fs-caption); color: var(--muted-foreground); font-variation-settings: var(--w-normal); }
   td small { display: block; }
+  .gw-reroll-count { width: 72px; }
+  .tile .v.gw-date { font-size: 18px; line-height: 32px; }
   @media (max-width: 600px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dd { margin-bottom: 8px; } }
 </style>
 <div class="tiles">
   <div class="tile"><div class="k">{{ _('Participants') }}</div><div class="v">{{ participants|length }}</div></div>
   <div class="tile"><div class="k">{{ _('Gagnants prévus') }}</div><div class="v">{{ g.winners_count }}</div></div>
-  <div class="tile"><div class="k">{{ _('Fin prévue') if g.status == 'running' else _('Fin') }}</div><div class="v" style="font-size:18px;line-height:32px">{{ (g.ended_at_utc or g.ends_at_utc)|localtime }}</div></div>
+  <div class="tile"><div class="k">{{ _('Fin prévue') if g.status == 'running' else _('Fin') }}</div><div class="v gw-date">{{ (g.ended_at_utc or g.ends_at_utc)|localtime }}</div></div>
 </div>
 
 <section class="card">

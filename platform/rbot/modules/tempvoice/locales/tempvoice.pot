@@ -81,15 +81,15 @@ msgstr ""
 msgid "Ce salon n'existe plus."
 msgstr ""
 
-msgid ""
-"Crée un hub ci-dessous, ou associe un salon vocal existant : il suffira de le rejoindre pour obtenir son "
-"propre salon."
-msgstr ""
-
 msgid "Créer le hub"
 msgstr ""
 
 msgid "Créer un hub"
+msgstr ""
+
+msgid ""
+"Créez un hub ci-dessous, ou associez un salon vocal existant : il suffira de le rejoindre pour obtenir son "
+"propre salon."
 msgstr ""
 
 msgid "Créé le"

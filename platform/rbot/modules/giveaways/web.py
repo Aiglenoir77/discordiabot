@@ -148,7 +148,7 @@ def build_router(module: "GiveawaysModule") -> APIRouter:
             await module.repo.delete(gid)
             await module.core.db.audit("giveaways_delete", f"{gid} {gw['prize']}")
             flash(request, _("« %(prize)s » supprimé de l'historique.", prize=gw["prize"]))
-        return redirect(BASE)
+        return redirect(BASE + "#historique")
 
     @router.post("/config")
     async def save_config(request: Request):
@@ -156,9 +156,9 @@ def build_router(module: "GiveawaysModule") -> APIRouter:
         cid = str(form.get("default_channel_id") or "").strip()
         if cid and not cid.isdigit():
             flash(request, _("Salon invalide."), "error")
-            return redirect(BASE)
+            return redirect(BASE + "#reglages")
         await module.update_config(default_channel_id=cid)
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(BASE + "#reglages")
 
     return router

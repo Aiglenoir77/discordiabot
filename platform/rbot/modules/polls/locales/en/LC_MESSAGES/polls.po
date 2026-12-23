@@ -218,7 +218,7 @@ msgstr "Options separated by “|”, optional leading emoji (e.g. 🍕 Pizza | 
 msgid "Personne n'a voté."
 msgstr "Nobody voted."
 
-msgid "Pose une question à la communauté : le bot publie les options en boutons et compte les votes."
+msgid "Posez une question à la communauté : le bot publie les options en boutons et compte les votes."
 msgstr "Ask the community a question: the bot posts the options as buttons and counts the votes."
 
 msgid "Proposé à la création d'un sondage."

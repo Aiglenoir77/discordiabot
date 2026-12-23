@@ -24,6 +24,7 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - `SECURITY.md`, Dependabot, exemple de service systemd durci, détection de secrets en CI.
 
 ### Modifié
+- Commandes personnalisées : Dupliquer et Supprimer déplacés dans la fiche de la commande ; styles de tableau inutiles retirés. Giveaways, Statistiques, Sondages, Anniversaires, Alertes, Embeds et Salons temporaires : vouvoiement harmonisé et retour sur l'onglet ouvert après enregistrement.
 - Tableau de bord en anglais : confirmations et infobulles qui citent un nom ne sont plus coupées au premier guillemet.
 - Journal : événements d'abord, classés par jour, avec recherche, pages et noms lisibles à la place des identifiants. AutoMod : activité en tête, un filtre par ligne, journal allégé. Niveaux : une seule action par membre dans le classement, temps vocal en heures.
 - Choix de plusieurs rôles ou salons : une liste et des étiquettes à retirer, identiques sur toutes les pages, à la place des listes à sélection multiple.

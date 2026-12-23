@@ -74,7 +74,7 @@ def build_router(module: "TempVoiceModule") -> APIRouter:
         )
         await core.db.audit("tempvoice_settings", "réglages généraux")
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(BASE + "#reglages")
 
     @router.post("/hubs/create")
     async def create_hub(request: Request):
@@ -145,6 +145,6 @@ def build_router(module: "TempVoiceModule") -> APIRouter:
             return redirect(BASE)
         await core.db.audit("tempvoice_close", str(channel_id))
         flash(request, _("Salon temporaire fermé."))
-        return redirect(BASE)
+        return redirect(BASE + "#salons")
 
     return router

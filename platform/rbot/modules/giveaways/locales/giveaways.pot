@@ -237,13 +237,13 @@ msgstr ""
 msgid "La description dépasse %(max)s caractères."
 msgstr ""
 
-msgid "Lance un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la fin."
-msgstr ""
-
 msgid "Lancer le giveaway"
 msgstr ""
 
 msgid "Lancer un giveaway"
+msgstr ""
+
+msgid "Lancez un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la fin."
 msgstr ""
 
 msgid "Le bot est hors ligne : impossible de publier le giveaway."

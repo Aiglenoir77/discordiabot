@@ -3,16 +3,10 @@
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
 <style>
-  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
-  .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .list-head p { margin: 0; }
   .row-link { color: var(--foreground); }
   tr.is-off td { color: var(--muted-foreground); }
   tr.is-off .row-link { color: inherit; }
   .cc-tags { display: flex; gap: 4px; flex-wrap: wrap; }
-  .row-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
-  .row-actions form { display: contents; }
 </style>
 {{ ui.module_header(module, enabled) }}
 
@@ -27,14 +21,14 @@
     <div class="list-head">
       <div>
         <h2>{{ _('Commandes') }}</h2>
-        <p class="muted">{{ _('Commandes slash actives : %(count)s / %(limit)s (limite Discord du serveur, commandes du bot comprises).', count=slash_count, limit=slash_limit) }}</p>
+        <p class="muted">{{ _('Commandes slash actives : %(count)s / %(limit)s (limite Discord du serveur, commandes du bot comprises). Cliquez sur une commande pour la modifier, la dupliquer ou la supprimer.', count=slash_count, limit=slash_limit) }}</p>
       </div>
       <a class="btn primary" href="/modules/customcmds/new">{{ _('Créer une commande') }}</a>
     </div>
     {% if cmds %}
     <div class="table-wrap">
       <table>
-        <thead><tr><th>{{ _('Nom') }}</th><th>{{ _('Type') }}</th><th>{{ _('Usages') }}</th><th>{{ _('Active') }}</th><th></th></tr></thead>
+        <thead><tr><th>{{ _('Nom') }}</th><th>{{ _('Type') }}</th><th>{{ _('Usages') }}</th><th>{{ _('Active') }}</th></tr></thead>
         <tbody>
         {% for c in cmds %}
           <tr class="{{ '' if c.enabled else 'is-off' }}" data-href="/modules/customcmds/{{ c.id }}">
@@ -51,14 +45,6 @@
                 <button class="switch {{ 'on' if c.enabled }}" role="switch" aria-checked="{{ 'true' if c.enabled else 'false' }}" title="{{ _('Désactiver') if c.enabled else _('Activer') }}" aria-label="{{ _('Désactiver') if c.enabled else _('Activer') }} {{ c.name }}"><span></span></button>
               </form>
             </td>
-            <td>
-              <div class="row-actions">
-                <form method="post" action="/modules/customcmds/{{ c.id }}/duplicate"><button class="btn small ghost">{{ _('Dupliquer') }}</button></form>
-                <form method="post" action="/modules/customcmds/{{ c.id }}/delete" data-confirm="{{ _('Supprimer définitivement la commande « %(name)s » ?', name=c.name) }}" onsubmit="return confirm(this.dataset.confirm);">
-                  <button class="btn small ghost danger">{{ _('Supprimer') }}</button>
-                </form>
-              </div>
-            </td>
           </tr>
         {% endfor %}
         </tbody>
@@ -68,7 +54,7 @@
     <div class="empty">
       <div class="empty-icon">{{ icon('star') }}</div>
       <h3>{{ _('Aucune commande pour l\'instant') }}</h3>
-      <p>{{ _('Crée une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles.') }}</p>
+      <p>{{ _('Créez une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles.') }}</p>
       <a class="btn primary" href="/modules/customcmds/new">{{ _('Créer une commande') }}</a>
     </div>
     {% endif %}
