@@ -22,6 +22,10 @@ msgid "%(factor)s en cours jusqu'au %(date)s."
 msgstr ""
 
 #, python-format
+msgid "%(h)s h %(m)s"
+msgstr ""
+
+#, python-format
 msgid "%(mention)s (%(name)s) passe du niveau %(old)s au niveau **%(new)s**."
 msgstr ""
 
@@ -228,9 +232,6 @@ msgstr ""
 msgid "Couleurs"
 msgstr ""
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr ""
-
 #, python-format
 msgid "Date de fin invalide : elle doit être dans le futur (au plus %(days)s jours)."
 msgstr ""
@@ -257,6 +258,9 @@ msgid "Désactivé"
 msgstr ""
 
 msgid "Détendu"
+msgstr ""
+
+msgid "Efface l'XP et les statistiques de ce membre. Irréversible."
 msgstr ""
 
 msgid "Effacer la recherche"
@@ -314,12 +318,6 @@ msgid "Id du rôle"
 msgstr ""
 
 msgid "Id du salon"
-msgstr ""
-
-msgid "Ids de rôles, séparés par des virgules"
-msgstr ""
-
-msgid "Ids de salons, séparés par des virgules"
 msgstr ""
 
 msgid "Ignorer les bots"
@@ -407,6 +405,9 @@ msgid "Messages"
 msgstr ""
 
 msgid "Messages comptés"
+msgstr ""
+
+msgid "Modifier"
 msgstr ""
 
 msgid "Modifier l'XP"
@@ -535,6 +536,9 @@ msgid ""
 "Irréversible."
 msgstr ""
 
+msgid "Repartir de zéro"
+msgstr ""
+
 msgid "Retirer"
 msgstr ""
 
@@ -586,10 +590,10 @@ msgstr ""
 msgid "Salon de l'annonce"
 msgstr ""
 
-msgid "Salon fixe"
+msgid "Salon des annonces"
 msgstr ""
 
-msgid "Salon fixe (si choisi)"
+msgid "Salon fixe"
 msgstr ""
 
 msgid "Salons sans XP"

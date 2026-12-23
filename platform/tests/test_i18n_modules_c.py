@@ -133,7 +133,7 @@ def test_customcmds_validation_et_durees():
     assert fr and fr[0].startswith("Nom invalide")
     with i18n.using("en"):
         en = cc_logic.validate_command({**base, "name": "warn"})
-        assert en == ['The name "warn" is already used by a bot command.']
+        assert en == ['The name “warn” is already used by a bot command.']
         assert cc_logic.format_seconds(90) == "1 min 30 s" and cc_logic.format_seconds(3700) == "1 h 01 min"
         assert str(cc_logic.TRIGGER_TYPES["both"]) == "Prefix + slash"
         assert str(cc_logic.VARIABLES["user"]) == "author mention"

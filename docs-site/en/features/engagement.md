@@ -62,7 +62,7 @@ Going from level *n* to the next takes `5n² + 50n + 100` XP. Reaching level 20 
 
 ### Correct and export
 
-`/xp` adds, removes or sets a member's XP. The leaderboard exports to CSV. A full reset, in the **Danger zone**, asks you to type `RESET`: make a [backup](../maintenance.md#back-up) first.
+`/xp` adds, removes or sets a member's XP. The **Edit** button in the **Leaderboard** tab does the same, and can reset that member to zero. The leaderboard exports to CSV. A full reset, in the **Danger zone**, asks you to type `RESET`: make a [backup](../maintenance.md#back-up) first.
 
 ## Economy and mini-games
 

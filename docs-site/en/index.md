@@ -54,7 +54,7 @@ hide:
     <p>Levels and rank cards, a server currency and shop, polls, giveaways, birthdays. Settings show their effect, such as the number of messages needed to reach a level.</p>
     <p><a href="features/engagement/">Community engagement</a></p>
   </div>
-  <figure class="dx-window"><a href="assets/screens/levels.webp"><img loading="lazy" src="assets/screens/levels.webp" width="1664" height="1104" alt="Levels and XP: member podium, XP given and latest level-ups"></a></figure>
+  <figure class="dx-window"><a href="assets/screens/levels.webp"><img loading="lazy" src="assets/screens/levels.webp" width="1664" height="1044" alt="Levels and XP: member podium, XP given and latest level-ups"></a></figure>
 </section>
 
 <section class="dx-row dx-row-alt">

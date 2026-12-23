@@ -72,7 +72,7 @@ msgstr "Aliases: %(aliases)s"
 
 #, python-format
 msgid "Alias « %(alias)s » invalide."
-msgstr "Alias \"%(alias)s\" is invalid."
+msgstr "Alias “%(alias)s” is invalid."
 
 msgid "Annuler"
 msgstr "Cancel"
@@ -128,23 +128,23 @@ msgstr "Custom command %(label)s"
 
 #, python-format
 msgid "Commande « %(name)s » activée."
-msgstr "Command \"%(name)s\" enabled."
+msgstr "Command “%(name)s” enabled."
 
 #, python-format
 msgid "Commande « %(name)s » créée."
-msgstr "Command \"%(name)s\" created."
+msgstr "Command “%(name)s” created."
 
 #, python-format
 msgid "Commande « %(name)s » désactivée."
-msgstr "Command \"%(name)s\" disabled."
+msgstr "Command “%(name)s” disabled."
 
 #, python-format
 msgid "Commande « %(name)s » mise à jour."
-msgstr "Command \"%(name)s\" updated."
+msgstr "Command “%(name)s” updated."
 
 #, python-format
 msgid "Commande « %(name)s » supprimée."
-msgstr "Command \"%(name)s\" deleted."
+msgstr "Command “%(name)s” deleted."
 
 msgid "Commandes"
 msgstr "Commands"
@@ -175,7 +175,7 @@ msgstr "Reply behaviour and delay between two uses."
 
 #, python-format
 msgid "Copie « %(name)s » créée (désactivée) : modifie-la puis active-la."
-msgstr "Copy \"%(name)s\" created (disabled): edit it, then enable it."
+msgstr "Copy “%(name)s” created (disabled): edit it, then enable it."
 
 msgid "Couleur"
 msgstr "Color"
@@ -188,9 +188,6 @@ msgstr "Create the command"
 
 msgid "Créer une commande"
 msgstr "Create a command"
-
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr "Ctrl/Cmd + click to select several."
 
 msgid "Description (affichée dans Discord pour la commande slash)"
 msgstr "Description (shown in Discord for the slash command)"
@@ -238,9 +235,6 @@ msgstr "Error while registering slash commands (see the logs)."
 msgid "Format"
 msgstr "Format"
 
-msgid "Ids séparés par des virgules (bot hors ligne)"
-msgstr "IDs separated by commas (bot offline)"
-
 #, python-format
 msgid "Ignorées (conflit ou limite) : %(names)s."
 msgstr "Ignored (conflict or limit): %(names)s."
@@ -256,11 +250,11 @@ msgstr "The image URL must start with http:// or https://."
 
 #, python-format
 msgid "L'alias « %(alias)s » est déjà utilisé."
-msgstr "Alias \"%(alias)s\" is already in use."
+msgstr "Alias “%(alias)s” is already in use."
 
 #, python-format
 msgid "L'alias « %(alias)s » est identique au nom."
-msgstr "Alias \"%(alias)s\" is the same as the name."
+msgstr "Alias “%(alias)s” is the same as the name."
 
 msgid "L'embed est vide : renseigne au moins un titre, une description ou une image."
 msgstr "The embed is empty: fill in at least a title, a description or an image."
@@ -279,16 +273,16 @@ msgstr "The command name and how to call it."
 
 #, python-format
 msgid "Le nom « %(name)s » est déjà utilisé par une autre commande personnalisée."
-msgstr "The name \"%(name)s\" is already used by another custom command."
+msgstr "The name “%(name)s” is already used by another custom command."
 
 #, python-format
 msgid "Le nom « %(name)s » est déjà utilisé par une commande du bot."
-msgstr "The name \"%(name)s\" is already used by a bot command."
+msgstr "The name “%(name)s” is already used by a bot command."
 
 msgid ""
 "Le rôle du bot doit être au-dessus de ces rôles, avec la permission « Gérer les rôles ». Les utilisations "
 "sont notées dans le journal."
-msgstr "The bot role must be above these roles, with the \"Manage Roles\" permission. Uses are recorded in the log."
+msgstr "The bot role must be above these roles, with the “Manage Roles” permission. Uses are recorded in the log."
 
 #, python-format
 msgid "Limite Discord atteinte : %(n)s commandes slash au maximum sur le serveur."
@@ -305,11 +299,11 @@ msgid "Message si la permission manque"
 msgstr "Message when permission is missing"
 
 msgid "Minuscules, chiffres, « - » ou « _ » ; 32 caractères au maximum."
-msgstr "Lowercase letters, digits, \"-\" or \"_\"; 32 characters at most."
+msgstr "Lowercase letters, digits, “-” or “_”; 32 characters at most."
 
 #, python-format
 msgid "Modifier « %(name)s »"
-msgstr "Edit \"%(name)s\""
+msgstr "Edit “%(name)s”"
 
 msgid "Ne rien répondre pendant le délai de réutilisation (commandes à préfixe)"
 msgstr "Do not reply during the reuse delay (prefix commands)"
@@ -318,7 +312,7 @@ msgid "Nom"
 msgstr "Name"
 
 msgid "Nom invalide : 1 à 32 caractères, lettres minuscules, chiffres, « - » ou « _ », sans espace."
-msgstr "Invalid name: 1 to 32 characters, lowercase letters, digits, \"-\" or \"_\", no spaces."
+msgstr "Invalid name: 1 to 32 characters, lowercase letters, digits, “-” or “_”, no spaces."
 
 msgid "Nouvelle commande"
 msgstr "New command"
@@ -333,7 +327,7 @@ msgid "Pied de page"
 msgstr "Footer"
 
 msgid "Pour les commandes à préfixe. Ex. « ! » → !regles. 1 à 5 caractères, sans espace."
-msgstr "For prefix commands. E.g. \"!\" → !rules. 1 to 5 characters, no spaces."
+msgstr "For prefix commands. E.g. “!” → !rules. 1 to 5 characters, no spaces."
 
 msgid "Préfixe"
 msgstr "Prefix"
@@ -411,7 +405,7 @@ msgstr "Delete"
 
 #, python-format
 msgid "Supprimer définitivement la commande « %(name)s » ?"
-msgstr "Permanently delete the command \"%(name)s\"?"
+msgstr "Permanently delete the command “%(name)s”?"
 
 msgid "Supprimer le message de la commande (préfixe)"
 msgstr "Delete the command message (prefix)"
@@ -422,7 +416,7 @@ msgstr "Slash command sync refused by Discord (%(status)s)."
 
 #, python-format
 msgid "Séparés par des virgules. Ex. avec le préfixe « %(prefix)s » : %(prefix)sreglement."
-msgstr "Separated by commas. E.g. with the prefix \"%(prefix)s\": %(prefix)srules."
+msgstr "Separated by commas. E.g. with the prefix “%(prefix)s”: %(prefix)srules."
 
 msgid "Texte"
 msgstr "Text"
@@ -510,7 +504,7 @@ msgid "texte"
 msgstr "text"
 
 msgid "tout le texte après la commande (option « texte » en slash)"
-msgstr "all the text after the command (\"text\" option in slash)"
+msgstr "all the text after the command (“text” option in slash)"
 
 msgid "un choix au hasard parmi a, b, c"
 msgstr "a random choice among a, b, c"
@@ -529,8 +523,8 @@ msgid ""
 "⚠️ Je n'ai pas pu modifier tes rôles : il me faut la permission « Gérer les rôles » et mon rôle doit être "
 "placé au-dessus des rôles concernés. Préviens un administrateur."
 msgstr ""
-"⚠️ I could not change your roles: I need the \"Manage Roles\" permission and my role must be placed above "
-"the roles concerned. Tell an administrator."
+"⚠️ I could not change your roles: I need the “Manage Roles” permission and my role must be placed above the"
+" roles concerned. Tell an administrator."
 
 msgid "⚠️ Un ou plusieurs rôles configurés pour cette commande n'existent plus."
 msgstr "⚠️ One or more roles configured for this command no longer exist."

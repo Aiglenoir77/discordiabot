@@ -32,3 +32,9 @@ def test_pages_share_the_same_header(client_factory):
             assert html.count("<h1") == 1, url
             assert re.search(r'class="module-icon big"[^>]*>\s*<svg', html), url
         assert 'class="back" href="/modules/tickets"' in client.get("/modules/tickets/panels/new").text
+
+
+def test_no_multiple_select():
+    """Plusieurs rôles ou salons : ``ui.id_chips``, jamais une liste à sélection multiple."""
+    found = [p for p in (ROOT / "rbot").rglob("*.html") if re.search(r"<select[^>]*\smultiple", p.read_text(encoding="utf-8"))]
+    assert not found, found

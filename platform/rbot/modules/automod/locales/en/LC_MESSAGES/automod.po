@@ -25,7 +25,7 @@ msgstr "%(brand)s + bait"
 
 #, python-format
 msgid "%(cat)s · gravité %(sev)s : « %(term)s »"
-msgstr "%(cat)s · severity %(sev)s: \"%(term)s\""
+msgstr "%(cat)s · severity %(sev)s: “%(term)s”"
 
 #, python-format
 msgid "%(detail)s (message modifié)"
@@ -182,8 +182,14 @@ msgstr "Actions taken"
 msgid "Actions par gravité"
 msgstr "Actions by severity"
 
-msgid "Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs."
-msgstr "Turn on what you need: the starting settings suit most servers."
+#, python-format
+msgid "Activer le filtre « %(title)s »"
+msgstr "Enable the “%(title)s” filter"
+
+msgid ""
+"Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs. Cliquez "
+"sur un filtre pour le régler."
+msgstr "Turn on what you need: the default settings suit most servers. Click a filter to adjust it."
 
 msgid "Actuellement"
 msgstr "Currently"
@@ -206,21 +212,15 @@ msgstr "Add allowed word"
 msgid "Ajouter le préréglage gaming"
 msgstr "Add the gaming preset"
 
-msgid "Ajouter le rôle"
-msgstr "Add role"
-
-msgid "Ajouter le salon"
-msgstr "Add channel"
-
 msgid "Ajouter une règle native « mentions de masse », bloquant au-delà de"
-msgstr "Add a native \"mass mentions\" rule, blocking beyond"
+msgstr "Add a native “mass mentions” rule, blocking beyond"
 
 msgid "Analyse chaque message avec les dictionnaires cochés et vos mots personnalisés."
 msgstr "Scans every message with the ticked dictionaries and your custom words."
 
 #, python-format
 msgid "Aperçu du préréglage « %(title)s »"
-msgstr "Preview of the \"%(title)s\" preset"
+msgstr "Preview of the “%(title)s” preset"
 
 msgid "Appliquer le préréglage"
 msgstr "Apply preset"
@@ -251,12 +251,6 @@ msgstr "No allowed word"
 
 msgid "Aucun mot personnalisé"
 msgstr "No custom word"
-
-msgid "Aucun rôle"
-msgstr "No role"
-
-msgid "Aucun salon"
-msgstr "No channel"
 
 msgid "Aucun terme ne correspond à cette recherche."
 msgstr "No term matches this search."
@@ -353,12 +347,6 @@ msgstr "This message would go through without action."
 msgid "Chaque message retiré par l'AutoMod sera listé ici avec sa catégorie et sa gravité."
 msgstr "Every message removed by AutoMod will be listed here with its category and severity."
 
-msgid "Choisir un rôle…"
-msgstr "Choose a role…"
-
-msgid "Choisir un salon…"
-msgstr "Choose a channel…"
-
 msgid "Configuration personnalisée."
 msgstr "Custom configuration."
 
@@ -380,7 +368,7 @@ msgstr "Latest detections"
 
 #, python-format
 msgid "Dictionnaire « %(title)s »"
-msgstr "Dictionary \"%(title)s\""
+msgstr "Dictionary “%(title)s”"
 
 msgid "Dictionnaires"
 msgstr "Dictionaries"
@@ -397,7 +385,7 @@ msgid ""
 msgstr "Built-in dictionaries (insults, hate, sexual content, harassment) and custom words, with bypass detection."
 
 msgid "Discord a refusé : le bot doit avoir la permission « Gérer le serveur »."
-msgstr "Discord refused: the bot needs the \"Manage Server\" permission."
+msgstr "Discord refused: the bot needs the “Manage Server” permission."
 
 #, python-format
 msgid "Discord a refusé la modification : %(err)s"
@@ -450,7 +438,7 @@ msgid "Durée d'exclusion (gravité %(s)s)"
 msgstr "Timeout duration (severity %(s)s)"
 
 msgid "Durée de l'exclusion : 10m, 1h, 1d… (utilisée si « Exclusion » est cochée)."
-msgstr "Timeout duration: 10m, 1h, 1d… (used when \"Timeout\" is ticked)."
+msgstr "Timeout duration: 10m, 1h, 1d… (used when “Timeout” is ticked)."
 
 msgid "Début de mot"
 msgstr "Word start"
@@ -460,9 +448,6 @@ msgstr "Already in place"
 
 msgid "Désactiver la règle"
 msgstr "Disable the rule"
-
-msgid "Détail"
-msgstr "Details"
 
 msgid "Détecter le texte zalgo"
 msgstr "Detect zalgo text"
@@ -477,6 +462,10 @@ msgid "Détection"
 msgid_plural "Détections"
 msgstr[0] "Detection"
 msgstr[1] "Detections"
+
+#, python-format
+msgid "Détections de %(name)s"
+msgstr "Detections for %(name)s"
 
 msgid "Détections · 7 jours"
 msgstr "Detections · 7 days"
@@ -518,14 +507,15 @@ msgstr "Timeout"
 msgid "Exemples"
 msgstr "Examples"
 
-msgid "Exempter #📸│clips-et-screenshots du filtre des liens : on y partage des clips de toutes sources."
-msgstr "Exempt #📸│clips-et-screenshots from the link filter: clips from all sources are shared there."
+#, python-format
+msgid "Exempter #%(channel)s du filtre des liens : on y partage des clips de toutes sources."
+msgstr "Exempt #%(channel)s from the link filter: people share clips from all kinds of sources there."
 
 msgid "Exempter le salon"
 msgstr "Exempt the channel"
 
 msgid "Exempter les membres ayant la permission « Gérer les messages »"
-msgstr "Exempt members with the \"Manage Messages\" permission"
+msgstr "Exempt members with the “Manage Messages” permission"
 
 msgid "Exemptions du filtre des mots"
 msgstr "Word filter exemptions"
@@ -578,14 +568,14 @@ msgstr "Unknown filter."
 
 #, python-format
 msgid "Filtre « %(title)s »"
-msgstr "Filter \"%(title)s\""
+msgstr "Filter “%(title)s”"
 
 #, python-format
 msgid "Filtre « %(title)s » enregistré."
-msgstr "Filter \"%(title)s\" saved."
+msgstr "Filter “%(title)s” saved."
 
 msgid "Filtre « Mots interdits »"
-msgstr "\"Banned words\" filter"
+msgstr "“Banned words” filter"
 
 msgid "Filtrer le journal"
 msgstr "Filter the log"
@@ -636,18 +626,6 @@ msgstr "Harassment & incitement"
 msgid "Hate speech & slurs"
 msgstr "Hate speech & slurs"
 
-msgid "Id du rôle"
-msgstr "Role ID"
-
-msgid "Id du rôle (bot hors ligne)"
-msgstr "Role ID (bot offline)"
-
-msgid "Id du salon"
-msgstr "Channel ID"
-
-msgid "Id du salon (bot hors ligne)"
-msgstr "Channel ID (bot offline)"
-
 #, python-format
 msgid "Id membre : %(id)s"
 msgstr "Member id: %(id)s"
@@ -668,8 +646,8 @@ msgid ""
 "Incitations au suicide ou à se faire du mal, souhaits de mort, menaces personnelles et menaces de "
 "divulgation (doxx). « Je vais te tuer » en jeu reste toléré."
 msgstr ""
-"Encouragement of suicide or self-harm, death wishes, personal threats and doxxing threats. \"I'll kill "
-"you\" in a game stays tolerated."
+"Encouragement of suicide or self-harm, death wishes, personal threats and doxxing threats. “I'll kill you” "
+"in a game stays tolerated."
 
 msgid "Injures racistes, antisémites, homophobes, transphobes et sexistes anglaises, slogans haineux."
 msgstr "English racist, antisemitic, homophobic, transphobic and sexist slurs, hateful slogans."
@@ -691,8 +669,8 @@ msgid ""
 "Insultes anglaises adressées à quelqu'un. « fuck », « shit », « damn » employés seuls comme exclamation "
 "sont tolérés ; les formes dirigées (« fuck you ») ne le sont pas."
 msgstr ""
-"English insults aimed at someone. \"fuck\", \"shit\", \"damn\" used alone as exclamations are tolerated; "
-"directed forms (\"fuck you\") are not."
+"English insults aimed at someone. “fuck”, “shit”, “damn” used alone as exclamations are tolerated; directed"
+" forms (“fuck you”) are not."
 
 msgid "Insults & profanity"
 msgstr "Insults & profanity"
@@ -717,7 +695,7 @@ msgid "Le bot est hors ligne : impossible de joindre Discord."
 msgstr "The bot is offline: cannot reach Discord."
 
 msgid "Le module Modération est inactif : l'action « Avertissement » sera ignorée."
-msgstr "The Moderation module is off: the \"Warning\" action will be ignored."
+msgstr "The Moderation module is off: the “Warning” action will be ignored."
 
 msgid "Les bots et webhooks sont toujours ignorés. Les fils suivent l'exemption de leur salon parent."
 msgstr "Bots and webhooks are always ignored. Threads follow the exemption of their parent channel."
@@ -827,7 +805,7 @@ msgid "Mot autorisé"
 msgstr "Allowed word"
 
 msgid "Mot autorisé (« mot* » pour inclure les suites)"
-msgstr "Allowed word (\"word*\" to include endings)"
+msgstr "Allowed word (“word*” to include endings)"
 
 msgid "Mot entier"
 msgstr "Whole word"
@@ -891,18 +869,18 @@ msgid "Parmi les lettres du message."
 msgstr "Among the letters of the message."
 
 msgid "Permission « Gérer le serveur » manquante pour le bot."
-msgstr "The bot is missing the \"Manage Server\" permission."
+msgstr "The bot is missing the “Manage Server” permission."
 
 msgid "Personnalisé"
 msgstr "Custom"
 
 #, python-format
 msgid "Personnalisé, à partir du préréglage « %(title)s »."
-msgstr "Custom, based on the \"%(title)s\" preset."
+msgstr "Custom, based on the “%(title)s” preset."
 
 #, python-format
 msgid "Phrase d'arnaque : « %(term)s »"
-msgstr "Scam phrase: \"%(term)s\""
+msgstr "Scam phrase: “%(term)s”"
 
 msgid "Phrases d'arnaque"
 msgstr "Scam phrases"
@@ -912,7 +890,7 @@ msgid ""
 "sosies de Discord et Steam. Utilisé par le filtre « Arnaques & hameçonnage »."
 msgstr ""
 "Typical scam phrases (free Nitro, Steam gifts, airdrops, fake reports) and lookalike Discord and Steam "
-"domains. Used by the \"Scams & phishing\" filter."
+"domains. Used by the “Scams & phishing” filter."
 
 msgid "Pièces jointes"
 msgstr "Attachments"
@@ -965,14 +943,14 @@ msgstr "Unknown preset."
 
 #, python-format
 msgid "Préréglage « %(title)s » appliqué."
-msgstr "Preset \"%(title)s\" applied."
+msgstr "Preset “%(title)s” applied."
 
 #, python-format
 msgid "Préréglage « %(title)s » en place."
-msgstr "Preset \"%(title)s\" in place."
+msgstr "Preset “%(title)s” in place."
 
 msgid "Préréglage « gaming » ajouté aux domaines autorisés."
-msgstr "\"Gaming\" preset added to the allowed domains."
+msgstr "“Gaming” preset added to the allowed domains."
 
 msgid "Rechercher un terme"
 msgstr "Search for a term"
@@ -1009,7 +987,7 @@ msgstr[1] "Native rule synced: %(n)s keywords blocked before sending."
 
 #, python-format
 msgid "Règle « %(brand)s – mots interdits »"
-msgstr "\"%(brand)s – banned words\" rule"
+msgstr "“%(brand)s – banned words” rule"
 
 msgid "Règles natives supprimées de Discord."
 msgstr "Native rules deleted from Discord."
@@ -1020,9 +998,6 @@ msgstr "Re-enable the rule"
 msgid "Réglage"
 msgstr "Setting"
 
-msgid "Réglages"
-msgstr "Settings"
-
 msgid "Réglages généraux de l'AutoMod enregistrés."
 msgstr "General AutoMod settings saved."
 
@@ -1031,9 +1006,6 @@ msgstr "Reset the criteria"
 
 msgid "Résultat"
 msgstr "Result"
-
-msgid "Rôle à ajouter"
-msgstr "Role to add"
 
 msgid "Rôles et salons ignorés par tous les filtres"
 msgstr "Roles and channels ignored by every filter"
@@ -1047,11 +1019,9 @@ msgstr "Added to the dictionaries, each with its own severity."
 msgid "Salon"
 msgstr "Channel"
 
-msgid "Salon à ajouter"
-msgstr "Channel to add"
-
-msgid "Salon 📸│clips-et-screenshots exempté du filtre des liens."
-msgstr "Channel 📸│clips-et-screenshots exempted from the link filter."
+#, python-format
+msgid "Salon #%(channel)s exempté du filtre des liens."
+msgstr "Channel #%(channel)s is now exempt from the link filter."
 
 msgid "Salons exemptés"
 msgstr "Exempt channels"
@@ -1117,7 +1087,7 @@ msgstr "Dictionary term"
 
 #, python-format
 msgid "Terme « %(term)s »"
-msgstr "Term \"%(term)s\""
+msgstr "Term “%(term)s”"
 
 msgid "Termes de gravité 3 des dictionnaires actifs et mots personnalisés (≤ 1000 mots-clés)."
 msgstr "Severity 3 terms from the active dictionaries and custom words (≤ 1000 keywords)."
@@ -1151,7 +1121,7 @@ msgid "Toutes les catégories"
 msgstr "All categories"
 
 msgid "Trop d'emojis dans un message, ou texte « zalgo » (accents empilés)."
-msgstr "Too many emojis in a message, or \"zalgo\" text (stacked accents)."
+msgstr "Too many emojis in a message, or “zalgo” text (stacked accents)."
 
 msgid "Trop de fichiers joints ou de balises spoiler ||…|| dans un message."
 msgstr "Too many attached files or spoiler tags ||…|| in a message."
@@ -1163,7 +1133,7 @@ msgid "Trop de messages en peu de temps, ou le même message répété."
 msgstr "Too many messages in a short time, or the same message repeated."
 
 msgid "Un mot par ligne. « mot;3 » fixe la gravité ; « mot* » = début de mot ; « *mot* » = n'importe où."
-msgstr "One word per line. \"word;3\" sets the severity; \"word*\" = word start; \"*word*\" = anywhere."
+msgstr "One word per line. “word;3” sets the severity; “word*” = word start; “*word*” = anywhere."
 
 msgid "Variantes"
 msgstr "Variants"
@@ -1359,7 +1329,7 @@ msgid "va sur steamcommunlty.ru/trade"
 msgstr "go to steamcommunlty.ru/trade"
 
 msgid "« Nitro gratuit », « free steam gift », faux signalements…"
-msgstr "\"Free Nitro\", \"free steam gift\", fake reports…"
+msgstr "“Free Nitro”, “free steam gift”, fake reports…"
 
 msgid "À partir de quand agir, et avec quelle action"
 msgstr "When to act, and with which action"

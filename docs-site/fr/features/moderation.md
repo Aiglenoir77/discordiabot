@@ -5,11 +5,11 @@ Cinq modules couvrent la vie d'un membre, de son arrivée jusqu'à une éventuel
 ## AutoMod
 
 <figure class="dx-window" markdown="span">
-[![Le préréglage en place, l'activité des 7 derniers jours et les filtres les plus déclenchés.](../assets/screens/automod.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod.webp)
-<figcaption>Le préréglage en place, l'activité des 7 derniers jours et les filtres les plus déclenchés.</figcaption>
+[![L'activité des 7 derniers jours, les filtres les plus déclenchés et le préréglage en place.](../assets/screens/automod.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod.webp)
+<figcaption>L'activité des 7 derniers jours, les filtres les plus déclenchés et le préréglage en place.</figcaption>
 </figure>
 
-Choisissez un préréglage pour démarrer, puis ajustez chaque filtre. L'onglet **Filtres** tient sur une page : une ligne par filtre, un interrupteur, et les réglages détaillés qui se déplient au besoin. Un seul bouton enregistre le tout.
+Choisissez un préréglage pour démarrer, puis ajustez chaque filtre. L'onglet **Filtres** tient sur une page : une ligne par filtre avec ses actions, un interrupteur, et les réglages qui se déplient quand vous cliquez sur la ligne. Un seul bouton enregistre le tout.
 
 | Préréglage | Comportement |
 |---|---|
@@ -116,11 +116,13 @@ L'onglet **Ajouter une entrée** enregistre un avertissement ou une **note inter
 ## Journal du serveur
 
 <figure class="dx-window" markdown="span">
-[![Les derniers événements, filtrables par catégorie.](../assets/screens/logs.webp){ loading=lazy width=1664 height=1028 }](../assets/screens/logs.webp)
-<figcaption>Les derniers événements, filtrables par catégorie.</figcaption>
+[![Les derniers événements, jour par jour, avec une recherche et un filtre par catégorie.](../assets/screens/logs.webp){ loading=lazy width=1664 height=1007 }](../assets/screens/logs.webp)
+<figcaption>Les derniers événements, jour par jour, avec une recherche et un filtre par catégorie.</figcaption>
 </figure>
 
 Le journal publie dans le salon de votre choix : arrivées et départs, messages modifiés ou supprimés, rôles et pseudos, activité vocale, salons, invitations, bannissements. Il reçoit aussi les événements des autres modules. Chaque catégorie s'active séparément et des salons peuvent être ignorés. L'historique est conservé 30 jours par défaut.
+
+La page s'ouvre sur les **Événements**, classés par jour. Cherchez un mot ou l'identifiant d'un membre ou d'un salon, ou cliquez sur le nom d'un membre pour ne voir que ce qui le concerne.
 
 ### Mise en route
 
@@ -133,11 +135,11 @@ Le journal publie dans le salon de votre choix : arrivées et départs, message
 
 | Réglage | Ce qu'il fait | Défaut |
 |---|---|---|
-| Événements du serveur | 10 catégories, activables une par une | Toutes actives |
+| Événements du serveur | 10 catégories, activables une par une ou toutes ensemble | Toutes actives |
 | Événements des modules | Actions des autres extensions : tickets, giveaways, AutoMod… | Tous actifs |
 | Conserver l'historique | Durée en jours dans le tableau de bord | 30 jours |
 | Ignorer les bots | Laisse de côté l'activité des autres bots | Oui |
-| Salons ignorés | Un identifiant de salon par ligne | Salon de logs, toujours |
+| Salons ignorés | Choisissez un salon dans la liste, puis **Ajouter le salon** | Salon de logs, toujours |
 
 ## Règlement et validation
 

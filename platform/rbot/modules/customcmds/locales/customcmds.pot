@@ -187,9 +187,6 @@ msgstr ""
 msgid "Créer une commande"
 msgstr ""
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr ""
-
 msgid "Description (affichée dans Discord pour la commande slash)"
 msgstr ""
 
@@ -234,9 +231,6 @@ msgid "Erreur lors de l'enregistrement des commandes slash (voir les journaux)."
 msgstr ""
 
 msgid "Format"
-msgstr ""
-
-msgid "Ids séparés par des virgules (bot hors ligne)"
 msgstr ""
 
 #, python-format

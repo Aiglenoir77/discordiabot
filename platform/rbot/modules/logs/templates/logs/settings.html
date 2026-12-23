@@ -1,78 +1,110 @@
 {% extends "base.html" %}
 {% import "_macros.html" as ui %}
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
+
+{% macro event_group(title, hint, events) %}
+<div class="section" data-check-group>
+  <div class="section-head"><h3>{{ title }}</h3><p>{{ hint }}</p>
+    <div class="actions" style="margin-top:8px"><button type="button" class="btn small ghost" data-check-all="1" aria-label="{{ _('Tout cocher : %(group)s', group=title) }}">{{ _("Tout cocher") }}</button><button type="button" class="btn small ghost" data-check-all="" aria-label="{{ _('Tout décocher : %(group)s', group=title) }}">{{ _("Tout décocher") }}</button></div></div>
+  <div class="section-body">
+    <div class="lg-checks">
+      {% for key, label in events.items() %}{{ ui.checkbox("event_" ~ key, cfg.events[key], label) }}{% endfor %}
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
 {% block content %}
 <style>
-  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
-  .table-wrap { width: 0; min-width: calc(100% + 16px); }
   .lg-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 16px; }
-  .lg-filter { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .lg-filter label { min-width: 220px; }
-  .lg-summary { min-width: 220px; }
+  .lg-filter { min-width: 0; flex: 0 1 560px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lg-filter input, .lg-filter select { width: auto; flex: 1 1 200px; min-width: 0; }
+  .lg-day { margin: 20px 0 4px; color: var(--muted-foreground); font-size: var(--fs-caption); }
+  .lg-day::first-letter { text-transform: capitalize; }
+  .lg-list { list-style: none; margin: 0; padding: 0; }
+  .lg-list li { display: grid; grid-template-columns: 48px 220px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--border); }
+  .lg-list time { color: var(--muted-foreground); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
+  .lg-list .badge { justify-self: start; max-width: 100%; height: auto; min-height: 22px; white-space: normal; }
+  .lg-list p { margin: 0; overflow-wrap: anywhere; }
+  .lg-list p small { display: block; margin-top: 2px; }
+  .lg-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  @media (max-width: 720px) {
+    .lg-filter { flex-basis: 100%; }
+    .lg-list li { grid-template-columns: 48px minmax(0, 1fr); }
+    .lg-list p { grid-column: 2; }
+  }
 </style>
 {{ ui.module_header(module, enabled) }}
 
-<div class="tabs" data-tabs="logs" {% if category %}data-default="evenements"{% endif %}>
+{% set filtered = category or q %}
+<div class="tabs" data-tabs="logs" data-default="{{ 'evenements' if days or filtered or cfg.channel_id else 'reglages' }}">
+  <button type="button" class="tab" data-tab="evenements"><span class="lbl">{{ _("Événements") }}</span></button>
   <button type="button" class="tab" data-tab="reglages"><span class="lbl">{{ _("Réglages") }}</span></button>
-  <button type="button" class="tab" data-tab="evenements"><span class="lbl">{{ _("Derniers événements") }}</span></button>
 </div>
 
-<div data-tab-panel="reglages">
+<div data-tab-panel="evenements">
+  <section class="card">
+    <div class="card-head">
+      <div><h2>{{ _("Derniers événements") }} <span class="badge">{{ total|number }}</span></h2>
+        <p>{% if log_channel %}{{ _("Publiés dans #%(channel)s.", channel=log_channel) }}{% elif not cfg.channel_id %}{{ _("Aucun salon choisi : rien n'est publié sur Discord.") }}{% endif %} {{ ngettext("Historique conservé %(num)s jour.", "Historique conservé %(num)s jours.", cfg.retention_days) }}</p></div>
+      <form method="get" action="/modules/logs#evenements" class="lg-filter" role="search">
+        <input type="search" name="q" value="{{ q }}" placeholder="{{ _('Membre, salon ou texte') }}" aria-label="{{ _('Rechercher dans le journal') }}">
+        <select name="category" aria-label="{{ _('Catégorie') }}">
+          <option value="">{{ _("Toutes les catégories") }}</option>
+          {% for key, label in all_events.items() %}<option value="{{ key }}" {{ 'selected' if key == category }}>{{ label }}</option>{% endfor %}
+        </select>
+        <button class="btn small">{{ _("Filtrer le journal") }}</button>
+        {% if filtered %}<a class="btn small ghost" href="/modules/logs#evenements">{{ _("Réinitialiser les critères") }}</a>{% endif %}
+      </form>
+    </div>
+    {% for d in days %}
+    {% if d.label %}<h3 class="lg-day">{{ d.label }}</h3>{% endif %}
+    <ul class="lg-list">
+      {% for e in d.entries %}
+      <li><time datetime="{{ e.ts }}Z">{{ e.time }}</time><span class="badge">{{ e.label.split(' (')[0] }}</span>
+        <p>{{ e.text }}{% if e.member or e.channel %}<small class="muted">{% if e.member %}<a href="/modules/logs?q={{ e.user_id }}#evenements" title="{{ _('Voir les événements de ce membre') }}">{{ e.member }}</a>{% endif %}{{ ' · ' if e.member and e.channel }}{% if e.channel %}#{{ e.channel }}{% endif %}</small>{% endif %}</p></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty">
+      <div class="empty-icon">{{ icon('list') }}</div>
+      <h3>{% if q %}{{ _("Aucun événement pour ces critères") }}{% elif category %}{{ _("Aucun événement dans cette catégorie") }}{% else %}{{ _("Aucun événement") }}{% endif %}</h3>
+      <p>{% if filtered %}{{ _("Réinitialisez les critères pour revoir l'ensemble du journal.") }}{% else %}{{ _("Les événements apparaîtront ici dès que le bot en observera ; « Envoyer un log de test », dans Réglages, permet de vérifier le salon.") }}{% endif %}</p>
+    </div>
+    {% endfor %}
+    {% if pages > 1 %}
+    <nav class="lg-pager" aria-label="{{ _('Pages du journal') }}">
+      <span class="muted">{{ _('Page %(page)s / %(pages)s', page=page, pages=pages) }}</span>
+      <div class="actions">
+        {% set qs = '&category=' ~ category ~ '&q=' ~ (q|urlencode) %}
+        {% if page > 1 %}<a class="btn ghost small" href="/modules/logs?page={{ page - 1 }}{{ qs }}#evenements">{{ _('Page précédente') }}</a>{% endif %}
+        {% if page < pages %}<a class="btn ghost small" href="/modules/logs?page={{ page + 1 }}{{ qs }}#evenements">{{ _('Page suivante') }}</a>{% endif %}
+      </div>
+    </nav>
+    {% endif %}
+  </section>
+</div>
+
+<div data-tab-panel="reglages" hidden>
   <form method="post" action="/modules/logs">
     <div class="card">
       <div class="section">
         <div class="section-head"><h3>{{ _("Salon et options") }}</h3><p>{{ _("Salon où le bot publie le journal, et durée de conservation de l'historique affiché ici.") }}</p></div>
         <div class="section-body">
           <div class="row">
-            {{ ui.channel_select("channel_id", channels, cfg.channel_id, _("Salon de logs"), allow_empty=False) }}
+            {{ ui.channel_select("channel_id", channels, cfg.channel_id, _("Salon de logs")) }}
             {{ ui.input("retention_days", cfg.retention_days, _("Conserver l'historique (jours)"), type="number",
                         hint=_("Les entrées plus anciennes sont purgées automatiquement.")) }}
           </div>
-          {{ ui.checkbox("ignore_bots", cfg.ignore_bots, _("Ignorer les bots (messages, vocal, rôles et pseudos)")) }}
-        </div>
-      </div>
-      <div class="section">
-        <div class="section-head"><h3>{{ _("Événements du serveur") }}</h3><p>{{ _("Ce que le bot observe directement sur Discord.") }}</p></div>
-        <div class="section-body">
-          <div class="lg-checks">
-            {% for key, label in server_events.items() %}{{ ui.checkbox("event_" ~ key, cfg.events[key], label) }}{% endfor %}
-          </div>
-        </div>
-      </div>
-      <div class="section">
-        <div class="section-head"><h3>{{ _("Événements des modules") }}</h3><p>{{ _("Logs envoyés par les autres modules (règlement, bienvenue, modération…).") }}</p></div>
-        <div class="section-body">
-          <div class="lg-checks">
-            {% for key, label in module_events.items() %}{{ ui.checkbox("event_" ~ key, cfg.events[key], label) }}{% endfor %}
-          </div>
+          {{ ui.toggle_row("ignore_bots", cfg.ignore_bots, _("Ignorer les bots"), _("Leurs messages, leur activité vocale, leurs rôles et leurs pseudos.")) }}
         </div>
       </div>
       <div class="section">
         <div class="section-head"><h3>{{ _("Salons ignorés") }}</h3><p>{{ _("Les messages et l'activité vocale de ces salons ne sont pas journalisés. Le salon de logs est toujours ignoré.") }}</p></div>
-        <div class="section-body">
-          <div class="row">
-            {% if channels %}
-            <label>{{ _("Salons textuels") }}
-              <select name="ignored_channels" multiple size="10">
-                {% for c in channels %}
-                  <option value="{{ c.id }}" {{ 'selected' if c.id in cfg.ignored_channels }}>#{{ c.name }}{% if c.category %} ({{ c.category }}){% endif %}</option>
-                {% endfor %}
-              </select>
-              <small class="muted">{{ _("Ctrl/Cmd + clic pour en sélectionner plusieurs.") }}</small>
-            </label>
-            {% endif %}
-            <label>{{ _("Autres salons (ids)") if channels else _("Ids des salons ignorés") }}
-              <textarea name="ignored_extra" rows="6">{{ (other_ignored if channels else cfg.ignored_channels)|join('\n') }}</textarea>
-              <small class="muted">{{ _("Un id par ligne (salons vocaux, salons Stats…).") }}</small>
-            </label>
-          </div>
-          {% if ignored_names %}
-          <div class="chips" aria-label="{{ _('Salons actuellement ignorés') }}">
-            {% for cid, name in ignored_names.items() %}<span class="chip" style="padding-right:10px">#{{ name }}</span>{% endfor %}
-          </div>
-          {% endif %}
-        </div>
+        <div class="section-body">{{ ui.id_chips("ignored_channels", cfg.ignored_channels, all_channels, "channel") }}</div>
       </div>
+      {{ event_group(_("Événements du serveur"), _("Ce que le bot observe directement sur Discord."), server_events) }}
+      {{ event_group(_("Événements des modules"), _("Logs envoyés par les autres modules (règlement, bienvenue, modération…)."), module_events) }}
     </div>
     <div class="form-footer">
       <button class="btn" form="logs-test" title="{{ _('Envoie un embed de test dans le salon de logs, même si la catégorie « Général » est décochée.') }}">{{ _("Envoyer un log de test") }}</button>
@@ -81,46 +113,9 @@
   </form>
   <form method="post" action="/modules/logs/test" id="logs-test" hidden></form>
 </div>
-
-<div data-tab-panel="evenements" hidden>
-  <section class="card">
-    <form method="get" action="/modules/logs#evenements" class="lg-filter">
-      <div><h2>{{ _("Derniers événements") }}</h2><p class="muted" style="margin:0">{{ _("Historique local, plus récent en premier.") }}</p></div>
-      <label>{{ _("Catégorie") }}
-        <select name="category" onchange="this.form.submit()">
-          <option value="">{{ _("Toutes") }}</option>
-          {% for key, label in all_events.items() %}
-            <option value="{{ key }}" {{ 'selected' if key == category }}>{{ label }}</option>
-          {% endfor %}
-        </select>
-      </label>
-      <noscript><button class="btn small">{{ _("Filtrer le journal") }}</button></noscript>
-    </form>
-    {% if entries %}
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>{{ _("Date") }}</th><th>{{ _("Catégorie") }}</th><th>{{ _("Événement") }}</th><th>{{ _("Résumé") }}</th><th>{{ _("Utilisateur") }}</th><th>{{ _("Salon") }}</th></tr></thead>
-        <tbody>
-        {% for e in entries %}
-          <tr>
-            <td style="white-space:nowrap">{{ e.local_ts }}</td>
-            <td><span class="badge">{{ e.label }}</span></td>
-            <td><code>{{ e.event }}</code></td>
-            <td class="lg-summary">{{ e.summary }}</td>
-            <td>{% if e.user_id %}<code>{{ e.user_id }}</code>{% endif %}</td>
-            <td>{% if e.channel_id %}<code>{{ e.channel_id }}</code>{% endif %}</td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    {% else %}
-    <div class="empty">
-      <div class="empty-icon">{{ icon('list') }}</div>
-      <h3>{% if category %}{{ _("Aucun événement dans cette catégorie") }}{% else %}{{ _("Aucun événement") }}{% endif %}</h3>
-      <p>{% if category %}{{ _("Choisis « Toutes » pour revoir l'ensemble du journal.") }}{% else %}{{ _("Les événements apparaîtront ici dès que le bot en observera ; « Envoyer un log de test » permet de vérifier le salon.") }}{% endif %}</p>
-    </div>
-    {% endif %}
-  </section>
-</div>
+<script>
+document.querySelectorAll("[data-check-all]").forEach((b) => b.addEventListener("click", () => {
+  b.closest("[data-check-group]").querySelectorAll("input[type=checkbox]").forEach((c) => { c.checked = b.dataset.checkAll === "1"; });
+}));
+</script>
 {% endblock %}

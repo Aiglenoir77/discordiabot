@@ -24,7 +24,7 @@ msgstr ""
 
 #, python-format
 msgid "%(member)s (%(name)s) via le menu « %(menu)s »"
-msgstr "%(member)s (%(name)s) via the \"%(menu)s\" menu"
+msgstr "%(member)s (%(name)s) via the “%(menu)s” menu"
 
 #, python-format
 msgid "%(where)s : ce rôle est déjà utilisé dans le menu."
@@ -44,7 +44,7 @@ msgstr "%(where)s: unknown button color."
 
 #, python-format
 msgid "%(where)s : emoji invalide « %(emoji)s » (emoji Unicode comme 🎮, ou <:nom:id> pour un emoji du serveur)."
-msgstr "%(where)s: invalid emoji \"%(emoji)s\" (a Unicode emoji like 🎮, or <:name:id> for a server emoji)."
+msgstr "%(where)s: invalid emoji “%(emoji)s” (a Unicode emoji like 🎮, or <:name:id> for a server emoji)."
 
 #, python-format
 msgid "%(where)s : la description dépasse %(max)s caractères."
@@ -194,8 +194,8 @@ msgid ""
 "Je n'ai pas la permission de gérer ces rôles : j'ai besoin de « Gérer les rôles » et mon rôle doit être "
 "placé au-dessus d'eux dans la liste des rôles du serveur. Préviens un administrateur."
 msgstr ""
-"I do not have permission to manage these roles: I need \"Manage Roles\" and my role must be placed above "
-"them in the server role list. Tell an administrator."
+"I do not have permission to manage these roles: I need “Manage Roles” and my role must be placed above them"
+" in the server role list. Tell an administrator."
 
 #, python-format
 msgid ""
@@ -226,7 +226,7 @@ msgid "Le message Discord n'a pas pu être supprimé (permission refusée ?)."
 msgstr "The Discord message could not be deleted (permission denied?)."
 
 msgid "Le message déjà publié n'est pas modifié tant que tu ne cliques pas sur « Mettre à jour »."
-msgstr "The already published message is not changed until you click \"Update\"."
+msgstr "The already published message is not changed until you click “Update”."
 
 msgid "Le mode unique ne laisse qu'un rôle à la fois."
 msgstr "Single mode only allows one role at a time."
@@ -257,7 +257,7 @@ msgstr "Menu active"
 
 #, python-format
 msgid "Menu de rôles « %(name)s »"
-msgstr "Role menu \"%(name)s\""
+msgstr "Role menu “%(name)s”"
 
 msgid "Menu dupliqué (non publié)."
 msgstr "Menu duplicated (not published)."
@@ -270,23 +270,23 @@ msgstr "Menu not found."
 
 #, python-format
 msgid "Menu « %(name)s » créé. Publie-le pour l'afficher sur Discord."
-msgstr "Menu \"%(name)s\" created. Publish it to show it on Discord."
+msgstr "Menu “%(name)s” created. Publish it to show it on Discord."
 
 #, python-format
 msgid "Menu « %(name)s » enregistré."
-msgstr "Menu \"%(name)s\" saved."
+msgstr "Menu “%(name)s” saved."
 
 #, python-format
 msgid "Menu « %(name)s » mis à jour."
-msgstr "Menu \"%(name)s\" updated."
+msgstr "Menu “%(name)s” updated."
 
 #, python-format
 msgid "Menu « %(name)s » publié."
-msgstr "Menu \"%(name)s\" published."
+msgstr "Menu “%(name)s” published."
 
 #, python-format
 msgid "Menu « %(name)s » supprimé."
-msgstr "Menu \"%(name)s\" deleted."
+msgstr "Menu “%(name)s” deleted."
 
 msgid "Menus de rôles"
 msgstr "Role menus"
@@ -337,7 +337,7 @@ msgid "Permissions du bot et mise à jour des messages publiés."
 msgstr "Bot permissions and updating published messages."
 
 msgid "Pour le style réactions, la liste « emoji → rôle » est ajoutée automatiquement."
-msgstr "For the reactions style, the \"emoji → role\" list is added automatically."
+msgstr "For the reactions style, the “emoji → role” list is added automatically."
 
 #, python-format
 msgid "Publication impossible : %(errors)s"
@@ -420,11 +420,11 @@ msgstr "Delete"
 
 #, python-format
 msgid "Supprimer le menu « %(name)s » ?"
-msgstr "Delete the menu \"%(name)s\"?"
+msgstr "Delete the menu “%(name)s”?"
 
 #, python-format
 msgid "Supprimer le menu « %(name)s » et son message Discord ?"
-msgstr "Delete the menu \"%(name)s\" and its Discord message?"
+msgstr "Delete the menu “%(name)s” and its Discord message?"
 
 msgid "Titre de l'embed"
 msgstr "Embed title"

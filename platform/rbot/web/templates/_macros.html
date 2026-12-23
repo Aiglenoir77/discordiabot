@@ -105,6 +105,28 @@
 </label>
 {% endmacro %}
 
+{# Rôles ou salons retirables un par un : liste si le bot est connecté, sinon saisie d'ids. kind : role ou channel.
+   ``names`` donne le nom des ids absents de ``items``. Comportement dans fluid.js (setupChips). #}
+{% macro id_chips(name, ids, items, kind, label="", hint="", names={}) %}
+{% set is_role = kind == 'role' %}{% set prefix = '@' if is_role else '#' %}
+<div class="chip-field" data-chip-field data-kind="id" data-name="{{ name }}" data-prefix="{{ prefix }}" data-remove-label="{{ _('Retirer') }}"{% if label %} role="group" aria-label="{{ label }}"{% endif %}>
+  {% if label %}<span class="chip-label">{{ label }}</span>{% endif %}
+  <div class="chips" data-empty="{{ _('Aucun rôle') if is_role else _('Aucun salon') }}">{% for i in ids %}<span class="chip">{{ prefix }}{% for it in items if it.id == i|string %}{{ it.name }}{% else %}{{ names.get(i|string, i) }}{% endfor %}<input type="hidden" name="{{ name }}" value="{{ i }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
+  <div class="chip-add">
+    {% if items %}
+    <select data-chip-input aria-label="{{ _('Rôle à ajouter') if is_role else _('Salon à ajouter') }}">
+      <option value="">{{ _('Choisir un rôle…') if is_role else _('Choisir un salon…') }}</option>
+      {% for it in items %}<option value="{{ it.id }}" data-label="{{ prefix }}{{ it.name }}">{{ prefix }}{{ it.name }}{% if it.category %} ({{ it.category }}){% endif %}</option>{% endfor %}
+    </select>
+    {% else %}
+    <input data-chip-input inputmode="numeric" placeholder="{{ _('Id du rôle (bot hors ligne)') if is_role else _('Id du salon (bot hors ligne)') }}" aria-label="{{ _('Id du rôle') if is_role else _('Id du salon') }}">
+    {% endif %}
+    <button type="button" class="btn small" data-chip-add>{{ _('Ajouter le rôle') if is_role else _('Ajouter le salon') }}</button>
+  </div>
+  {% if hint %}<small class="muted">{{ hint }}</small>{% endif %}
+</div>
+{% endmacro %}
+
 {% macro checkbox(name, checked, label) %}
 <label class="check"><input type="checkbox" name="{{ name }}" {{ 'checked' if checked }}> {{ label }}</label>
 {% endmacro %}

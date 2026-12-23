@@ -2,18 +2,22 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
-from typing import TYPE_CHECKING
+from datetime import date, datetime, timedelta, timezone
+from itertools import groupby
+from typing import TYPE_CHECKING, Any
 from zoneinfo import ZoneInfo
 
+from babel.dates import format_date
 from fastapi import APIRouter, Request
 
-from rbot.i18n import _
+from rbot.i18n import _, current_locale
 from rbot.modules.logs.embeds import ALL_EVENTS, MODULE_EVENTS, SERVER_EVENTS, build_test_embed
 from rbot.web.deps import flash, form_bool, form_int, redirect, render
 
 if TYPE_CHECKING:
     from rbot.modules.logs import LogsModule
+
+PER_PAGE = 50
 
 
 def parse_ids(text: str) -> list[str]:
@@ -21,12 +25,33 @@ def parse_ids(text: str) -> list[str]:
     return re.findall(r"\d{15,22}", text or "")
 
 
-def _local_time(value: str, tz: str) -> str:
+def _local_dt(value: str, tz: str) -> datetime | None:
     try:
-        dt = datetime.strptime(value, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-        return dt.astimezone(ZoneInfo(tz)).strftime("%d/%m/%Y %H:%M:%S")
-    except Exception:
-        return value
+        return datetime.strptime(value, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).astimezone(ZoneInfo(tz))
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def _day_label(day: date, today: date) -> str:
+    if day == today:
+        return _("Aujourd'hui")
+    if day == today - timedelta(days=1):
+        return _("Hier")
+    return format_date(day, "full", locale=current_locale().replace("-", "_"))
+
+
+def readable(summary: str, guild: Any) -> str:
+    """Résumé lisible hors de Discord : mentions remplacées par les noms connus, sans gras ni code."""
+    def name(m: re.Match[str]) -> str:
+        kind, oid = m.group(1), int(m.group(2))
+        if guild is None:
+            return m.group(2)
+        if kind == "#":
+            found = guild.get_channel_or_thread(oid)
+            return f"#{found.name}" if found else m.group(2)
+        found = guild.get_role(oid) if kind == "@&" else guild.get_member(oid)
+        return f"@{found.name if kind == '@&' else found.display_name}" if found else m.group(2)
+    return re.sub(r"\*\*|`", "", re.sub(r"<(@&|@!?|#)(\d{15,22})>", name, summary or ""))
 
 
 def build_router(module: "LogsModule") -> APIRouter:
@@ -34,29 +59,32 @@ def build_router(module: "LogsModule") -> APIRouter:
     base = f"/modules/{module.name}"
 
     @router.get("")
-    async def page(request: Request, category: str = ""):
+    async def page(request: Request, category: str = "", q: str = "", page: int = 1):
         core = module.core
         cfg = await module.settings()
         category = category if category in ALL_EVENTS else ""
-        entries = await module.recent(category or None, 100)
-        for e in entries:
-            e["local_ts"] = _local_time(e["ts"], core.settings.timezone)
-            e["label"] = ALL_EVENTS.get(e["category"], e["category"])
-        channels = core.text_channels()
-        text_ids = {c["id"] for c in channels}
+        q = q.strip()[:100]
+        total = await module.count(category or None, q)
+        pages = max(1, -(-total // PER_PAGE))
+        page = min(max(1, page), pages)
+        entries = await module.recent(category or None, PER_PAGE, (page - 1) * PER_PAGE, q)
         guild = core.guild()
-        names = {}
-        if guild:
-            for cid in cfg["ignored_channels"]:
-                ch = guild.get_channel(int(cid))
-                if ch is not None:
-                    names[cid] = ch.name
-        other_ignored = [c for c in cfg["ignored_channels"] if c not in text_ids]
+        channels = core.all_channels()
+        names = {c["id"]: c["name"] for c in channels}
+        for e in entries:
+            dt = _local_dt(e["ts"], core.settings.timezone)
+            member = guild.get_member(int(e["user_id"])) if guild and str(e["user_id"] or "").isdigit() else None
+            e.update(day=dt.date() if dt else None, time=dt.strftime("%H:%M") if dt else e["ts"],
+                     label=ALL_EVENTS.get(e["category"], e["category"]), text=readable(e["summary"], guild),
+                     member=member.display_name if member else "", channel=names.get(e["channel_id"] or "", ""))
+        today = datetime.now(ZoneInfo(core.settings.timezone)).date()
+        days = [{"label": _day_label(d, today) if d else "", "entries": list(rows)} for d, rows in groupby(entries, key=lambda e: e["day"])]
         return render(
             request, "logs/settings.html",
-            module=module, enabled=await module.is_enabled(), cfg=cfg, channels=channels,
+            module=module, enabled=await module.is_enabled(), cfg=cfg, channels=core.text_channels(), all_channels=channels,
             server_events=SERVER_EVENTS, module_events=MODULE_EVENTS, all_events=ALL_EVENTS,
-            entries=entries, category=category, ignored_names=names, other_ignored=other_ignored,
+            days=days, total=total, page=page, pages=pages, category=category, q=q,
+            log_channel=names.get(cfg["channel_id"], ""),
         )
 
     @router.post("")
@@ -80,7 +108,7 @@ def build_router(module: "LogsModule") -> APIRouter:
         await module.core.db.audit("logs_config", f"salon={cfg['channel_id']} ignorés={len(ignored)}")
         await module.purge_old(force=True)
         flash(request, _("Réglages du journal enregistrés."))
-        return redirect(base)
+        return redirect(base + "#reglages")
 
     @router.post("/test")
     async def test(request: Request):
@@ -93,6 +121,6 @@ def build_router(module: "LogsModule") -> APIRouter:
             flash(request, _("Bot hors ligne : le log de test a été inscrit dans l'historique mais pas envoyé."), "error")
         else:
             flash(request, _("Échec de l'envoi : vérifiez le salon de logs et les permissions du bot."), "error")
-        return redirect(base)
+        return redirect(base + "#reglages")
 
     return router

@@ -121,7 +121,7 @@ msgid "Le bot est hors ligne : impossible de publier le message pour le moment."
 msgstr "The bot is offline: the message cannot be published right now."
 
 msgid "Le message publié ne change qu'après « Mettre à jour le règlement »."
-msgstr "The published message only changes after \"Update the rules\"."
+msgstr "The published message only changes after “Update the rules”."
 
 #, python-format
 msgid "Le rôle **%(role)s** t'a été retiré."
@@ -175,7 +175,7 @@ msgid "Permission refusée : le bot doit pouvoir voir le salon, y écrire et int
 msgstr "Permission denied: the bot must be able to see the channel, write in it and embed links."
 
 msgid "Publie le règlement avec un bouton « J'accepte » qui donne le rôle Membre."
-msgstr "Publishes the rules with an \"I accept\" button that gives the Member role."
+msgstr "Publishes the rules with an “I accept” button that gives the Member role."
 
 msgid "Publier le règlement"
 msgstr "Publish the rules"

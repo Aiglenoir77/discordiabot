@@ -745,7 +745,7 @@ def test_web_search_and_edit_xp(client_factory):
     with client_factory(["levels"]) as c:
         module = _seed(c)
         r = c.get("/modules/levels?q=Joueur2")
-        assert "Joueur2<br>" in r.text and "Joueur4<br>" not in r.text
+        assert "Joueur2</span>" in r.text and "Joueur4</span>" not in r.text
         assert "Aucun résultat" in c.get("/modules/levels?q=zzz").text
         r = c.post("/modules/levels/member/2/xp", data={"action": "add", "amount": "100"})
         assert "XP de Joueur2 : 600 → 700" in r.text
@@ -818,3 +818,17 @@ def test_web_save_unchanged(client_factory):
         data.pop("voice_enabled")
         c.post(url, data=data)
         assert c.portal.call(module.get_config) == {**cfg, "voice_enabled": False}
+
+
+def test_voice_time():
+    from rbot.modules.levels.web import voice_time
+
+    assert [voice_time(n) for n in (0, 45, 60, 1908)] == ["0 min", "45 min", "1 h 00", "31 h 48"]
+
+
+def test_web_member_actions_return_to_ranking(client_factory):
+    with client_factory(["levels"]) as c:
+        _seed(c)
+        for path in ("/modules/levels/member/2/xp", "/modules/levels/reset/2"):
+            r = c.post(path, data={"action": "add", "amount": "1"}, follow_redirects=False)
+            assert r.headers["location"].endswith("#classement")

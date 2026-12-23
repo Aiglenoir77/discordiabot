@@ -212,6 +212,7 @@
 
   function init(scope = document) {
     scope.querySelectorAll("[data-tabs]").forEach(setupTabs);
+    scope.querySelectorAll("[data-chip-field]").forEach(setupChips);
     scope.querySelectorAll("[data-fluid-hover]").forEach(setupFluidHover);
     // Survol fluide par défaut sur les tableaux dont les lignes contiennent des liens
     // (la surface est placée dans le conteneur du tableau, jamais dans <tbody>)
@@ -229,6 +230,47 @@
       if (el === heroTicker) setupTicker(el);
       else if (!el.textContent.trim()) el.textContent = Number(el.dataset.ticker).toLocaleString(document.documentElement.lang || "fr");
     });
+  }
+
+  /* --- Listes de puces ---------------------------------------------------------
+     [data-chip-field] : liste d'ids, de domaines ou de textes, un champ caché par puce (macro ui.id_chips).
+     Un module ajoute son propre type : (window.rbotChips ||= {}).word = (saisie, champ) => [{ value, label, extra }] ;
+     ``extra`` est du HTML déjà échappé, ``key`` sert à repérer les doublons. */
+  const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const chipKinds = (window.rbotChips = Object.assign({
+    id: (raw, field) => raw.split(/[\s,;]+/).filter((x) => /^\d+$/.test(x)).map((id) => ({ value: id, label: (field.dataset.prefix || "") + id })),
+    domain: (raw) => raw.split(/[\s,;]+/).filter(Boolean)
+      .map((d) => d.toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/\/$/, "")).map((d) => ({ value: d, label: d })),
+    text: (raw) => [{ value: raw, label: raw }],
+  }, window.rbotChips));
+  function setupChips(field) {
+    if (field.dataset.chipsReady) return;
+    field.dataset.chipsReady = "1";
+    const box = field.querySelector(".chips"), input = field.querySelector("[data-chip-input]"), remove = escHtml(field.dataset.removeLabel || "");
+    const keyOf = (value) => value.split("|")[0].toLowerCase();
+    const put = ({ value, label, extra }) => {
+      if ([...box.querySelectorAll("input")].some((i) => keyOf(i.value) === keyOf(value))) return;
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.innerHTML = `${escHtml(label)}${extra || ""}<input type="hidden" name="${escHtml(field.dataset.name)}" value="${escHtml(value)}"><button type="button" aria-label="${remove}" title="${remove}">×</button>`;
+      box.appendChild(chip);
+    };
+    const add = () => {
+      const raw = input ? input.value.trim() : "";
+      if (!raw) return;
+      if (input.tagName === "SELECT") put({ value: raw, label: input.selectedOptions[0].dataset.label || input.selectedOptions[0].textContent });
+      else (chipKinds[field.dataset.kind] || chipKinds.text)(raw, field).forEach(put);
+      input.value = "";
+    };
+    field.addEventListener("click", (e) => {
+      const rm = e.target.closest(".chip button"), preset = e.target.closest("[data-chip-preset]");
+      if (rm) { rm.parentElement.remove(); input?.focus(); }
+      else if (preset) JSON.parse(preset.dataset.chipPreset).forEach((d) => put({ value: d, label: d }));
+      else if (e.target.closest("[data-chip-add]")) { add(); input?.focus(); }
+    });
+    if (input && input.tagName === "INPUT") input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    /* Choix fait mais « Ajouter » oublié : la valeur part quand même avec le formulaire. */
+    field.closest("form")?.addEventListener("submit", add);
   }
 
   /* --- Image absente : l'initiale prend sa place --------------------------- */

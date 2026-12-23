@@ -180,7 +180,13 @@ msgstr ""
 msgid "Actions par gravité"
 msgstr ""
 
-msgid "Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs."
+#, python-format
+msgid "Activer le filtre « %(title)s »"
+msgstr ""
+
+msgid ""
+"Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs. Cliquez "
+"sur un filtre pour le régler."
 msgstr ""
 
 msgid "Actuellement"
@@ -202,12 +208,6 @@ msgid "Ajouter le mot autorisé"
 msgstr ""
 
 msgid "Ajouter le préréglage gaming"
-msgstr ""
-
-msgid "Ajouter le rôle"
-msgstr ""
-
-msgid "Ajouter le salon"
 msgstr ""
 
 msgid "Ajouter une règle native « mentions de masse », bloquant au-delà de"
@@ -248,12 +248,6 @@ msgid "Aucun mot autorisé"
 msgstr ""
 
 msgid "Aucun mot personnalisé"
-msgstr ""
-
-msgid "Aucun rôle"
-msgstr ""
-
-msgid "Aucun salon"
 msgstr ""
 
 msgid "Aucun terme ne correspond à cette recherche."
@@ -347,12 +341,6 @@ msgid "Ce message passerait sans action."
 msgstr ""
 
 msgid "Chaque message retiré par l'AutoMod sera listé ici avec sa catégorie et sa gravité."
-msgstr ""
-
-msgid "Choisir un rôle…"
-msgstr ""
-
-msgid "Choisir un salon…"
 msgstr ""
 
 msgid "Configuration personnalisée."
@@ -457,9 +445,6 @@ msgstr ""
 msgid "Désactiver la règle"
 msgstr ""
 
-msgid "Détail"
-msgstr ""
-
 msgid "Détecter le texte zalgo"
 msgstr ""
 
@@ -473,6 +458,10 @@ msgid "Détection"
 msgid_plural "Détections"
 msgstr[0] ""
 msgstr[1] ""
+
+#, python-format
+msgid "Détections de %(name)s"
+msgstr ""
 
 msgid "Détections · 7 jours"
 msgstr ""
@@ -514,7 +503,8 @@ msgstr ""
 msgid "Exemples"
 msgstr ""
 
-msgid "Exempter #📸│clips-et-screenshots du filtre des liens : on y partage des clips de toutes sources."
+#, python-format
+msgid "Exempter #%(channel)s du filtre des liens : on y partage des clips de toutes sources."
 msgstr ""
 
 msgid "Exempter le salon"
@@ -630,18 +620,6 @@ msgid "Harcèlement & incitation"
 msgstr ""
 
 msgid "Hate speech & slurs"
-msgstr ""
-
-msgid "Id du rôle"
-msgstr ""
-
-msgid "Id du rôle (bot hors ligne)"
-msgstr ""
-
-msgid "Id du salon"
-msgstr ""
-
-msgid "Id du salon (bot hors ligne)"
 msgstr ""
 
 #, python-format
@@ -1006,9 +984,6 @@ msgstr ""
 msgid "Réglage"
 msgstr ""
 
-msgid "Réglages"
-msgstr ""
-
 msgid "Réglages généraux de l'AutoMod enregistrés."
 msgstr ""
 
@@ -1016,9 +991,6 @@ msgid "Réinitialiser les critères"
 msgstr ""
 
 msgid "Résultat"
-msgstr ""
-
-msgid "Rôle à ajouter"
 msgstr ""
 
 msgid "Rôles et salons ignorés par tous les filtres"
@@ -1033,10 +1005,8 @@ msgstr ""
 msgid "Salon"
 msgstr ""
 
-msgid "Salon à ajouter"
-msgstr ""
-
-msgid "Salon 📸│clips-et-screenshots exempté du filtre des liens."
+#, python-format
+msgid "Salon #%(channel)s exempté du filtre des liens."
 msgstr ""
 
 msgid "Salons exemptés"

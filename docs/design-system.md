@@ -57,7 +57,7 @@ Référence : taste-skill 2.5.1 (Leonxlnx), `references/motion.md` et `copy.md`,
 - **Page d'un jeu** : `ui.game_tabs(...)` (cinq onglets communs : apercu, membres, suivi, competition, reglages). `#id` d'un bloc
   ouvre l'onglet et les blocs repliés qui le contiennent.
 - **Lignes de réglage ou d'état** : `.set-row` (texte `.tx` à gauche, commande à droite) via `ui.toggle_row`, `ui.channel_row`,
-  `ui.link_row`, `ui.status_row` ; bloc replié `details.card.fold` + `ui.fold_title` ; colonnes `.cols-main` (`.side` passe devant sur téléphone).
+  `ui.link_row`, `ui.status_row` ; plusieurs rôles ou salons : `ui.id_chips(nom, ids, éléments, "role"|"channel", …)`, jamais de `<select multiple>` ; bloc replié `details.card.fold` + `ui.fold_title` ; colonnes `.cols-main` (`.side` passe devant sur téléphone).
 - **En-têtes** (un seul `h1` par page, toujours une icône au trait) : `ui.module_header(module, enabled)` pour la page d'un module,
   `ui.sub_header(module, titre, aide, enabled)` pour ses formulaires et fiches (lien de retour compris), `ui.page_header(glyphe, titre, aide)`
   pour les pages du socle. Badges et boutons de la page : dans le bloc `{% call %}`, donc à droite du titre.

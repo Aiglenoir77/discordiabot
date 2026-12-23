@@ -62,7 +62,7 @@ Passer du niveau *n* au suivant demande `5n² + 50n + 100` XP. Atteindre le nive
 
 ### Corriger et exporter
 
-`/xp` ajoute, retire ou fixe l'XP d'un membre. Le classement s'exporte en CSV. La remise à zéro complète, dans la **Zone dangereuse**, demande de taper `RESET` : faites une [sauvegarde](../maintenance.md#sauvegarder) avant.
+`/xp` ajoute, retire ou fixe l'XP d'un membre. Le bouton **Modifier** de l'onglet **Classement** fait la même chose, et permet de remettre ce membre à zéro. Le classement s'exporte en CSV. La remise à zéro complète, dans la **Zone dangereuse**, demande de taper `RESET` : faites une [sauvegarde](../maintenance.md#sauvegarder) avant.
 
 ## Économie et mini-jeux
 

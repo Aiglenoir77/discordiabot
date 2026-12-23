@@ -379,3 +379,19 @@ def test_check_detecte_les_ecarts(tmp_path, monkeypatch, capsys):
     (root / "a.py").write_text('from rbot.i18n import _\nx = _("Bonjour %(nom)s")\nz = _("Nouveau")\n')
     assert tool.cmd_check(["en"]) == 1
     assert "n'est pas à jour" in capsys.readouterr().out
+
+
+def test_traductions_sans_guillemet_droit_a_la_place_des_guillemets_francais():
+    """Un " droit fermerait l'attribut HTML (title, data-confirm…) où le texte est placé : utiliser “ ”."""
+    from babel.messages.pofile import read_po
+
+    root = Path(i18n.__file__).parent
+    bad = []
+    for path in root.rglob("en/LC_MESSAGES/*.po"):
+        with path.open("rb") as fh:
+            for entry in read_po(fh, locale="en"):
+                ids = entry.id if isinstance(entry.id, tuple) else (entry.id,)
+                texts = entry.string if isinstance(entry.string, (tuple, list)) else (entry.string,)
+                if any("«" in i for i in ids) and any('"' in re.sub(r"<[^>]*>", "", t or "") for t in texts):
+                    bad.append((path.name, ids[0]))
+    assert not bad, bad

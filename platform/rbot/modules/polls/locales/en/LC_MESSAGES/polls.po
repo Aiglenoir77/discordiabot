@@ -104,7 +104,7 @@ msgstr "Close a poll now"
 
 #, python-format
 msgid "Clôturer « %(q)s » maintenant ?"
-msgstr "Close \"%(q)s\" now?"
+msgstr "Close “%(q)s” now?"
 
 msgid "Commande /sondage"
 msgstr "/poll command"
@@ -143,7 +143,7 @@ msgid "Ex. 1h, 2d. Vide = pas de fin automatique."
 msgstr "E.g. 1h, 2d. Empty = no automatic end."
 
 msgid "Ex. « 🍕 Pizza »."
-msgstr "E.g. \"🍕 Pizza\"."
+msgstr "E.g. “🍕 Pizza”."
 
 msgid "Fin"
 msgstr "End"
@@ -213,7 +213,7 @@ msgid "Options * (une par ligne, de 2 à 10)"
 msgstr "Options * (one per line, 2 to 10)"
 
 msgid "Options séparées par « | », emoji en tête facultatif (ex. 🍕 Pizza | 🍔 Burger)"
-msgstr "Options separated by \"|\", optional leading emoji (e.g. 🍕 Pizza | 🍔 Burger)"
+msgstr "Options separated by “|”, optional leading emoji (e.g. 🍕 Pizza | 🍔 Burger)"
 
 msgid "Personne n'a voté."
 msgstr "Nobody voted."
@@ -293,7 +293,7 @@ msgid "Sans durée, le sondage reste ouvert jusqu'à sa clôture manuelle."
 msgstr "Without a duration, the poll stays open until it is closed manually."
 
 msgid "Sinon, réservée à la permission « Gérer les messages »."
-msgstr "Otherwise, restricted to the \"Manage Messages\" permission."
+msgstr "Otherwise, restricted to the “Manage Messages” permission."
 
 msgid "Sondage"
 msgstr "Poll"
@@ -310,15 +310,15 @@ msgstr "Poll not found."
 
 #, python-format
 msgid "Sondage « %(question)s » publié."
-msgstr "Poll \"%(question)s\" published."
+msgstr "Poll “%(question)s” published."
 
 #, python-format
 msgid "Sondage « %(question)s » supprimé."
-msgstr "Poll \"%(question)s\" deleted."
+msgstr "Poll “%(question)s” deleted."
 
 #, python-format
 msgid "Sondage « %(question)s » terminé."
-msgstr "Poll \"%(question)s\" ended."
+msgstr "Poll “%(question)s” ended."
 
 msgid "Sondages"
 msgstr "Polls"
@@ -340,7 +340,7 @@ msgstr "Delete the poll"
 
 #, python-format
 msgid "Supprimer « %(q)s » et son message Discord ?"
-msgstr "Delete \"%(q)s\" and its Discord message?"
+msgstr "Delete “%(q)s” and its Discord message?"
 
 msgid "Terminé"
 msgstr "Ended"
@@ -462,7 +462,7 @@ msgstr "✅ Poll **#%(id)s** published."
 
 #, python-format
 msgid "✅ Vote enregistré pour « %(name)s »."
-msgstr "✅ Vote recorded for \"%(name)s\"."
+msgstr "✅ Vote recorded for “%(name)s”."
 
 #, python-format
 msgid "❌ %(error)s"
@@ -473,7 +473,7 @@ msgstr "❌ Poll not found."
 
 #, python-format
 msgid "➖ Vote retiré pour « %(name)s »."
-msgstr "➖ Vote removed for \"%(name)s\"."
+msgstr "➖ Vote removed for “%(name)s”."
 
 #, python-format
 msgid "📊 Le sondage **%(question)s** est terminé ! "
@@ -490,10 +490,10 @@ msgstr "📊 [Ended] "
 
 #, python-format
 msgid "🔄 Vote modifié : tu as maintenant choisi « %(name)s »."
-msgstr "🔄 Vote changed: you now chose \"%(name)s\"."
+msgstr "🔄 Vote changed: you now chose “%(name)s”."
 
 msgid "🔒 Il faut la permission « Gérer les messages » pour créer un sondage."
-msgstr "🔒 You need the \"Manage Messages\" permission to create a poll."
+msgstr "🔒 You need the “Manage Messages” permission to create a poll."
 
 #, python-format
 msgid "🔒 Il te faut le rôle %(name)s pour voter à ce sondage."

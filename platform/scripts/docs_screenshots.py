@@ -290,7 +290,7 @@ async def fill(core, t: dict, now: float) -> None:
         flt, detail = t["hits"][min(5, int(rng.expovariate(0.6)))]
         i = 9 + min(12, int(rng.expovariate(0.4)))
         await add("automod_hits", ts=iso(today - timedelta(hours=4.5 * k)), user_id=str(uid(i)), user_name=NAMES[i], channel_id=text[2], filter=flt,
-                  detail=detail, actions=deleted if k % 3 else f"{deleted},{warned}", severity=1 + k % 2)
+                  detail=detail, actions=deleted if k % 3 else f"{deleted}, {warned}", severity=1 + k % 2)
     for k, (name, desc) in enumerate(t["cmds"]):
         await add("customcmds_commands", name=name, description=desc, trigger_type="slash", response_type="embed" if k % 2 else "text", content=desc,
                   embed_title=desc, uses=128 - 31 * k)

@@ -176,18 +176,7 @@
       <div class="section">
         <div class="section-head"><h3>{{ _('Rôles exemptés') }}</h3><p>{{ _('Ces rôles ne reçoivent jamais de sanction automatique.') }}</p></div>
         <div class="section-body">
-          <label>{{ _('Rôles exemptés des sanctions automatiques') }}
-            {% if roles %}
-            <select name="exempt_roles" multiple size="6">
-              {% for r in roles %}
-              <option value="{{ r.id }}" {{ 'selected' if r.id in cfg.exempt_roles }}>@{{ r.name }}</option>
-              {% endfor %}
-            </select>
-            <small class="muted">{{ _('Ctrl/Cmd + clic pour en sélectionner plusieurs.') }}</small>
-            {% else %}
-            <input name="exempt_roles" value="{{ cfg.exempt_roles|join(', ') }}" placeholder="{{ _('Ids de rôles, séparés par des virgules (bot hors ligne)') }}">
-            {% endif %}
-          </label>
+          {{ ui.id_chips("exempt_roles", cfg.exempt_roles, roles, "role") }}
         </div>
       </div>
     </div>

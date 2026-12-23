@@ -88,7 +88,7 @@ msgstr "Add or edit a game"
 
 #, python-format
 msgid "Annonce de « %(game)s » republiée."
-msgstr "Announcement for \"%(game)s\" reposted."
+msgstr "Announcement for “%(game)s” reposted."
 
 msgid "Annonces"
 msgstr "Announcements"
@@ -206,8 +206,8 @@ msgid ""
 "Date non comprise (« %(raw)s »). Exemples : « ce soir 21h », « samedi 21h », « 05/12 21h », « dans 2h », « "
 "tous les vendredis 21h »."
 msgstr ""
-"Date not understood (\"%(raw)s\"). The date phrase must be written in French. Examples: \"ce soir 21h\", "
-"\"samedi 21h\", \"05/12 21h\", \"dans 2h\", \"tous les vendredis 21h\"."
+"Date not understood (“%(raw)s”). The date phrase must be written in French. Examples: “ce soir 21h”, "
+"“samedi 21h”, “05/12 21h”, “dans 2h”, “tous les vendredis 21h”."
 
 msgid "Date non comprise."
 msgstr "Date not understood."
@@ -216,7 +216,7 @@ msgid "Date trop lointaine : une session se planifie au plus un an à l'avance."
 msgstr "Date too far away: a session can be scheduled at most one year ahead."
 
 msgid "Demande la permission « Gérer les événements » au bot."
-msgstr "Requires the \"Manage Events\" permission for the bot."
+msgstr "Requires the “Manage Events” permission for the bot."
 
 msgid "Description (optionnelle)"
 msgstr "Description (optional)"
@@ -259,7 +259,7 @@ msgstr "Running"
 
 #, python-format
 msgid "En français, heure de %(tz)s. « tous les vendredis 21h » crée une session hebdomadaire."
-msgstr "Written in French, %(tz)s time. \"tous les vendredis 21h\" creates a weekly session."
+msgstr "Written in French, %(tz)s time. “tous les vendredis 21h” creates a weekly session."
 
 msgid "Enregistrer le jeu"
 msgstr "Save the game"
@@ -307,7 +307,7 @@ msgid "Indique le jeu."
 msgstr "Enter the game."
 
 msgid "Indique une date, par exemple « samedi 21h » ou « dans 2h »."
-msgstr "Enter a date, for example \"samedi 21h\" or \"dans 2h\" (in French)."
+msgstr "Enter a date, for example “samedi 21h” or “dans 2h” (in French)."
 
 #, python-format
 msgid "Inscriptions : %(url)s"
@@ -351,15 +351,15 @@ msgstr "Game not found."
 
 #, python-format
 msgid "Jeu « %(name)s » ajouté."
-msgstr "Game \"%(name)s\" added."
+msgstr "Game “%(name)s” added."
 
 #, python-format
 msgid "Jeu « %(name)s » mis à jour."
-msgstr "Game \"%(name)s\" updated."
+msgstr "Game “%(name)s” updated."
 
 #, python-format
 msgid "Jeu « %(name)s » retiré du catalogue."
-msgstr "Game \"%(name)s\" removed from the catalog."
+msgstr "Game “%(name)s” removed from the catalog."
 
 msgid "Jeux"
 msgstr "Games"
@@ -449,7 +449,7 @@ msgstr "Change the time"
 
 #, python-format
 msgid "Modifier « %(name)s »"
-msgstr "Edit \"%(name)s\""
+msgstr "Edit “%(name)s”"
 
 msgid "Ne vient pas"
 msgstr "Not coming"
@@ -534,7 +534,7 @@ msgid "Prochaines sessions"
 msgstr "Upcoming sessions"
 
 msgid "Précise l'heure, par exemple « samedi 21h »."
-msgstr "Specify the time, for example \"samedi 21h\" (in French)."
+msgstr "Specify the time, for example “samedi 21h” (in French)."
 
 msgid "Prévue"
 msgstr "Scheduled"
@@ -579,11 +579,11 @@ msgstr "Remove from catalog"
 
 #, python-format
 msgid "Retirer « %(game)s » de l'historique ?"
-msgstr "Remove \"%(game)s\" from the history?"
+msgstr "Remove “%(game)s” from the history?"
 
 #, python-format
 msgid "Retirer « %(name)s » du catalogue ?"
-msgstr "Remove \"%(name)s\" from the catalog?"
+msgstr "Remove “%(name)s” from the catalog?"
 
 msgid "Revenir à cette semaine"
 msgstr "Back to this week"
@@ -599,7 +599,7 @@ msgid "Récurrence : %(rule)s."
 msgstr "Recurrence: %(rule)s."
 
 msgid "Récurrence non comprise : écris par exemple « tous les vendredis 21h »."
-msgstr "Recurrence not understood: write for example \"tous les vendredis 21h\" (in French)."
+msgstr "Recurrence not understood: write for example “tous les vendredis 21h” (in French)."
 
 msgid "Réglages"
 msgstr "Settings"
@@ -680,7 +680,7 @@ msgstr "Session not found."
 
 #, python-format
 msgid "Session « %(game)s » publiée pour le %(date)s."
-msgstr "Session \"%(game)s\" published for %(date)s."
+msgstr "Session “%(game)s” published for %(date)s."
 
 msgid "Session à annuler"
 msgstr "Session to cancel"
@@ -722,7 +722,7 @@ msgid "Tu es déjà inscrit à cette session."
 msgstr "You're already signed up for this session."
 
 msgid "Tu es déjà noté « peut-être »."
-msgstr "You are already marked as \"maybe\"."
+msgstr "You are already marked as “maybe”."
 
 msgid "Tu es déjà sur la liste d'attente : tu seras prévenu si une place se libère."
 msgstr "You're already on the waitlist: you'll be notified if a spot opens up."
@@ -969,22 +969,22 @@ msgstr "voice channel empty"
 
 #, python-format
 msgid "« %(game)s » annulée."
-msgstr "\"%(game)s\" cancelled."
+msgstr "“%(game)s” cancelled."
 
 #, python-format
 msgid "« %(game)s » déplacée au %(date)s."
-msgstr "\"%(game)s\" moved to %(date)s."
+msgstr "“%(game)s” moved to %(date)s."
 
 #, python-format
 msgid "« %(game)s » retirée de l'historique."
-msgstr "\"%(game)s\" removed from the history."
+msgstr "“%(game)s” removed from the history."
 
 msgid ""
 "À l'heure, un salon « 🎮│jeu · organisateur » limité au nombre de places est créé, puis supprimé quand il se"
 " vide."
 msgstr ""
-"At start time, a \"🎮│game · organizer\" channel limited to the number of spots is created, then deleted "
-"when it empties."
+"At start time, a “🎮│game · organizer” channel limited to the number of spots is created, then deleted when "
+"it empties."
 
 msgid "Événement"
 msgstr "Event"

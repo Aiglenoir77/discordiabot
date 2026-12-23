@@ -24,6 +24,10 @@ msgid "%(factor)s en cours jusqu'au %(date)s."
 msgstr "%(factor)s active until %(date)s."
 
 #, python-format
+msgid "%(h)s h %(m)s"
+msgstr "%(h)s h %(m)s"
+
+#, python-format
 msgid "%(mention)s (%(name)s) passe du niveau %(old)s au niveau **%(new)s**."
 msgstr "%(mention)s (%(name)s) went from level %(old)s to level **%(new)s**."
 
@@ -121,7 +125,7 @@ msgid "Ajouter un salon"
 msgstr "Add a channel"
 
 msgid "Ajoutez un premier palier, par exemple un rôle « Habitué » au niveau 5."
-msgstr "Add a first tier, for example a \"Regular\" role at level 5."
+msgstr "Add a first tier, for example a “Regular” role at level 5."
 
 msgid "Annonce non publiée (bot hors ligne ou salon introuvable)."
 msgstr "Announcement not published (bot offline or channel not found)."
@@ -158,7 +162,7 @@ msgstr "No XP in these channels (and their threads), nor for members with one of
 
 #, python-format
 msgid "Aucun membre classé ne correspond à « %(q)s »."
-msgstr "No ranked member matches \"%(q)s\"."
+msgstr "No ranked member matches “%(q)s”."
 
 msgid "Aucun passage pour l'instant"
 msgstr "No level-ups yet"
@@ -230,9 +234,6 @@ msgstr "Accent color"
 msgid "Couleurs"
 msgstr "Colors"
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr "Ctrl/Cmd + click to select several."
-
 #, python-format
 msgid "Date de fin invalide : elle doit être dans le futur (au plus %(days)s jours)."
 msgstr "Invalid end date: it must be in the future (at most %(days)s days)."
@@ -260,6 +261,9 @@ msgstr "Disabled"
 
 msgid "Détendu"
 msgstr "Relaxed"
+
+msgid "Efface l'XP et les statistiques de ce membre. Irréversible."
+msgstr "Erases this member's XP and statistics. Cannot be undone."
 
 msgid "Effacer la recherche"
 msgstr "Clear search"
@@ -319,12 +323,6 @@ msgstr "Role ID"
 
 msgid "Id du salon"
 msgstr "Channel ID"
-
-msgid "Ids de rôles, séparés par des virgules"
-msgstr "Role IDs, separated by commas"
-
-msgid "Ids de salons, séparés par des virgules"
-msgstr "Channel IDs, separated by commas"
 
 msgid "Ignorer les bots"
 msgstr "Ignore bots"
@@ -414,6 +412,9 @@ msgstr "Messages"
 
 msgid "Messages comptés"
 msgstr "Messages counted"
+
+msgid "Modifier"
+msgstr "Edit"
 
 msgid "Modifier l'XP"
 msgstr "Edit XP"
@@ -541,6 +542,9 @@ msgid ""
 "Irréversible."
 msgstr "Resets the XP, levels, statistics and level-up history of all members. Irreversible."
 
+msgid "Repartir de zéro"
+msgstr "Start from scratch"
+
 msgid "Retirer"
 msgstr "Remove"
 
@@ -573,8 +577,8 @@ msgid ""
 "Rôle attribué en atteignant le niveau indiqué. Les paliers se trient d'eux-mêmes. Le bot doit avoir « Gérer"
 " les rôles » et un rôle au-dessus des récompenses."
 msgstr ""
-"Role assigned on reaching the given level. Tiers sort themselves. The bot needs \"Manage Roles\" and a role"
-" above the rewards."
+"Role assigned on reaching the given level. Tiers sort themselves. The bot needs “Manage Roles” and a role "
+"above the rewards."
 
 msgid "Rôle au-dessus du bot"
 msgstr "Role above the bot"
@@ -594,11 +598,11 @@ msgstr "Current channel"
 msgid "Salon de l'annonce"
 msgstr "Announcement channel"
 
+msgid "Salon des annonces"
+msgstr "Announcements channel"
+
 msgid "Salon fixe"
 msgstr "Fixed channel"
-
-msgid "Salon fixe (si choisi)"
-msgstr "Fixed channel (if chosen)"
 
 msgid "Salons sans XP"
 msgstr "Channels without XP"
@@ -755,7 +759,7 @@ msgid "y renvoie si l'adresse est renseignée."
 msgstr "links to it if the address is set."
 
 msgid "« Salon courant » : là où le membre a écrit."
-msgstr "\"Current channel\": where the member wrote."
+msgstr "“Current channel”: where the member wrote."
 
 msgid "Événement XP boostée arrêté."
 msgstr "Boosted XP event stopped."

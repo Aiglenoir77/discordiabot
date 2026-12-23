@@ -188,9 +188,6 @@ msgstr "This entry is already revoked."
 msgid "Cible"
 msgstr "Target"
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr "Ctrl/Cmd + click to select several."
-
 msgid "Date"
 msgstr "Date"
 
@@ -213,7 +210,7 @@ msgstr "Duration: 10m, 2h, 1d, 1w, 1h30m…"
 
 #, python-format
 msgid "Durée invalide : « %(text)s ». %(examples)s"
-msgstr "Invalid duration: \"%(text)s\". %(examples)s"
+msgstr "Invalid duration: “%(text)s”. %(examples)s"
 
 #, python-format
 msgid "Durée trop longue : maximum %(max)s."
@@ -292,9 +289,6 @@ msgstr "Invalid member ID (a number is expected)."
 
 msgid "Identifiant invalide : il doit être numérique."
 msgstr "Invalid ID: it must be numeric."
-
-msgid "Ids de rôles, séparés par des virgules (bot hors ligne)"
-msgstr "Role IDs, separated by commas (bot offline)"
 
 msgid "Impossible d'agir sur le propriétaire du serveur."
 msgstr "Cannot act on the server owner."
@@ -426,7 +420,7 @@ msgstr "Tier %(i)s: %(err)s"
 
 #, python-format
 msgid "Palier %(i)s : action inconnue « %(action)s »."
-msgstr "Tier %(i)s: unknown action \"%(action)s\"."
+msgstr "Tier %(i)s: unknown action “%(action)s”."
 
 #, python-format
 msgid "Palier %(i)s : le nombre d'avertissements doit être au moins 1."
@@ -493,9 +487,6 @@ msgstr "Revoked"
 msgid "Rôles exemptés"
 msgstr "Exempt roles"
 
-msgid "Rôles exemptés des sanctions automatiques"
-msgstr "Roles exempt from automatic sanctions"
-
 #, python-format
 msgid "Sanction automatique : %(count)s avertissements"
 msgstr "Automatic sanction: %(count)s warnings"
@@ -556,7 +547,7 @@ msgstr "An error occurred while running the command."
 
 #, python-format
 msgid "Unité inconnue : « %(unit)s ». %(examples)s"
-msgstr "Unknown unit: \"%(unit)s\". %(examples)s"
+msgstr "Unknown unit: “%(unit)s”. %(examples)s"
 
 msgid "Utilisateur à bannir (membre ou non)"
 msgstr "User to ban (member or not)"

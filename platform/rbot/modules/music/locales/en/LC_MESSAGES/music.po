@@ -91,7 +91,7 @@ msgstr[1] "%(num)s tracks"
 
 #, python-format
 msgid "%(title)s ajouté à « %(name)s »."
-msgstr "%(title)s added to \"%(name)s\"."
+msgstr "%(title)s added to “%(name)s”."
 
 #, python-format
 msgid "**%(label)s** (%(count)s) dans %(where)s par %(who)s."
@@ -147,7 +147,7 @@ msgid ""
 "class=\"muted\">arrêt, volume, carte « en cours » avec boutons, stations</span>"
 msgstr ""
 "<code>/radio stop</code> <code>volume</code> <code>info</code> <code>list</code> <span "
-"class=\"muted\">stop, volume, \"now playing\" card with buttons, stations</span>"
+"class=\"muted\">stop, volume, “now playing” card with buttons, stations</span>"
 
 msgid "<code>/radio url</code> <span class=\"muted\">joue un lien de flux, selon le réglage des liens libres</span>"
 msgstr ""
@@ -174,7 +174,7 @@ msgid ""
 "Adresse directe du flux (MP3, AAC, Ogg ou HLS), pas la page web de la radio. Utilisez « Tester le flux » "
 "après l'ajout."
 msgstr ""
-"Direct address of the stream (MP3, AAC, Ogg or HLS), not the radio's web page. Use \"Test the feed\" after "
+"Direct address of the stream (MP3, AAC, Ogg or HLS), not the radio's web page. Use “Test the feed” after "
 "adding it."
 
 msgid "Adresse du flux"
@@ -494,7 +494,7 @@ msgstr "The playlist contains no stream."
 
 #, python-format
 msgid "La liste « %(name)s » est vide."
-msgstr "The playlist \"%(name)s\" is empty."
+msgstr "The playlist “%(name)s” is empty."
 
 #, python-format
 msgid "La station %(name)s est désactivée."
@@ -622,7 +622,7 @@ msgid "Liste supprimée : %(name)s (les titres restent dans la bibliothèque)."
 msgstr "Playlist deleted: %(name)s (the tracks stay in the library)."
 
 msgid "Liste vide : ajoutez des titres via « Modifier les infos » dans la liste des titres."
-msgstr "Empty playlist: add tracks via \"Edit info\" in the track list."
+msgstr "Empty playlist: add tracks via “Edit info” in the track list."
 
 msgid "Lister les stations disponibles"
 msgstr "List the available stations"
@@ -1079,7 +1079,7 @@ msgstr "play"
 
 #, python-format
 msgid "la liste « %(name)s »"
-msgstr "the playlist \"%(name)s\""
+msgstr "the playlist “%(name)s”"
 
 #, python-format
 msgid "le serveur a répondu HTTP %(status)s"
@@ -1165,8 +1165,8 @@ msgstr "volume"
 #, python-brace-format
 msgid "{n} fichier sélectionné : cliquez sur « Envoyer les fichiers »"
 msgid_plural "{n} fichiers sélectionnés : cliquez sur « Envoyer les fichiers »"
-msgstr[0] "{n} file selected: click \"Upload files\""
-msgstr[1] "{n} files selected: click \"Upload files\""
+msgstr[0] "{n} file selected: click “Upload files”"
+msgstr[1] "{n} files selected: click “Upload files”"
 
 #, python-format
 msgid "À suivre (%(n)s)"

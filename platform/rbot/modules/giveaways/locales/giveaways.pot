@@ -141,9 +141,6 @@ msgstr ""
 msgid "Créé le"
 msgstr ""
 
-msgid "Ctrl/Cmd + clic pour en choisir plusieurs."
-msgstr ""
-
 #, python-format
 msgid "Date de fin invalide : « %(value)s »."
 msgstr ""
@@ -222,9 +219,6 @@ msgid "Heure locale (%(tz)s)."
 msgstr ""
 
 msgid "Historique"
-msgstr ""
-
-msgid "Ids des rôles séparés par des espaces (bot hors ligne)"
 msgstr ""
 
 msgid "Indique une durée (ex. 1h30m, 2d) ou une date de fin."
