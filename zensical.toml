@@ -47,7 +47,7 @@ language = "fr"
 logo = "assets/logo.svg"
 favicon = "assets/logo.svg"
 font = false  # aucune police distante : rien n'est chargé depuis un CDN
-features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.footer", "navigation.top", "toc.follow", "content.code.copy", "content.tabs.link"]
+features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.tracking", "navigation.footer", "navigation.top", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.tabs.link"]
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"

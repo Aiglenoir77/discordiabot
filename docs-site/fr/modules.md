@@ -3,59 +3,122 @@
 DiscordiaBot est composé de 21 modules. Chacun s'active d'un clic depuis la page Extensions du tableau de bord et possède sa propre page de réglages. Vous pouvez en utiliser un seul ou tous : seuls les modules actifs apparaissent dans le menu.
 
 <figure class="dx-window" markdown="span">
-[![La page Extensions : une carte par module, avec son interrupteur.](assets/screens/extensions.webp){ loading=lazy width=2040 height=1275 }](assets/screens/extensions.webp)
-<figcaption>La page Extensions : une carte par module, avec son interrupteur.</figcaption>
+[![La page Extensions : une carte par module, avec son interrupteur.](assets/screens/extensions.webp){ loading=lazy width=2040 height=1275 }](assets/screens/extensions.webp)
+<figcaption>La page Extensions : une carte par module, avec son interrupteur.</figcaption>
 </figure>
 
 ## Serveur
 
-| Module | Ce qu'il fait |
-|---|---|
-| [Modération](features/moderation.md#sanctions-et-historique) | Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques |
-| [AutoMod](features/moderation.md#automod) | Dictionnaires, liens, invitations, arnaques, majuscules, mentions, spam, emojis et pièces jointes |
-| [Journal](features/moderation.md#journal-du-serveur) | Arrivées, messages, rôles, vocal et sanctions consignés dans un salon |
-| [Règlement](features/moderation.md#reglement-et-validation) | Règlement publié avec un bouton qui donne le rôle Membre |
-| [Bienvenue et départs](features/moderation.md#bienvenue-et-departs) | Messages d'arrivée et de départ, message privé, rôles automatiques |
+<div class="dx-card-grid">
+  <a class="dx-card" href="../features/moderation/#sanctions-et-historique">
+    <span class="dx-card-head"><span>Modération</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques.</span>
+  </a>
+  <a class="dx-card" href="../features/moderation/#automod">
+    <span class="dx-card-head"><span>AutoMod</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Dictionnaires, liens, invitations, arnaques, majuscules, mentions, spam, emojis et pièces jointes.</span>
+  </a>
+  <a class="dx-card" href="../features/moderation/#journal-du-serveur">
+    <span class="dx-card-head"><span>Journal</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Arrivées, messages, rôles, vocal et sanctions consignés dans un salon dédié.</span>
+  </a>
+  <a class="dx-card" href="../features/moderation/#reglement-et-validation">
+    <span class="dx-card-head"><span>Règlement</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Règlement publié avec un bouton qui attribue le rôle Membre.</span>
+  </a>
+  <a class="dx-card" href="../features/moderation/#bienvenue-et-departs">
+    <span class="dx-card-head"><span>Bienvenue et départs</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Messages d'arrivée et de départ, message privé d'accueil et rôles automatiques.</span>
+  </a>
+</div>
 
 ## Communauté
 
-| Module | Ce qu'il fait |
-|---|---|
-| [Niveaux et XP](features/engagement.md#niveaux-et-xp) | XP par message et en vocal, cartes de rang, classement, rôles récompenses |
-| [Économie et mini-jeux](features/engagement.md#economie-et-mini-jeux) | Monnaie virtuelle, récompense quotidienne, boutique, jeux |
-| [Sondages](features/engagement.md#sondages) | Votes à boutons, choix unique ou multiple, anonymes ou non |
-| [Giveaways](features/engagement.md#giveaways) | Concours avec conditions, tirage au sort et fin automatique |
-| [Anniversaires](features/engagement.md#anniversaires) | Annonce quotidienne et rôle du jour |
-| [Rôles en libre-service](features/engagement.md#roles-en-libre-service) | Menus à boutons, liste déroulante ou réactions |
-| [Commandes personnalisées](features/content.md#commandes-personnalisees) | Commandes slash ou à préfixe créées depuis le web |
+<div class="dx-card-grid">
+  <a class="dx-card" href="../features/engagement/#niveaux-et-xp">
+    <span class="dx-card-head"><span>Niveaux et XP</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">XP par message et en vocal, cartes de rang personnalisées, classement et rôles récompenses.</span>
+  </a>
+  <a class="dx-card" href="../features/engagement/#economie-et-mini-jeux">
+    <span class="dx-card-head"><span>Économie et mini-jeux</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Monnaie virtuelle, récompense quotidienne, boutique du serveur et mini-jeux.</span>
+  </a>
+  <a class="dx-card" href="../features/engagement/#sondages">
+    <span class="dx-card-head"><span>Sondages</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Votes à boutons, choix unique ou multiple, résultats anonymes ou publics.</span>
+  </a>
+  <a class="dx-card" href="../features/engagement/#giveaways">
+    <span class="dx-card-head"><span>Giveaways</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Concours avec conditions d'entrée, tirage au sort et clôture automatique.</span>
+  </a>
+  <a class="dx-card" href="../features/engagement/#anniversaires">
+    <span class="dx-card-head"><span>Anniversaires</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Annonce quotidienne dans un salon et rôle spécial attribué le jour J.</span>
+  </a>
+  <a class="dx-card" href="../features/engagement/#roles-en-libre-service">
+    <span class="dx-card-head"><span>Rôles en libre-service</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Menus à boutons, liste déroulante ou réactions pour laisser les membres choisir leurs rôles.</span>
+  </a>
+  <a class="dx-card" href="../features/content/#commandes-personnalisees">
+    <span class="dx-card-head"><span>Commandes personnalisées</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Commandes slash ou à préfixe créées et modifiées directement depuis le web.</span>
+  </a>
+</div>
 
 ## Jeux
 
-| Module | Ce qu'il fait |
-|---|---|
-| [League of Legends](features/league-of-legends.md) | Comptes Riot, récaps, rangs, équipes, ligue interne et site public |
+<div class="dx-card-grid">
+  <a class="dx-card" href="../features/league-of-legends/">
+    <span class="dx-card-head"><span>League of Legends</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Comptes Riot, récaps automatiques, objets, runes, défis, ligue interne, replays et site public.</span>
+  </a>
+</div>
 
 ## Contenu
 
-| Module | Ce qu'il fait |
-|---|---|
-| [Constructeur d'embeds](features/content.md#constructeur-dembeds) | Messages riches avec aperçu en direct |
-| [Messages programmés](features/content.md#messages-programmes) | Annonces à date fixe ou récurrentes |
-| [Alertes](features/content.md#alertes-youtube-twitch-et-rss) | Vidéos YouTube, lives Twitch et flux RSS |
+<div class="dx-card-grid">
+  <a class="dx-card" href="../features/content/#constructeur-dembeds">
+    <span class="dx-card-head"><span>Constructeur d'embeds</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Messages riches mis en forme avec aperçu en direct avant publication.</span>
+  </a>
+  <a class="dx-card" href="../features/content/#messages-programmes">
+    <span class="dx-card-head"><span>Messages programmés</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Annonces planifiées à date fixe ou récurrentes sur votre fuseau horaire.</span>
+  </a>
+  <a class="dx-card" href="../features/content/#alertes-youtube-twitch-et-rss">
+    <span class="dx-card-head"><span>Alertes</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Notifications automatiques pour vidéos YouTube, lives Twitch et flux RSS.</span>
+  </a>
+</div>
 
 ## Vocal et support
 
-| Module | Ce qu'il fait |
-|---|---|
-| [Vocaux temporaires](features/voice-support.md#vocaux-temporaires) | Un salon vocal par groupe, supprimé quand il est vide |
-| [Sessions de jeu](features/voice-support.md#sessions-de-jeu) | Inscriptions, liste d'attente, rappels et vocal automatique |
-| [Musique et radios](features/voice-support.md#musique-et-radios) | Radios, flux audio et bibliothèque personnelle |
-| [Tickets](features/voice-support.md#tickets-de-support) | Salon privé avec l'équipe et transcription à la fermeture |
+<div class="dx-card-grid">
+  <a class="dx-card" href="../features/voice-support/#vocaux-temporaires">
+    <span class="dx-card-head"><span>Vocaux temporaires</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Un salon vocal créé à la demande par groupe et supprimé dès qu'il est vide.</span>
+  </a>
+  <a class="dx-card" href="../features/voice-support/#sessions-de-jeu">
+    <span class="dx-card-head"><span>Sessions de jeu</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Inscriptions, liste d'attente, rappels avant le lancement et salon vocal automatique.</span>
+  </a>
+  <a class="dx-card" href="../features/voice-support/#musique-et-radios">
+    <span class="dx-card-head"><span>Musique et radios</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Stations radio, flux audio et bibliothèque musicale personnelle en vocal.</span>
+  </a>
+  <a class="dx-card" href="../features/voice-support/#tickets-de-support">
+    <span class="dx-card-head"><span>Tickets</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Salon privé entre le membre et l'équipe, avec transcription enregistrée à la fermeture.</span>
+  </a>
+</div>
 
 ## Statistiques
 
-| Module | Ce qu'il fait |
-|---|---|
-| [Statistiques](features/statistics.md) | Activité du serveur, classements, compteurs, export CSV |
+<div class="dx-card-grid">
+  <a class="dx-card" href="../features/statistics/">
+    <span class="dx-card-head"><span>Statistiques</span><span class="dx-card-arrow" aria-hidden="true">→</span></span>
+    <span class="dx-card-desc">Activité du serveur, classements, salons compteurs en direct et export CSV.</span>
+  </a>
+</div>
 
-Il manque quelque chose ? Un module supplémentaire tient dans un dossier : voir [Écrire un module](writing-a-module.md).
+Il vous en manque un ? Un module complémentaire tient dans un seul dossier : voir [Écrire un module](writing-a-module.md).
