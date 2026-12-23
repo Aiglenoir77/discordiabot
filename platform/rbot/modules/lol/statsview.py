@@ -43,8 +43,10 @@ def _td(site: Any) -> Any:
 
 
 def _item(site: Any, bank: dict[str, str], td: Any, iid: Any) -> dict[str, Any]:
+    sid = str(iid or "")
+    url = f"/public/lol/objet/{sid}" if sid.isdigit() and int(sid) > 0 and td is not None and sid in td.items else None
     return {"icon": site.icon("item", iid), "name": tips.item_name(td, iid) or _("Objet inconnu"),
-            "tip": matchview._item_tip(site, bank, td, iid)}
+            "tip": matchview._item_tip(site, bank, td, iid), "url": url}
 
 
 def _rune(site: Any, bank: dict[str, str], td: Any, rid: Any, tree: bool = False) -> dict[str, Any]:
@@ -53,7 +55,12 @@ def _rune(site: Any, bank: dict[str, str], td: Any, rid: Any, tree: bool = False
     html = ""
     if td is not None:
         html = tips.tree_tip(td, rid, [], site.icon) if tree else tips.rune_tip(td, rid, site.icon)
-    return {"icon": site.icon("rune", rid), "name": name, "tip": matchview._reg(bank, f"{'t' if tree else 'r'}{rid}", html)}
+    sid = str(rid or "")
+    url = None
+    if sid.isdigit() and int(sid) > 0 and td is not None and sid in td.runes:
+        url = f"/public/lol/runes?arbre={sid}" if tree else f"/public/lol/rune/{sid}"
+    return {"icon": site.icon("rune", rid), "name": name,
+            "tip": matchview._reg(bank, f"{'t' if tree else 'r'}{rid}", html), "url": url}
 
 
 def _spell(site: Any, bank: dict[str, str], td: Any, sid: Any) -> dict[str, Any]:

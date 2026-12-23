@@ -412,7 +412,7 @@
     @media (prefers-reduced-motion: reduce) { .lx-card { transform: none !important; } .lx-meter > i { animation: none !important; } }
     @media (max-width: 900px) { .lx-head-in { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 22px; } .lx-two { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 640px) { .lx-head { border-radius: 18px; } .lx-head-in { padding: 22px 16px 18px; gap: 18px; } .lx-sh { flex-wrap: wrap; } .lx-sh h2 { font-size: 18px; } }
-    @media (min-width: 1041px) and (max-width: 1220px) { .bz-brand span:not(.gem) { display: none; } .bz-brand { margin-right: 4px; } .bz-links a { padding: 0 8px; } .bz-search input[type=search], .bz-search input[type=search]:focus { width: 150px; } }
+    @media (min-width: 1041px) and (max-width: 1380px) { .bz-brand span:not(.gem) { display: none; } .bz-brand { margin-right: 4px; } .bz-links a { padding: 0 7px; font-size: 13px; } .bz-search input[type=search], .bz-search input[type=search]:focus { width: 148px; } }
     @media (max-width: 1040px) {
       .bz-burger { display: inline-flex; }
       .bz-search { flex: 1; } .bz-search input[type=search], .bz-search input[type=search]:focus { width: 100%; }
@@ -497,6 +497,8 @@
       <a href="{{ base }}/live" {% if active == 'live' %}aria-current="page"{% endif %}>{{ _('En direct') }}{% if live_count is defined and live_count %}<i class="bz-dot" role="img" aria-label="{{ _('%(live_count)s partie%(s)s en cours', live_count=live_count, s='s' if live_count > 1) }}"></i>{% endif %}</a>
       <a href="{{ base }}/joueurs" {% if active == 'joueurs' %}aria-current="page"{% endif %}>{{ _('Joueurs') }}</a>
       <a href="{{ base }}/champions" {% if active == 'champions' %}aria-current="page"{% endif %}>{{ _('Champions') }}</a>
+      <a href="{{ base }}/objets" {% if active == 'objets' %}aria-current="page"{% endif %}>{{ _('Objets') }}</a>
+      <a href="{{ base }}/runes" {% if active == 'runes' %}aria-current="page"{% endif %}>{{ _('Runes') }}</a>
       <a href="{{ base }}/stats" {% if active == 'stats' %}aria-current="page"{% endif %}>{{ _('Stats') }}</a>
       <a href="{{ base }}/ligue" {% if active == 'ligue' %}aria-current="page"{% endif %}>{{ _('Ligue') }}</a>
       <a href="{{ base }}/defis" {% if active == 'defis' %}aria-current="page"{% endif %}>{{ _('Défis') }}</a>

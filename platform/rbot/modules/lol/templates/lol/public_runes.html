@@ -1,0 +1,112 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('Runes') }}{% endblock %}
+{% block head %}{% include "lol/public_tipcss.html" %}<style>
+  .rn-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .rn-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+  .rn-tab:hover { border-color: var(--hx-gold); color: #fff; }
+  .rn-tab[aria-current="true"] { border-color: var(--hx-gold); background: rgba(200, 170, 110, .18); color: #fff; }
+  .rn-tab img { width: 22px; height: 22px; border-radius: 50%; display: block; }
+  .rn-trees { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .rn-tree { --ac: var(--hx-gold); border-top: 3px solid var(--ac); }
+  .rn-tree.rn-precision { --ac: #d6a94e; } .rn-tree.rn-domination { --ac: #d95d57; } .rn-tree.rn-sorcery { --ac: #5aa9e6; }
+  .rn-tree.rn-resolve { --ac: #52b788; } .rn-tree.rn-inspiration { --ac: #4cc9c0; }
+  .rn-thd { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .rn-thd h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
+  .rn-thd img { width: 32px; height: 32px; border-radius: 50%; }
+  .rn-slot { padding: 10px 0; border-top: 1px solid var(--hx-line); }
+  .rn-slot-lbl { display: block; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--hx-muted); margin-bottom: 8px; }
+  .rn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .rn-cell { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); text-decoration: none; min-width: 0; }
+  .rn-cell:hover { border-color: var(--ac); color: #fff; }
+  .rn-cell.keystone { border-color: rgba(200, 170, 110, .35); }
+  .rn-ic { width: 34px; height: 34px; flex: none; border-radius: 50%; background: #0b121d; border: 1px solid rgba(255, 255, 255, .1); display: grid; place-items: center; font-weight: 800; color: var(--hx-gold-hi); overflow: hidden; }
+  .rn-cell.keystone .rn-ic { width: 40px; height: 40px; }
+  .rn-ic img { width: 100%; height: 100%; display: block; }
+  .rn-nm { min-width: 0; }
+  .rn-nm b { display: block; font-size: 13px; color: #fff; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rn-nm small { display: block; font-size: 11.5px; color: var(--hx-muted); font-variant-numeric: tabular-nums; }
+  .rn-rk { display: grid; grid-template-columns: minmax(0, 1.4fr) 84px minmax(100px, 1fr); gap: 10px; align-items: center; min-height: 48px; padding: 6px var(--bz-pad); border-top: 1px solid var(--hx-line); }
+  .rn-rk:first-child { border-top: 0; }
+</style>{% endblock %}
+{% block top %}
+<header class="lx-head">
+  <div class="lx-head-in">
+    <div>
+      <span class="lx-eyebrow">{{ _('Configuration de runes') }}</span>
+      <h1>{{ _('Runes') }}</h1>
+      <p class="lx-sub">{{ _('Les cinq arbres de runes et les choix de la communauté (calculés sur %(wp)s partie%(s)s détaillée%(s)s sur %(tot)s).', wp=v.with_perks, tot=v.total_games, s='s' if v.with_perks > 1 else '') }}</p>
+    </div>
+    <div class="lx-tiles">
+      <div class="lx-tile"><b>{{ v.trees|length }}</b><span>{{ _('Arbres') }}</span></div>
+      <div class="lx-tile"><b>{{ v.with_perks }}</b><span>{{ _('Parties avec runes') }}</span></div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+{% if not v.ready %}
+<section class="hx-panel">
+  <div class="lx-empty">
+    <span class="ic ic-book" aria-hidden="true"></span>
+    <h3>{{ _('Arbres de runes en cours de préparation') }}</h3>
+    <p>{{ _('Les données Data Dragon sont en cours de récupération en tâche de fond. Rechargez la page dans quelques instants.') }}</p>
+  </div>
+</section>
+{% else %}
+<nav class="rn-bar" aria-label="{{ _('Filtrer par arbre de runes') }}">
+  <a class="rn-tab" href="{{ base }}/runes" {% if not v.selected %}aria-current="true"{% endif %}>{{ _('Tous les arbres') }}</a>
+  {% for tr in v.trees %}
+  <a class="rn-tab" href="{{ base }}/runes{{ tr.href }}" {% if v.selected == tr.id %}aria-current="true"{% endif %}>{% if tr.icon %}<img src="{{ tr.icon }}" alt="">{% endif %}<span>{{ tr.name }}</span>{% if tr.main_games %}<small class="muted num">({{ tr.main_pick }} %)</small>{% endif %}</a>
+  {% endfor %}
+</nav>
+
+{% if v.keystones_rank %}
+<section class="hx-panel" style="margin-bottom:14px">
+  <h2>{{ _('Runes clés les plus jouées') }}</h2>
+  <div class="bz-rows">
+    {% for k in v.keystones_rank %}
+    <div class="rn-rk">
+      <a href="{{ k.url }}"{% if k.tip %} data-tip="{{ k.tip }}"{% endif %} style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0">
+        <span class="rn-ic">{% if k.icon %}<img src="{{ k.icon }}" alt="">{% else %}{{ k.name[:1] }}{% endif %}</span>
+        <span style="min-width:0"><b style="color:var(--hx-gold-hi);display:block">{{ k.name }}</b><small class="muted">{{ k.tree_name }}</small></span>
+      </a>
+      <span class="num muted">{{ _('%(n)s partie%(s)s', n=k.games, s='s' if k.games > 1 else '') }}</span>
+      {{ m.wrline(k.winrate) }}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<div class="rn-trees">
+  {% for tr in v.trees %}{% if tr.active %}
+  <section class="hx-panel rn-tree rn-{{ tr.theme }}" id="arbre-{{ tr.id }}">
+    <div class="rn-thd">
+      <h2>{% if tr.icon %}<img src="{{ tr.icon }}" alt="">{% endif %}<span>{{ tr.name }}</span></h2>
+      {% if tr.main_games or tr.sub_games %}
+      <span class="muted num" style="font-size:12.5px">{{ _('Principal : %(p)s', p=tr.main_games) }}{% if tr.sub_games %} · {{ _('Secondaire : %(s)s', s=tr.sub_games) }}{% endif %}</span>
+      {% endif %}
+    </div>
+    {% for sl in tr.slots %}
+    <div class="rn-slot">
+      <span class="rn-slot-lbl">{{ sl.label }}</span>
+      <div class="rn-row">
+        {% for r in sl.runes %}
+        <a class="rn-cell {{ 'keystone' if sl.is_keystone }}" href="{{ r.url }}"{% if r.tip %} data-tip="{{ r.tip }}"{% endif %}>
+          <span class="rn-ic">{% if r.icon %}<img src="{{ r.icon }}" alt="" loading="lazy">{% else %}{{ r.name[:1] }}{% endif %}</span>
+          <span class="rn-nm">
+            <b>{{ r.name }}</b>
+            <small>{% if r.games %}{{ _('%(n)s p.', n=r.games) }} · {{ r.winrate }} %{% else %}{{ _('Voir la fiche') }}{% endif %}</small>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}{% endfor %}
+</div>
+{% endif %}
+{% include "lol/public_tipjs.html" %}
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "lol/public_base.html" %}
+{% import "lol/public_macros.html" as m %}
+{% block title %}{{ _('%(name)s · Objets', name=v.name) }}{% endblock %}
+{% block head %}{% include "lol/public_tipcss.html" %}<style>
+  .itd-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--hx-gold-hi); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .itd-back:hover { text-decoration: underline; }
+  .itd-id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .itd-ic { width: 72px; height: 72px; flex: none; border-radius: 14px; overflow: hidden; background: #0f1826; border: 2px solid rgba(200, 170, 110, .45); display: grid; place-items: center; font-size: 28px; font-weight: 800; color: var(--hx-gold-hi); }
+  .itd-ic img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .itd-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .itd-pill { font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--hx-line); background: rgba(19, 29, 45, .75); color: var(--hx-text); }
+  .itd-pill.gold { border-color: rgba(240, 192, 74, .45); color: #f0c04a; font-weight: 700; }
+  .itd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .itd-stats { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+  .itd-stats li { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--hx-line); background: var(--ui-deep); font-size: 13px; }
+  .itd-stats b { color: var(--hx-win); margin-right: 4px; }
+  .itd-desc { font-size: 14px; line-height: 1.55; color: var(--hx-text); }
+  .itd-desc.has-stats .tp-st { display: none; }
+  .itd-tree { display: grid; gap: 14px; }
+  .itd-rel { display: flex; flex-wrap: wrap; gap: 8px; }
+  .itd-node { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); text-decoration: none; font-size: 13px; }
+  .itd-node:hover { border-color: var(--hx-gold); color: #fff; }
+  .itd-node img { width: 28px; height: 28px; border-radius: 6px; display: block; }
+  .itd-node small { color: #f0c04a; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .itd-row { display: grid; grid-template-columns: minmax(0, 1.4fr) 88px minmax(100px, 1fr); gap: 10px; align-items: center; min-height: 48px; padding: 6px var(--bz-pad); border-top: 1px solid var(--hx-line); }
+  .itd-row:first-child { border-top: 0; }
+</style>{% endblock %}
+{% block top %}
+<a class="itd-back" href="{{ base }}/objets">← {{ _('Tous les objets') }}</a>
+<header class="lx-head">
+  <div class="lx-head-in">
+    <div class="itd-id">
+      <span class="itd-ic">{% if v.icon %}<img src="{{ v.icon }}" alt="{{ v.name }}" width="72" height="72">{% else %}{{ v.name[:1] }}{% endif %}</span>
+      <div style="min-width:0">
+        <span class="lx-eyebrow">{{ _('Fiche objet') }}</span>
+        <h1>{{ v.name }}</h1>
+        {% if v.short %}<p class="lx-sub">{{ v.short }}</p>{% endif %}
+        <div class="itd-pills">
+          <span class="itd-pill gold">{{ v.cost_txt }} {% if v.cost %}{{ _('PO') }}{% endif %}</span>
+          {% if v.combine_txt %}<span class="itd-pill">{{ _('Recette : %(c)s PO', c=v.combine_txt) }}</span>{% endif %}
+          {% if v.sell_txt %}<span class="itd-pill">{{ _('Revente : %(s)s PO', s=v.sell_txt) }}</span>{% endif %}
+          {% for mp in v.maps %}<span class="itd-pill">{{ mp }}</span>{% endfor %}
+          {% for tg in v.tags %}<span class="itd-pill">{{ tg }}</span>{% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="lx-tiles">
+      <div class="lx-tile"><b>{{ v.community.games }}</b><span>{{ _('Parties jouées') }}</span></div>
+      <div class="lx-tile"><b>{% if v.community.winrate is not none %}{{ v.community.winrate }} %{% else %}—{% endif %}</b><span>{{ _('Victoires') }}</span></div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+<div class="itd-grid">
+  <section class="hx-panel">
+    <h2>{{ _('Caractéristiques & effets') }}</h2>
+    {% if v.stats_list %}
+    <ul class="itd-stats">{% for st in v.stats_list %}<li><b>+{{ st.val }}</b> {{ st.label }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if v.desc_html %}<div class="itd-desc tp-rich{{ ' has-stats' if v.stats_list }}">{{ v.desc_html|safe }}</div>{% else %}<p class="muted">{{ _('Aucune description détaillée disponible.') }}</p>{% endif %}
+  </section>
+  <section class="hx-panel">
+    <h2>{{ _('Recette & améliorations') }}</h2>
+    <div class="itd-tree">
+      <div>
+        <h3 style="margin:0 0 8px;font-size:13px;color:var(--hx-muted);text-transform:uppercase;letter-spacing:.06em">{{ _('Se construit à partir de') }}</h3>
+        {% if v.from_items %}
+        <div class="itd-rel">{% for c in v.from_items %}<a class="itd-node" href="{{ c.url }}"{% if c.tip %} data-tip="{{ c.tip }}"{% endif %}>{% if c.icon %}<img src="{{ c.icon }}" alt="">{% endif %}<span>{{ c.name }}</span><small>{{ c.cost_txt }}</small></a>{% endfor %}</div>
+        {% else %}<p class="muted" style="margin:0">{{ _('Objet de base (aucun composant).') }}</p>{% endif %}
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:13px;color:var(--hx-muted);text-transform:uppercase;letter-spacing:.06em">{{ _('Permet de construire') }}</h3>
+        {% if v.into_items %}
+        <div class="itd-rel">{% for t in v.into_items %}<a class="itd-node" href="{{ t.url }}"{% if t.tip %} data-tip="{{ t.tip }}"{% endif %}>{% if t.icon %}<img src="{{ t.icon }}" alt="">{% endif %}<span>{{ t.name }}</span><small>{{ t.cost_txt }}</small></a>{% endfor %}</div>
+        {% else %}<p class="muted" style="margin:0">{{ _('Objet final (aucune amélioration).') }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+<div class="itd-grid">
+  <section class="hx-panel">
+    <h2>{{ _('Champions les plus fréquents') }}</h2>
+    {% if v.champs %}
+    <div class="bz-rows">
+      {% for ch in v.champs %}
+      <div class="itd-row">{{ m.who(ch.champ) }}<span class="num muted">{{ _('%(n)s partie%(s)s', n=ch.games, s='s' if ch.games > 1 else '') }}</span>{{ m.wrline(ch.winrate) }}</div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucune partie enregistrée avec cet objet.') }}</p>{% endif %}
+  </section>
+  <section class="hx-panel">
+    <h2>{{ _('Dernières parties avec cet objet') }}</h2>
+    {% if v.recent %}
+    <div class="bz-rows">
+      {% for r in v.recent %}
+      <div class="itd-row">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          {{ m.av(r.champ, 'sm round', true) }}
+          <div style="min-width:0">
+            {% if r.player and r.player.url %}<a href="{{ r.player.url }}" style="color:var(--hx-gold-hi);font-weight:600;text-decoration:none">{{ r.player.name }}</a>{% elif r.player %}<b style="color:var(--hx-gold-hi)">{{ r.player.name }}</b>{% else %}<b style="color:var(--hx-gold-hi)">{{ r.champ.name }}</b>{% endif %}
+            <small class="muted" style="display:block">{{ r.k }}/{{ r.d }}/{{ r.a }}{% if r.ago %} · {{ r.ago }}{% endif %}</small>
+          </div>
+        </div>
+        <span class="{{ 'win' if r.win else 'loss' }}" style="font-weight:700;color:{{ 'var(--bz-win)' if r.win else 'var(--bz-loss)' }}">{{ _('Victoire') if r.win else _('Défaite') }}</span>
+        <a href="{{ r.url }}" style="justify-self:end;font-size:13px">{{ _('Voir la partie') }}</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucune apparition récente.') }}</p>{% endif %}
+  </section>
+</div>
+{% if v.related %}
+<section class="hx-panel" style="margin-top:14px">
+  <h2>{{ _('Objets de la même catégorie') }}</h2>
+  <div class="itd-rel">{% for r in v.related %}<a class="itd-node" href="{{ r.url }}"{% if r.tip %} data-tip="{{ r.tip }}"{% endif %}>{% if r.icon %}<img src="{{ r.icon }}" alt="">{% endif %}<span>{{ r.name }}</span><small>{{ r.cost_txt }}</small></a>{% endfor %}</div>
+</section>
+{% endif %}
+{% include "lol/public_tipjs.html" %}
+{% endblock %}

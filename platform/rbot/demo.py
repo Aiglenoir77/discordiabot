@@ -217,10 +217,65 @@ class OfflineDD:
             def _save(self) -> None:  # rien n'est écrit sur disque
                 pass
 
+        from rbot.modules.lol import tips
+
         dd = _Offline(directory)
         dd.version = "16.23.1"
         dd.fetched_at = time.time()
         dd.champions = {str(cid): {"id": name.replace(" ", ""), "name": name} for cid, name in CHAMP_BY_ID.items()}
+        td = tips.TipData(dd)
+        td.loaded = True
+        td.schema = tips.TIPS_SCHEMA
+        td.version = dd.version
+        td.fetched_at = dd.fetched_at
+        td.items = {
+            "1058": {"n": "Baguette trop grosse", "t": "Puissance pure", "d": "<stats>+60 Puissance</stats>",
+                     "c": 1200, "b": 1200, "s": 840, "f": [], "i": ["3089"], "tg": ["SpellDamage"],
+                     "m": ["11", "12"], "buy": True, "dp": 1, "rq": "", "sp": False, "st": {"FlatMagicDamageMod": 60}},
+            "3089": {"n": "Coiffe de Rabadon", "t": "Augmente massivement la puissance",
+                     "d": "<stats>+130 Puissance</stats><br><passive>Opus</passive> : augmente la puissance de 30 %.",
+                     "c": 3600, "b": 1200, "s": 2520, "f": ["1058", "1058"], "i": [], "tg": ["SpellDamage"],
+                     "m": ["11", "12"], "buy": True, "dp": 3, "rq": "", "sp": False, "st": {"FlatMagicDamageMod": 130}},
+            "3020": {"n": "Chaussures de sorcier", "t": "Pénétration magique",
+                     "d": "<stats>+45 Vitesse de déplacement<br>+12 Pénétration magique</stats>",
+                     "c": 1100, "b": 800, "s": 770, "f": ["1001"], "i": [], "tg": ["Boots", "MagicPenetration"],
+                     "m": ["11", "12"], "buy": True, "dp": 2, "rq": "", "sp": False, "st": {"FlatMovementSpeedMod": 45}},
+            "1001": {"n": "Bottes", "t": "Vitesse de déplacement", "d": "<stats>+25 Vitesse de déplacement</stats>",
+                     "c": 300, "b": 300, "s": 210, "f": [], "i": ["3020"], "tg": ["Boots"],
+                     "m": ["11", "12"], "buy": True, "dp": 1, "rq": "", "sp": False, "st": {"FlatMovementSpeedMod": 25}},
+            "3157": {"n": "Sablier de Zhonya", "t": "Stase et armure",
+                     "d": "<stats>+105 Puissance<br>+50 Armure</stats><br><active>Stase</active> : vous rend invulnérable pendant 2,5 s.",
+                     "c": 3250, "b": 550, "s": 2275, "f": ["1058"], "i": [], "tg": ["SpellDamage", "Armor", "Active"],
+                     "m": ["11", "12"], "buy": True, "dp": 3, "rq": "", "sp": False, "st": {"FlatMagicDamageMod": 105, "FlatArmorMod": 50}},
+            "3135": {"n": "Bâton du vide", "t": "Pénétration magique",
+                     "d": "<stats>+95 Puissance</stats>", "c": 3000, "b": 1050, "s": 2100, "f": [], "i": [],
+                     "tg": ["SpellDamage", "MagicPenetration"], "m": ["11", "12"], "buy": True, "dp": 3,
+                     "rq": "", "sp": False, "st": {"FlatMagicDamageMod": 95}},
+            "3340": {"n": "Balise camouflée", "t": "Pose une balise de vision", "d": "Pose une balise camouflée.",
+                     "c": 0, "b": 0, "s": 0, "f": [], "i": [], "tg": ["Trinket", "Vision"],
+                     "m": ["11"], "buy": True, "dp": 1, "rq": "", "sp": False, "st": {}},
+        }
+        td.runes = {
+            "8000": {"n": "Précision", "tree": True, "key": "Precision", "slots": [["8005", "8010"], ["9111"], ["9104"], ["8014"]]},
+            "8005": {"n": "Attaque soutenue", "sh": "3 attaques consécutives infligent des dégâts supplémentaires.",
+                     "lg": "3 attaques consécutives sur un champion infligent des dégâts adaptatifs supplémentaires.", "tr": "Précision", "tr_id": "8000", "sl": 0},
+            "8010": {"n": "Conquérant", "sh": "Accumule de la force adaptative en combat.",
+                     "lg": "Gagne de la force adaptative à chaque compétence ou attaque contre des champions.", "tr": "Précision", "tr_id": "8000", "sl": 0},
+            "9111": {"n": "Triomphe", "sh": "Les éliminations rendent des PV.", "lg": "Les éliminations restaurent 5 % des PV manquants.", "tr": "Précision", "tr_id": "8000", "sl": 1},
+            "9104": {"n": "Légende : alacrité", "sh": "Gagne de la vitesse d'attaque.", "lg": "Gagne de la vitesse d'attaque permanente.", "tr": "Précision", "tr_id": "8000", "sl": 2},
+            "8014": {"n": "Coup de grâce", "sh": "Plus de dégâts aux cibles affaiblies.", "lg": "Inflige 8 % de dégâts supplémentaires aux champions sous 40 % PV.", "tr": "Précision", "tr_id": "8000", "sl": 3},
+            "8100": {"n": "Domination", "tree": True, "key": "Domination", "slots": [["8112"], ["8126"], ["8138"], ["8135"]]},
+            "8112": {"n": "Électrocution", "sh": "3 coups rapides infligent des dégâts explosifs.",
+                     "lg": "Toucher un champion 3 fois en 3 s inflige des dégâts adaptatifs.", "tr": "Domination", "tr_id": "8100", "sl": 0},
+            "8126": {"n": "Coup bas", "sh": "Dégâts bruts sur cible entravée.", "lg": "Inflige des dégâts bruts supplémentaires aux cibles ralenties ou immobilisées.", "tr": "Domination", "tr_id": "8100", "sl": 1},
+            "8138": {"n": "Arracheur d'œil", "sh": "Force adaptative à l'élimination.", "lg": "Gagne de la force adaptative après une élimination.", "tr": "Domination", "tr_id": "8100", "sl": 2},
+            "8135": {"n": "Chasseur de trésors", "sh": "Or bonus par élimination unique.", "lg": "Octroie des PO bonus lors des éliminations uniques.", "tr": "Domination", "tr_id": "8100", "sl": 3},
+            "8200": {"n": "Sorcellerie", "tree": True, "key": "Sorcery", "slots": [["8229"]]},
+            "8229": {"n": "Comète arcanique", "sh": "Lance une comète sur les ennemis touchés par une compétence.",
+                     "lg": "Toucher un champion avec une compétence envoie une comète à son emplacement.", "tr": "Sorcellerie", "tr_id": "8200", "sl": 0},
+        }
+        dd.runes = {k: {"name": v["n"], "icon": ""} for k, v in td.runes.items()}
+        dd._tipdata = td
         dd._loaded = True
         return dd
 

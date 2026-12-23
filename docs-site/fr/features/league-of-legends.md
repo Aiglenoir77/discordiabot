@@ -35,6 +35,8 @@ Les comptes liés sont contrôlés toutes les 30 secondes au départ. Si votre s
 | Joueurs | Rang, champions favoris, forme récente et comparaison |
 | Fiche joueur | Progression de la saison, parties, analyse, exploits et badges |
 | Champions | Ceux que joue la communauté, avec le taux de victoire |
+| Objets | Catalogue filtrable, recettes, améliorations et taux de victoire |
+| Runes | Les cinq arbres de runes et les choix de la communauté |
 | Stats | Postes, files, jours et heures, duos |
 | Ligue | Classement Elo des parties personnalisées |
 | Défis, Rotation, Patch, Clash | L'actualité de la semaine |

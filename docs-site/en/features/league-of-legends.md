@@ -35,6 +35,8 @@ Linked accounts are checked every 30 seconds at start. If your server has many p
 | Players | Rank, favourite champions, recent form and comparison |
 | Player page | Season progress, games, analysis, feats and badges |
 | Champions | Those played by the community, with win rates |
+| Items | Filterable catalog, build paths, upgrades and win rates |
+| Runes | The five rune trees and community picks |
 | Stats | Positions, queues, days and hours, duos |
 | League | Elo ranking of custom games |
 | Challenges, Rotation, Patch, Clash | This week's news |
