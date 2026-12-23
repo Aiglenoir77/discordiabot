@@ -1677,18 +1677,26 @@ def build_public_router(module: "LolModule") -> APIRouter:
         others = [{"slug": site.slugs[o["user_id"]], "name": site.player(o["user_id"])["name"]}
                   for o in site.accounts if o["user_id"] != uid and o["user_id"] in site.slugs][:16]
         # --- coach IA : faits calculés ci-dessus, état de la carte (lecture seule, aucun appel au serveur d'IA) ---
-        c_facts = None
+        c_facts = ask_facts = None
         c_scope = coach.scope_of(acc["puuid"], count, queue, champion)
+        ask_scope = coach.ask_scope_of(acc["puuid"], count, queue, champion)
         c_key = c_scope + ":none"
         if not profile["insufficient"]:
             try:
-                c_facts = coach.build_facts(name=who["name"], scope_text=analysis.scope_text(count, queue, champion), profile=profile,
+                sc_txt = analysis.scope_text(count, queue, champion)
+                c_facts = coach.build_facts(name=who["name"], scope_text=sc_txt, profile=profile,
                                             evo=evo, obs_items=obs_items, lane=lane_agg, builds=build_cards, duels=ins.get("duels"))
                 c_key = coach.key_of(c_scope, coach.fingerprint(c_facts))
+                ask_facts = coach.build_ask_facts(name=who["name"], scope_text=sc_txt, profile=profile,
+                                                  evo=evo, obs_items=obs_items, lane=lane_agg, builds=build_cards,
+                                                  duels=ins.get("duels"), fines=fines)
             except Exception:  # noqa: BLE001 — le coach ne doit jamais casser la page
-                c_facts = None
+                c_facts = ask_facts = None
         coach_view = await coach.of(module).view(site.cfg, c_key, c_scope, insufficient=c_facts is None)
-        return dict(_coach=(c_facts, c_scope, c_key), coach=coach_view, p=who, ins=ins, level=acc.get("summoner_level"), pf=profile, rd=rd,
+        ask_view = {"state": coach_view["state"], "max": coach_view["max"], "used": coach_view["used"],
+                    "limit": coach_view.get("limit", False), "question": ""}
+        return dict(_coach=(c_facts, c_scope, c_key), _ask=(ask_facts, ask_scope), coach=coach_view, ask=ask_view,
+                    p=who, ins=ins, level=acc.get("summoner_level"), pf=profile, rd=rd,
                     build_cards=build_cards, mastery=mastery_view, heat=heat_view, trends=trends, fines=fines, evo=evo, evo_svg=evo_svg,
                     cmp=cmp_view, vs_slug=vs_slug, vs_note=vs_note, others=others, tl=tl, smp=smp, explain=explain, u=url,
                     toc=analysis.toc(cmp_view is not None), fnum=analysis.num, queues=prof.QUEUES, periods=prof.PERIODS,
@@ -1702,7 +1710,7 @@ def build_public_router(module: "LolModule") -> APIRouter:
 
     @router.get("/joueur/{slug}/analyse")
     async def player_analysis_page(request: Request, slug: str, n: str = "10", ref: str = "adversaires", compte: str = "",
-                                   file: str = "all", champion: str = "", vs: str = ""):
+                                   file: str = "all", champion: str = "", vs: str = "", ask: str = "", q: str = ""):
         """Onglet « Analyse » : résumé, évolution, radar, axes, observations, lane, cartes, builds (cache seul, aucun
         appel Riot, aucun appel au serveur d'IA). Filtres et comparaison par paramètres d'URL."""
         site = await Site(module).load()
@@ -1711,6 +1719,11 @@ def build_public_router(module: "LolModule") -> APIRouter:
         if ctx is None:
             return page(request, site, "lol/public_404.html", "", status_code=404)
         ctx.pop("_coach", None)
+        ask_facts, ask_scope = ctx.pop("_ask", (None, ""))
+        if ask and re.fullmatch(r"[0-9a-f]{24}:[0-9a-f]{24}", ask) and ask.startswith(ask_scope + ":"):
+            v = await coach.of(module).view(site.cfg, ask, ask_scope, insufficient=ask_facts is None)
+            v["question"] = coach.clean_question(q)
+            ctx["ask"] = v
         pf, rk = ctx.get("pf") or {}, ctx.get("rank_tier")
         ban = (pf.get("banner") or {}) if isinstance(pf, dict) else {}
         label = ((ban.get("rank") or {}).get("text")) or _("Non classé")
@@ -1841,6 +1854,79 @@ def build_public_router(module: "LolModule") -> APIRouter:
         count, queue = prof.parse_period(n), prof.parse_queue(file)
         champion = champion if CHAMP_OK.match(champion or "") else ""
         scope = coach.scope_of(tgt[4]["puuid"], count, queue, champion)
+        if not k.startswith(scope + ":"):
+            return Response(status_code=404)
+        v = await coach.of(module).view(site.cfg, k, scope, insufficient=False)
+        return Response(json.dumps(coach.poll_payload(v), default=str), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+    @router.post("/joueur/{slug}/analyse/coach/question")
+    async def player_analysis_coach_question(request: Request, slug: str, n: str = "10", ref: str = "adversaires",
+                                             compte: str = "", file: str = "all", champion: str = "", vs: str = ""):
+        """« Demandez à vos statistiques » : question libre sur les faits calculés de la page Analyse."""
+        site = await Site(module).load()
+        if not _same_origin(request, site):
+            return Response(_("Requête refusée (origine inattendue)."), status_code=403)
+        site.use_bank = True
+        ctx = await _analysis_ctx(site, slug, n, ref, compte, file, champion, vs)
+        if ctx is None:
+            return page(request, site, "lol/public_404.html", "", status_code=404)
+        ask_facts, ask_scope = ctx["_ask"]
+        wants_json = "application/json" in (request.headers.get("accept") or "").lower()
+        form = await request.form()
+        q = coach.clean_question(form.get("q"))
+        back = RedirectResponse(f"{BASE}/joueur/{slug}/analyse{ctx['u']()}#coach-ask", status_code=303)
+        if not q:
+            if wants_json:
+                return Response(json.dumps({"state": "error", "code": "empty_question",
+                                            "msg": _("Posez une question courte sur vos statistiques (entre 3 et 180 caractères).")}),
+                                status_code=400, media_type="application/json", headers={"Cache-Control": "no-store"})
+            return back
+        if ask_facts is None:
+            v = ctx["ask"]
+            if wants_json:
+                return Response(json.dumps(coach.poll_payload(v), default=str), media_type="application/json",
+                                headers={"Cache-Control": "no-store"})
+            return back
+        ask_key = coach.key_of(ask_scope, coach.ask_fingerprint(ask_facts, coach.normalize_question(q)))
+        svc = coach.of(module)
+        v = await svc.view(site.cfg, ask_key, ask_scope, insufficient=False)
+        if v["state"] not in ("off", "nourl", "few", "pending", "ready"):
+            s = coach.ollama.settings(site.cfg)
+            if svc.lock.locked():
+                svc.last[ask_key] = ("busy", _("Un autre bilan est en cours de génération : réessayez dans un instant."), logic.now_ts())
+            elif svc.used_last_hour(logic.now_ts()) >= s["max_per_hour"]:
+                svc.last[ask_key] = ("limit", _("Limite de %(max_per_hour)s bilans par heure atteinte : réessayez plus tard.", max_per_hour=s['max_per_hour']), logic.now_ts())
+            else:
+                spec = {
+                    "system": coach.ASK_SYSTEM,
+                    "prompt": coach.ask_user_prompt(ask_facts, q),
+                    "max_words": coach.ASK_MAX_WORDS,
+                    "max_chars": coach.ASK_ANSWER_CHARS,
+                    "min_keep": 1,
+                    "neutral": coach.ASK_NEUTRAL,
+                    "universe": champai.universe(champdata.of(module.dd).champs),
+                }
+                svc.spawn(ask_key, ask_scope, ask_facts, spec=spec)
+            v = await svc.view(site.cfg, ask_key, ask_scope, insufficient=False)
+        if wants_json:
+            payload = coach.poll_payload(v)
+            payload["key"] = ask_key
+            payload["question"] = q
+            payload["poll"] = f"{BASE}/joueur/{slug}/analyse/coach/question/etat{ctx['u'](ref='', vs='')}&k={ask_key}"
+            return Response(json.dumps(payload, default=str), media_type="application/json", headers={"Cache-Control": "no-store"})
+        return RedirectResponse(f"{BASE}/joueur/{slug}/analyse{ctx['u'](ask=ask_key, q=q)}#coach-ask", status_code=303)
+
+    @router.get("/joueur/{slug}/analyse/coach/question/etat")
+    async def player_analysis_coach_question_state(slug: str, k: str = "", n: str = "10", file: str = "all",
+                                                   champion: str = "", compte: str = ""):
+        """Sondage léger de « Demandez à vos statistiques » (JSON) : lecture seule, aucun appel Ollama."""
+        site = await Site(module).load()
+        tgt = _analysis_target(site, slug, compte)
+        if tgt is None or not re.fullmatch(r"[0-9a-f]{24}:[0-9a-f]{24}", k or ""):
+            return Response(status_code=404)
+        count, queue = prof.parse_period(n), prof.parse_queue(file)
+        champion = champion if CHAMP_OK.match(champion or "") else ""
+        scope = coach.ask_scope_of(tgt[4]["puuid"], count, queue, champion)
         if not k.startswith(scope + ":"):
             return Response(status_code=404)
         v = await coach.of(module).view(site.cfg, k, scope, insufficient=False)

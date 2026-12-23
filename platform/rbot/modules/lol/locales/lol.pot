@@ -1944,6 +1944,9 @@ msgstr ""
 msgid "Analyse de %(who)s"
 msgstr ""
 
+msgid "Analyse de votre question…"
+msgstr ""
+
 msgid "Analyse des chronologies indisponible pour l'instant."
 msgstr ""
 
@@ -3526,6 +3529,9 @@ msgstr ""
 msgid "Comment ça se remplit."
 msgstr ""
 
+msgid "Comment évoluent mes performances récentes ?"
+msgstr ""
+
 msgid "Communauté"
 msgstr ""
 
@@ -3844,6 +3850,12 @@ msgid "Demande envoyée…"
 msgstr ""
 
 msgid "Demande introuvable."
+msgstr ""
+
+msgid "Demander"
+msgstr ""
+
+msgid "Demandez à vos statistiques"
 msgstr ""
 
 msgid "Depuis le début du suivi"
@@ -4410,6 +4422,9 @@ msgid "Estimation indicative, détails dans l'onglet « Probabilité de victoire
 msgstr ""
 
 msgid "Europe Nord & Est (EUNE)"
+msgstr ""
+
+msgid "Ex. : pourquoi mon winrate baisse ou quel est mon meilleur axe ?"
 msgstr ""
 
 msgid "Exploit marquant de la semaine."
@@ -5292,6 +5307,11 @@ msgid "La rotation gratuite n'est pas disponible pour l'instant."
 msgstr ""
 
 msgid "La rotation gratuite sera enregistrée dès le prochain mardi."
+msgstr ""
+
+msgid ""
+"La réponse n'a pas pu être vérifiée : les chiffres du texte ne correspondaient pas à vos statistiques. "
+"Reformulez votre question ou fiez-vous aux chiffres de la page."
 msgstr ""
 
 msgid "La saison se calcule"
@@ -6260,6 +6280,13 @@ msgstr ""
 msgid "Modifiés au patch %(patch_short)s"
 msgstr ""
 
+msgid "Modèle "
+msgstr ""
+
+#, python-format
+msgid "Modèle %(model)s — %(ago)s"
+msgstr ""
+
 msgid "Modèle de secours"
 msgstr ""
 
@@ -6757,6 +6784,9 @@ msgid "Ouvrir la soirée"
 msgstr ""
 
 msgid "Ouvrir le classement"
+msgstr ""
+
+msgid "Où dois-je progresser en priorité ?"
 msgstr ""
 
 msgid "Où vous faites le plus de kills"
@@ -7528,6 +7558,9 @@ msgstr ""
 msgid "Poser et acheter plus de balises de contrôle, et nettoyer celles de l'adversaire avant les objectifs."
 msgstr ""
 
+msgid "Posez une question courte sur vos statistiques (entre 3 et 180 caractères)."
+msgstr ""
+
 #, python-format
 msgid "Position : %(rank)s sur %(of)s ; note %(me)s"
 msgstr ""
@@ -7832,7 +7865,22 @@ msgstr ""
 msgid "Quatre champions d'affilée"
 msgstr ""
 
+msgid "Quel champion me réussit le mieux ici ?"
+msgstr ""
+
+msgid "Quel est mon point fort principal ?"
+msgstr ""
+
 msgid "Quel poste cherches-tu pour le Clash ?"
+msgstr ""
+
+msgid "Question envoyée au coach…"
+msgstr ""
+
+msgid "Question sur vos statistiques"
+msgstr ""
+
+msgid "Questions suggérées"
 msgstr ""
 
 #, python-format
@@ -8003,6 +8051,9 @@ msgstr ""
 msgid ""
 "Reformulation automatique des chiffres de la page : elle peut se tromper et n'explique rien. Les chiffres "
 "de la page restent la référence."
+msgstr ""
+
+msgid "Reformulation automatique des chiffres de la page : les statistiques affichées restent la référence."
 msgstr ""
 
 msgid ""
@@ -8423,6 +8474,9 @@ msgid "Répartition des rangs solo : %(desc)s"
 msgstr ""
 
 msgid "Répartition par poste"
+msgstr ""
+
+msgid "Réponse indisponible."
 msgstr ""
 
 msgid "Réservé aux modérateurs."
@@ -11226,6 +11280,9 @@ msgid "puis"
 msgstr ""
 
 msgid "quand la chronologie existe"
+msgstr ""
+
+msgid "question courte sur les chiffres affichés"
 msgstr ""
 
 msgid "rappel 1 h avant la fin des inscriptions"

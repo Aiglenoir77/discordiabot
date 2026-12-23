@@ -123,4 +123,6 @@ Si vous hébergez un serveur Ollama, un modèle de langage peut rédiger un cour
 !!! info "Riot Games"
     DiscordiaBot n'est pas approuvé par Riot Games et ne reflète pas ses opinions. Voir les [mentions complètes](../privacy.md#non-affiliation).
 
+Vous pouvez aussi poser une question courte dans **Demandez à vos statistiques** sous le bilan de la page Analyse : la réponse reste strictement bornée aux chiffres calculés affichés.
+
 Dans **Réglages**, indiquez l'adresse d'Ollama et le modèle. Une réponse est gardée 6 heures, et le coach en rédige 20 par heure au plus. Sans carte graphique, une rédaction peut dépasser le délai de 90 secondes : prenez un petit modèle ou allongez ce délai, jusqu'à 300 secondes.

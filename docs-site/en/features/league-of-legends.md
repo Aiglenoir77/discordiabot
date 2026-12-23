@@ -123,4 +123,6 @@ If you host an Ollama server, a language model can write a short review from the
 !!! info "Riot Games"
     DiscordiaBot is not endorsed by Riot Games and does not reflect its views. See the [full notice](../privacy.md#non-affiliation).
 
+You can also ask a short question in **Ask your statistics** below the review on the Analysis page: the reply stays strictly bound to the displayed calculated figures.
+
 In **Settings**, enter the address of Ollama and the model. An answer is kept for 6 hours, and the coach writes 20 an hour at most. Without a graphics card, writing can exceed the 90-second limit: pick a small model or extend that limit, up to 300 seconds.

@@ -283,7 +283,21 @@
   @media (prefers-reduced-motion: no-preference) { .co-prog i { margin-left: 0; animation: co-s 1.8s ease-in-out infinite; } .co-dots i { animation: co-b 1.2s var(--ui-ease) infinite; } .co-dots i:nth-child(2) { animation-delay: .15s; } .co-dots i:nth-child(3) { animation-delay: .3s; } .co-row { animation: lx-rise .5s var(--ui-ease) both; } .co-row:nth-child(2) { animation-delay: .06s; } .co-row:nth-child(3) { animation-delay: .12s; } .co-row:nth-child(4) { animation-delay: .18s; } }
   @keyframes co-s { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
   @keyframes co-b { 0%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-4px); opacity: 1; } }
-  @media (max-width: 640px) { .co-list { grid-template-columns: minmax(0, 1fr); } .co-act .lx-btn { width: 100%; justify-content: center; } }
+  .co-ask { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hx-line); }
+  .co-ask-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 8px; }
+  .co-ask-h h3 { margin: 0; font-size: 14px; color: var(--hx-text); }
+  .co-ask-h small { color: var(--hx-muted); font-size: 12px; }
+  .co-qs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .co-q { font: inherit; font-size: 12px; line-height: 1.3; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); cursor: pointer; transition: border-color var(--ui-fast) var(--ui-ease), background-color var(--ui-fast) var(--ui-ease); }
+  .co-q:hover, .co-q:focus-visible { border-color: var(--hx-gold); background: rgba(200, 155, 60, .1); outline: none; }
+  .co-qf { display: flex; gap: 8px; align-items: center; }
+  .co-qf input[type="text"] { flex: 1 1 auto; min-width: 0; padding: 8px 12px; border-radius: var(--ui-r-sm); border: 1px solid var(--hx-line); background: var(--ui-deep); color: var(--hx-text); font: inherit; font-size: 14px; }
+  .co-qf input[type="text"]:focus-visible { outline: 1px solid var(--hx-gold); border-color: var(--hx-gold); }
+  .co-ans { margin-top: 10px; background: var(--ui-deep); border: 1px solid var(--hx-line); border-left: 3px solid var(--hx-gold); border-radius: var(--ui-r-sm); padding: 12px 14px; }
+  .co-ans-q { margin: 0 0 6px; font-size: 12px; color: var(--hx-gold-hi); font-weight: 600; }
+  .co-ans p { margin: 0 0 8px; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+  .co-ans p:last-child { margin-bottom: 0; }
+  @media (max-width: 640px) { .co-list { grid-template-columns: minmax(0, 1fr); } .co-act .lx-btn { width: 100%; justify-content: center; } .co-qf { flex-direction: column; align-items: stretch; } }
   /* ===== statistiques fines ===== */
   .fx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 16px; }
   .fx-tiles .lx-tile small { color: var(--hx-muted); font-size: 12px; } .fx-tiles .lx-tile small .up, .fx-tiles .lx-tile small .dn { font-weight: 700; }
@@ -466,6 +480,33 @@ document.documentElement.setAttribute("data-antab",tab(location.hash)||"vue")})(
     <small>{% if coach.limit %}{{ _('Limite horaire atteinte (%(max)s bilans par heure).', max=coach.max) }}{% else %}{{ _('Génération en arrière-plan, sans quitter la page.') }}{% endif %}</small></div></div>
 {% endif %}
 </div>
+{% if coach.state not in ('off', 'nourl', 'few') %}
+<div class="co-ask" id="coach-ask" data-post="{{ root }}/analyse/coach/question{{ cu }}" data-limit="{{ ask.max }}">
+  <div class="co-ask-h"><h3>{{ _('Demandez à vos statistiques') }}</h3><small>{{ _('question courte sur les chiffres affichés') }}</small></div>
+  <div class="co-qs" aria-label="{{ _('Questions suggérées') }}">
+    <button type="button" class="co-q">{{ _('Quel est mon point fort principal ?') }}</button>
+    <button type="button" class="co-q">{{ _('Où dois-je progresser en priorité ?') }}</button>
+    <button type="button" class="co-q">{{ _('Comment évoluent mes performances récentes ?') }}</button>
+    <button type="button" class="co-q">{{ _('Quel champion me réussit le mieux ici ?') }}</button>
+  </div>
+  <form class="co-qf" method="post" action="{{ root }}/analyse/coach/question{{ cu }}">
+    <input type="text" name="q" value="{{ ask.question }}" maxlength="180" minlength="3" required placeholder="{{ _('Ex. : pourquoi mon winrate baisse ou quel est mon meilleur axe ?') }}" aria-label="{{ _('Question sur vos statistiques') }}">
+    <button class="lx-btn" type="submit"{{ ' disabled' if ask.limit }}>{{ _('Demander') }}</button>
+  </form>
+  <div id="ask-box-res" data-state="{{ ask.state }}"{% if ask.key %} data-poll="{{ root }}/analyse/coach/question/etat{{ u(ref='', vs='') }}&amp;k={{ ask.key }}"{% endif %}>
+  {% if ask.state == 'pending' %}
+    <div class="co-wait" style="margin-top:10px" role="status"><span class="co-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="co-wt">{{ _('Analyse de votre question…') }}</span><span class="co-prog" aria-hidden="true"><i></i></span></div>
+  {% elif ask.state == 'ready' %}
+    <div class="co-ans">{% if ask.question %}<p class="co-ans-q">{{ ask.question }}</p>{% endif %}{% for g in ask.groups %}{% for t in g.ps %}<p>{{ t }}</p>{% endfor %}{% endfor %}
+      <div class="co-meta" style="margin-top:8px"><span class="ai">{{ _('Généré par IA') }}</span><span>{{ _('Modèle %(model)s — %(ago)s', model=ask.model, ago=ask.ago) }}</span></div>
+    </div>
+    <p class="ui-note" style="margin:8px 0 0">{{ _('Reformulation automatique des chiffres de la page : les statistiques affichées restent la référence.') }}</p>
+  {% elif ask.state == 'error' %}
+    <p class="alert" role="alert" style="margin:10px 0 0"><b>{{ _('Réponse indisponible.') }}</b> {{ ask.msg }}</p>
+  {% endif %}
+  </div>
+</div>
+{% endif %}
 </section>
 {% endblock %}
 {% block rail_left %}{% set root = p.url %}
@@ -879,6 +920,31 @@ b.addEventListener("submit",function(e){var f=e.target;if(!f||f.tagName!=="FORM"
  var btn=f.querySelector("button");if(btn)btn.disabled=true;show([wait({{ _('Demande envoyée au coach…')|tojson }})]);t0=Date.now();
  fetch(f.action,{method:"POST",body:new URLSearchParams(new FormData(f)),credentials:"same-origin",redirect:"follow",cache:"no-store"}).then(function(){go(false)},function(){go(false)})});
 if(poll&&b.getAttribute("data-state")==="pending"){t0=Date.now();secs=b.querySelector(".co-wt");go(false)}
+})();</script>
+<script>(function(){var wrap=document.getElementById("coach-ask");if(!wrap)return;
+var form=wrap.querySelector("form.co-qf"),inp=form&&form.querySelector('input[name="q"]'),res=document.getElementById("ask-box-res"),timer=0,t0=0,poll="";
+if(!form||!inp||!res)return;
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function show(nodes){while(res.firstChild)res.removeChild(res.firstChild);nodes.forEach(function(n){res.appendChild(n)})}
+function wait(txt){var w=el("div","co-wait");w.style.marginTop="10px";w.setAttribute("role","status");var d=el("span","co-dots");d.setAttribute("aria-hidden","true");for(var i=0;i<3;i++)d.appendChild(el("i"));w.appendChild(d);w.appendChild(el("span","co-wt",txt||{{ _('Analyse de votre question…')|tojson }}));var pr=el("span","co-prog");pr.setAttribute("aria-hidden","true");pr.appendChild(el("i"));w.appendChild(pr);return w}
+function render(j,qTxt){var st=j.state;res.setAttribute("data-state",st);var out=[];
+ if(st==="pending"){out.push(wait());show(out);return}
+ if(st==="ready"){var box=el("div","co-ans");if(qTxt)box.appendChild(el("p","co-ans-q",qTxt));
+  (j.groups||[]).forEach(function(g){(g.ps||[]).forEach(function(p){box.appendChild(el("p",null,p))})});
+  var m=el("div","co-meta");m.style.marginTop="8px";m.appendChild(el("span","ai",{{ _('Généré par IA')|tojson }}));m.appendChild(el("span",null,{{ _('Modèle ')|tojson }}+(j.model||"")+" — "+(j.ago||{{ _('à l\'instant')|tojson }})));box.appendChild(m);out.push(box);
+  var nt=el("p","ui-note",{{ _('Reformulation automatique des chiffres de la page : les statistiques affichées restent la référence.')|tojson }});nt.style.margin="8px 0 0";out.push(nt);show(out);return}
+ if(st==="error"){var a=el("p","alert");a.setAttribute("role","alert");a.style.margin="10px 0 0";a.appendChild(el("b",null,{{ _('Réponse indisponible.')|tojson }}));a.appendChild(document.createTextNode(" "+(j.msg||"")));out.push(a);show(out);return}
+ show([])}
+function once(qTxt){if(!res.isConnected||!poll)return;fetch(poll,{headers:{Accept:"application/json"},credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+ if(!j)return;if(j.state!=="pending"){render(j,qTxt);return}next(qTxt)}).catch(function(){next(qTxt)})}
+function next(qTxt){if(!res.isConnected||Date.now()-t0>110000)return;timer=setTimeout(function(){once(qTxt)},2000)}
+wrap.querySelectorAll(".co-q").forEach(function(btn){btn.addEventListener("click",function(){inp.value=btn.textContent||"";if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event("submit",{cancelable:true}))})});
+form.addEventListener("submit",function(e){if(!window.fetch||!window.URLSearchParams)return;e.preventDefault();var qTxt=(inp.value||"").trim();if(qTxt.length<3)return;
+ clearTimeout(timer);show([wait({{ _('Question envoyée au coach…')|tojson }})]);t0=Date.now();
+ fetch(form.action,{method:"POST",headers:{Accept:"application/json"},body:new URLSearchParams(new FormData(form)),credentials:"same-origin",cache:"no-store"})
+ .then(function(r){return r.json().catch(function(){return null})}).then(function(j){if(!j){show([]);return}
+  if(j.poll)poll=j.poll;if(j.state==="pending"){next(j.question||qTxt)}else{render(j,j.question||qTxt)}}).catch(function(){show([])})});
+if(res.getAttribute("data-state")==="pending"&&res.getAttribute("data-poll")){poll=res.getAttribute("data-poll");t0=Date.now();next(inp.value||"")}
 })();</script>
 <script>(function(){
 var S={},T={},links=[].slice.call(document.querySelectorAll(".an-toc .toc-s")),root=document.documentElement,tabs=[].slice.call(document.querySelectorAll(".an-tabs a")),groups=[].slice.call(document.querySelectorAll(".toc-g[data-tab]")),
