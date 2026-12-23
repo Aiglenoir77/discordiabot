@@ -97,4 +97,11 @@ Commands follow the same rule: a member whose Discord is in English sees `/birth
 
 ## Public pages
 
+<figure class="dx-window" markdown="span">
+[![The public community page: upcoming sessions, giveaways, leaderboards and active links.](assets/screens/public-community.webp){ loading=lazy width=2040 height=1275 }](assets/screens/public-community.webp)
+<figcaption>The public community page: upcoming sessions, giveaways, leaderboards and active links.</figcaption>
+</figure>
+
+The **Public page** (`/public`), disabled by default, is configured from **Public page** (`/community`) in the sidebar: short tagline, optional Discord invite link and visible blocks without private data.
+
 The levels leaderboard, the economy leaderboard and the League of Legends site can be viewed without signing in. They can be served on a separate port that gives no access to the dashboard: see `PUBLIC_PORT` in the [configuration](configuration.md#public-site).

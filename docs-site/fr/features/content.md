@@ -29,7 +29,7 @@ Les mentions sont neutralisées par défaut : activez-les seulement si le messag
 ## Commandes personnalisées
 
 <figure class="dx-window" markdown="span">
-[![Vos commandes, leur type et leur nombre d'usages.](../assets/screens/customcmds.webp){ loading=lazy width=1664 height=840 }](../assets/screens/customcmds.webp)
+[![Vos commandes, leur type et leur nombre d'usages.](../assets/screens/customcmds.webp){ loading=lazy width=1664 height=861 }](../assets/screens/customcmds.webp)
 <figcaption>Vos commandes, leur type et leur nombre d'usages.</figcaption>
 </figure>
 

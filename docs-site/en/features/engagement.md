@@ -129,7 +129,7 @@ The house edge, from 0 to 20%, starts at 3%. You can limit games to certain chan
 ## Polls
 
 <figure class="dx-window" markdown="span">
-[![Details of a running poll.](../assets/screens/poll-detail.webp){ loading=lazy width=1664 height=1004 }](../assets/screens/poll-detail.webp)
+[![Details of a running poll.](../assets/screens/poll-detail.webp){ loading=lazy width=1664 height=879 }](../assets/screens/poll-detail.webp)
 <figcaption>Details of a running poll.</figcaption>
 </figure>
 
