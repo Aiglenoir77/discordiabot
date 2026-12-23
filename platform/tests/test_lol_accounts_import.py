@@ -218,8 +218,13 @@ def test_web_members_tab_accounts_and_avatars(client_factory, monkeypatch):
         assert r.status_code == 200
         assert ('<img class="lol-avatar" src="https://cdn.discordapp.com/avatars/111/abc.png?size=64" alt="" '
                 'width="32" height="32" referrerpolicy="no-referrer"') in r.text
-        assert "Smurfplayer#EUW" in r.text and "Principal" in r.text and "Définir comme principal" in r.text
+        assert "Smurfplayer#EUW" in r.text and "Principal" in r.text and "/modules/lol/member/111" in r.text
         assert "Recharger l'historique" in r.text and "Comptes multiples" in r.text
+        rm = c.get("/modules/lol/member/111")
+        assert rm.status_code == 200 and "Définir comme principal" in rm.text and "Smurfplayer#EUW" in rm.text
+        rm_label = c.post(f"/modules/lol/account/{PUUID_C}/label", data={"label": "otp", "next": "/modules/lol/member/111"},
+                          follow_redirects=False)
+        assert rm_label.status_code == 303 and rm_label.headers["location"] == "/modules/lol/member/111"
         assert "cdn.discordapp.com" not in c.get("/public/lol").text  # jamais d'avatar sur le site public
         c.core.guild = lambda: None
         assert 'class="ph lol-avatar"' in c.get("/modules/lol").text  # repli : initiale

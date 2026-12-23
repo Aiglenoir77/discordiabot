@@ -869,6 +869,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #, python-format
+msgid "%(num)s compte Riot lié"
+msgid_plural "%(num)s comptes Riot liés"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s compte à relier"
 msgid_plural "%(num)s comptes à relier"
 msgstr[0] ""
@@ -1766,6 +1772,9 @@ msgstr ""
 msgid "Actualiser le détail"
 msgstr ""
 
+msgid "Actualiser tous les rangs"
+msgstr ""
+
 msgid "Actualisez la page dans un instant pour voir le bilan."
 msgstr ""
 
@@ -2261,7 +2270,7 @@ msgstr ""
 msgid "Aucun match enregistré pour l'instant."
 msgstr ""
 
-msgid "Aucun membre lié : ajoute les joueurs ci-dessous."
+msgid "Aucun membre lié : ajoutez les joueurs ci-dessous."
 msgstr ""
 
 msgid "Aucun membre lié n'est classé en solo/duo pour l'instant."
@@ -2492,7 +2501,7 @@ msgstr ""
 msgid "Aucune progression mesurée cette semaine : l'historique se remplit à chaque lecture de rang."
 msgstr ""
 
-msgid "Aucune réparation nécessaire (ou Riot indisponible : réessaie plus tard)."
+msgid "Aucune réparation nécessaire (ou Riot indisponible : réessayez plus tard)."
 msgstr ""
 
 msgid "Aucune semaine de défis pour l'instant."
@@ -2967,6 +2976,9 @@ msgstr ""
 msgid "Ce membre a masqué son profil."
 msgstr ""
 
+msgid "Ce membre est masqué du site public (/lol prive). Ses parties restent suivies."
+msgstr ""
+
 msgid "Ce membre n'a pas lié de compte Riot (/lol lier)."
 msgstr ""
 
@@ -3155,8 +3167,8 @@ msgstr ""
 
 #, python-format
 msgid ""
-"Chaque membre peut lier jusqu'à %(max_accounts)s comptes Riot (/lol lier Nom#TAG), dont un principal. Tu "
-"peux aussi gérer les comptes ici."
+"Chaque membre peut lier jusqu'à %(max_accounts)s comptes Riot (/lol lier Nom#TAG). Cliquez sur « Gérer » "
+"pour modifier ses comptes ou son historique."
 msgstr ""
 
 msgid "Chaque prédiction affichée sur la page En direct est conservée puis comparée au résultat de la partie."
@@ -3251,9 +3263,6 @@ msgstr ""
 msgid "Choisis un membre (ou saisis son identifiant Discord)."
 msgstr ""
 
-msgid "Choisis un rôle existant par palier ; un palier sans rôle est ignoré."
-msgstr ""
-
 msgid "Choisissez deux champions pour les comparer."
 msgstr ""
 
@@ -3261,6 +3270,9 @@ msgid "Choisissez un champion."
 msgstr ""
 
 msgid "Choisissez un joueur pour comparer son or et ses sbires à ceux de son vis-à-vis."
+msgstr ""
+
+msgid "Choisissez un rôle existant par palier ; un palier sans rôle est ignoré."
 msgstr ""
 
 msgid "Choisissez une autre saison dans le sommaire, ou « Depuis le suivi » pour tout voir."
@@ -3491,6 +3503,9 @@ msgstr ""
 msgid "Complète les 3 défis d'une semaine pour entrer au hall of fame."
 msgstr ""
 
+msgid "Complète ou importe les anciennes parties de tous ses comptes sans publier d'annonce."
+msgstr ""
+
 msgid "Compléter les 3 défis d'une même semaine (1 · 3 · 6)"
 msgstr ""
 
@@ -3537,6 +3552,9 @@ msgid "Compte introuvable."
 msgstr ""
 
 msgid "Compte principal"
+msgstr ""
+
+msgid "Comptes Riot"
 msgstr ""
 
 #, python-format
@@ -4598,6 +4616,9 @@ msgstr ""
 msgid "Historique"
 msgstr ""
 
+msgid "Historique de ce membre"
+msgstr ""
+
 msgid "Historique des parties"
 msgstr ""
 
@@ -4808,7 +4829,7 @@ msgstr ""
 msgid "Interdire aux membres présents dans la partie de parier dessus"
 msgstr ""
 
-msgid "Invite les membres à taper /lol lier Nom#TAG, ou lie un compte avec le formulaire ci-dessous."
+msgid "Invitez les membres à taper /lol lier Nom#TAG, ou liez un compte avec le formulaire ci-dessous."
 msgstr ""
 
 msgid "Jamais joué"
@@ -5148,10 +5169,10 @@ msgstr ""
 msgid "La saison suit l'année civile, fuseau %(tz)s."
 msgstr ""
 
-msgid "Lance /lol equipes sur Discord puis enregistre le résultat avec le bouton du message."
+msgid "Lancer"
 msgstr ""
 
-msgid "Lancer"
+msgid "Lancez /lol equipes sur Discord puis enregistrez le résultat avec le bouton du message."
 msgstr ""
 
 msgid "Lane"
@@ -5176,6 +5197,10 @@ msgstr ""
 msgid ""
 "Le MVP s'appuie sur le score de performance moyen (au moins %(MIN_MVP_GAMES)s parties notées) : un repère, "
 "pas un verdict."
+msgstr ""
+
+#, python-format
+msgid "Le Riot ID est vérifié auprès de Riot avant l'enregistrement (%(n)s / %(max)s)."
 msgstr ""
 
 msgid "Le Riot ID est vérifié auprès de Riot avant l'enregistrement."
@@ -5254,6 +5279,9 @@ msgstr ""
 msgid ""
 "Le compte principal sert au rôle de rang, au classement, à la ligue interne et à l'équilibreur ; exploits, "
 "badges et progression s'additionnent sur tous les comptes."
+msgstr ""
+
+msgid "Le compte principal sert pour le rôle de rang et le classement."
 msgstr ""
 
 msgid "Le compte à retirer (facultatif si tu n'en as qu'un)"
@@ -5411,7 +5439,7 @@ msgstr ""
 msgid "Le tag après le # compte de 2 à 5 lettres ou chiffres."
 msgstr ""
 
-msgid "Le tirage est automatique le lundi quand les défis sont actifs ; tu peux le forcer."
+msgid "Le tirage est automatique le lundi quand les défis sont actifs ; vous pouvez le forcer."
 msgstr ""
 
 msgid ""
@@ -5637,6 +5665,9 @@ msgid "Liens"
 msgstr ""
 
 msgid "Lier le compte"
+msgstr ""
+
+msgid "Lier un autre compte"
 msgstr ""
 
 msgid "Lier un compte"
@@ -9044,9 +9075,6 @@ msgstr ""
 msgid "Tous les modes"
 msgstr ""
 
-msgid "Tous ses comptes"
-msgstr ""
-
 msgid "Tout"
 msgstr ""
 
@@ -9444,6 +9472,9 @@ msgid "Voir la page"
 msgstr ""
 
 msgid "Voir la partie"
+msgstr ""
+
+msgid "Voir la progression"
 msgstr ""
 
 msgid "Voir la progression de la communauté"
@@ -9897,10 +9928,6 @@ msgid "contre l'adversaire direct · %(v)s partie%(s)s"
 msgstr ""
 
 msgid "contre le même poste · 2 parties minimum"
-msgstr ""
-
-#, python-format
-msgid "contrôlé %(checked)s"
 msgstr ""
 
 msgid "corrélation"
@@ -10617,6 +10644,10 @@ msgid "moyennes par partie · %(games)s partie%(s)s au format détaillé"
 msgstr ""
 
 msgid "moyennes, tendance et records"
+msgstr ""
+
+#, python-format
+msgid "niv. %(summoner_level)s · flex : %(flex_label)s · mis à jour %(rank_ago)s"
 msgstr ""
 
 msgid "niveau"

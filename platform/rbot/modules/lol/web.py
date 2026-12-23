@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
+from rbot.web.auth import _safe_next
 from rbot.web.deps import flash, form_bool, form_int, redirect, render
 
 from . import elo, logic, ollama
@@ -19,6 +20,11 @@ if TYPE_CHECKING:
     from .module import LolModule
 
 BASE = "/modules/lol"
+
+
+def _back(target: Any, default: str = BASE + "#membres") -> str:
+    val = str(target or "").strip()
+    return val if val.startswith(BASE) and _safe_next(val) else default
 
 
 def _decorate_account(r: dict[str, Any], dd: Any, now: float) -> dict[str, Any]:
@@ -206,6 +212,22 @@ def build_router(module: "LolModule") -> APIRouter:
     async def index(request: Request):
         return render(request, "lol/index.html", **await _context(module))
 
+    @router.get("/member/{user_id}")
+    async def member_detail(request: Request, user_id: str):
+        rows = await module.repo.accounts(user_id)
+        if not rows:
+            flash(request, _("Membre introuvable."), "error")
+            return redirect(BASE + "#membres")
+        now = logic.now_ts()
+        module.dd._ensure_loaded()
+        accs = [_decorate_account(r, module.dd, now) for r in rows]
+        accs.sort(key=lambda r: (0 if r.get("is_main") else 1, str(r.get("riot_id") or "").lower()))
+        hidden_users = await module.repo.hidden_ids()
+        member = dict(accs[0], accounts_list=accs, avatar=_avatar_url(module, user_id),
+                      member_hidden=str(user_id) in hidden_users)
+        return render(request, "lol/member.html", module=module, enabled=await module.is_enabled(),
+                      cfg=await module.get_config(), member=member, next_url=f"{BASE}/member/{user_id}")
+
     # --- réglages ---------------------------------------------------------------------------------
     @router.post("/settings")
     async def save_settings(request: Request):
@@ -357,9 +379,10 @@ def build_router(module: "LolModule") -> APIRouter:
         form = await request.form()
         uid = str(form.get("user_id") or "").strip().strip("<@!>")
         riot_id = str(form.get("riot_id") or "")
+        dest = _back(form.get("next"))
         if not uid.isdigit():
             flash(request, _("Choisis un membre (ou saisis son identifiant Discord)."), "error")
-            return redirect(BASE + "#membres")
+            return redirect(dest)
         guild = core.guild()
         member = guild.get_member(int(uid)) if guild else None
         try:
@@ -367,10 +390,10 @@ def build_router(module: "LolModule") -> APIRouter:
                                     by=_("tableau de bord"), label=str(form.get("label") or "") or None)
         except Exception as exc:  # noqa: BLE001
             flash(request, _("Liaison impossible : %(error_text)s", error_text=error_text(exc)), "error")
-            return redirect(BASE + "#membres")
+            return redirect(dest)
         await core.db.audit("lol_link", f"{uid} → {row['game_name']}#{row['tag_line']}")
         flash(request, _("Compte %(game_name)s#%(tag_line)s lié.", game_name=row['game_name'], tag_line=row['tag_line']))
-        return redirect(BASE + "#membres")
+        return redirect(dest)
 
     @router.post("/member/{user_id}/unlink")
     async def unlink(request: Request, user_id: str):
@@ -389,19 +412,23 @@ def build_router(module: "LolModule") -> APIRouter:
 
     @router.post("/account/{puuid}/unlink")
     async def unlink_account(request: Request, puuid: str):
+        form = await request.form()
         row = await _own(puuid)
         if not row:
             flash(request, _("Compte introuvable."), "error")
-            return redirect(BASE + "#membres")
+            return redirect(_back(form.get("next")))
         guild = core.guild()
         member = guild.get_member(int(row["user_id"])) if guild and str(row["user_id"]).isdigit() else None
         await module.unlink(row["user_id"], member=member, by=_("tableau de bord"), puuid=puuid)
         await core.db.audit("lol_unlink", f"{row['user_id']} → {row['game_name']}#{row['tag_line']}")
         flash(request, _("Compte %(game_name)s#%(tag_line)s délié.", game_name=row['game_name'], tag_line=row['tag_line']))
-        return redirect(BASE + "#membres")
+        if await module.repo.count_accounts(row["user_id"]) == 0:
+            return redirect(BASE + "#membres")
+        return redirect(_back(form.get("next")))
 
     @router.post("/account/{puuid}/main")
     async def main_account(request: Request, puuid: str):
+        form = await request.form()
         row = await _own(puuid)
         if not row:
             flash(request, _("Compte introuvable."), "error")
@@ -409,11 +436,12 @@ def build_router(module: "LolModule") -> APIRouter:
             await module.set_main(row["user_id"], puuid)
             await core.db.audit("lol_main", f"{row['user_id']} → {row['game_name']}#{row['tag_line']}")
             flash(request, _("%(game_name)s#%(tag_line)s est le compte principal.", game_name=row['game_name'], tag_line=row['tag_line']))
-        return redirect(BASE + "#membres")
+        return redirect(_back(form.get("next")))
 
     @router.post("/member/{user_id}/unhide")
     async def unhide_member(request: Request, user_id: str):
         """Démasque un membre du site public (action explicite, jamais une bascule)."""
+        form = await request.form()
         if not any(str(r["user_id"]) == user_id for r in await module.repo.all()):
             flash(request, _("Membre introuvable."), "error")
         elif user_id not in await module.repo.hidden_ids():
@@ -422,10 +450,11 @@ def build_router(module: "LolModule") -> APIRouter:
             await module.repo.set_hidden(user_id, False)
             await core.db.audit("lol_unhide", user_id)
             flash(request, _("Membre de nouveau visible sur le site public."))
-        return redirect(BASE + "#membres")
+        return redirect(_back(form.get("next")))
 
     @router.post("/account/{puuid}/hide")
     async def hide_account(request: Request, puuid: str):
+        form = await request.form()
         row = await _own(puuid)
         if not row:
             flash(request, _("Compte introuvable."), "error")
@@ -433,7 +462,7 @@ def build_router(module: "LolModule") -> APIRouter:
             hidden = await module.toggle_private(row["user_id"], puuid)
             flash(request, f"{row['game_name']}#{row['tag_line']} : "
                            f"{_("masqué du") if hidden else _("visible sur le")} site public.")
-        return redirect(BASE + "#membres")
+        return redirect(_back(form.get("next")))
 
     @router.post("/account/{puuid}/label")
     async def label_account(request: Request, puuid: str):
@@ -443,14 +472,16 @@ def build_router(module: "LolModule") -> APIRouter:
             flash(request, _("Compte introuvable."), "error")
         else:
             flash(request, _("Étiquette enregistrée."))
-        return redirect(BASE + "#membres")
+        return redirect(_back(form.get("next")))
 
     @router.post("/account/{puuid}/refresh")
     async def refresh_account(request: Request, puuid: str):
+        form = await request.form()
+        dest = _back(form.get("next"))
         row = await _own(puuid)
         if not row:
             flash(request, _("Compte introuvable."), "error")
-            return redirect(BASE + "#membres")
+            return redirect(dest)
         try:
             summ = await module.riot.summoner(row["puuid"], row["platform"])
             if summ:
@@ -460,18 +491,20 @@ def build_router(module: "LolModule") -> APIRouter:
             await module.sync_member_roles(row)
         except Exception as exc:  # noqa: BLE001
             flash(request, _("Mise à jour impossible : %(error_text)s", error_text=error_text(exc)), "error")
-            return redirect(BASE + "#membres")
+            return redirect(dest)
         new = await module.repo.by_puuid(puuid)
         flash(request, f"{new['game_name']}#{new['tag_line']} : "
                        f"{logic.format_rank(new.get('solo_tier'), new.get('solo_division'), new.get('solo_lp'))}.")
-        return redirect(BASE + "#membres")
+        return redirect(dest)
 
     @router.post("/account/{puuid}/repair")
     async def repair_account(request: Request, puuid: str):
+        form = await request.form()
+        dest = _back(form.get("next"))
         row = await _own(puuid)
         if not row:
             flash(request, _("Compte introuvable."), "error")
-            return redirect(BASE + "#membres")
+            return redirect(dest)
         new = await module.repair_account(row, force=True)
         cur = await module.repo.by_puuid(new or puuid)
         if new:
@@ -480,8 +513,8 @@ def build_router(module: "LolModule") -> APIRouter:
             flash(request, _("%(game_name)s#%(tag_line)s : Riot ID introuvable, le membre doit re-lier le compte.", game_name=cur['game_name'], tag_line=cur['tag_line']),
                   "error")
         else:
-            flash(request, _("Aucune réparation nécessaire (ou Riot indisponible : réessaie plus tard)."))
-        return redirect(BASE + "#membres")
+            flash(request, _("Aucune réparation nécessaire (ou Riot indisponible : réessayez plus tard)."))
+        return redirect(dest)
 
     @router.post("/backfill/toggle")
     async def backfill_toggle(request: Request):
@@ -501,10 +534,12 @@ def build_router(module: "LolModule") -> APIRouter:
 
     @router.post("/member/{user_id}/refresh")
     async def refresh(request: Request, user_id: str):
+        form = await request.form()
+        dest = _back(form.get("next"))
         rows = await module.repo.accounts(user_id)
         if not rows:
             flash(request, _("Membre introuvable."), "error")
-            return redirect(BASE + "#membres")
+            return redirect(dest)
         try:
             for row in rows:
                 summ = await module.riot.summoner(row["puuid"], row["platform"])
@@ -515,14 +550,15 @@ def build_router(module: "LolModule") -> APIRouter:
             await module.sync_member_roles(rows[0])
         except Exception as exc:  # noqa: BLE001
             flash(request, _("Mise à jour impossible : %(error_text)s", error_text=error_text(exc)), "error")
-            return redirect(BASE + "#membres")
+            return redirect(dest)
         new = await module.repo.get(user_id)
         flash(request, f"{new.get('display_name') or new['game_name']} : "
                        f"{logic.format_rank(new.get('solo_tier'), new.get('solo_division'), new.get('solo_lp'))}.")
-        return redirect(BASE + "#membres")
+        return redirect(dest)
 
     @router.post("/member/{user_id}/notify")
     async def notify(request: Request, user_id: str):
+        form = await request.form()
         row = await module.repo.get(user_id)
         if not row:
             flash(request, _("Membre introuvable."), "error")
@@ -530,7 +566,7 @@ def build_router(module: "LolModule") -> APIRouter:
             await module.set_notify(user_id, not row.get("notify"))
             who = row.get("display_name") or row["game_name"]
             flash(request, _("Récaps coupés pour %(name)s.", name=who) if row.get("notify") else _("Récaps activés pour %(name)s.", name=who))
-        return redirect(BASE + "#membres")
+        return redirect(_back(form.get("next")))
 
     @router.post("/accounts/settings")
     async def accounts_settings(request: Request):
@@ -557,7 +593,7 @@ def build_router(module: "LolModule") -> APIRouter:
             flash(request, _("Rechargement de l'historique lancé : aucune annonce ne sera publiée."))
         else:
             flash(request, _("Un rechargement est déjà en cours."), "error")
-        return redirect(BASE + "#historique")
+        return redirect(_back(form.get("next"), BASE + "#historique"))
 
     @router.post("/reload/stop")
     async def reload_stop(request: Request):
@@ -576,7 +612,7 @@ def build_router(module: "LolModule") -> APIRouter:
             flash(request, _("Importation de l'historique lancée : aucune annonce ne sera publiée."))
         else:
             flash(request, _("Une importation est déjà en cours."), "error")
-        return redirect(BASE + "#historique")
+        return redirect(_back(form.get("next"), BASE + "#historique"))
 
     @router.post("/import/stop")
     async def import_stop(request: Request):
