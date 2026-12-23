@@ -18,7 +18,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from rbot import home as home_page, i18n
 from rbot.core import Core
 from rbot.i18n import _
-from rbot.web import auth, icons, logins, nav, search, security, setup
+from rbot.web import auth, community, icons, logins, nav, search, security, setup
 from rbot.web.deps import AccessDenied, LoginRequired, flash, get_core, redirect, render, require_login
 
 log = logging.getLogger("rbot.web")
@@ -114,6 +114,7 @@ def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
 
     if not public_only:
         _mount_dashboard(app, core, limiter)
+    app.include_router(community.build_public_router(core))
 
     for module in core.modules.values():
         try:
@@ -246,6 +247,7 @@ def _mount_dashboard(app: FastAPI, core: Core, limiter: security.Limiter) -> Non
     app.include_router(auth.build_router())
     app.include_router(setup.build_router())
     app.include_router(logins.build_router())
+    app.include_router(community.build_admin_router(core))
 
     @app.get("/", dependencies=[Depends(require_login)])
     async def home(request: Request):

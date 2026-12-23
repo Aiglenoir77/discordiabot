@@ -281,7 +281,7 @@ NAMES = ["Aurore", "Basile", "Capucine", "Dorian", "Eloïse", "Fabien", "Gaspard
 
 DEMO_TEXT: dict[str, dict[str, Any]] = {
     "fr": {
-        "guild": "Communauté Démo", "text": ["annonces", "règlement", "général", "entraide", "recherche-de-groupe", "partage-créatif",
+        "guild": "Communauté Démo", "community_tagline": "Serveur de démonstration hors ligne : soirées de jeu, classements et événements.", "text": ["annonces", "règlement", "général", "entraide", "recherche-de-groupe", "partage-créatif",
                                              "journal"],
         "voice": ["Salon commun", "Squad de Lila", "Squad de Maël", "Concentration"], "cats": ["Informations", "Discussions", "Vocal"],
         "roles": ["Membre", "Habitué", "Vétéran", "Animation", "Modération", "Administration", "DiscordiaBot"],
@@ -316,7 +316,7 @@ DEMO_TEXT: dict[str, dict[str, Any]] = {
                     ("message_delete", "Message supprimé dans #entraide"), ("automod", "Lien non autorisé retiré dans #général")],
     },
     "en": {
-        "guild": "Demo Community", "text": ["announcements", "rules", "general", "help", "looking-for-group", "creative-corner", "logs"],
+        "guild": "Demo Community", "community_tagline": "Offline demo server: game sessions, leaderboards and community events.", "text": ["announcements", "rules", "general", "help", "looking-for-group", "creative-corner", "logs"],
         "voice": ["Lounge", "Lila's squad", "Maël's squad", "Focus"], "cats": ["Information", "Chat", "Voice"],
         "roles": ["Member", "Regular", "Veteran", "Events", "Moderation", "Administration", "DiscordiaBot"],
         "shop": [("Patron role", "A role shown in the member list", "role", 2500, "💎"),
@@ -458,7 +458,16 @@ async def seed_dashboard(core: Any, lang: str = "fr", now: float | None = None, 
         await core.modules["levels"].update_config(
             rewards=[{"level": 5, "role_id": str(BASE_ID + 501)}, {"level": 15, "role_id": str(BASE_ID + 502)}])
 
+    from rbot.web import community as _community
+    await _community.set_config(core, {
+        "enabled": True,
+        "tagline": t["community_tagline"],
+        "show_stats": True, "show_sessions": True, "show_giveaways": True,
+        "show_levels": True, "show_economy": True, "show_links": True,
+    })
+
     if "economy" in core.modules:
+        await core.modules["economy"].update_config(public_enabled=True)
         for i, n in people:
             av = f"https://cdn.discordapp.com/avatars/{uid(i)}/x.png" if avatar_urls else ""
             await add("economy_wallets", user_id=str(uid(i)), username=n, avatar_url=av,

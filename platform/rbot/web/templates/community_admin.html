@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _("Page publique") }} · {{ brand_name }}{% endblock %}
+{% block content %}
+{% call ui.page_header("globe", _("Page publique"), _("Vitrine sans connexion présentant ce que vous choisissez de montrer : sessions à venir, classements et événements.")) %}
+  <span class="badge {{ 'ok' if cfg.enabled else '' }}">{{ _("Active") if cfg.enabled else _("Désactivée") }}</span>
+  {% if cfg.enabled %}<a class="btn small primary" href="/public" target="_blank" rel="noopener noreferrer">{{ _("Ouvrir la page") }}</a>{% endif %}
+{% endcall %}
+
+<form method="post" action="/community" autocomplete="off">
+  <section class="card">
+    <h2>{{ _("Publication") }}</h2>
+    {{ ui.toggle_row("enabled", cfg.enabled, _("Activer la page publique (/public)"), _("Désactivée par défaut. Aucun identifiant Discord, salon privé ou membre masqué n'y figure.")) }}
+    <div class="set-row">
+      <label class="tx" for="f-tagline"><b>{{ _("Présentation courte") }}</b><small>{{ _("Phrase affichée sous le nom de la communauté (180 caractères max).") }}</small></label>
+      <input name="tagline" id="f-tagline" class="ctl" maxlength="180" value="{{ cfg.tagline }}" placeholder="{{ _('Serveur de jeu, soirées entre amis et tournois.') }}">
+    </div>
+    <div class="set-row">
+      <label class="tx" for="f-invite"><b>{{ _("Lien d'invitation Discord (facultatif)") }}</b><small>{{ _("Ex. https://discord.gg/monserveur. Laissez vide pour ne pas afficher de bouton Rejoindre.") }}</small></label>
+      <input name="invite_url" id="f-invite" class="ctl" maxlength="120" value="{{ cfg.invite_url }}" placeholder="https://discord.gg/…">
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="list-head"><div><h2>{{ _("Éléments affichés") }}</h2><p>{{ _("Chaque bloc n'apparaît que si le module correspondant est actif.") }}</p></div></div>
+    {{ ui.toggle_row("show_sessions", cfg.show_sessions, _("Prochaines sessions de jeu"), _("Jeu, titre, horaire et places disponibles des sessions prévues ou en cours.") ~ ("" if "sessions" in enabled_mods else _(" (module Sessions inactif)"))) }}
+    {{ ui.toggle_row("show_giveaways", cfg.show_giveaways, _("Giveaways en cours"), _("Lot à gagner, nombre de participants et fin prévue.") ~ ("" if "giveaways" in enabled_mods else _(" (module Giveaways inactif)"))) }}
+    {{ ui.toggle_row("show_levels", cfg.show_levels, _("Classement XP (top 5)"), _("Les 5 membres les plus actifs et un lien vers /public/levels.") ~ ("" if "levels" in enabled_mods else _(" (module Niveaux inactif)"))) }}
+    {{ ui.toggle_row("show_economy", cfg.show_economy, _("Classement économie (top 5)"), _("Visible seulement si le classement public de l'économie est lui aussi activé.") ~ ("" if econ_public else _(" (classement public inactif dans Économie)"))) }}
+    {{ ui.toggle_row("show_stats", cfg.show_stats, _("Activité de la semaine"), _("Volume global de messages et temps en vocal des 7 derniers jours.") ~ ("" if "stats" in enabled_mods else _(" (module Statistiques inactif)"))) }}
+    {{ ui.toggle_row("show_links", cfg.show_links, _("Liens vers les autres pages publiques"), _("Cartes vers les pages publiques actives (classement XP, économie, jeux…).")) }}
+    <div class="form-footer"><button class="btn primary">{{ _("Enregistrer") }}</button></div>
+  </section>
+</form>
+{% endblock %}
