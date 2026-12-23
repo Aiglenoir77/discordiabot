@@ -2000,6 +2000,9 @@ msgstr "Analysis of %(v)s community game%(s)s with %(name)s. Observed correlatio
 msgid "Analyse de %(who)s"
 msgstr "%(who)s analysis"
 
+msgid "Analyse de votre question…"
+msgstr "Analyzing your question…"
+
 msgid "Analyse des chronologies indisponible pour l'instant."
 msgstr "Timeline analysis unavailable for now."
 
@@ -3605,6 +3608,9 @@ msgstr "How it works"
 msgid "Comment ça se remplit."
 msgstr "How it fills in."
 
+msgid "Comment évoluent mes performances récentes ?"
+msgstr "How has my recent performance been trending?"
+
 msgid "Communauté"
 msgstr "Community"
 
@@ -3929,6 +3935,12 @@ msgstr "Request sent…"
 
 msgid "Demande introuvable."
 msgstr "Request not found."
+
+msgid "Demander"
+msgstr "Ask"
+
+msgid "Demandez à vos statistiques"
+msgstr "Ask your statistics"
 
 msgid "Depuis le début du suivi"
 msgstr "Since tracking began"
@@ -4507,6 +4519,9 @@ msgstr "Indicative estimate, details in the “Win probability” tab."
 
 msgid "Europe Nord & Est (EUNE)"
 msgstr "Europe Nordic & East (EUNE)"
+
+msgid "Ex. : pourquoi mon winrate baisse ou quel est mon meilleur axe ?"
+msgstr "E.g.: why is my winrate dropping or what is my best axis?"
 
 msgid "Exploit marquant de la semaine."
 msgstr "Standout feat of the week."
@@ -5407,6 +5422,13 @@ msgstr "The free rotation is not available for now."
 
 msgid "La rotation gratuite sera enregistrée dès le prochain mardi."
 msgstr "The free rotation will be recorded from next Tuesday."
+
+msgid ""
+"La réponse n'a pas pu être vérifiée : les chiffres du texte ne correspondaient pas à vos statistiques. Reformulez "
+"votre question ou fiez-vous aux chiffres de la page."
+msgstr ""
+"The answer could not be verified: numbers in the text did not match your statistics. Rephrase your question or rely "
+"on the figures on the page."
 
 msgid "La saison se calcule"
 msgstr "The season is computed"
@@ -6397,6 +6419,13 @@ msgstr "Modified in the latest patch "
 msgid "Modifiés au patch %(patch_short)s"
 msgstr "Modified in patch %(patch_short)s"
 
+msgid "Modèle "
+msgstr "Model "
+
+#, python-format
+msgid "Modèle %(model)s — %(ago)s"
+msgstr "Model %(model)s — %(ago)s"
+
 msgid "Modèle de secours"
 msgstr "Fallback model"
 
@@ -6897,6 +6926,9 @@ msgstr "Open the evening"
 
 msgid "Ouvrir le classement"
 msgstr "Open the leaderboard"
+
+msgid "Où dois-je progresser en priorité ?"
+msgstr "Where should I focus on improving first?"
 
 msgid "Où vous faites le plus de kills"
 msgstr "Where you get the most kills"
@@ -7669,6 +7701,9 @@ msgstr "Attack range"
 msgid "Poser et acheter plus de balises de contrôle, et nettoyer celles de l'adversaire avant les objectifs."
 msgstr "Place and buy more control wards, and clear the opponent's before objectives."
 
+msgid "Posez une question courte sur vos statistiques (entre 3 et 180 caractères)."
+msgstr "Ask a short question about your statistics (between 3 and 180 characters)."
+
 #, python-format
 msgid "Position : %(rank)s sur %(of)s ; note %(me)s"
 msgstr "Position: %(rank)s out of %(of)s; score %(me)s"
@@ -7978,8 +8013,23 @@ msgstr "When a member starts a match. The message is edited with the result at t
 msgid "Quatre champions d'affilée"
 msgstr "Four champions in a row"
 
+msgid "Quel champion me réussit le mieux ici ?"
+msgstr "Which champion works best for me here?"
+
+msgid "Quel est mon point fort principal ?"
+msgstr "What is my main strength?"
+
 msgid "Quel poste cherches-tu pour le Clash ?"
 msgstr "Which position are you looking for in Clash?"
+
+msgid "Question envoyée au coach…"
+msgstr "Question sent to the coach…"
+
+msgid "Question sur vos statistiques"
+msgstr "Question about your statistics"
+
+msgid "Questions suggérées"
+msgstr "Suggested questions"
 
 #, python-format
 msgid "Qui joue %(name)s ?"
@@ -8153,6 +8203,9 @@ msgid ""
 msgstr ""
 "Automatic rewording of the page's figures: it can be wrong and explains nothing. The figures on the page remain the "
 "reference."
+
+msgid "Reformulation automatique des chiffres de la page : les statistiques affichées restent la référence."
+msgstr "Automatic rewording of the figures on this page: the displayed statistics remain the reference."
 
 msgid ""
 "Reformulation automatique des données de la fiche : elle peut se tromper et n'explique rien. La fiche reste la "
@@ -8576,6 +8629,9 @@ msgstr "Solo rank distribution: %(desc)s"
 
 msgid "Répartition par poste"
 msgstr "Breakdown by position"
+
+msgid "Réponse indisponible."
+msgstr "Answer unavailable."
 
 msgid "Réservé aux modérateurs."
 msgstr "Moderators only."
@@ -11415,6 +11471,9 @@ msgstr "then"
 
 msgid "quand la chronologie existe"
 msgstr "when the timeline exists"
+
+msgid "question courte sur les chiffres affichés"
+msgstr "short question on the displayed figures"
 
 msgid "rappel 1 h avant la fin des inscriptions"
 msgstr "reminder 1 h before registration closes"
