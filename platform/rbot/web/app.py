@@ -18,7 +18,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from rbot import home as home_page, i18n
 from rbot.core import Core
 from rbot.i18n import _
-from rbot.web import auth, icons, logins, nav, security, setup
+from rbot.web import auth, icons, logins, nav, search, security, setup
 from rbot.web.deps import AccessDenied, LoginRequired, flash, get_core, redirect, render, require_login
 
 log = logging.getLogger("rbot.web")
@@ -258,6 +258,13 @@ def _mount_dashboard(app: FastAPI, core: Core, limiter: security.Limiter) -> Non
         return render(request, "home.html", guild=core.guild(), home=content, max_tasks=home_page.MAX_TASKS,
                       setup_steps=await setup.pending(core, request) if manager else None,
                       changes=await home_page.team_changes(core) if manager else [])
+
+    @app.get("/search.json", dependencies=[Depends(require_login)])
+    async def search_index(request: Request):
+        return JSONResponse(
+            search.items(core, request.state.allowed, request.state.enabled, request.state.user),
+            headers={"Cache-Control": "no-store"},
+        )
 
     @app.get("/extensions", dependencies=[Depends(require_login)])
     async def extensions(request: Request, groupe: str = ""):

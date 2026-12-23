@@ -288,6 +288,134 @@
     if (img.complete && !img.naturalWidth && img.currentSrc) useInitial(img);
   });
 
+  /* --- Recherche rapide (Ctrl+K / Cmd+K / bouton) ---------------------------- */
+  const searchDlg = document.getElementById("rbot-search");
+  if (searchDlg) {
+    const inp = document.getElementById("rbot-search-input");
+    const list = document.getElementById("rbot-search-list");
+    const empty = document.getElementById("rbot-search-empty");
+    const kbd = document.querySelector(".nav-search kbd");
+    if (kbd && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) kbd.textContent = "⌘K";
+    const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    let index = null, loading = null, active = 0;
+
+    const loadIndex = () => {
+      if (index) return Promise.resolve(index);
+      if (!loading) {
+        loading = fetch("/search.json", { credentials: "same-origin" })
+          .then((r) => (r.ok ? r.json() : []))
+          .then((data) => { index = Array.isArray(data) ? data : []; return index; })
+          .catch(() => []);
+      }
+      return loading;
+    };
+
+    const makeIcon = (item) => {
+      const span = document.createElement("span");
+      span.className = "ico";
+      span.setAttribute("aria-hidden", "true");
+      if (item.path) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "i");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", item.path);
+        svg.appendChild(p);
+        span.appendChild(svg);
+      } else {
+        span.textContent = item.emoji || "•";
+      }
+      return span;
+    };
+
+    const setActive = (idx) => {
+      const links = [...list.querySelectorAll("a")];
+      if (!links.length) { active = 0; return; }
+      active = (idx + links.length) % links.length;
+      links.forEach((a, i) => a.setAttribute("aria-selected", i === active ? "true" : "false"));
+      links[active].scrollIntoView({ block: "nearest" });
+    };
+
+    const renderResults = (query) => {
+      if (!index) return;
+      const terms = norm(query).trim().split(/\s+/).filter(Boolean);
+      let hits;
+      if (!terms.length) {
+        hits = index.slice(0, 14);
+      } else {
+        const scored = [];
+        for (const it of index) {
+          const titleN = norm(it.title);
+          const hay = titleN + " " + norm(it.hint) + " " + norm(it.keywords);
+          if (!terms.every((t) => hay.includes(t))) continue;
+          const score = terms.every((t) => titleN.includes(t)) ? (titleN.startsWith(terms[0]) ? 0 : 1) : 2;
+          scored.push([score, it]);
+        }
+        scored.sort((a, b) => a[0] - b[0]);
+        hits = scored.slice(0, 16).map((s) => s[1]);
+      }
+      list.textContent = "";
+      empty.hidden = hits.length > 0;
+      hits.forEach((it, i) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = it.url;
+        a.setAttribute("role", "option");
+        a.setAttribute("aria-selected", i === 0 ? "true" : "false");
+        a.appendChild(makeIcon(it));
+        const t = document.createElement("span");
+        t.className = "sr-title";
+        t.textContent = it.title;
+        a.appendChild(t);
+        if (it.hint) {
+          const h = document.createElement("span");
+          h.className = "sr-hint";
+          h.textContent = it.hint;
+          a.appendChild(h);
+        }
+        a.addEventListener("click", () => searchDlg.close());
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      active = 0;
+    };
+
+    const openSearch = async () => {
+      if (searchDlg.open) return;
+      searchDlg.showModal();
+      inp.value = "";
+      await loadIndex();
+      renderResults("");
+      inp.focus();
+    };
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-search-open]")) openSearch();
+      else if (e.target.closest("[data-search-close]")) searchDlg.close();
+    });
+    searchDlg.addEventListener("click", (e) => { if (e.target === searchDlg) searchDlg.close(); });
+    inp.addEventListener("input", () => renderResults(inp.value));
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === "Enter") {
+        const cur = list.querySelectorAll("a")[active];
+        if (cur) { e.preventDefault(); searchDlg.close(); location.href = cur.getAttribute("href"); }
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (searchDlg.open) searchDlg.close(); else openSearch();
+      } else if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const el = document.activeElement;
+        if (el && (el.matches("input, textarea, select") || el.isContentEditable)) return;
+        e.preventDefault();
+        openSearch();
+      }
+    });
+  }
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => init());
   else init();
   window.rbotFluidInit = init;

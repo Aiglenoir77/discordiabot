@@ -66,6 +66,10 @@ msgid "%(ready)s étapes prêtes sur %(total)s"
 msgstr "%(ready)s of %(total)s steps ready"
 
 #, python-format
+msgid "%(section)s · inactif"
+msgstr "%(section)s · inactive"
+
+#, python-format
 msgid "%(who)s a activé %(module)s"
 msgstr "%(who)s turned on %(module)s"
 
@@ -115,6 +119,9 @@ msgstr "(not installed)"
 msgid "18 à 20 chiffres"
 msgstr "18 to 20 digits"
 
+msgid "Abonnements YouTube, Twitch et RSS"
+msgstr "YouTube, Twitch and RSS feeds"
+
 msgid "Accueil"
 msgstr "Home"
 
@@ -145,8 +152,8 @@ msgid "Accès réservé au staff"
 msgstr "Staff only"
 
 msgid ""
-"Accès réservé au staff : votre compte n'a aucun droit sur le tableau de bord. Demandez à un administrateur "
-"de vous en donner."
+"Accès réservé au staff : votre compte n'a aucun droit sur le tableau de bord. Demandez à un "
+"administrateur de vous en donner."
 msgstr "Staff only: your account has no rights on the dashboard. Ask an administrator to grant you some."
 
 msgid "Actif"
@@ -174,7 +181,9 @@ msgid "Activer le module"
 msgstr "Enable the module"
 
 msgid "Activez Server Members Intent et Message Content Intent (rubrique Bot du portail), puis redémarrez le bot."
-msgstr "Turn on Server Members Intent and Message Content Intent (Bot section of the portal), then restart the bot."
+msgstr ""
+"Turn on Server Members Intent and Message Content Intent (Bot section of the portal), then restart the "
+"bot."
 
 msgid "Activez ce dont votre serveur a besoin. Seules les extensions actives apparaissent dans le menu."
 msgstr "Turn on what your server needs. Only active extensions appear in the menu."
@@ -219,8 +228,8 @@ msgid ""
 "Affiché sur l'accueil et les pages publiques (League of Legends, niveaux, économie). Vide : le nom du "
 "serveur Discord."
 msgstr ""
-"Shown on the home page and the public pages (League of Legends, levels, economy). Empty: the Discord server"
-" name."
+"Shown on the home page and the public pages (League of Legends, levels, economy). Empty: the Discord "
+"server name."
 
 msgid "Ajouter des réactions"
 msgstr "Add Reactions"
@@ -237,11 +246,26 @@ msgstr "Add channel"
 msgid "Ajouter un accès"
 msgstr "Add access"
 
+msgid "Ajouter un anniversaire"
+msgstr "Add a birthday"
+
+msgid "Ajouter un avertissement ou une sanction"
+msgstr "Add a warning or action"
+
 msgid "Ajouter un jeu"
 msgstr "Add a game"
 
+msgid "Aller à un module, un onglet ou un réglage"
+msgstr "Go to a module, tab or setting"
+
+msgid "Aller à un module, un onglet ou un réglage…"
+msgstr "Go to a module, tab or setting…"
+
 msgid "Analyse"
 msgstr "Analytics"
+
+msgid "Annonce et rôle d'anniversaire"
+msgstr "Birthday announcement and role"
 
 msgid "Annuler la modification"
 msgstr "Cancel editing"
@@ -257,6 +281,9 @@ msgstr "No dashboard access"
 
 msgid "Aucun module installé"
 msgstr "No module installed"
+
+msgid "Aucun résultat."
+msgstr "No results."
 
 msgid "Aucun rôle"
 msgstr "No role"
@@ -274,8 +301,8 @@ msgid ""
 "Aucune méthode de connexion n'est disponible : configurer Discord (DISCORD_CLIENT_ID / "
 "DISCORD_CLIENT_SECRET) ou activer le mot de passe."
 msgstr ""
-"No sign-in method is available: configure Discord (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET) or enable the"
-" password."
+"No sign-in method is available: configure Discord (DISCORD_CLIENT_ID / DISCORD_CLIENT_SECRET) or enable "
+"the password."
 
 msgid "Aucune pour le moment."
 msgstr "None yet."
@@ -295,11 +322,23 @@ msgstr "With the password"
 msgid "Bannir des membres"
 msgstr "Ban Members"
 
+msgid "Banque de questions du défi"
+msgstr "Daily quiz question bank"
+
+msgid "Bibliothèque audio"
+msgstr "Audio library"
+
 msgid "Bot connecté"
 msgstr "Bot online"
 
 msgid "Bot hors ligne"
 msgstr "Bot offline"
+
+msgid "Boutique et articles"
+msgstr "Shop and items"
+
+msgid "Calendrier des anniversaires"
+msgstr "Birthday calendar"
 
 #, python-format
 msgid "Ce compte Discord n'est pas membre du serveur %(server)s."
@@ -344,11 +383,26 @@ msgstr "Choose a staff-only channel: the bot records arrivals, sanctions and err
 msgid "Cinq mots de passe incorrects bloquent une adresse pendant 15 minutes."
 msgstr "Five wrong passwords block an address for 15 minutes."
 
+msgid "Classement XP"
+msgstr "XP leaderboard"
+
+msgid "Classements d'activité"
+msgstr "Activity rankings"
+
+msgid "Clés Twitch et intervalle des alertes"
+msgstr "Twitch keys and alert interval"
+
+msgid "Coach IA et maintenance LoL"
+msgstr "AI coach and LoL maintenance"
+
 msgid "Cochez au moins un module (ou « Tous les modules »)."
 msgstr "Tick at least one module (or “All modules”)."
 
 msgid "Code source (AGPL-3.0)"
 msgstr "Source code (AGPL-3.0)"
+
+msgid "Commandes personnalisées"
+msgstr "Custom commands"
 
 msgid "Comment vous et votre équipe ouvrez cette page."
 msgstr "How you and your team open this page."
@@ -413,6 +467,18 @@ msgstr "Fix on Discord"
 
 msgid "Créer des fils publics"
 msgstr "Create Public Threads"
+
+msgid "Créer un message embed"
+msgstr "Create an embed message"
+
+msgid "Créer un message programmé"
+msgstr "Create a scheduled message"
+
+msgid "Créer une commande personnalisée"
+msgstr "Create a custom command"
+
+msgid "Créer une session"
+msgstr "Create a session"
 
 msgid "DISCORD_TOKEN est vide dans .env : le bot ne peut pas démarrer."
 msgstr "DISCORD_TOKEN is empty in .env: the bot cannot start."
@@ -541,11 +607,29 @@ msgstr "Optional"
 msgid "Facultatif, mais pratique : chacun se connecte avec son compte, sans mot de passe partagé."
 msgstr "Optional but handy: everyone signs in with their own account, with no shared password."
 
+msgid "Fermer"
+msgstr "Close"
+
 msgid "Filtrer par rubrique"
 msgstr "Filter by section"
 
 msgid "Filtrer par résultat"
 msgstr "Filter by result"
+
+msgid "Filtres AutoMod"
+msgstr "AutoMod filters"
+
+msgid "Gains d'XP et annonces"
+msgstr "XP gains and announcements"
+
+msgid "Gains et simulateur"
+msgstr "Earnings and simulator"
+
+msgid "Giveaways en cours"
+msgstr "Running giveaways"
+
+msgid "Graphiques d'activité"
+msgstr "Activity charts"
 
 msgid "Gérer les messages"
 msgstr "Manage Messages"
@@ -558,6 +642,18 @@ msgstr "Manage Channels"
 
 msgid "Historique"
 msgstr "History"
+
+msgid "Historique de modération"
+msgstr "Moderation history"
+
+msgid "Historique des envois programmés"
+msgstr "Scheduled send history"
+
+msgid "Historique des giveaways"
+msgstr "Giveaway history"
+
+msgid "Hubs vocaux"
+msgstr "Voice hubs"
 
 msgid "Id du rôle"
 msgstr "Role ID"
@@ -604,8 +700,17 @@ msgstr "Invite the bot"
 msgid "Jeux"
 msgstr "Games"
 
+msgid "Jeux enregistrés"
+msgstr "Saved games"
+
 msgid "Journal"
 msgstr "Log"
+
+msgid "Journal AutoMod"
+msgstr "AutoMod log"
+
+msgid "Journal de l'équipe"
+msgstr "Team log"
 
 msgid "Journal du serveur"
 msgstr "Server log"
@@ -627,19 +732,19 @@ msgstr "Discord sign-in is not configured: use the password."
 
 #, python-format
 msgid ""
-"La connexion avec Discord n'est pas prête : PUBLIC_URL vaut %(url)s, une adresse qui ne fonctionne que sur "
-"la machine du bot. Mettez PUBLIC_URL=%(here)s dans .env, puis redémarrez le bot."
+"La connexion avec Discord n'est pas prête : PUBLIC_URL vaut %(url)s, une adresse qui ne fonctionne que "
+"sur la machine du bot. Mettez PUBLIC_URL=%(here)s dans .env, puis redémarrez le bot."
 msgstr ""
-"Discord sign-in is not ready: PUBLIC_URL is %(url)s, an address that only works on the bot's own machine. "
-"Set PUBLIC_URL=%(here)s in .env, then restart the bot."
+"Discord sign-in is not ready: PUBLIC_URL is %(url)s, an address that only works on the bot's own machine."
+" Set PUBLIC_URL=%(here)s in .env, then restart the bot."
 
 #, python-format
 msgid ""
-"La connexion avec Discord n'est pas prête : ajoutez l'adresse %(uri)s dans le portail développeur Discord "
-"(OAuth2, Redirects), puis enregistrez."
+"La connexion avec Discord n'est pas prête : ajoutez l'adresse %(uri)s dans le portail développeur Discord"
+" (OAuth2, Redirects), puis enregistrez."
 msgstr ""
-"Discord sign-in is not ready: add the address %(uri)s in the Discord developer portal (OAuth2, Redirects), "
-"then save."
+"Discord sign-in is not ready: add the address %(uri)s in the Discord developer portal (OAuth2, "
+"Redirects), then save."
 
 msgid "La connexion par mot de passe est désactivée : utilisez Discord."
 msgstr "Password sign-in is disabled: use Discord."
@@ -688,11 +793,16 @@ msgstr "The bot on Discord"
 msgid "Le propriétaire et les administrateurs ont déjà tous les droits."
 msgstr "The owner and administrators already have full access."
 
-msgid "Le rôle du bot est tout en bas : il ne peut donner aucun rôle. Montez-le dans Paramètres du serveur, Rôles."
+msgid ""
+"Le rôle du bot est tout en bas : il ne peut donner aucun rôle. Montez-le dans Paramètres du serveur, "
+"Rôles."
 msgstr "The bot's role is at the very bottom: it cannot give any role. Move it up in Server Settings, Roles."
 
 msgid "Le salon choisi n'existe plus."
 msgstr "The chosen channel no longer exists."
+
+msgid "Lecteur et file d'attente"
+msgstr "Player and queue"
 
 #, python-format
 msgid "Les %(n)s dernières tentatives au plus, la plus récente en premier."
@@ -726,6 +836,9 @@ msgstr "Sign-in link expired or invalid"
 msgid "Lien de connexion expiré ou invalide : relancez la connexion avec Discord."
 msgstr "Sign-in link expired or invalid: start the Discord sign-in again."
 
+msgid "Ligue interne et défis"
+msgstr "Internal league and challenges"
+
 msgid "Lire le guide"
 msgstr "Read the guide"
 
@@ -735,8 +848,26 @@ msgstr "Member"
 msgid "Membres"
 msgstr "Members"
 
+msgid "Membres liés et masqués"
+msgstr "Linked and hidden members"
+
 msgid "Menu"
 msgstr "Menu"
+
+msgid "Message d'arrivée"
+msgstr "Arrival message"
+
+msgid "Message de départ"
+msgstr "Departure message"
+
+msgid "Message privé de bienvenue"
+msgstr "Welcome direct message"
+
+msgid "Messages programmés"
+msgstr "Scheduled messages"
+
+msgid "Mini-jeux et défi du jour"
+msgstr "Mini-games and daily challenge"
 
 msgid "Modifier"
 msgstr "Edit"
@@ -749,8 +880,8 @@ msgid "Module inconnu."
 msgstr "Unknown module."
 
 msgid ""
-"Module tiers non audité : il s'exécute dans le processus du bot avec tous ses droits. N'activez que du code"
-" en qui vous avez confiance."
+"Module tiers non audité : il s'exécute dans le processus du bot avec tous ses droits. N'activez que du "
+"code en qui vous avez confiance."
 msgstr ""
 "Unaudited third-party module: it runs inside the bot's process with all its rights. Only enable code you "
 "trust."
@@ -760,6 +891,9 @@ msgstr "Module to be developed"
 
 msgid "Modules autorisés"
 msgstr "Allowed modules"
+
+msgid "Modèles d'embeds"
+msgstr "Embed templates"
 
 msgid "Mot de passe"
 msgstr "Password"
@@ -772,6 +906,9 @@ msgstr "Wrong password"
 
 msgid "Mot de passe incorrect."
 msgstr "Wrong password."
+
+msgid "Mots interdits et dictionnaires"
+msgstr "Blocked words and dictionaries"
 
 msgid "Navigation"
 msgstr "Navigation"
@@ -788,6 +925,12 @@ msgstr "Community name"
 msgid "Non configurée"
 msgstr "Not configured"
 
+msgid "Nouveau giveaway"
+msgstr "New giveaway"
+
+msgid "Nouveau sondage"
+msgstr "New poll"
+
 msgid "Ouvrir avec le mot de passe"
 msgstr "Open with the password"
 
@@ -802,6 +945,9 @@ msgstr "Open the settings, change them, and enable or disable the module."
 
 msgid "Page réservée aux administrateurs"
 msgstr "Administrators only"
+
+msgid "Panneaux de tickets"
+msgstr "Ticket panels"
 
 msgid "Par"
 msgstr "By"
@@ -827,6 +973,9 @@ msgstr "Bot permissions"
 msgid "Personnes connectées"
 msgstr "People signed in"
 
+msgid "Portefeuilles des membres"
+msgstr "Member wallets"
+
 msgid "Position de son rôle"
 msgstr "Position of its role"
 
@@ -845,6 +994,9 @@ msgstr "Owner"
 msgid "Propriétaire du serveur"
 msgstr "Server owner"
 
+msgid "Préfixe et refus"
+msgstr "Prefix and denials"
+
 #, python-format
 msgid "Préréglage appliqué au rôle %(role)s."
 msgstr "Preset applied to the role %(role)s."
@@ -858,6 +1010,9 @@ msgstr "Ready"
 msgid "Prêt."
 msgstr "Ready."
 
+msgid "Publications d'embeds"
+msgstr "Embed posts"
+
 msgid "Qui peut ouvrir quels modules, et ce qui a été fait depuis le tableau de bord."
 msgstr "Who can open which modules, and what was done from the dashboard."
 
@@ -869,6 +1024,15 @@ msgstr[1] "Who signed in to the dashboard, and from where. Everything is erased 
 
 msgid "Recevoir une copie de tes données (fichier JSON)"
 msgstr "Get a copy of your data (JSON file)"
+
+msgid "Recherche rapide"
+msgstr "Quick search"
+
+msgid "Recherche rapide (Ctrl+K)"
+msgstr "Quick search (Ctrl+K)"
+
+msgid "Rechercher…"
+msgstr "Search…"
 
 #, python-format
 msgid "Redirect URI à déclarer dans le Developer Portal : <code>%(uri)s</code>"
@@ -882,6 +1046,9 @@ msgstr "Refused by Discord"
 
 msgid "Refusées"
 msgstr "Refused"
+
+msgid "Remise à zéro des niveaux"
+msgstr "Reset levels"
 
 msgid "Retirer"
 msgstr "Remove"
@@ -907,8 +1074,29 @@ msgstr "Nothing planned in the next seven days. Sessions, birthdays and schedule
 msgid "Rien ne vous attend"
 msgstr "Nothing needs your attention"
 
+msgid "Règlement et rôle accepté"
+msgstr "Rules and accepted role"
+
 msgid "Réglages"
 msgstr "Settings"
+
+msgid "Réglages des giveaways"
+msgstr "Giveaway settings"
+
+msgid "Réglages des messages programmés"
+msgstr "Scheduled message settings"
+
+msgid "Réglages des salons temporaires"
+msgstr "Temporary channel settings"
+
+msgid "Réglages des sessions"
+msgstr "Session settings"
+
+msgid "Réglages des sondages"
+msgstr "Poll settings"
+
+msgid "Réglages des tickets"
+msgstr "Ticket settings"
 
 msgid "Réglages enregistrés."
 msgstr "Settings saved."
@@ -932,6 +1120,9 @@ msgstr "Incomplete response from Discord: start the sign-in again."
 msgid "Résultat"
 msgstr "Result"
 
+msgid "Rétention des statistiques"
+msgstr "Statistics retention"
+
 msgid "Réussie"
 msgstr "Successful"
 
@@ -941,11 +1132,20 @@ msgstr "Successful"
 msgid "Rôle"
 msgstr "Role"
 
+msgid "Rôle DJ, volume et mode 24/7"
+msgstr "DJ role, volume and 24/7 mode"
+
 msgid "Rôle ou membre"
 msgstr "Role or member"
 
 msgid "Rôle à ajouter"
 msgstr "Role to add"
+
+msgid "Rôles automatiques à l'arrivée"
+msgstr "Automatic roles on arrival"
+
+msgid "Rôles récompenses et carte de rang"
+msgstr "Reward roles and rank card"
 
 msgid "Salon"
 msgstr "Channel"
@@ -962,6 +1162,18 @@ msgstr "Unknown channel."
 msgid "Salon à ajouter"
 msgstr "Channel to add"
 
+msgid "Salons compteurs"
+msgstr "Counter channels"
+
+msgid "Salons du journal"
+msgstr "Log channels"
+
+msgid "Salons temporaires actifs"
+msgstr "Active temporary channels"
+
+msgid "Sanctions automatiques"
+msgstr "Automatic sanctions"
+
 msgid "Se connecter (vocal)"
 msgstr "Connect (voice)"
 
@@ -974,6 +1186,9 @@ msgstr "Sign out"
 msgid "Serveur"
 msgstr "Server"
 
+msgid "Sessions de jeu prévues"
+msgstr "Upcoming game sessions"
+
 msgid "Seul le mot de passe fonctionne : renseigner DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET dans .env."
 msgstr "Only the password works: set DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET in .env."
 
@@ -981,8 +1196,8 @@ msgid "Seuls le propriétaire du serveur et les administrateurs peuvent ouvrir c
 msgstr "Only the server owner and administrators can open this page."
 
 msgid ""
-"Seuls le propriétaire et les administrateurs peuvent ouvrir le tableau de bord. Ajoutez un rôle ci-dessous "
-"ou appliquez le préréglage Modérateur."
+"Seuls le propriétaire et les administrateurs peuvent ouvrir le tableau de bord. Ajoutez un rôle ci-"
+"dessous ou appliquez le préréglage Modérateur."
 msgstr "Only the owner and administrators can open the dashboard. Add a role below or apply the Moderator preset."
 
 msgid "Si vous avez modifié .env, redémarrez le bot. Rechargez ensuite cette page."
@@ -991,14 +1206,28 @@ msgstr "If you changed .env, restart the bot. Then reload this page."
 msgid "Son nom, sa langue et son journal."
 msgstr "Its name, language and log."
 
+msgid "Sondages"
+msgstr "Polls"
+
 msgid "Staff"
 msgstr "Staff"
 
-msgid "Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : rechargez la page après une correction."
+msgid "Stations de radio"
+msgstr "Radio stations"
+
+msgid ""
+"Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : rechargez la page après une "
+"correction."
 msgstr "Follow the steps in order. Every point is checked live: reload the page after a fix."
 
 msgid "Suivi & annonces"
 msgstr "Tracking & announcements"
+
+msgid "Suivi en direct et rôles de rang"
+msgstr "Live tracking and rank roles"
+
+msgid "Tableau de bord"
+msgstr "Dashboard"
 
 msgid "Tableau de bord du serveur, réservé au staff."
 msgstr "Server dashboard, staff only."
@@ -1012,8 +1241,14 @@ msgstr "Finish"
 msgid "Tes données personnelles sur ce serveur"
 msgstr "Your personal data on this server"
 
+msgid "Testeur AutoMod"
+msgstr "AutoMod tester"
+
 msgid "Thème clair / sombre"
 msgstr "Light / dark theme"
+
+msgid "Tickets ouverts"
+msgstr "Open tickets"
 
 msgid "Toujours tous les modules, ainsi que cette page."
 msgstr "Always all modules, plus this page."
@@ -1054,8 +1289,8 @@ msgid ""
 "Un proxy transmet les visites sans être déclaré : les adresses affichées sont les siennes. Ajoutez son "
 "adresse à TRUSTED_PROXY dans .env, puis redémarrez le bot."
 msgstr ""
-"Visits come through a proxy that has not been declared, so the addresses shown are its own. Add its address"
-" to TRUSTED_PROXY in .env, then restart the bot."
+"Visits come through a proxy that has not been declared, so the addresses shown are its own. Add its "
+"address to TRUSTED_PROXY in .env, then restart the bot."
 
 msgid "Un rôle"
 msgstr "A role"
@@ -1073,6 +1308,9 @@ msgstr "An unanswered ticket, a failed message or a broken feed will show up her
 
 msgid "Utiliser le mot de passe de secours"
 msgstr "Use the backup password"
+
+msgid "Validations du règlement"
+msgstr "Rule acceptances"
 
 msgid "Vocal & support"
 msgstr "Voice & support"
@@ -1126,8 +1364,8 @@ msgstr "You choose which events are recorded on the Log page."
 
 #, python-format
 msgid ""
-"Vous utilisez %(here)s, mais PUBLIC_URL vaut %(url)s : Discord renvoie toujours vers cette seconde adresse."
-" Gardez celle que vous ouvrez vraiment."
+"Vous utilisez %(here)s, mais PUBLIC_URL vaut %(url)s : Discord renvoie toujours vers cette seconde "
+"adresse. Gardez celle que vous ouvrez vraiment."
 msgstr ""
 "You are using %(here)s, but PUBLIC_URL is %(url)s: Discord always sends you back to the latter. Keep the "
 "one you actually open."
@@ -1141,6 +1379,12 @@ msgstr "Overview"
 msgid "Vérification impossible pour le moment. L'adresse ci-dessous doit figurer dans OAuth2, Redirects."
 msgstr "Cannot be checked right now. The address below must be listed under OAuth2, Redirects."
 
+msgid "XP boostée"
+msgstr "Boosted XP"
+
+msgid "choisir"
+msgstr "choose"
+
 msgid "donnees"
 msgstr "data"
 
@@ -1149,6 +1393,9 @@ msgstr "erase"
 
 msgid "exporter"
 msgstr "export"
+
+msgid "fermer"
+msgstr "close"
 
 msgid "module tiers"
 msgstr "third-party module"
@@ -1162,6 +1409,9 @@ msgstr "not recorded"
 msgid "ou"
 msgstr "or"
 
+msgid "ouvrir"
+msgstr "open"
+
 msgid "À compléter"
 msgstr "Needs attention"
 
@@ -1173,6 +1423,9 @@ msgstr "To handle"
 
 msgid "À venir"
 msgstr "Coming up"
+
+msgid "Événements du journal"
+msgstr "Log events"
 
 msgid "— aucun —"
 msgstr "— none —"

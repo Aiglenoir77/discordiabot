@@ -16,6 +16,10 @@ Every setting goes through a web interface, on a computer or a phone. There is n
 
 People only see the modules they have access to.
 
+## Quick search
+
+Press `Ctrl+K` (or `⌘K` on Mac, `/`, or the **Search…** button in the menu) to open the quick jump palette. Type a word like "birthday", "DJ role" or "counter" to jump straight to the matching tab or setting. Search only shows pages your account has access to.
+
 ## Choosing your extensions
 
 The **Extensions** page lists every module by section: games, server, community, content, voice and support, analytics. A switch turns each one on or off, and its settings are kept. The menu only shows active extensions.
