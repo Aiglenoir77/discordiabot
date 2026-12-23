@@ -97,4 +97,11 @@ Les commandes suivent la même règle : un membre dont Discord est en anglais vo
 
 ## Pages publiques
 
+<figure class="dx-window" markdown="span">
+[![La page publique de la communauté : prochaines sessions, giveaways, classements et liens actifs.](assets/screens/public-community.webp){ loading=lazy width=2040 height=1275 }](assets/screens/public-community.webp)
+<figcaption>La page publique de la communauté : prochaines sessions, giveaways, classements et liens actifs.</figcaption>
+</figure>
+
+La **Page publique** (`/public`), désactivée par défaut, se règle depuis **Page publique** (`/community`) dans le menu : phrase de présentation, lien d'invitation Discord facultatif et choix des blocs affichés sans données privées.
+
 Le classement des niveaux, celui de l'économie et le site League of Legends se consultent sans connexion. Ils peuvent être servis sur un port séparé, qui ne donne aucun accès au tableau de bord : voir `PUBLIC_PORT` dans la [configuration](configuration.md#site-public).

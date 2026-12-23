@@ -57,6 +57,7 @@ SHOTS: dict[str, tuple[str, str, str]] = {
     "birthdays": ("/modules/birthdays", "calendrier", ""),
     "access": ("/access", "", ""),
     "logins": ("/logins", "", ""),
+    "public-community": ("/public", "", ""),
     "public-levels": ("/public/levels", "", ""),
     "lol-admin": ("/modules/lol", "", ""),
     "lol-home": ("/public/lol", "", ""),
@@ -130,7 +131,7 @@ async def shoot(base: str, out: Path, lang: str, slug: str, only: set[str], them
                 return Math.max(0, ...[...m.children].map(e => e.getBoundingClientRect().bottom)); }""")
             clip = {"x": 0, "y": 0, "width": 1360, "height": min(850, max(560, int(bottom) + 36))}
             shot = Image.open(io.BytesIO(await page.screenshot(clip=clip))).convert("RGB")
-            if name not in ("home", "extensions", "public-levels") and not name.startswith("lol-"):
+            if name not in ("home", "extensions", "public-community", "public-levels") and not name.startswith("lol-"):
                 shot = shot.crop((376, 0, *shot.size))  # sans la barre latérale : le contenu reste lisible dans les pages
             shot.save(out / f"{name}.webp", quality=84, method=6)
             print(f"{name}:{resp.status}", end=" ", flush=True)

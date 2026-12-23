@@ -129,7 +129,7 @@ L'avantage de la maison, de 0 à 20 %, vaut 3 % au départ. Vous pouvez limiter 
 ## Sondages
 
 <figure class="dx-window" markdown="span">
-[![Le détail d'un sondage en cours.](../assets/screens/poll-detail.webp){ loading=lazy width=1664 height=1004 }](../assets/screens/poll-detail.webp)
+[![Le détail d'un sondage en cours.](../assets/screens/poll-detail.webp){ loading=lazy width=1664 height=879 }](../assets/screens/poll-detail.webp)
 <figcaption>Le détail d'un sondage en cours.</figcaption>
 </figure>
 
