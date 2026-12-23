@@ -16,6 +16,10 @@ Tous les réglages passent par une interface web, sur ordinateur comme sur tél�
 
 Chaque personne ne voit que les modules auxquels elle a accès.
 
+## Recherche rapide
+
+Appuyez sur `Ctrl+K` (ou `⌘K` sur Mac, `/` ou le bouton **Rechercher…** du menu) pour ouvrir la palette d'accès rapide. Tapez un mot comme « anniversaire », « rôle DJ » ou « compteur » pour ouvrir directement l'onglet ou le réglage voulu. La recherche ne montre que les pages auxquelles votre compte a accès.
+
 ## Choisir ses extensions
 
 La page **Extensions** présente tous les modules, rangés par rubrique : jeux, serveur, communauté, contenu, vocal et support, analyse. Un interrupteur active ou coupe chacun d'eux, et ses réglages restent enregistrés. Le menu ne montre que les extensions actives.

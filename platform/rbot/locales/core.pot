@@ -64,6 +64,10 @@ msgid "%(ready)s étapes prêtes sur %(total)s"
 msgstr ""
 
 #, python-format
+msgid "%(section)s · inactif"
+msgstr ""
+
+#, python-format
 msgid "%(who)s a activé %(module)s"
 msgstr ""
 
@@ -111,6 +115,9 @@ msgid "(non installé)"
 msgstr ""
 
 msgid "18 à 20 chiffres"
+msgstr ""
+
+msgid "Abonnements YouTube, Twitch et RSS"
 msgstr ""
 
 msgid "Accueil"
@@ -233,10 +240,25 @@ msgstr ""
 msgid "Ajouter un accès"
 msgstr ""
 
+msgid "Ajouter un anniversaire"
+msgstr ""
+
+msgid "Ajouter un avertissement ou une sanction"
+msgstr ""
+
 msgid "Ajouter un jeu"
 msgstr ""
 
+msgid "Aller à un module, un onglet ou un réglage"
+msgstr ""
+
+msgid "Aller à un module, un onglet ou un réglage…"
+msgstr ""
+
 msgid "Analyse"
+msgstr ""
+
+msgid "Annonce et rôle d'anniversaire"
 msgstr ""
 
 msgid "Annuler la modification"
@@ -252,6 +274,9 @@ msgid "Aucun droit sur le tableau de bord"
 msgstr ""
 
 msgid "Aucun module installé"
+msgstr ""
+
+msgid "Aucun résultat."
 msgstr ""
 
 msgid "Aucun rôle"
@@ -289,10 +314,22 @@ msgstr ""
 msgid "Bannir des membres"
 msgstr ""
 
+msgid "Banque de questions du défi"
+msgstr ""
+
+msgid "Bibliothèque audio"
+msgstr ""
+
 msgid "Bot connecté"
 msgstr ""
 
 msgid "Bot hors ligne"
+msgstr ""
+
+msgid "Boutique et articles"
+msgstr ""
+
+msgid "Calendrier des anniversaires"
 msgstr ""
 
 #, python-format
@@ -338,10 +375,25 @@ msgstr ""
 msgid "Cinq mots de passe incorrects bloquent une adresse pendant 15 minutes."
 msgstr ""
 
+msgid "Classement XP"
+msgstr ""
+
+msgid "Classements d'activité"
+msgstr ""
+
+msgid "Clés Twitch et intervalle des alertes"
+msgstr ""
+
+msgid "Coach IA et maintenance LoL"
+msgstr ""
+
 msgid "Cochez au moins un module (ou « Tous les modules »)."
 msgstr ""
 
 msgid "Code source (AGPL-3.0)"
+msgstr ""
+
+msgid "Commandes personnalisées"
 msgstr ""
 
 msgid "Comment vous et votre équipe ouvrez cette page."
@@ -406,6 +458,18 @@ msgid "Corriger sur Discord"
 msgstr ""
 
 msgid "Créer des fils publics"
+msgstr ""
+
+msgid "Créer un message embed"
+msgstr ""
+
+msgid "Créer un message programmé"
+msgstr ""
+
+msgid "Créer une commande personnalisée"
+msgstr ""
+
+msgid "Créer une session"
 msgstr ""
 
 msgid "DISCORD_TOKEN est vide dans .env : le bot ne peut pas démarrer."
@@ -531,10 +595,28 @@ msgstr ""
 msgid "Facultatif, mais pratique : chacun se connecte avec son compte, sans mot de passe partagé."
 msgstr ""
 
+msgid "Fermer"
+msgstr ""
+
 msgid "Filtrer par rubrique"
 msgstr ""
 
 msgid "Filtrer par résultat"
+msgstr ""
+
+msgid "Filtres AutoMod"
+msgstr ""
+
+msgid "Gains d'XP et annonces"
+msgstr ""
+
+msgid "Gains et simulateur"
+msgstr ""
+
+msgid "Giveaways en cours"
+msgstr ""
+
+msgid "Graphiques d'activité"
 msgstr ""
 
 msgid "Gérer les messages"
@@ -547,6 +629,18 @@ msgid "Gérer les salons"
 msgstr ""
 
 msgid "Historique"
+msgstr ""
+
+msgid "Historique de modération"
+msgstr ""
+
+msgid "Historique des envois programmés"
+msgstr ""
+
+msgid "Historique des giveaways"
+msgstr ""
+
+msgid "Hubs vocaux"
 msgstr ""
 
 msgid "Id du rôle"
@@ -594,7 +688,16 @@ msgstr ""
 msgid "Jeux"
 msgstr ""
 
+msgid "Jeux enregistrés"
+msgstr ""
+
 msgid "Journal"
+msgstr ""
+
+msgid "Journal AutoMod"
+msgstr ""
+
+msgid "Journal de l'équipe"
 msgstr ""
 
 msgid "Journal du serveur"
@@ -678,6 +781,9 @@ msgstr ""
 msgid "Le salon choisi n'existe plus."
 msgstr ""
 
+msgid "Lecteur et file d'attente"
+msgstr ""
+
 #, python-format
 msgid "Les %(n)s dernières tentatives au plus, la plus récente en premier."
 msgstr ""
@@ -710,6 +816,9 @@ msgstr ""
 msgid "Lien de connexion expiré ou invalide : relancez la connexion avec Discord."
 msgstr ""
 
+msgid "Ligue interne et défis"
+msgstr ""
+
 msgid "Lire le guide"
 msgstr ""
 
@@ -719,7 +828,25 @@ msgstr ""
 msgid "Membres"
 msgstr ""
 
+msgid "Membres liés et masqués"
+msgstr ""
+
 msgid "Menu"
+msgstr ""
+
+msgid "Message d'arrivée"
+msgstr ""
+
+msgid "Message de départ"
+msgstr ""
+
+msgid "Message privé de bienvenue"
+msgstr ""
+
+msgid "Messages programmés"
+msgstr ""
+
+msgid "Mini-jeux et défi du jour"
 msgstr ""
 
 msgid "Modifier"
@@ -743,6 +870,9 @@ msgstr ""
 msgid "Modules autorisés"
 msgstr ""
 
+msgid "Modèles d'embeds"
+msgstr ""
+
 msgid "Mot de passe"
 msgstr ""
 
@@ -753,6 +883,9 @@ msgid "Mot de passe incorrect"
 msgstr ""
 
 msgid "Mot de passe incorrect."
+msgstr ""
+
+msgid "Mots interdits et dictionnaires"
 msgstr ""
 
 msgid "Navigation"
@@ -770,6 +903,12 @@ msgstr ""
 msgid "Non configurée"
 msgstr ""
 
+msgid "Nouveau giveaway"
+msgstr ""
+
+msgid "Nouveau sondage"
+msgstr ""
+
 msgid "Ouvrir avec le mot de passe"
 msgstr ""
 
@@ -783,6 +922,9 @@ msgid "Ouvrir les réglages, les modifier et activer ou couper le module."
 msgstr ""
 
 msgid "Page réservée aux administrateurs"
+msgstr ""
+
+msgid "Panneaux de tickets"
 msgstr ""
 
 msgid "Par"
@@ -809,6 +951,9 @@ msgstr ""
 msgid "Personnes connectées"
 msgstr ""
 
+msgid "Portefeuilles des membres"
+msgstr ""
+
 msgid "Position de son rôle"
 msgstr ""
 
@@ -827,6 +972,9 @@ msgstr ""
 msgid "Propriétaire du serveur"
 msgstr ""
 
+msgid "Préfixe et refus"
+msgstr ""
+
 #, python-format
 msgid "Préréglage appliqué au rôle %(role)s."
 msgstr ""
@@ -838,6 +986,9 @@ msgid "Prêt"
 msgstr ""
 
 msgid "Prêt."
+msgstr ""
+
+msgid "Publications d'embeds"
 msgstr ""
 
 msgid "Qui peut ouvrir quels modules, et ce qui a été fait depuis le tableau de bord."
@@ -852,6 +1003,15 @@ msgstr[1] ""
 msgid "Recevoir une copie de tes données (fichier JSON)"
 msgstr ""
 
+msgid "Recherche rapide"
+msgstr ""
+
+msgid "Recherche rapide (Ctrl+K)"
+msgstr ""
+
+msgid "Rechercher…"
+msgstr ""
+
 #, python-format
 msgid "Redirect URI à déclarer dans le Developer Portal : <code>%(uri)s</code>"
 msgstr ""
@@ -863,6 +1023,9 @@ msgid "Refusée par Discord"
 msgstr ""
 
 msgid "Refusées"
+msgstr ""
+
+msgid "Remise à zéro des niveaux"
 msgstr ""
 
 msgid "Retirer"
@@ -889,7 +1052,28 @@ msgstr ""
 msgid "Rien ne vous attend"
 msgstr ""
 
+msgid "Règlement et rôle accepté"
+msgstr ""
+
 msgid "Réglages"
+msgstr ""
+
+msgid "Réglages des giveaways"
+msgstr ""
+
+msgid "Réglages des messages programmés"
+msgstr ""
+
+msgid "Réglages des salons temporaires"
+msgstr ""
+
+msgid "Réglages des sessions"
+msgstr ""
+
+msgid "Réglages des sondages"
+msgstr ""
+
+msgid "Réglages des tickets"
 msgstr ""
 
 msgid "Réglages enregistrés."
@@ -914,6 +1098,9 @@ msgstr ""
 msgid "Résultat"
 msgstr ""
 
+msgid "Rétention des statistiques"
+msgstr ""
+
 msgid "Réussie"
 msgstr ""
 
@@ -923,10 +1110,19 @@ msgstr ""
 msgid "Rôle"
 msgstr ""
 
+msgid "Rôle DJ, volume et mode 24/7"
+msgstr ""
+
 msgid "Rôle ou membre"
 msgstr ""
 
 msgid "Rôle à ajouter"
+msgstr ""
+
+msgid "Rôles automatiques à l'arrivée"
+msgstr ""
+
+msgid "Rôles récompenses et carte de rang"
 msgstr ""
 
 msgid "Salon"
@@ -944,6 +1140,18 @@ msgstr ""
 msgid "Salon à ajouter"
 msgstr ""
 
+msgid "Salons compteurs"
+msgstr ""
+
+msgid "Salons du journal"
+msgstr ""
+
+msgid "Salons temporaires actifs"
+msgstr ""
+
+msgid "Sanctions automatiques"
+msgstr ""
+
 msgid "Se connecter (vocal)"
 msgstr ""
 
@@ -954,6 +1162,9 @@ msgid "Se déconnecter"
 msgstr ""
 
 msgid "Serveur"
+msgstr ""
+
+msgid "Sessions de jeu prévues"
 msgstr ""
 
 msgid "Seul le mot de passe fonctionne : renseigner DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET dans .env."
@@ -973,13 +1184,25 @@ msgstr ""
 msgid "Son nom, sa langue et son journal."
 msgstr ""
 
+msgid "Sondages"
+msgstr ""
+
 msgid "Staff"
+msgstr ""
+
+msgid "Stations de radio"
 msgstr ""
 
 msgid "Suivez les étapes dans l'ordre. Chaque point est vérifié en direct : rechargez la page après une correction."
 msgstr ""
 
 msgid "Suivi & annonces"
+msgstr ""
+
+msgid "Suivi en direct et rôles de rang"
+msgstr ""
+
+msgid "Tableau de bord"
 msgstr ""
 
 msgid "Tableau de bord du serveur, réservé au staff."
@@ -994,7 +1217,13 @@ msgstr ""
 msgid "Tes données personnelles sur ce serveur"
 msgstr ""
 
+msgid "Testeur AutoMod"
+msgstr ""
+
 msgid "Thème clair / sombre"
+msgstr ""
+
+msgid "Tickets ouverts"
 msgstr ""
 
 msgid "Toujours tous les modules, ainsi que cette page."
@@ -1052,6 +1281,9 @@ msgid "Un ticket sans réponse, un envoi en échec ou un flux en panne s'affiche
 msgstr ""
 
 msgid "Utiliser le mot de passe de secours"
+msgstr ""
+
+msgid "Validations du règlement"
 msgstr ""
 
 msgid "Vocal & support"
@@ -1115,6 +1347,12 @@ msgstr ""
 msgid "Vérification impossible pour le moment. L'adresse ci-dessous doit figurer dans OAuth2, Redirects."
 msgstr ""
 
+msgid "XP boostée"
+msgstr ""
+
+msgid "choisir"
+msgstr ""
+
 msgid "donnees"
 msgstr ""
 
@@ -1122,6 +1360,9 @@ msgid "effacer"
 msgstr ""
 
 msgid "exporter"
+msgstr ""
+
+msgid "fermer"
 msgstr ""
 
 msgid "module tiers"
@@ -1136,6 +1377,9 @@ msgstr ""
 msgid "ou"
 msgstr ""
 
+msgid "ouvrir"
+msgstr ""
+
 msgid "À compléter"
 msgstr ""
 
@@ -1146,6 +1390,9 @@ msgid "À traiter"
 msgstr ""
 
 msgid "À venir"
+msgstr ""
+
+msgid "Événements du journal"
 msgstr ""
 
 msgid "— aucun —"

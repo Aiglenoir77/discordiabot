@@ -256,11 +256,11 @@ msgstr "Minutes over the period"
 
 #, python-format
 msgid ""
-"Mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2"
-" par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés."
+"Mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2 "
+"par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés."
 msgstr ""
-"Updated at most every %(n)s min, only when the value changes (Discord limits renaming to 2 per 10 minutes"
-" per channel). Protected channels are never used."
+"Updated at most every %(n)s min, only when the value changes (Discord limits renaming to 2 per 10 minutes "
+"per channel). Protected channels are never used."
 
 msgid "Modèle de nom"
 msgstr "Name template"
@@ -337,9 +337,7 @@ msgstr "Previous week"
 msgid "Sept derniers jours"
 msgstr "Last seven days"
 
-msgid ""
-"Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des "
-"messages."
+msgid "Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des messages."
 msgstr "Only aggregated counters are stored (day, channel, member, count): never message content."
 
 msgid "Statistiques du serveur"

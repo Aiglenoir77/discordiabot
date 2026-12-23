@@ -160,8 +160,8 @@ msgid ""
 "Commandes slash actives : %(count)s / %(limit)s (limite Discord du serveur, commandes du bot comprises). "
 "Cliquez sur une commande pour la modifier, la dupliquer ou la supprimer."
 msgstr ""
-"Active slash commands: %(count)s / %(limit)s (Discord server limit, bot commands included). Click a "
-"command to edit, duplicate or delete it."
+"Active slash commands: %(count)s / %(limit)s (Discord server limit, bot commands included). Click a command"
+" to edit, duplicate or delete it."
 
 #, python-format
 msgid "Commandes slash non enregistrées (conflit de nom ou limite atteinte) : %(names)s"
@@ -190,9 +190,7 @@ msgstr "Create the command"
 msgid "Créer une commande"
 msgstr "Create a command"
 
-msgid ""
-"Créez une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les "
-"rôles."
+msgid "Créez une réponse automatique à une commande slash ou à préfixe, avec texte, embed et actions sur les rôles."
 msgstr "Create an automatic reply to a slash or prefix command, with text, embed and role actions."
 
 msgid "Description (affichée dans Discord pour la commande slash)"
@@ -286,8 +284,8 @@ msgid "Le nom « %(name)s » est déjà utilisé par une commande du bot."
 msgstr "The name “%(name)s” is already used by a bot command."
 
 msgid ""
-"Le rôle du bot doit être au-dessus de ces rôles, avec la permission « Gérer les rôles ». Les utilisations"
-" sont notées dans le journal."
+"Le rôle du bot doit être au-dessus de ces rôles, avec la permission « Gérer les rôles ». Les utilisations "
+"sont notées dans le journal."
 msgstr "The bot role must be above these roles, with the “Manage Roles” permission. Uses are recorded in the log."
 
 #, python-format
@@ -526,11 +524,11 @@ msgid "⚠️ Discord a refusé la modification des rôles, réessaie plus tard.
 msgstr "⚠️ Discord refused the role change, try again later."
 
 msgid ""
-"⚠️ Je n'ai pas pu modifier tes rôles : il me faut la permission « Gérer les rôles » et mon rôle doit être"
-" placé au-dessus des rôles concernés. Préviens un administrateur."
+"⚠️ Je n'ai pas pu modifier tes rôles : il me faut la permission « Gérer les rôles » et mon rôle doit être "
+"placé au-dessus des rôles concernés. Préviens un administrateur."
 msgstr ""
-"⚠️ I could not change your roles: I need the “Manage Roles” permission and my role must be placed above "
-"the roles concerned. Tell an administrator."
+"⚠️ I could not change your roles: I need the “Manage Roles” permission and my role must be placed above the"
+" roles concerned. Tell an administrator."
 
 msgid "⚠️ Un ou plusieurs rôles configurés pour cette commande n'existent plus."
 msgstr "⚠️ One or more roles configured for this command no longer exist."

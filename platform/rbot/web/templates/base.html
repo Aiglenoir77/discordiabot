@@ -8,8 +8,8 @@
   /* Entrée du héros : une fois par visite (taste-skill) */
   try{if(!sessionStorage.getItem("rbot-entered")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("m-enter");sessionStorage.setItem("rbot-entered","1")}}catch(e){}</script>
   <link rel="preload" href="/static/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/style.css?v=10">
-  <script src="/static/fluid.js?v=9" defer></script>
+  <link rel="stylesheet" href="/static/style.css?v=11">
+  <script src="/static/fluid.js?v=10" defer></script>
 </head>
 <body>
 {% macro lang_switch() %}
@@ -23,6 +23,11 @@
 <div class="layout">
   <aside class="sidebar">
     <a class="brand" href="/"><span class="brand-mark">{{ icon('bolt') }}</span><span>{{ brand_name }}</span></a>
+    <button type="button" class="nav-search" data-search-open aria-label="{{ _('Recherche rapide') }}" title="{{ _('Recherche rapide (Ctrl+K)') }}">
+      <span class="ico" aria-hidden="true">{{ icon('search') }}</span>
+      <span class="lbl">{{ _('Rechercher…') }}</span>
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </button>
     <button type="button" class="burger" data-menu aria-label="{{ _('Menu') }}" aria-expanded="false" aria-controls="menu">{{ icon('menu') }}</button>
     {% if not core.connected and path != '/' %}<div class="status">{{ _('Bot hors ligne') }}</div>{% endif %}
     <nav id="menu" data-fluid-hover aria-label="{{ _('Navigation') }}">
@@ -61,6 +66,20 @@
     <footer class="content-foot">{{ legal() }}</footer>
   </main>
 </div>
+<dialog class="search-dialog" id="rbot-search" aria-label="{{ _('Recherche rapide') }}">
+  <div class="search-box">
+    <span class="ico" aria-hidden="true">{{ icon('search') }}</span>
+    <input type="search" id="rbot-search-input" placeholder="{{ _('Aller à un module, un onglet ou un réglage…') }}" autocomplete="off" spellcheck="false" aria-label="{{ _('Aller à un module, un onglet ou un réglage') }}">
+    <button type="button" class="btn ghost small" data-search-close>{{ _('Fermer') }}</button>
+  </div>
+  <ul class="search-results" id="rbot-search-list" role="listbox"></ul>
+  <div class="search-empty muted" id="rbot-search-empty" hidden>{{ _('Aucun résultat.') }}</div>
+  <div class="search-foot muted">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> {{ _('choisir') }}</span>
+    <span><kbd>↵</kbd> {{ _('ouvrir') }}</span>
+    <span><kbd>Échap</kbd> {{ _('fermer') }}</span>
+  </div>
+</dialog>
 {% else %}
   <main class="center">
     <div class="login-bg" aria-hidden="true"></div>

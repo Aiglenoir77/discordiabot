@@ -316,7 +316,7 @@ def test_live_page_with_games_and_privacy(client_factory, monkeypatch):
     _seed(c)
     with client_factory(["lol"]) as c:
         mod = c.core.modules["lol"]
-        _put_live(c, _live_game())
+        _put_live(c, _live_game(start=int((logic.now_ts() - 420) * 1000)))
         page = c.get("/public/lol/live")
         assert page.status_code == 200 and "Classée solo/duo" in page.text and "Partie entre amis" in page.text
         assert 'class="bz-dot"' in page.text.split("<main")[0]  # pastille rouge dans la navigation
