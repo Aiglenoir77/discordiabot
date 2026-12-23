@@ -71,3 +71,22 @@ def test_demo_ne_touche_pas_a_data(tmp_path):
     core = asyncio.run(demo.build_core(tmp_path / "d"))
     asyncio.run(core.db.close())
     assert (sorted(p.name for p in data.glob("*")) if data.exists() else None) == before
+
+def test_demo_tous_les_modules_actifs_et_accessibles(tmp_path):
+    core = asyncio.run(demo.build_core(tmp_path / "demo", lang="en"))
+    try:
+        assert core.connected is True
+        guild = core.guild()
+        assert guild is not None and len(guild.members) == 25
+        enabled = asyncio.run(core.db.enabled_modules())
+        assert set(core.modules).issubset(enabled) and len(core.modules) >= 21
+        with TestClient(create_app(core), base_url="http://127.0.0.1:8790") as c:
+            assert c.post("/login", data={"password": demo.DEMO_PASSWORD}, follow_redirects=False).status_code == 303
+            for path in ["/", "/extensions", "/setup", "/access", "/logins", "/search.json", "/public/levels", "/public/lol"]:
+                assert c.get(path).status_code == 200, path
+            assert "items" in c.get("/search.json").text
+            for name in sorted(core.modules):
+                resp = c.get(f"/modules/{name}")
+                assert resp.status_code == 200, name
+    finally:
+        asyncio.run(core.db.close())

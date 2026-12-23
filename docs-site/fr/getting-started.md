@@ -92,7 +92,7 @@ Un point bloque ? Voir [Résoudre un problème](troubleshooting.md).
 
 ## Essayer la démo { #essayer-la-demo }
 
-La démo lance la vraie interface avec des données fictives. Elle ne demande ni jeton Discord ni clé Riot, et n'envoie rien sur Internet.
+La démo lance la vraie interface avec tous les modules actifs et des données fictives (membres, salons, tickets, sessions, classement LoL…). Elle ne demande ni jeton Discord ni clé Riot, et n'envoie rien sur Internet.
 
 === "Docker"
 
@@ -111,7 +111,7 @@ La démo lance la vraie interface avec des données fictives. Elle ne demande ni
 
 Ouvrez ensuite `http://127.0.0.1:8790`.
 
-Le mot de passe est `demo-discordia`. Les options `--host`, `--port` et `--dir` changent l'adresse, le port et le dossier de la base.
+Le mot de passe est `demo-discordia`. Les options `--host`, `--port`, `--dir` et `--lang` (`fr` ou `en`) changent l'adresse, le port, le dossier de la base et la langue.
 
 ## Sauvegarder et mettre à jour
 
