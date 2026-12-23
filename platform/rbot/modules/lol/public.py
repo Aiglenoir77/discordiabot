@@ -24,7 +24,7 @@ from rbot.web.deps import render
 from rbot.i18n import _, current_locale, lazy_gettext
 from .module import clean_public_url
 
-from . import analysis, analytics, assets, card, og, champai, champdata, champlist, champstats, coach, codex, builds as bl, community, detail, directory, elo, evenings, fine, heat, insights, lane, live, logic, mastery as mast, matchview, predictions, profile as prof, progress, radar, ranks, season, soirees, statsview, tips, weekly
+from . import analysis, analytics, assets, card, og, champai, champdata, champlist, champstats, coach, codex, builds as bl, community, detail, directory, elo, evenings, fine, heat, insights, lane, live, logic, mastery as mast, matchview, predictions, profile as prof, progress, radar, ranks, riot_challenges as rchal, season, soirees, statsview, tips, weekly
 
 if TYPE_CHECKING:
     from .module import LolModule
@@ -1806,6 +1806,47 @@ def build_public_router(module: "LolModule") -> APIRouter:
                     season_n=_season_n(site, uid, sel_puuid), MONTHS=season.MONTHS_SHORT,
                     vol_colors=season.VOLUME_COLORS, wr_colors=season.WR_COLORS, empty_cell=season.EMPTY_CELL)
 
+    @router.get("/joueur/{slug}/collection")
+    async def player_collection_page(request: Request, slug: str, compte: str = "", cat: str = "", tier: str = "", q: str = ""):
+        """Onglet « Collection » : défis Riot par joueur (lol-challenges-v1) et maîtrise des champions (cache seul,
+        chargement en tâche de fond si absent/périmé). Compte ou membre masqué : 404."""
+        site = await Site(module).load()
+        site.use_bank = True
+        tgt = _analysis_target(site, slug, compte)
+        if tgt is None:
+            return page(request, site, "lol/public_404.html", "", status_code=404)
+        uid, accs, aslugs, selected, acc = tgt
+        puuid = acc["puuid"]
+        plat = logic.normalize_platform(acc.get("platform") or "")
+        cached = await module.repo.riot_challenges(puuid)
+        ld = rchal.loader(module)
+        if (cached is None or rchal.is_stale(cached["fetched_at"], logic.now_ts())) and ld.can_try(puuid, logic.now_ts()):
+            ld.spawn(puuid)
+        cfgs = await module.repo.riot_challenge_configs(plat)
+        col = rchal.view_model(cached, cfgs, lang=current_locale(), cat=cat, tier=tier, q=q, now=site.now)
+        mastery_view = await _mastery_view(site, acc, site.bank)
+        sel_puuid = acc["puuid"] if selected else None
+
+        def url(**kw: Any) -> str:
+            cur = {"compte": selected, "cat": col["cat"], "tier": col["tier"], "q": col["q"]}
+            cur.update(kw)
+            return "?" + "&".join(f"{k}={quote_plus(str(v))}" for k, v in cur.items() if v not in ("", None))
+
+        who = dict(site.player(uid), riot_id=logic.format_riot_id(acc.get("game_name"), acc.get("tag_line")))
+        cat_options = [(c, rchal.CAT_LABELS[c]) for c in rchal.CATS]
+        tier_options = [(t, rchal.TIER_LABELS[t]) for t in reversed(rchal.TIERS[1:])]
+        desc = (_("Collection de %(name)s : %(pts)s points de défis Riot", name=who["name"], pts=col["total"]["cur_txt"])
+                if col["loaded"] and col["total"] else _("Collection et défis Riot de %(name)s", name=who["name"]))
+        return page(
+            request, site, "lol/public_collection.html", "",
+            og={"title": _("Collection de %(name)s · %(guild)s", name=who["name"], guild=_guild_name(module)),
+                "description": desc, "image": f"{BASE}/joueur/{slug}/analyse/carte.png" if site.per_user.get(uid) else None, "card": True},
+            p=who, level=acc.get("summoner_level"), selected=selected,
+            accounts=[{"slug": aslugs[a["puuid"]], "riot_id": logic.format_riot_id(a.get("game_name"), a.get("tag_line"))} for a in accs],
+            season_n=_season_n(site, uid, sel_puuid), col=col, mastery=mastery_view,
+            cat_options=cat_options, tier_options=tier_options, u=url,
+        )
+
     def _same_origin(request: Request, site: Site) -> bool:
         from urllib.parse import urlparse
         from rbot.web.security import _origin_ok
@@ -1968,7 +2009,7 @@ def build_public_router(module: "LolModule") -> APIRouter:
         return data, platform, by_puuid, hidden
 
     @router.get("/partie/{match_id}")
-    async def match_page(request: Request, match_id: str, msg: str = "", j: str = "", r: str = ""):
+    async def match_page(request: Request, match_id: str, msg: str = "", j: str = "", r: str = "", t: str = ""):
         site = await Site(module).load()
         ctx = await _match_ctx(site, match_id)
         if ctx is None:
@@ -2006,6 +2047,11 @@ def build_public_router(module: "LolModule") -> APIRouter:
             view["replay"]["map"] = site.icon("map", "map11")
             view["replay"]["catchup"] = (getattr(module, "backfill_state", None) or {}).get("pos")
             view["replay"]["loading"] = bool(tl_old and (spawned_tl or tl_ld.active(match_id, site.now)))
+            if view["replay"].get("state") == "ok":
+                raw_t = int(t) if t.isdigit() and len(t) < 6 else 0
+                init_t = min(max(raw_t, 0), int(view["replay"].get("dur") or 0))
+                view["replay"]["init_t"] = init_t
+                view["replay"]["payload"]["t0"] = init_t
         tl_loading = full and timeline is None and match_id in tl_ld.locks and tl_ld.locks[match_id].locked()
         refresh = detail.refresh_needed(
             full=full, upgrading=detail.needs_upgrade(data), timeline=timeline is not None and not tl_old,

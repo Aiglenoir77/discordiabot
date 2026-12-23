@@ -150,6 +150,7 @@
   <a href="{{ p.url }}{{ ('?compte=' ~ selected) if selected }}"><span class="ic ic-swords" aria-hidden="true"></span>{{ _('Parties') }}</a>
   <a href="{{ p.url }}/analyse{{ ('?compte=' ~ selected) if selected }}"><span class="ic ic-spark" aria-hidden="true"></span>{{ _('Analyse') }}</a>
   <a href="{{ p.url }}/saison{{ ('?compte=' ~ selected) if selected }}" aria-current="page"><span class="ic ic-calendar" aria-hidden="true"></span>{{ _('Saison') }}{% if season_n %}<em class="sg-n">{{ season_n }}<span class="sr-only"> {{ _('parties cette saison') }}</span></em>{% endif %}</a>
+  <a href="{{ p.url }}/collection{{ ('?compte=' ~ selected) if selected }}"><span class="ic ic-trophy" aria-hidden="true"></span>{{ _('Collection') }}</a>
 </nav></div>
 {% endblock %}
 {% block rail_left %}

@@ -33,7 +33,8 @@ Linked accounts are checked every 30 seconds at start. If your server has many p
 | Page | Content |
 |---|---|
 | Players | Rank, favourite champions, recent form and comparison |
-| Player page | Season progress, games, analysis, feats and badges |
+| Match page | Timeline, fine stats and animated replay with fight shortcuts and shareable clips |
+| Player page | Season progress, games, analysis, collection (Riot challenges), feats and badges |
 | Champions | Those played by the community, with win rates |
 | Items | Filterable catalog, build paths, upgrades and win rates |
 | Runes | The five rune trees and community picks |

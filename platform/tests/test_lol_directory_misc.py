@@ -1159,3 +1159,44 @@ def test_pages_en_memoire_gardees_par_langue(monkeypatch):
                 out.append((await soirees.load(site))[0]["langue"])
         return out
     assert asyncio.run(both()) == ["fr", "en", "fr"]
+
+
+def test_replay_enhanced_plates_fights_and_deeplink(client_factory, monkeypatch):
+    from rbot.modules.lol import replay
+    monkeypatch.delenv("RIOT_API_KEY", raising=False)
+    ev = [
+        [300, "p", 30, 120, 200],
+        [320, "p", 32, 118, 100],
+        [450, "k", 70, 70, 1, 6, 2],
+        [455, "k", 71, 71, 2, 7, 1],
+        [462, "k", 72, 69, 6, 1],
+        [468, "d", 98, 44, 1, 100, 1],
+        [1100, "k", 45, 95, 3, 8],
+        [1105, "k", 46, 94, 4, 9],
+    ]
+    team_of = {1: 100, 2: 100, 3: 100, 4: 100, 6: 200, 7: 200, 8: 200, 9: 200}
+    fights = replay.detect_fights(ev, team_of, 1800)
+    assert len(fights) == 2
+    assert fights[0]["kills"] == 3 and "Dragon infernal" in fights[0]["label"] and fights[0]["t"] == 447
+    assert fights[1]["kills"] == 2 and fights[1]["t"] == 1097
+
+    with client_factory(["lol"]) as c:
+        pass
+    _public_seed(c)
+    raw = _rp_raw()
+    raw["info"]["frames"][5]["events"].append({"timestamp": 305_000, "type": "TURRET_PLATE_DESTROYED", "position": {"x": 3000, "y": 11000}, "teamId": 200})
+    raw["info"]["frames"][8]["events"].append({"timestamp": 485_000, "type": "CHAMPION_KILL", "position": {"x": 7000, "y": 7000}, "killerId": 2, "victimId": 7, "assistingParticipantIds": [1]})
+    raw["info"]["frames"][8]["events"].append({"timestamp": 490_000, "type": "CHAMPION_KILL", "position": {"x": 7100, "y": 7100}, "killerId": 1, "victimId": 8, "assistingParticipantIds": [2]})
+    _seed_pos(c, lol_detail.compact_timeline(raw))
+    with client_factory(["lol"]) as c:
+        t = c.get(f"/public/lol/partie/{FULL_ID}?t=480&j=2").text
+        assert 'id="rp-fights"' in t and 'id="rp-share"' in t and 'id="rp-lflt"' in t
+        assert 'data-f="plates"' in t and "Plaque de tourelle prise" in t
+        _, data = _replay_json(t)
+        assert data["t0"] == 480 and data["sel"] == 2
+        assert "violet" not in t.lower()
+        # ?t hors bornes est borné ou ignoré
+        _, data_bad = _replay_json(c.get(f"/public/lol/partie/{FULL_ID}?t=999999").text)
+        assert data_bad["t0"] == 0
+        _, data_max = _replay_json(c.get(f"/public/lol/partie/{FULL_ID}?t=99999").text)
+        assert data_max["t0"] == data_max["lt"]

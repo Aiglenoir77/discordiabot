@@ -33,7 +33,8 @@ Les comptes liés sont contrôlés toutes les 30 secondes au départ. Si votre s
 | Page | Contenu |
 |---|---|
 | Joueurs | Rang, champions favoris, forme récente et comparaison |
-| Fiche joueur | Progression de la saison, parties, analyse, exploits et badges |
+| Page de partie | Chronologie, statistiques fines et replay animé avec raccourcis combats et extraits partageables |
+| Fiche joueur | Progression de la saison, parties, analyse, collection (défis Riot), exploits et badges |
 | Champions | Ceux que joue la communauté, avec le taux de victoire |
 | Objets | Catalogue filtrable, recettes, améliorations et taux de victoire |
 | Runes | Les cinq arbres de runes et les choix de la communauté |

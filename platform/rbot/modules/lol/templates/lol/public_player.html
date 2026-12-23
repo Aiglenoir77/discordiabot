@@ -202,6 +202,7 @@
     <a href="#parties" aria-current="true"><span class="ic ic-swords" aria-hidden="true"></span>{{ _('Parties') }}<em class="sg-n">{{ filt.count }}<span class="sr-only"> {{ _('parties') }}</span></em></a>
     <a href="{{ p.url }}/analyse{% if selected %}?compte={{ selected }}{% endif %}"><span class="ic ic-spark" aria-hidden="true"></span>{{ _('Analyse') }}{% if an is defined and an.sum.games %}<em class="sg-n">{{ an.sum.games }}<span class="sr-only"> {{ _('parties analysées') }}</span></em>{% endif %}</a>
     <a href="{{ p.url }}/saison{% if selected %}?compte={{ selected }}{% endif %}"><span class="ic ic-calendar" aria-hidden="true"></span>{{ _('Saison') }}{% if season_n %}<em class="sg-n">{{ season_n }}<span class="sr-only"> {{ _('parties cette saison') }}</span></em>{% endif %}</a>
+    <a href="{{ p.url }}/collection{% if selected %}?compte={{ selected }}{% endif %}"><span class="ic ic-trophy" aria-hidden="true"></span>{{ _('Collection') }}</a>
     <span class="sg-sep" aria-hidden="true"></span>
     <a class="s" href="#analyse"><span class="ic ic-chart" aria-hidden="true"></span>{{ _('Statistiques') }}</a>
     <a class="s" href="#champions"><span class="ic ic-crown" aria-hidden="true"></span>{{ _('Champions') }}</a>

@@ -90,6 +90,16 @@ CREATE TABLE IF NOT EXISTS lol_mastery (
     data       TEXT NOT NULL,
     fetched_at REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS lol_riot_challenges (
+    puuid      TEXT PRIMARY KEY,
+    data       TEXT NOT NULL,
+    fetched_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS lol_riot_challenge_configs (
+    platform   TEXT PRIMARY KEY,
+    data       TEXT NOT NULL,
+    fetched_at REAL NOT NULL
+);
 """ + SEEN_DDL + """CREATE TABLE IF NOT EXISTS lol_posts (
     match_id   TEXT PRIMARY KEY,
     kind       TEXT NOT NULL DEFAULT 'recap',
@@ -408,6 +418,7 @@ class Repo:
             return None
         await self.db.execute("DELETE FROM lol_accounts WHERE puuid = ?", (puuid,))
         await self.db.execute("DELETE FROM lol_matches_seen WHERE puuid = ?", (puuid,))
+        await self.db.execute("DELETE FROM lol_riot_challenges WHERE puuid = ?", (puuid,))
         if row.get("is_main"):
             rest = await self.accounts(row["user_id"])
             if rest:
@@ -810,6 +821,39 @@ class Repo:
         if not acc or puuid in await self.hidden_puuids() or acc["user_id"] in await self.hidden_ids():
             return None
         return await self.mastery_row(puuid)
+
+    async def riot_challenges_row(self, puuid: str) -> dict[str, Any] | None:
+        row = await self.db.fetchone("SELECT data, fetched_at FROM lol_riot_challenges WHERE puuid = ?", (puuid,))
+        if not row:
+            return None
+        try:
+            return {"data": json.loads(row["data"]), "fetched_at": float(row["fetched_at"])}
+        except ValueError:
+            return None
+
+    async def save_riot_challenges(self, puuid: str, data: dict[str, Any], now: float) -> None:
+        await self.db.execute("INSERT OR REPLACE INTO lol_riot_challenges(puuid, data, fetched_at) VALUES (?,?,?)",
+                              (puuid, json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=str), now))
+
+    async def riot_challenges(self, puuid: str) -> dict[str, Any] | None:
+        """Défis Riot publics : None pour un compte inconnu ou masqué (compte ou membre)."""
+        acc = await self.by_puuid(puuid)
+        if not acc or puuid in await self.hidden_puuids() or acc["user_id"] in await self.hidden_ids():
+            return None
+        return await self.riot_challenges_row(puuid)
+
+    async def riot_challenge_configs(self, platform: str) -> dict[str, Any] | None:
+        row = await self.db.fetchone("SELECT data, fetched_at FROM lol_riot_challenge_configs WHERE platform = ?", (platform,))
+        if not row:
+            return None
+        try:
+            return {"configs": json.loads(row["data"]), "fetched_at": float(row["fetched_at"])}
+        except ValueError:
+            return None
+
+    async def save_riot_challenge_configs(self, platform: str, configs: dict[str, Any], now: float) -> None:
+        await self.db.execute("INSERT OR REPLACE INTO lol_riot_challenge_configs(platform, data, fetched_at) VALUES (?,?,?)",
+                              (platform, json.dumps(configs, ensure_ascii=False, separators=(",", ":"), default=str), now))
 
     async def save_timeline(self, match_id: str, data: dict[str, Any], now: float) -> None:
         await self.db.execute("INSERT OR REPLACE INTO lol_match_timeline(match_id, data, fetched_at) VALUES (?,?,?)",

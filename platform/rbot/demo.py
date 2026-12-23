@@ -149,6 +149,56 @@ def generate_matches(now: float, rng: random.Random | None = None, per_member: i
 
 
 # --- fausse API Riot ----------------------------------------------------------------------------
+
+DEMO_CHAL_CFG = [
+    {"id": 101101, "state": "ENABLED", "category": "EXPERTISE", "leaderboard": True,
+     "localizedNames": {"fr_FR": {"name": "Tueur méthodique", "shortDescription": "Réussir des éliminations en solo"},
+                        "en_US": {"name": "Methodical Slayer", "shortDescription": "Score solo takedowns"}},
+     "thresholds": {"IRON": 5, "BRONZE": 15, "SILVER": 30, "GOLD": 60, "PLATINUM": 100, "DIAMOND": 150, "MASTER": 200, "GRANDMASTER": 300, "CHALLENGER": 500}},
+    {"id": 201101, "state": "ENABLED", "category": "TEAMWORK", "leaderboard": False,
+     "localizedNames": {"fr_FR": {"name": "Contrôle de la carte", "shortDescription": "Participer aux dragons et barons"},
+                        "en_US": {"name": "Map Control", "shortDescription": "Assist on dragons and barons"}},
+     "thresholds": {"IRON": 5, "BRONZE": 15, "SILVER": 30, "GOLD": 50, "PLATINUM": 80, "DIAMOND": 120, "MASTER": 180}},
+    {"id": 301101, "state": "ENABLED", "category": "IMAGINATION", "leaderboard": False,
+     "localizedNames": {"fr_FR": {"name": "Survie miraculeuse", "shortDescription": "Survivre à un combat avec très peu de PV"},
+                        "en_US": {"name": "Miracle Escape", "shortDescription": "Survive a fight on low health"}},
+     "thresholds": {"IRON": 2, "BRONZE": 5, "SILVER": 12, "GOLD": 25, "PLATINUM": 40, "DIAMOND": 60, "MASTER": 90}},
+    {"id": 401101, "state": "ENABLED", "category": "VETERANCY", "leaderboard": False,
+     "localizedNames": {"fr_FR": {"name": "Fidèle de la Faille", "shortDescription": "Victoires cumulées sur la Faille"},
+                        "en_US": {"name": "Rift Veteran", "shortDescription": "Total wins on Summoner's Rift"}},
+     "thresholds": {"IRON": 10, "BRONZE": 30, "SILVER": 75, "GOLD": 150, "PLATINUM": 250, "DIAMOND": 400, "MASTER": 600}},
+    {"id": 501101, "state": "ENABLED", "category": "COLLECTION", "leaderboard": False,
+     "localizedNames": {"fr_FR": {"name": "Maître d'armes", "shortDescription": "Champions joués avec maîtrise élevée"},
+                        "en_US": {"name": "Armory Master", "shortDescription": "Champions played with high mastery"}},
+     "thresholds": {"IRON": 3, "BRONZE": 8, "SILVER": 15, "GOLD": 25, "PLATINUM": 40, "DIAMOND": 60, "MASTER": 80}},
+]
+
+
+def demo_player_challenges(idx: int) -> dict:
+    lv_sets = [
+        ("MASTER", 215, 0.02, 140), ("DIAMOND", 130, 0.08, None), ("PLATINUM", 48, 0.14, None),
+        ("GOLD", 180, 0.25, None), ("DIAMOND", 64, 0.06, None),
+    ]
+    base_pts = 5400 + idx * 420
+    items = []
+    for k, cfg in enumerate(DEMO_CHAL_CFG):
+        lv, val, pct, pos = lv_sets[(idx + k) % len(lv_sets)]
+        items.append({"challengeId": cfg["id"], "level": lv, "value": val, "percentile": pct,
+                      "achievedTime": 1765000000000 + k * 86400000, **({"position": pos} if pos else {})})
+    return {
+        "totalPoints": {"current": base_pts, "max": 12000, "level": "DIAMOND" if idx % 2 == 0 else "PLATINUM", "percentile": 0.12 + idx * 0.03},
+        "categoryPoints": {
+            "EXPERTISE": {"current": 1450 + idx * 80, "max": 3000, "level": "MASTER" if idx == 0 else "DIAMOND", "percentile": 0.09},
+            "TEAMWORK": {"current": 1120 + idx * 60, "max": 2500, "level": "DIAMOND", "percentile": 0.14},
+            "IMAGINATION": {"current": 860 + idx * 50, "max": 2000, "level": "PLATINUM", "percentile": 0.21},
+            "VETERANCY": {"current": 1210 + idx * 70, "max": 2500, "level": "DIAMOND", "percentile": 0.16},
+            "COLLECTION": {"current": 760 + idx * 40, "max": 2000, "level": "GOLD", "percentile": 0.28},
+        },
+        "preferences": {"challengeIds": [101101, 501101, 201101]},
+        "challenges": items,
+    }
+
+
 class DemoRiot:
     """Transport « Riot » hors-ligne branché sur ``RiotClient.transport`` : comptes, rangs et parties de la démo."""
 
@@ -199,6 +249,11 @@ class DemoRiot:
                          "freeChampionIdsForNewPlayers": [], "maxNewPlayerLevel": 10}
         if "/spectator/" in url:
             return 404, {}
+        if "/lol/challenges/v1/challenges/config" in url:
+            return 200, DEMO_CHAL_CFG
+        if "/lol/challenges/v1/player-data/" in url and member:
+            idx = next((i for i, m in enumerate(MEMBERS) if m[0] == member[0]), 0)
+            return 200, demo_player_challenges(idx)
         if "/status/" in url:
             return 200, {"id": PLATFORM, "name": "Demo", "maintenances": [], "incidents": []}
         return 404, {"status": {"status_code": 404}}
@@ -283,7 +338,7 @@ class OfflineDD:
 # --- données -------------------------------------------------------------------------------------
 async def seed(core, now: float | None = None) -> dict[str, int]:
     """Remplit la base de la démo (idempotent : réécrit les mêmes lignes)."""
-    from rbot.modules.lol import logic
+    from rbot.modules.lol import logic, riot_challenges
 
     now = now or time.time()
     lol = core.modules["lol"]
@@ -327,6 +382,13 @@ async def seed(core, now: float | None = None) -> dict[str, int]:
         mid = await lol.create_custom_match(blue, red, "demo", now=t)
         await lol.record_result(mid, "blue" if rng.random() < 0.5 else "red", by="demo", source="demo", now=t)
         ligue += 1
+    await repo.save_riot_challenge_configs(PLATFORM, riot_challenges.compact_configs(DEMO_CHAL_CFG), now)
+    for idx, (uid, _nm, _tag, role, *_rest) in enumerate(MEMBERS):
+        await repo.save_riot_challenges(puuid_of(uid), riot_challenges.compact_player(demo_player_challenges(idx)), now)
+        await repo.save_mastery(puuid_of(uid), [
+            {"cid": CHAMPIONS[c][0], "lvl": 7 - i, "pts": 90000 - i * 20000, "last": int(now) - i * 86400}
+            for i, c in enumerate(POOLS[role][:3])
+        ], now)
     return {"membres": len(MEMBERS), "parties": len(matches), "ligue": ligue}
 
 

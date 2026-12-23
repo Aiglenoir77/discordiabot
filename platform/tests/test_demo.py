@@ -55,7 +55,7 @@ def test_demo_complete_site_public(tmp_path):
         assert home.status_code == 200 and "Aurore" in home.text
         links = sorted(set(re.findall(r'href="(/public/lol/(?:joueur|partie|champion)/[^"#?]+)', home.text)))
         assert any("/joueur/" in p for p in links) and any("/partie/" in p for p in links)
-        for path in ["/public/lol/ligue", "/public/lol/stats", "/public/lol/badges", "/public/lol/semaine", "/public/lol/objets", "/public/lol/objet/3089", "/public/lol/runes", "/public/lol/rune/8005", *links[:12]]:
+        for path in ["/public/lol/ligue", "/public/lol/stats", "/public/lol/badges", "/public/lol/semaine", "/public/lol/objets", "/public/lol/objet/3089", "/public/lol/runes", "/public/lol/rune/8005", "/public/lol/joueur/aurore-demo/collection", *links[:12]]:
             assert c.get(path).status_code == 200, path
         assert c.post("/login", data={"password": demo.DEMO_PASSWORD}, follow_redirects=False).status_code == 303
         assert c.get("/", follow_redirects=True).status_code == 200

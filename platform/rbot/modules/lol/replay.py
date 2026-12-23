@@ -15,7 +15,7 @@ from html import escape
 from typing import Any
 
 from . import heat
-from rbot.i18n import _, lazy_gettext
+from rbot.i18n import _, lazy_gettext, ngettext
 
 MAP = 148.2            # étendue de la carte en centaines d'unités
 TEAM_CLS = {100: "blue", 200: "red"}
@@ -23,7 +23,9 @@ TOWERS, INHIBS = 11, 3  # bâtiments par équipe au départ (nexus inclus pour l
 LOG_CAP = 190
 DRAGONS = ("", lazy_gettext("infernal"), lazy_gettext("des océans"), lazy_gettext("des montagnes"), lazy_gettext("des nuées"), "Hextech", lazy_gettext("chimtech"), lazy_gettext("ancestral"))
 EPIC = {"d": "Dragon", "b": "Baron Nashor", "h": lazy_gettext("Héraut de la Faille"), "v": lazy_gettext("Larves du Néant"), "a": "Atakhan"}
-MARK = {"k": "K", "d": "D", "b": "B", "h": "H", "v": "V", "a": "A", "t": "T", "i": "I"}
+MARK = {"k": "K", "d": "D", "b": "B", "h": "H", "v": "V", "a": "A", "t": "T", "i": "I", "p": "P"}
+FIGHT_GAP = 18
+FIGHT_CAP = 8
 CHART_W, CHART_H = 300, 64
 
 
@@ -59,6 +61,51 @@ def state_of(tl: dict[str, Any] | None) -> str:
     if usable(tl):
         return "ok"
     return "none" if int(tl.get("tv") or 1) >= 2 else "pending"
+
+
+def detect_fights(ev: list[list[Any]], team_of: dict[int, int], dur: int) -> list[dict[str, Any]]:
+    """Repère les combats marquants (>= 2 kills rapprochés ou kill + objectif) pour les raccourcis de lecture."""
+    kills = [e for e in ev if e[1] == "k"]
+    epics = [e for e in ev if e[1] in EPIC]
+    clusters: list[list[list[Any]]] = []
+    for k in kills:
+        if clusters and int(k[0]) - int(clusters[-1][-1][0]) <= FIGHT_GAP:
+            clusters[-1].append(k)
+        else:
+            clusters.append([k])
+    out: list[dict[str, Any]] = []
+    for cl in clusters:
+        t0, t1 = int(cl[0][0]), int(cl[-1][0])
+        near = [e for e in epics if t0 - 15 <= int(e[0]) <= t1 + 15]
+        if len(cl) < 2 and not near:
+            continue
+        bk = rk = 0
+        for k in cl:
+            who = team_of.get(int(k[4])) or {100: 200, 200: 100}.get(team_of.get(int(k[5])))
+            if who == 100:
+                bk += 1
+            elif who == 200:
+                rk += 1
+        epic_lbl = ""
+        if near:
+            e = near[0]
+            epic_lbl = (_("Dragon %(kind)s", kind=DRAGONS[int(e[6])]) if e[1] == "d" and len(e) > 6 and 0 < int(e[6]) < len(DRAGONS)
+                        else str(EPIC[e[1]]))
+        n = len(cl)
+        lbl = ngettext("%(cnt)s kill", "%(cnt)s kills", n, cnt=n)
+        if epic_lbl:
+            lbl = f"{lbl} · {epic_lbl}"
+        jump = min(max(0, t0 - 3), max(dur, 0))
+        out.append({
+            "t": jump, "t0": t0, "t1": t1, "clock": clock(t0), "kills": n,
+            "blue": bk, "red": rk, "epic": epic_lbl, "label": lbl,
+            "score": n * 2 + (2 if near else 0),
+            "cls": "blue" if bk > rk else ("red" if rk > bk else ""),
+        })
+    if len(out) > FIGHT_CAP:
+        top = sorted(sorted(out, key=lambda x: (-x["score"], x["t0"]))[:FIGHT_CAP], key=lambda x: x["t0"])
+        return top
+    return out
 
 
 def _gold_series(frames: list, team_of: dict[int, int]) -> tuple[list[int], list[int]]:
@@ -131,7 +178,7 @@ def build(view: dict[str, Any], tl: dict[str, Any] | None, selected: int, base: 
     log = []
     for i, e in enumerate(ev):
         k, t = e[1], int(e[0])
-        if k == "p" or len(log) >= LOG_CAP:
+        if len(log) >= LOG_CAP:
             continue
         if k == "k":
             kil, vic = int(e[4]), int(e[5])
@@ -148,13 +195,18 @@ def build(view: dict[str, Any], tl: dict[str, Any] | None, selected: int, base: 
                     else str(EPIC[k]))
             if int(e[4]) in pids:
                 text += f" · {cname[int(e[4])]}"
+        elif k == "p":  # plaque de tourelle : e[4] = équipe qui la perd
+            lost = int(e[4])
+            who = {100: 200, 200: 100}.get(lost)
+            text = _("Plaque de tourelle prise (côté bleu)") if lost == 100 else _("Plaque de tourelle prise (côté rouge)")
         else:  # bâtiment : e[5] = équipe qui le perd
             lost = int(e[5])
             who = {100: 200, 200: 100}.get(lost)
             blue = lost == 100
             text = ((_("Inhibiteur bleu détruit") if blue else _("Inhibiteur rouge détruit")) if k == "i"
                     else (_("Tour bleue détruite") if blue else _("Tour rouge détruite")))
-        log.append({"i": i, "t": t, "clock": clock(t), "k": k, "mark": MARK[k], "cls": TEAM_CLS.get(who, ""),
+        grp = "fight" if k == "k" else ("obj" if k in EPIC or k in ("t", "i", "p") else "other")
+        log.append({"i": i, "t": t, "clock": clock(t), "k": k, "grp": grp, "mark": MARK[k], "cls": TEAM_CLS.get(who, ""),
                     "text": text, "mine": bool(sel and ((k == "k" and sel in (int(e[4]), int(e[5]))) or
                                                           (k in EPIC and int(e[4]) == sel)))})
     init = []
@@ -166,14 +218,16 @@ def build(view: dict[str, Any], tl: dict[str, Any] | None, selected: int, base: 
                      "letter": r["champ"].get("letter") or (r["champ"]["name"] or "?")[:1],
                      "on": r["pid"] == sel, "url": f"{base}?j={r['pid']}#replay"})
     teams = [{"cls": c, "id": tid, "name": _("Équipe bleue") if tid == 100 else _("Équipe rouge"),
-              "gold": (gb if tid == 100 else gr)[0], "kills": 0, "towers": TOWERS, "inhibs": INHIBS}
+              "gold": (gb if tid == 100 else gr)[0], "kills": 0, "towers": TOWERS, "inhibs": INHIBS, "plates": 0}
              for c, tid in (("blue", 100), ("red", 200))]
+    fights = detect_fights(ev, team_of, dur)
     payload = {
         "p": [[r["pid"], 0 if r["team"] == 100 else 1, r["who"]["name"], r["champ"]["name"], r["champ"].get("icon") or "",
                r["champ"].get("letter") or (r["champ"]["name"] or "?")[:1]] for r in players],
-        "pp": pp, "ev": ev, "lt": times[-1], "gb": gb, "gr": gr, "sel": sel,
+        "pp": pp, "ev": ev, "lt": times[-1], "gb": gb, "gr": gr, "sel": sel, "t0": 0,
         "tp": list(band) if band else None, "tot": TOWERS, "ti": INHIBS}
     out.update(backdrop="".join(heat._backdrop("rp", None)), payload=payload, log=log, init=init, teams=teams, dur=dur, dur_clock=clock(dur), sel=sel,
+               fights=fights, init_t=0,
                svg=_chart(diff, times, dur, band), band=band,
                band_style=(f"left:{band[0] / dur * 100:.2f}%;width:{max((band[1] - band[0]) / dur * 100, 1):.2f}%"
                            if band else ""),
