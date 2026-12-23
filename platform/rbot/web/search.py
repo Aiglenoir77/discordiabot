@@ -161,6 +161,7 @@ def items(core: "Core", allowed: set[str], enabled: set[str], user: dict[str, An
             _entry(_("Langue du serveur"), admin, "/access", "lock", "", "langue français anglais défaut"),
             _entry(_("Journal de l'équipe"), admin, "/access#journal", "lock", "", "audit historique modifications"),
             _entry(_("Connexions"), admin, "/logins", "door", "", "ip proxy refusées historique"),
+            _entry(_("Page publique de la communauté"), admin, "/community", "globe", "", "vitrine public sessions classement invitation"),
         ])
 
     shown = [m for m in core.modules.values() if m.name in allowed]

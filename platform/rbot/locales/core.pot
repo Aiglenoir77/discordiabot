@@ -13,6 +13,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
+msgid " (classement public inactif dans Économie)"
+msgstr ""
+
+msgid " (module Giveaways inactif)"
+msgstr ""
+
+msgid " (module Niveaux inactif)"
+msgstr ""
+
+msgid " (module Sessions inactif)"
+msgstr ""
+
+msgid " (module Statistiques inactif)"
+msgstr ""
+
 #, python-format
 msgid "%(module)s : accès non autorisé"
 msgstr ""
@@ -42,8 +57,26 @@ msgid "%(name)s (non installé)"
 msgstr ""
 
 #, python-format
+msgid "%(num)s gagnant"
+msgid_plural "%(num)s gagnants"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s inscrit"
+msgid_plural "%(num)s inscrits"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(num)s membre"
 msgid_plural "%(num)s membres"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s membre actif"
+msgid_plural "%(num)s membres actifs"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -93,6 +126,10 @@ msgstr ""
 
 #, python-format
 msgid "%(who)s a modifié la configuration"
+msgstr ""
+
+#, python-format
+msgid "%(who)s a modifié la page publique de la communauté"
 msgstr ""
 
 #, python-format
@@ -169,7 +206,13 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
+msgid "Active"
+msgstr ""
+
 msgid "Activer"
+msgstr ""
+
+msgid "Activer la page publique (/public)"
 msgstr ""
 
 msgid "Activer le journal"
@@ -185,6 +228,12 @@ msgid "Activez ce dont votre serveur a besoin. Seules les extensions actives app
 msgstr ""
 
 msgid "Activez-les une par une, selon les besoins de votre serveur."
+msgstr ""
+
+msgid "Activité de la semaine"
+msgstr ""
+
+msgid "Activité sur 7 jours"
 msgstr ""
 
 msgid "Activée"
@@ -273,6 +322,9 @@ msgstr ""
 msgid "Aucun droit sur le tableau de bord"
 msgstr ""
 
+msgid "Aucun giveaway en cours."
+msgstr ""
+
 msgid "Aucun module installé"
 msgstr ""
 
@@ -297,6 +349,9 @@ msgid ""
 msgstr ""
 
 msgid "Aucune pour le moment."
+msgstr ""
+
+msgid "Aucune session prévue pour le moment."
 msgstr ""
 
 msgid "Aucune tentative refusée"
@@ -332,6 +387,9 @@ msgstr ""
 msgid "Calendrier des anniversaires"
 msgstr ""
 
+msgid "Cartes vers les pages publiques actives (classement XP, économie, jeux…)."
+msgstr ""
+
 #, python-format
 msgid "Ce compte Discord n'est pas membre du serveur %(server)s."
 msgstr ""
@@ -349,6 +407,9 @@ msgid "Cette page reste accessible dans le menu."
 msgstr ""
 
 msgid "Changer de thème"
+msgstr ""
+
+msgid "Chaque bloc n'apparaît que si le module correspondant est actif."
 msgstr ""
 
 msgid "Choisir"
@@ -376,6 +437,12 @@ msgid "Cinq mots de passe incorrects bloquent une adresse pendant 15 minutes."
 msgstr ""
 
 msgid "Classement XP"
+msgstr ""
+
+msgid "Classement XP (top 5)"
+msgstr ""
+
+msgid "Classement économie (top 5)"
 msgstr ""
 
 msgid "Classements d'activité"
@@ -541,6 +608,12 @@ msgstr ""
 msgid "Désactivé : seule la connexion avec Discord fonctionne."
 msgstr ""
 
+msgid "Désactivée"
+msgstr ""
+
+msgid "Désactivée par défaut. Aucun identifiant Discord, salon privé ou membre masqué n'y figure."
+msgstr ""
+
 msgid "Détails"
 msgstr ""
 
@@ -571,11 +644,17 @@ msgstr ""
 msgid "Envoyer des messages"
 msgstr ""
 
+msgid "Espaces publics"
+msgstr ""
+
 #, python-format
 msgid "Et %(num)s autre dans la semaine."
 msgid_plural "Et %(num)s autres dans la semaine."
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Ex. https://discord.gg/monserveur. Laissez vide pour ne pas afficher de bouton Rejoindre."
+msgstr ""
 
 msgid "Exclure temporairement des membres"
 msgstr ""
@@ -614,6 +693,9 @@ msgid "Gains et simulateur"
 msgstr ""
 
 msgid "Giveaways en cours"
+msgstr ""
+
+msgid "Giveaways ouverts"
 msgstr ""
 
 msgid "Graphiques d'activité"
@@ -679,10 +761,16 @@ msgstr ""
 msgid "Inconnu"
 msgstr ""
 
+msgid "Introuvable"
+msgstr ""
+
 msgid "Intégrer des liens"
 msgstr ""
 
 msgid "Inviter le bot"
+msgstr ""
+
+msgid "Jeu, titre, horaire et places disponibles des sessions prévues ou en cours."
 msgstr ""
 
 msgid "Jeux"
@@ -791,6 +879,9 @@ msgstr ""
 msgid "Les 100 dernières actions faites depuis le tableau de bord, avec leur auteur."
 msgstr ""
 
+msgid "Les 5 membres les plus actifs et un lien vers /public/levels."
+msgstr ""
+
 msgid "Les connexions et les enregistrements apparaîtront ici."
 msgstr ""
 
@@ -810,16 +901,28 @@ msgstr ""
 msgid "Les événements sont notés dans #%(channel)s."
 msgstr ""
 
+msgid "Lien d'invitation Discord (facultatif)"
+msgstr ""
+
+msgid "Lien d'invitation Discord invalide (https://discord.gg/… attendu)."
+msgstr ""
+
 msgid "Lien de connexion expiré ou invalide"
 msgstr ""
 
 msgid "Lien de connexion expiré ou invalide : relancez la connexion avec Discord."
 msgstr ""
 
+msgid "Liens vers les autres pages publiques"
+msgstr ""
+
 msgid "Ligue interne et défis"
 msgstr ""
 
 msgid "Lire le guide"
+msgstr ""
+
+msgid "Lot à gagner, nombre de participants et fin prévue."
 msgstr ""
 
 msgid "Membre"
@@ -841,6 +944,12 @@ msgid "Message de départ"
 msgstr ""
 
 msgid "Message privé de bienvenue"
+msgstr ""
+
+msgid "Messages (7 j)"
+msgstr ""
+
+msgid "Messages des sept derniers jours"
 msgstr ""
 
 msgid "Messages programmés"
@@ -894,6 +1003,10 @@ msgstr ""
 msgid "Ne plus me le rappeler"
 msgstr ""
 
+#, python-format
+msgid "Niv. %(n)s"
+msgstr ""
+
 msgid "Nom affiché si le bot est hors ligne"
 msgstr ""
 
@@ -912,6 +1025,9 @@ msgstr ""
 msgid "Ouvrir avec le mot de passe"
 msgstr ""
 
+msgid "Ouvrir la page"
+msgstr ""
+
 msgid "Ouvrir le portail"
 msgstr ""
 
@@ -919,6 +1035,18 @@ msgid "Ouvrir le tableau de bord"
 msgstr ""
 
 msgid "Ouvrir les réglages, les modifier et activer ou couper le module."
+msgstr ""
+
+msgid "Page publique"
+msgstr ""
+
+msgid "Page publique de la communauté"
+msgstr ""
+
+msgid "Page publique désactivée."
+msgstr ""
+
+msgid "Page publique enregistrée."
 msgstr ""
 
 msgid "Page réservée aux administrateurs"
@@ -951,6 +1079,9 @@ msgstr ""
 msgid "Personnes connectées"
 msgstr ""
 
+msgid "Phrase affichée sous le nom de la communauté (180 caractères max)."
+msgstr ""
+
 msgid "Portefeuilles des membres"
 msgstr ""
 
@@ -961,6 +1092,15 @@ msgid "Pour qui"
 msgstr ""
 
 msgid "Première configuration"
+msgstr ""
+
+msgid "Prochaines sessions"
+msgstr ""
+
+msgid "Prochaines sessions de jeu"
+msgstr ""
+
+msgid "Projet communautaire indépendant, non affilié à Discord ou à tout autre éditeur cité."
 msgstr ""
 
 msgid "Projet communautaire indépendant, non affilié à Discord, Riot Games ou à tout autre éditeur cité."
@@ -982,10 +1122,16 @@ msgstr ""
 msgid "Présence sur le serveur"
 msgstr ""
 
+msgid "Présentation courte"
+msgstr ""
+
 msgid "Prêt"
 msgstr ""
 
 msgid "Prêt."
+msgstr ""
+
+msgid "Publication"
 msgstr ""
 
 msgid "Publications d'embeds"
@@ -1023,6 +1169,9 @@ msgid "Refusée par Discord"
 msgstr ""
 
 msgid "Refusées"
+msgstr ""
+
+msgid "Rejoindre le Discord"
 msgstr ""
 
 msgid "Remise à zéro des niveaux"
@@ -1164,7 +1313,13 @@ msgstr ""
 msgid "Serveur"
 msgstr ""
 
+msgid "Serveur de jeu, soirées entre amis et tournois."
+msgstr ""
+
 msgid "Sessions de jeu prévues"
+msgstr ""
+
+msgid "Sessions à venir"
 msgstr ""
 
 msgid "Seul le mot de passe fonctionne : renseigner DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET dans .env."
@@ -1238,6 +1393,9 @@ msgstr ""
 msgid "Tous les modules, y compris ceux ajoutés plus tard"
 msgstr ""
 
+msgid "Tout voir"
+msgstr ""
+
 msgid "Toutes"
 msgstr ""
 
@@ -1286,7 +1444,18 @@ msgstr ""
 msgid "Validations du règlement"
 msgstr ""
 
+msgid "Visible seulement si le classement public de l'économie est lui aussi activé."
+msgstr ""
+
+msgid ""
+"Vitrine sans connexion présentant ce que vous choisissez de montrer : sessions à venir, classements et "
+"événements."
+msgstr ""
+
 msgid "Vocal & support"
+msgstr ""
+
+msgid "Vocal (7 j)"
 msgstr ""
 
 msgid "Voir le journal"
@@ -1299,6 +1468,9 @@ msgid "Voir les logs du serveur"
 msgstr ""
 
 msgid "Voir les salons"
+msgstr ""
+
+msgid "Volume global de messages et temps en vocal des 7 derniers jours."
 msgstr ""
 
 msgid ""
@@ -1365,6 +1537,10 @@ msgstr ""
 msgid "fermer"
 msgstr ""
 
+#, python-format
+msgid "fin %(day)s %(time)s"
+msgstr ""
+
 msgid "module tiers"
 msgstr ""
 
@@ -1390,6 +1566,12 @@ msgid "À traiter"
 msgstr ""
 
 msgid "À venir"
+msgstr ""
+
+msgid "Économie"
+msgstr ""
+
+msgid "Éléments affichés"
 msgstr ""
 
 msgid "Événements du journal"

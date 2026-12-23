@@ -160,6 +160,7 @@ _CORE_ACTIONS: dict[str, Callable[[str], str]] = {
     "locale": lambda who: _("%(who)s a changé la langue du serveur", who=who),
     "setup_basics": lambda who: _("%(who)s a modifié la configuration", who=who),
     "setup_done": lambda who: _("%(who)s a terminé la première configuration", who=who),
+    "community_public": lambda who: _("%(who)s a modifié la page publique de la communauté", who=who),
 }
 
 

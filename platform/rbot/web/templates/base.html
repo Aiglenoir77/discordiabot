@@ -42,7 +42,8 @@
       {% if is_manager %}{{ nav_link('/setup', icon('sliders'), _("Configuration"), path.startswith('/setup')) }}{% endif %}
       {{ nav_link('/extensions', icon('puzzle'), _("Extensions"), path == '/extensions') }}
       {% if is_manager %}{{ nav_link('/access', icon('lock'), _("Accès au tableau de bord"), path.startswith('/access')) }}
-      {{ nav_link('/logins', icon('door'), _("Connexions"), path == '/logins') }}{% endif %}
+      {{ nav_link('/logins', icon('door'), _("Connexions"), path == '/logins') }}
+      {{ nav_link('/community', icon('globe'), _("Page publique"), path.startswith('/community')) }}{% endif %}
     </nav>
     <div class="account">
       {% if user %}

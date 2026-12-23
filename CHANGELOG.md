@@ -4,6 +4,7 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 
 ## [Non publié]
 ### Ajouté
+- Page publique de la communauté (`/public`) et ses réglages dans le tableau de bord (`/community`) : désactivée par défaut, sections choisies (sessions, giveaways, classements XP/économie, activité sur 7 jours, liens publics) sans données privées.
 - Mode démo complet (`python -m rbot.demo`) : tous les 21 modules activés et peuplés avec un serveur fictif en mémoire (membres, salons, rôles, activité) et une option `--lang fr|en`, partagé avec le script de captures.
 - Recherche rapide dans le tableau de bord (`Ctrl+K`, `⌘K`, `/` ou bouton **Rechercher…** du menu) : accès direct aux modules, onglets et réglages accessibles au compte connecté.
 - Accueil du tableau de bord refait : points à traiter, agenda des sept prochains jours, activité de la semaine, derniers changements de l'équipe ; repères dans le menu, icônes au trait, menu repliable sur téléphone. Chacun n'y voit que ses modules.
