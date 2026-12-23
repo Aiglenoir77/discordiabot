@@ -2,22 +2,6 @@
 {% import "_macros.html" as ui %}
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 
-{% macro multi(name, items, selected, label, kind, hint="") %}
-<label>{{ label }}
-  {% if items %}
-  <select name="{{ name }}" multiple size="5">
-    {% for it in items %}
-    <option value="{{ it.id }}" {{ 'selected' if it.id in selected }}>{{ '@' if kind == 'role' else '#' }}{{ it.name }}</option>
-    {% endfor %}
-  </select>
-  <small class="muted">{{ hint or _("Ctrl/Cmd + clic pour en sélectionner plusieurs.") }}</small>
-  {% else %}
-  <input name="{{ name }}" value="{{ selected|join(', ') }}" placeholder="{{ _('Ids séparés par des virgules (bot hors ligne)') }}">
-  {% if hint %}<small class="muted">{{ hint }}</small>{% endif %}
-  {% endif %}
-</label>
-{% endmacro %}
-
 {% block content %}
 <style>
   /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
@@ -126,16 +110,16 @@
     <div class="section">
       <div class="section-head"><h3>{{ _('Rôles de l\'auteur') }}</h3><p>{{ _('Le rôle du bot doit être au-dessus de ces rôles, avec la permission « Gérer les rôles ». Les utilisations sont notées dans le journal.') }}</p></div>
       <div class="section-body">
-        {{ multi("add_role_ids", roles, cmd.add_role_ids, _("Ajouter"), "role") }}
-        {{ multi("remove_role_ids", roles, cmd.remove_role_ids, _("Retirer"), "role") }}
-        {{ multi("toggle_role_ids", roles, cmd.toggle_role_ids, _("Basculer (ajoute ou retire)"), "role") }}
+        {{ ui.id_chips("add_role_ids", cmd.add_role_ids, roles, "role", _("Ajouter")) }}
+        {{ ui.id_chips("remove_role_ids", cmd.remove_role_ids, roles, "role", _("Retirer")) }}
+        {{ ui.id_chips("toggle_role_ids", cmd.toggle_role_ids, roles, "role", _("Basculer (ajoute ou retire)")) }}
       </div>
     </div>
     <div class="section">
       <div class="section-head"><h3>{{ _('Restrictions') }}</h3><p>{{ _('Qui peut utiliser la commande, et où.') }}</p></div>
       <div class="section-body">
-        {{ multi("allowed_role_ids", roles, cmd.allowed_role_ids, _("Rôles autorisés"), "role", _("Aucun = tout le monde.")) }}
-        {{ multi("allowed_channel_ids", channels, cmd.allowed_channel_ids, _("Salons autorisés"), "channel", _("Aucun = tous les salons.")) }}
+        {{ ui.id_chips("allowed_role_ids", cmd.allowed_role_ids, roles, "role", _("Rôles autorisés"), _("Aucun = tout le monde.")) }}
+        {{ ui.id_chips("allowed_channel_ids", cmd.allowed_channel_ids, channels, "channel", _("Salons autorisés"), _("Aucun = tous les salons.")) }}
       </div>
     </div>
   </div>

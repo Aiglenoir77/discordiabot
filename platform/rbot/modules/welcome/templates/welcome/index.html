@@ -108,14 +108,7 @@
     <div class="card-head"><div><h2>{{ _("Rôles automatiques") }}</h2><p>{{ _("Laisser vide si la validation du règlement donne déjà le rôle Membre.") }}</p></div></div>
     <div class="section-body">
       {% if roles %}
-      <label>{{ _("Rôles donnés à l'arrivée") }}
-        <select name="autoroles" multiple size="{{ [roles|length, 8]|min }}">
-          {% for r in roles %}
-            <option value="{{ r.id }}" {{ 'selected' if r.id in cfg.autoroles }}>@{{ r.name }}</option>
-          {% endfor %}
-        </select>
-        <small class="muted">{{ _("Ctrl/Cmd + clic pour en choisir plusieurs.") }}</small>
-      </label>
+      {{ ui.id_chips("autoroles", cfg.autoroles, roles, "role", _("Rôles donnés à l'arrivée")) }}
       {% else %}
       {{ ui.input("autoroles_text", cfg.autoroles|join(", "), _("Rôles donnés à l'arrivée (ids)"), hint=_("Bot hors ligne : ids séparés par des virgules.")) }}
       {% endif %}

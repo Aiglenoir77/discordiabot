@@ -224,6 +224,12 @@ msgstr ""
 msgid "Ajouter l'accès"
 msgstr ""
 
+msgid "Ajouter le rôle"
+msgstr ""
+
+msgid "Ajouter le salon"
+msgstr ""
+
 msgid "Ajouter un accès"
 msgstr ""
 
@@ -246,6 +252,12 @@ msgid "Aucun droit sur le tableau de bord"
 msgstr ""
 
 msgid "Aucun module installé"
+msgstr ""
+
+msgid "Aucun rôle"
+msgstr ""
+
+msgid "Aucun salon"
 msgstr ""
 
 msgid "Aucune connexion"
@@ -303,6 +315,12 @@ msgid "Changer de thème"
 msgstr ""
 
 msgid "Choisir"
+msgstr ""
+
+msgid "Choisir un rôle…"
+msgstr ""
+
+msgid "Choisir un salon…"
 msgstr ""
 
 msgid "Choisissez un rôle ou saisissez l'identifiant numérique d'un membre."
@@ -531,7 +549,13 @@ msgstr ""
 msgid "Historique"
 msgstr ""
 
+msgid "Id du rôle"
+msgstr ""
+
 msgid "Id du rôle (bot hors ligne)"
+msgstr ""
+
+msgid "Id du salon"
 msgstr ""
 
 msgid "Id du salon (bot hors ligne)"
@@ -902,6 +926,9 @@ msgstr ""
 msgid "Rôle ou membre"
 msgstr ""
 
+msgid "Rôle à ajouter"
+msgstr ""
+
 msgid "Salon"
 msgstr ""
 
@@ -912,6 +939,9 @@ msgid "Salon du journal"
 msgstr ""
 
 msgid "Salon inconnu."
+msgstr ""
+
+msgid "Salon à ajouter"
 msgstr ""
 
 msgid "Se connecter (vocal)"

@@ -54,7 +54,7 @@ hide:
     <p>Niveaux et cartes de rang, monnaie du serveur et boutique, sondages, giveaways, anniversaires. Chaque réglage affiche son effet, comme le nombre de messages nécessaires pour atteindre un niveau.</p>
     <p><a href="features/engagement/">Animation de la communauté</a></p>
   </div>
-  <figure class="dx-window"><a href="assets/screens/levels.webp"><img loading="lazy" src="assets/screens/levels.webp" width="1664" height="1104" alt="Niveaux et XP : podium des membres, XP distribuée et derniers passages de niveau"></a></figure>
+  <figure class="dx-window"><a href="assets/screens/levels.webp"><img loading="lazy" src="assets/screens/levels.webp" width="1664" height="1044" alt="Niveaux et XP : podium des membres, XP distribuée et derniers passages de niveau"></a></figure>
 </section>
 
 <section class="dx-row dx-row-alt">

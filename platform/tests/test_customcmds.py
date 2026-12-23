@@ -8,6 +8,7 @@ import discord
 import pytest
 from discord import app_commands
 
+from tests._forms import form_data
 from rbot.modules.customcmds import logic, runner
 from rbot.modules.customcmds.repo import CommandRepo
 from rbot.modules.customcmds.slash import build_slash_command
@@ -349,7 +350,9 @@ def test_web_pages_and_crud(client_factory):
         assert r.status_code == 400 and "Nom invalide" in r.text
 
         r = c.get("/modules/customcmds/1")
-        assert r.status_code == 200 and "Bonjour {user}" in r.text and "111, 222" in r.text
+        assert r.status_code == 200 and "Bonjour {user}" in r.text
+        saved = form_data(r.text, "/modules/customcmds/save")
+        assert ["111", "222"] in saved.values()   # rôles gardés, un par puce
         r = c.post("/modules/customcmds/save", data={**FORM, "id": "1", "content": "Modifié"}, follow_redirects=False)
         assert r.status_code == 303
         assert "Modifié" in c.get("/modules/customcmds/1").text

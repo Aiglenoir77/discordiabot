@@ -60,11 +60,17 @@ def ago(ts: float, now: float) -> str:
     return _("il y a %(n)s j", n=s // 86400)
 
 
+def voice_time(minutes: int) -> str:
+    """Temps en vocal : « 45 min », « 31 h 48 »."""
+    hours, rest = divmod(int(minutes), 60)
+    return _("%(h)s h %(m)s", h=hours, m=f"{rest:02d}") if hours else _("%(n)s min", n=rest)
+
+
 def _decorate(r: dict[str, Any], rank: int) -> dict[str, Any]:
     level, cur, req = logic.level_from_total_xp(r["xp"])
     r.update(rank=r.get("rank") or rank, level=level, cur=cur, req=req,
              pct=round(100 * cur / req, 1) if req else 0, xp_label=logic.format_xp(r["xp"]),
-             initial=(r.get("username") or "?")[:1].upper())
+             voice_label=voice_time(r.get("voice_minutes") or 0), initial=(r.get("username") or "?")[:1].upper())
     return r
 
 
@@ -271,7 +277,7 @@ def build_router(module: "LevelsModule") -> APIRouter:
         action = str(form.get("action") or "")
         amount = max(0, min(form_int(form, "amount", 0) or 0, 10_000_000))
         row = await module.repo.get(user_id) if user_id.isdigit() else None
-        back = request.headers.get("referer") or BASE + "#classement"
+        back = (request.headers.get("referer") or BASE) + "#classement"
         if row is None or action not in ("set", "add", "remove"):
             flash(request, _("Membre ou opération invalide."), "error")
             return redirect(back)
@@ -299,7 +305,7 @@ def build_router(module: "LevelsModule") -> APIRouter:
             await core.db.audit("levels_reset", f"{row['username']} ({user_id})")
             await _resync_member(module, user_id)
             flash(request, _("XP de %(name)s réinitialisée.", name=row["username"] or user_id))
-        return redirect(request.headers.get("referer") or BASE)
+        return redirect((request.headers.get("referer") or BASE) + "#classement")
 
     @router.get("/export.csv")
     async def export_csv(request: Request):

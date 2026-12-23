@@ -310,3 +310,69 @@ def test_web_test_button_and_filter(logs_client):
     assert r.status_code == 200 and "Aucun événement dans cette catégorie" in r.text
     r = client.get("/modules/logs?category=general")
     assert "Log de test" in r.text
+
+
+# --- page : recherche, noms, jours ---------------------------------------------------
+class _Guild:
+    def get_member(self, i):
+        return SimpleNamespace(display_name="Alice") if i == 111111111111111111 else None
+
+    def get_channel_or_thread(self, i):
+        return SimpleNamespace(name="général") if i == 222222222222222222 else None
+
+    def get_role(self, i):
+        return SimpleNamespace(name="Modo") if i == 333333333333333333 else None
+
+
+def test_readable_summary():
+    from rbot.modules.logs.web import readable
+
+    text = "**<@111111111111111111>** a écrit dans <#222222222222222222> (`<@&333333333333333333>`), <@444444444444444444>"
+    assert readable(text, _Guild()) == "@Alice a écrit dans #général (@Modo), 444444444444444444"
+    assert readable("**<@111111111111111111>** parti", None) == "111111111111111111 parti"
+    assert readable(None, None) == ""
+
+
+def test_day_label():
+    from datetime import date
+
+    from rbot.modules.logs.web import _day_label
+
+    today = date(2026, 12, 23)
+    assert _day_label(today, today) == "Aujourd'hui" and _day_label(date(2026, 12, 22), today) == "Hier"
+    assert _day_label(date(2026, 12, 1), today) == "mardi 1 décembre 2026"
+
+
+def _fill(client, rows):
+    async def go():
+        for summary, uid in rows:
+            await client.core.db.execute(
+                "INSERT INTO logs_entries (category, summary, user_id) VALUES (?, ?, ?)", ("ban", summary, uid))
+    client.portal.call(go)
+
+
+def test_web_search_literal_and_by_id(logs_client):
+    _fill(logs_client, [("remise de 100%", "1"), ("remise de 100 points", "2"), ("autre_chose", "3"), ("autreXchose", "4")])
+    page = logs_client.get("/modules/logs", params={"q": "100%"}).text       # % et _ ne sont pas des jokers
+    assert "remise de 100%" in page and "100 points" not in page
+    page = logs_client.get("/modules/logs", params={"q": "autre_"}).text
+    assert "autre_chose" in page and "autreXchose" not in page
+    page = logs_client.get("/modules/logs", params={"q": "2"}).text          # id exact d'un membre
+    assert "100 points" in page and "autre_chose" not in page
+    assert "Aucun événement pour ces critères" in logs_client.get("/modules/logs?q=introuvable").text
+
+
+def test_web_pager_keeps_criteria(logs_client):
+    _fill(logs_client, [(f"evt-{i:03d}!", "1") for i in range(120)])
+    first = logs_client.get("/modules/logs?category=ban&q=evt").text
+    assert "evt-119!" in first and "evt-069!" not in first and "Page 1 / 3" in first
+    assert "page=2&amp;category=ban&amp;q=evt#evenements" in first
+    last = logs_client.get("/modules/logs?category=ban&q=evt&page=99").text   # page trop loin : la dernière
+    assert "evt-000!" in last and "Page 3 / 3" in last and "Page suivante" not in last
+    assert logs_client.get("/modules/logs?category=inconnue").status_code == 200
+
+
+def test_web_returns_to_settings_tab(logs_client):
+    for path in ("/modules/logs", "/modules/logs/test"):
+        r = logs_client.post(path, data={}, follow_redirects=False)
+        assert r.headers["location"] == "/modules/logs#reglages"

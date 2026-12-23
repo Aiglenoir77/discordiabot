@@ -6,31 +6,12 @@
 {% set sev_text = _('Gravité %(s)s', s=s) %}<span class="badge {{ {1: '', 2: 'info', 3: 'error'}[s|int] if s|int in (1, 2, 3) else '' }}" title="{{ sev_text }}">{{ sev_text }}</span>
 {%- endmacro %}
 
-{# Puces d'identifiants (rôles ou salons) : sélection si le bot est connecté, sinon saisie d'un id #}
-{% macro id_chips(name, ids, items, prefix, kind) %}
-{% set is_role = kind == 'role' %}
-<div class="chip-field" data-chip-field data-name="{{ name }}" data-prefix="{{ prefix }}">
-  <div class="chips" data-empty="{{ _('Aucun rôle') if is_role else _('Aucun salon') }}">{% for i in ids %}<span class="chip">{{ prefix }}{{ names.get(i|string, i) }}<input type="hidden" name="{{ name }}" value="{{ i }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
-  <div class="chip-add">
-    {% if items %}
-    <select data-chip-input aria-label="{{ _('Rôle à ajouter') if is_role else _('Salon à ajouter') }}">
-      <option value="">{{ _('Choisir un rôle…') if is_role else _('Choisir un salon…') }}</option>
-      {% for it in items %}<option value="{{ it.id }}" data-label="{{ prefix }}{{ it.name }}">{{ prefix }}{{ it.name }}{% if it.category %} ({{ it.category }}){% endif %}</option>{% endfor %}
-    </select>
-    {% else %}
-    <input data-chip-input inputmode="numeric" placeholder="{{ _('Id du rôle (bot hors ligne)') if is_role else _('Id du salon (bot hors ligne)') }}" aria-label="{{ _('Id du rôle') if is_role else _('Id du salon') }}">
-    {% endif %}
-    <button type="button" class="btn small" data-chip-add>{{ _('Ajouter le rôle') if is_role else _('Ajouter le salon') }}</button>
-  </div>
-</div>
-{% endmacro %}
-
 {# Rôles et salons ignorés par un seul filtre #}
 {% macro filter_exemptions(fid) %}{% set f = cfg.filters[fid] %}
 <input type="hidden" name="{{ fid }}__exempt_present" value="1">
 <div class="row">
-  <div><div class="am-k">{{ _('Rôles exemptés') }}</div>{{ id_chips(fid ~ "__exempt_roles", f.exempt_roles, roles, "@", "role") }}</div>
-  <div><div class="am-k">{{ _('Salons exemptés') }}</div>{{ id_chips(fid ~ "__exempt_channels", f.exempt_channels, channels, "#", "channel") }}</div>
+  {{ ui.id_chips(fid ~ "__exempt_roles", f.exempt_roles, roles, "role", _('Rôles exemptés'), names=names) }}
+  {{ ui.id_chips(fid ~ "__exempt_channels", f.exempt_channels, channels, "channel", _('Salons exemptés'), names=names) }}
 </div>
 {% endmacro %}
 
@@ -38,11 +19,6 @@
 <style>
   .am-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .am-toolbar h2 { margin: 0; }
-  .chip-field { display: flex; flex-direction: column; gap: 8px; }
-  .chips:empty::before { content: attr(data-empty); color: var(--muted-foreground); font-size: var(--fs-caption); }
-  .chip .badge { height: 18px; padding: 0 6px; margin-left: 2px; }
-  .chip-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .chip-add input, .chip-add select { flex: 1 1 180px; width: auto; }
   .am-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .am-preset { display: flex; flex-direction: column; gap: 8px; margin: 0; }
   .am-preset p { flex: 1; margin: 0; color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); }
@@ -66,10 +42,11 @@
   .am-dict summary { justify-content: flex-start; }
   .am-dict summary .am-meta { margin-left: auto; display: flex; gap: 6px; align-items: center; font-variation-settings: var(--w-normal); }
   .am-term { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fs-caption); }
-  .am-filter { border-top: 1px solid var(--border); padding: 8px 0; }
-  .am-filter .set-row { border-top: 0; padding: 4px 0; }
+  .am-filter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; border-top: 1px solid var(--border); padding: 12px 0; }
+  .am-filter > .toggle { margin-top: 9px; }
+  .am-filter summary { padding: 0; gap: 12px; }
   .am-filter summary, .am-more summary { justify-content: flex-start; }
-  .am-filter summary .am-meta { margin-left: auto; color: var(--muted-foreground); font-size: var(--fs-caption); font-variation-settings: var(--w-normal); text-align: right; }
+  .am-filter summary .am-meta { flex: 0 1 auto; color: var(--muted-foreground); font-size: var(--fs-caption); font-variation-settings: var(--w-normal); text-align: right; }
   .am-body { display: flex; flex-direction: column; gap: 16px; padding: 12px 0 8px; }
   .am-k { margin-bottom: 6px; color: var(--muted-foreground); font-size: var(--fs-caption); }
   .am-diff td:nth-child(3) { color: var(--foreground); }
@@ -80,6 +57,7 @@
   .am-toolbar .am-inline { min-width: 0; max-width: 100%; }
   .am-toolbar .am-inline select { width: auto; max-width: 100%; min-width: 0; flex: 0 1 220px; }
   .am-hint { display: block; margin: 2px 0 0 26px; }
+  .am-detail { display: block; margin-top: 4px; }
   .am-nowrap { white-space: nowrap; }
   .am-dur { flex-direction: row; align-items: center; gap: 8px; margin-left: auto; font-variation-settings: var(--w-normal); color: var(--muted-foreground); }
   .am-dur input { min-height: 30px; padding: 4px 8px; }
@@ -89,6 +67,9 @@
     .am-dict summary { flex-wrap: wrap; }
     .am-dict summary .am-meta { margin-left: 20px; flex-basis: 100%; flex-wrap: wrap; }
     .am-dur { margin-left: 0; }
+    .am-filter summary { flex-wrap: wrap; }
+    .am-filter summary .tx { flex-basis: calc(100% - 24px); }
+    .am-filter summary .am-meta { margin-left: 24px; text-align: left; }
   }
 </style>
 
@@ -130,6 +111,7 @@
   </section>
   {% endif %}
 
+  {% set protection_card %}
   <section class="card">
     <div class="am-toolbar">
       <div>
@@ -166,6 +148,8 @@
       {% endfor %}
     </div>
   </section>
+  {% endset %}
+  {% if not recent %}{{ protection_card }}{% endif %}
 
   <div class="tiles">
     <div class="tile"><div class="k">{{ _('Détections · 7 jours') }}</div><div class="v">{{ summary.hits }}</div></div>
@@ -230,6 +214,7 @@
     </section>
   </div>
   </div>
+  {% if recent %}{{ protection_card }}{% endif %}
 </div>
 
 {# ============================== FILTRES ============================== #}
@@ -237,20 +222,19 @@
   {% if not moderation_active %}<div class="flash info"><span>{{ _('Le module Modération est inactif : l\'action « Avertissement » sera ignorée.') }}</span></div>{% endif %}
   {% if clips_channel and clips_channel not in cfg.filters.links.exempt_channels %}
   <section class="card">
-    <div class="set-row"><span class="tx"><b>{{ _('Suggestion') }}</b><small>{{ _('Exempter #📸│clips-et-screenshots du filtre des liens : on y partage des clips de toutes sources.') }}</small></span>
+    <div class="set-row"><span class="tx"><b>{{ _('Suggestion') }}</b><small>{{ _('Exempter #%(channel)s du filtre des liens : on y partage des clips de toutes sources.', channel=names.get(clips_channel, clips_channel)) }}</small></span>
       <form method="post" action="/modules/automod/exempt-clips"><button class="btn small">{{ _('Exempter le salon') }}</button></form></div>
   </section>
   {% endif %}
   <form method="post" action="/modules/automod/filters">
     <section class="card">
       <h2>{{ _('Filtres de messages') }}</h2>
-      <p class="muted">{{ _('Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs.') }}</p>
+      <p class="muted">{{ _('Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs. Cliquez sur un filtre pour le régler.') }}</p>
       {% for fid in card_filters %}{% set meta = filters_meta[fid] %}{% set f = cfg.filters[fid] %}{% set n = f.exempt_roles|length + f.exempt_channels|length %}
       <div class="am-filter" id="f-{{ fid }}">
         <input type="hidden" name="{{ fid }}__present" value="1">
-        {{ ui.toggle_row(fid ~ "__enabled", f.enabled, meta.title, meta.description) }}
         <details id="reglages-{{ fid }}">
-          <summary>{{ _('Réglages') }}<span class="am-meta">{% for a in actions if a in f.actions %}{{ actions_short[a] }}{{ ' · ' if not loop.last }}{% else %}{{ _('journal seulement') }}{% endfor %}{% if n %} · {{ ngettext('%(num)s exemption', '%(num)s exemptions', n) }}{% endif %}</span></summary>
+          <summary>{{ ui.fold_title(meta.title, meta.description) }}<span class="am-meta">{% for a in actions if a in f.actions %}{{ actions_short[a] }}{{ ' · ' if not loop.last }}{% else %}{{ _('journal seulement') }}{% endfor %}{% if n %} · {{ ngettext('%(num)s exemption', '%(num)s exemptions', n) }}{% endif %}</span></summary>
           <div class="am-body">
             {% set opts = filter_options[fid] %}
             {% set ints = opts|selectattr(1, 'equalto', 'int')|list %}
@@ -268,7 +252,7 @@
               <div><label class="check"><input type="checkbox" name="{{ fid }}__{{ key }}" {{ 'checked' if f[key] }}> {{ label }}</label>{% if hint %}<small class="muted am-hint">{{ hint }}</small>{% endif %}</div>
             {% endfor %}
             {% if fid == 'links' %}
-            <div class="chip-field" data-chip-field data-name="links__allowed_domains" data-kind="domain">
+            <div class="chip-field" data-chip-field data-name="links__allowed_domains" data-remove-label="{{ _('Retirer') }}" data-kind="domain">
               <label style="margin:0">{{ _('Domaines autorisés') }} <small class="muted">{{ _('Les sous-domaines sont inclus ; un chemin est possible (discord.com/channels).') }}</small></label>
               <div class="chips" data-empty="{{ _('Aucun domaine : tous les liens seront bloqués') }}">{% for d in f.allowed_domains %}<span class="chip">{{ d }}<input type="hidden" name="links__allowed_domains" value="{{ d }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
               <div class="chip-add">
@@ -290,6 +274,7 @@
             {{ filter_exemptions(fid) }}
           </div>
         </details>
+        <input type="checkbox" class="toggle" name="{{ fid }}__enabled" aria-label="{{ _('Activer le filtre « %(title)s »', title=meta.title) }}" {{ 'checked' if f.enabled }}>
       </div>
       {% endfor %}
     </section>
@@ -301,8 +286,8 @@
         <p class="muted" style="margin:0">{{ _('Les bots et webhooks sont toujours ignorés. Les fils suivent l\'exemption de leur salon parent.') }}</p>
         {{ ui.checkbox("exempt_manage_messages", cfg.exempt_manage_messages, _('Exempter les membres ayant la permission « Gérer les messages »')) }}
         <div class="row">
-          <div><div class="am-k">{{ _('Rôles exemptés') }}</div>{{ id_chips("exempt_roles", cfg.exempt_roles, roles, "@", "role") }}</div>
-          <div><div class="am-k">{{ _('Salons exemptés') }}</div>{{ id_chips("exempt_channels", cfg.exempt_channels, channels, "#", "channel") }}</div>
+          {{ ui.id_chips("exempt_roles", cfg.exempt_roles, roles, "role", _('Rôles exemptés'), names=names) }}
+          {{ ui.id_chips("exempt_channels", cfg.exempt_channels, channels, "channel", _('Salons exemptés'), names=names) }}
         </div>
       </div>
     </details>
@@ -345,7 +330,7 @@
       <div class="section" id="mots-personnalises">
         <div class="section-head"><h3>{{ _('Mots personnalisés') }}</h3><p>{{ _('S\'ajoutent aux dictionnaires, avec leur propre gravité.') }}</p></div>
         <div class="section-body">
-          <div class="chip-field" data-chip-field data-name="custom_word" data-kind="word">
+          <div class="chip-field" data-chip-field data-name="custom_word" data-remove-label="{{ _('Retirer') }}" data-kind="word">
             <div class="chips" data-empty="{{ _('Aucun mot personnalisé') }}">{% for cw in custom_words %}<span class="chip">{{ cw.terme }}{% if cw.mode != 'mot' %} <small class="muted">({{ modes[cw.mode]|string|lower }})</small>{% endif %}{{ sev_badge(cw.gravite) }}<input type="hidden" name="custom_word" value="{{ cw.terme }}|{{ cw.gravite }}|{{ cw.mode }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
             <div class="chip-add">
               <input data-chip-input placeholder="{{ _('Mot ou expression') }}" aria-label="{{ _('Mot à ajouter') }}" maxlength="60">
@@ -370,7 +355,7 @@ va te faire voir;2') }}"></textarea>
       <div class="section" id="mots-autorises">
         <div class="section-head"><h3>{{ _('Mots autorisés') }}</h3><p>{{ _('Priment sur les dictionnaires : un mot autorisé identique à une entrée la désactive ; sinon il est retiré du message avant l\'analyse.') }}</p></div>
         <div class="section-body">
-          <div class="chip-field" data-chip-field data-name="whitelist">
+          <div class="chip-field" data-chip-field data-name="whitelist" data-remove-label="{{ _('Retirer') }}">
             <div class="chips" data-empty="{{ _('Aucun mot autorisé') }}">{% for x in cfg.filters.words.whitelist %}<span class="chip">{{ x }}<input type="hidden" name="whitelist" value="{{ x }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
             <div class="chip-add">
               <input data-chip-input placeholder="{{ _('Mot autorisé (« mot* » pour inclure les suites)') }}" aria-label="{{ _('Mot autorisé') }}" maxlength="60">
@@ -566,19 +551,18 @@ va te faire voir;2') }}"></textarea>
         {% if current_filter or current_category or current_user %}<a class="btn small ghost" href="/modules/automod#journal">{{ _('Réinitialiser les critères') }}</a>{% endif %}
       </div>
     </form>
-    {% if current_user %}<p class="muted">{{ _('Membre') }} : <code>{{ current_user }}</code></p>{% endif %}
+    {% if current_user %}<p class="muted">{{ _('Détections de %(name)s', name=current_user_name) }}</p>{% endif %}
     {% if rows %}
     <div class="table-wrap">
       <table>
-        <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Salon') }}</th><th>{{ _('Détection') }}</th><th>{{ _('Détail') }}</th><th>{{ _('Extrait') }}</th><th>{{ _('Actions effectuées') }}</th></tr></thead>
+        <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Détection') }}</th><th>{{ _('Extrait') }}</th><th>{{ _('Actions effectuées') }}</th></tr></thead>
         <tbody>
         {% for r in rows %}
         <tr>
           <td class="am-nowrap"><small>{{ r.ts_local }}</small></td>
-          <td><a href="/modules/automod?user={{ r.user_id }}#journal">{{ r.user_name or r.user_id }}</a></td>
-          <td class="am-nowrap"><small>{% if r.channel_name %}#{{ r.channel_name }}{% else %}—{% endif %}</small></td>
-          <td><span class="am-inline"><span class="badge">{{ r.icon }} {{ r.label }}</span>{% if r.severity %}{{ sev_badge(r.severity) }}{% endif %}</span></td>
-          <td><small>{% if r.term and r.filter == 'words' %}{{ _('Terme « %(term)s »', term=r.term) }}{% if r.edited %} {{ _('(message modifié)') }}{% endif %}{% else %}{{ r.detail }}{% endif %}</small></td>
+          <td><a href="/modules/automod?user={{ r.user_id }}#journal">{{ r.user_name or r.user_id }}</a>{% if r.channel_name %}<br><small class="muted">#{{ r.channel_name }}</small>{% endif %}</td>
+          <td><span class="am-inline"><span class="badge">{{ r.icon }} {{ r.label }}</span>{% if r.severity %}{{ sev_badge(r.severity) }}{% endif %}</span>
+            <small class="muted am-detail">{% if r.term and r.filter == 'words' %}{{ _('Terme « %(term)s »', term=r.term) }}{% if r.edited %} {{ _('(message modifié)') }}{% endif %}{% else %}{{ r.detail }}{% endif %}</small></td>
           <td><small class="muted">{{ r.content_excerpt or '—' }}</small></td>
           <td><small class="muted">{{ r.actions }}</small></td>
         </tr>
@@ -596,7 +580,6 @@ va te faire voir;2') }}"></textarea>
 (() => {
   "use strict";
   const TXT = {{ {
-    "remove": _('Retirer'),
     "modePrefix": _('début de mot'),
     "modeSubstring": _('n\'importe où'),
     "sev": _('Gravité %(s)s', s='{n}'),
@@ -606,51 +589,15 @@ va te faire voir;2') }}"></textarea>
     "sampleRule": _('les insultes ne sont pas tolérées ici'),
   }|tojson }};
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-  // Puces
+  // Puces de mots : gravité et mode en plus du texte
   const sevClass = {"1": "", "2": "info", "3": "error"};
   const modeLabel = {"préfixe": TXT.modePrefix, "sous-chaîne": TXT.modeSubstring};
-  function addChip(field, value, label, extra) {
-    const name = field.dataset.name, box = field.querySelector(".chips");
-    if ([...box.querySelectorAll("input")].some((i) => i.value.split("|")[0].toLowerCase() === value.split("|")[0].toLowerCase())) return false;
-    const chip = document.createElement("span");
-    chip.className = "chip";
-    chip.innerHTML = esc(label) + (extra || "") + `<input type="hidden" name="${esc(name)}" value="${esc(value)}"><button type="button" aria-label="${esc(TXT.remove)}" title="${esc(TXT.remove)}">×</button>`;
-    box.appendChild(chip);
-    return true;
-  }
-  document.querySelectorAll("[data-chip-field]").forEach((field) => {
-    const input = field.querySelector("[data-chip-input]");
-    field.addEventListener("click", (e) => {
-      const rm = e.target.closest(".chip button");
-      if (rm) { rm.parentElement.remove(); return; }
-      const preset = e.target.closest("[data-chip-preset]");
-      if (preset) { JSON.parse(preset.dataset.chipPreset).forEach((d) => addChip(field, d, d)); return; }
-      if (e.target.closest("[data-chip-add]")) add();
-    });
-    if (input && input.tagName === "INPUT") input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
-    function add() {
-      if (!input) return;
-      const raw = input.value.trim();
-      if (!raw) return;
-      if (input.tagName === "SELECT") {
-        const opt = input.selectedOptions[0];
-        addChip(field, raw, opt.dataset.label || opt.textContent);
-      } else if (field.dataset.kind === "word") {
-        const sev = field.querySelector("[data-chip-sev]").value, mode = field.querySelector("[data-chip-mode]").value;
-        const term = raw.replace(/\|/g, " ").slice(0, 60);
-        const extra = (modeLabel[mode] ? ` <small class="muted">(${modeLabel[mode]})</small>` : "") + `<span class="badge ${sevClass[sev]}" title="${esc(TXT.sev.replace("{n}", sev))}">${esc(TXT.sev.replace("{n}", sev))}</span>`;
-        addChip(field, `${term}|${sev}|${mode}`, term, extra);
-      } else if (field.dataset.kind === "domain") {
-        raw.split(/[\s,;]+/).filter(Boolean).forEach((d) => { d = d.toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").replace(/\/$/, ""); addChip(field, d, d); });
-      } else if (field.dataset.prefix !== undefined && field.dataset.prefix !== "") {
-        raw.split(/[\s,;]+/).filter((x) => /^\d+$/.test(x)).forEach((id) => addChip(field, id, field.dataset.prefix + id));
-      } else {
-        addChip(field, raw, raw);
-      }
-      input.value = "";
-      input.focus();
-    }
-  });
+  (window.rbotChips ||= {}).word = (raw, field) => {
+    const sev = field.querySelector("[data-chip-sev]").value, mode = field.querySelector("[data-chip-mode]").value;
+    const term = raw.replace(/\|/g, " ").slice(0, 60), text = esc(TXT.sev.replace("{n}", sev));
+    return [{ value: `${term}|${sev}|${mode}`, label: term,
+      extra: (modeLabel[mode] ? ` <small class="muted">(${esc(modeLabel[mode])})</small>` : "") + `<span class="badge ${sevClass[sev]}" title="${text}">${text}</span>` }];
+  };
   // Explorateur : afficher/masquer les termes, recherche
   document.querySelectorAll("[data-reveal]").forEach((btn) => {
     btn.addEventListener("click", () => {

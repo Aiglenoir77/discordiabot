@@ -441,7 +441,7 @@ msgid "Le message Discord n'a pas pu être supprimé (permission refusée ?)."
 msgstr "The Discord message could not be deleted (permission denied?)."
 
 msgid "Le message déjà publié n'est pas modifié tant que tu ne cliques pas sur « Mettre à jour »."
-msgstr "The already published message is not changed until you click \"Update\"."
+msgstr "The already published message is not changed until you click “Update”."
 
 msgid "Le message à boutons depuis lequel les membres ouvrent un ticket."
 msgstr "The message with buttons from which members open a ticket."

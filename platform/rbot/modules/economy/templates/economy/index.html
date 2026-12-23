@@ -5,19 +5,6 @@
 {% macro amount(n) %}{{ (n|int)|number }}{% endmacro %}
 {% macro coins(n) %}{{ amount(n) }} {{ cfg.currency_symbol }}{% endmacro %}
 
-{% macro multi_select(name, items, selected, prefix, hint) %}
-  {% if items %}
-  <select name="{{ name }}" multiple size="6">
-    {% for it in items %}
-    <option value="{{ it.id }}" {{ 'selected' if it.id in selected }}>{{ prefix }}{{ it.name }}{% if it.category %} ({{ it.category }}){% endif %}</option>
-    {% endfor %}
-  </select>
-  <small class="muted">{{ _('Ctrl/Cmd + clic pour en sélectionner plusieurs.') }}</small>
-  {% else %}
-  <input name="{{ name }}" value="{{ selected|join(', ') }}" placeholder="{{ hint }}">
-  {% endif %}
-{% endmacro %}
-
 {% macro id_picker(name, items, selected, prefix, placeholder, empty=none) %}
   {% if items %}
   <select name="{{ name }}" aria-label="{{ placeholder }}">
@@ -136,7 +123,7 @@
           {{ ui.input("msg_max", cfg.message.max, _("Maximum"), type="number") }}
           {{ ui.input("msg_cooldown", cfg.message.cooldown, _("Délai (secondes)"), type="number") }}
         </div>
-        <label>{{ _('Salons exclus') }} {{ multi_select("msg_excluded", channels, cfg.message.excluded_channels, "#", _("Ids de salons, séparés par des virgules")) }}</label>
+        {{ ui.id_chips("msg_excluded", cfg.message.excluded_channels, channels, "channel", _('Salons exclus')) }}
       </div>
     </div>
     <div class="section">
@@ -362,8 +349,7 @@
     <div class="stack">
         <p class="muted" style="margin:0">{{ _('Tirages par <code>random.SystemRandom</code>. L\'avantage maison réduit légèrement les gains nets ; il retire des pièces du circuit et limite l\'inflation.') }}</p>
         {{ ui.input("house_edge", cfg.games.house_edge, _("Avantage maison (%%)"), type="number", hint=_("Entre 0 et 20. 3 %% : à pile ou face, un gain rapporte 97 %% de la mise.")) }}
-        <label>{{ _('Salons autorisés') }} {{ multi_select("game_channels", channels, cfg.games.channels, "#", _("Ids de salons, séparés par des virgules")) }}
-          <small class="muted">{{ _('Aucun salon choisi : partout. Par défaut : 🤖│commandes-bot.') }}</small></label>
+        {{ ui.id_chips("game_channels", cfg.games.channels, channels, "channel", _('Salons autorisés'), _('Aucun salon choisi : partout.')) }}
     </div>
   </details>
   <details class="card fold" id="machine">

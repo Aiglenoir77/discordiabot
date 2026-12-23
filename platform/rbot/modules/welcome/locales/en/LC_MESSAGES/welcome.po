@@ -50,9 +50,6 @@ msgstr "Bot offline: the test message is unavailable."
 msgid "Couleur de l'embed"
 msgstr "Embed colour"
 
-msgid "Ctrl/Cmd + clic pour en choisir plusieurs."
-msgstr "Ctrl/Cmd + click to pick several."
-
 msgid "Départ"
 msgstr "Departure"
 

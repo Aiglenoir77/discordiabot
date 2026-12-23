@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
+from tests._forms import form_data
 from rbot.modules.moderation import MODULE
 from rbot.modules.moderation import logic
 from rbot.modules.moderation.cog import ModerationCog
@@ -326,7 +327,7 @@ def test_web_page_and_settings(client):
     assert r.status_code == 303
     r = client.get("/modules/moderation")
     assert "Réglages de modération enregistrés" in r.text
-    assert 'value="30m"' in r.text and "123, 456" in r.text and "Salut {action}" in r.text
+    assert 'value="30m"' in r.text and form_data(r.text, "/modules/moderation/settings#reglages")["exempt_roles"] == ["123", "456"] and "Salut {action}" in r.text
 
 
 def test_web_settings_invalid(client):

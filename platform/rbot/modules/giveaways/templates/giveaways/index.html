@@ -93,16 +93,7 @@
           {% endif %}
           {{ ui.input("min_account_age_days", v.min_account_age_days, _("Âge minimum du compte (jours)"), type="number", hint=_("0 = aucune condition.")) }}
         </div>
-        <label>{{ _('Rôles bonus (+1 entrée chacun, ex. booster)') }}
-          {% if roles %}
-          <select name="bonus_role_ids" multiple>
-            {% for r in roles %}<option value="{{ r.id }}" {{ 'selected' if r.id in (v.bonus_role_ids or []) }}>@{{ r.name }}</option>{% endfor %}
-          </select>
-          <small class="muted">{{ _('Ctrl/Cmd + clic pour en choisir plusieurs.') }}</small>
-          {% else %}
-          <input name="bonus_role_ids" value="{{ (v.bonus_role_ids or [])|join(' ') }}" placeholder="{{ _('Ids des rôles séparés par des espaces (bot hors ligne)') }}">
-          {% endif %}
-        </label>
+        {{ ui.id_chips("bonus_role_ids", v.bonus_role_ids or [], roles, "role", _('Rôles bonus (+1 entrée chacun, ex. booster)')) }}
       </div>
     </div>
   </section>

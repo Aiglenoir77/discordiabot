@@ -228,6 +228,12 @@ msgstr "Add Reactions"
 msgid "Ajouter l'accès"
 msgstr "Add access"
 
+msgid "Ajouter le rôle"
+msgstr "Add role"
+
+msgid "Ajouter le salon"
+msgstr "Add channel"
+
 msgid "Ajouter un accès"
 msgstr "Add access"
 
@@ -251,6 +257,12 @@ msgstr "No dashboard access"
 
 msgid "Aucun module installé"
 msgstr "No module installed"
+
+msgid "Aucun rôle"
+msgstr "No role"
+
+msgid "Aucun salon"
+msgstr "No channel"
 
 msgid "Aucune connexion"
 msgstr "No sign-ins"
@@ -311,6 +323,12 @@ msgstr "Change theme"
 msgid "Choisir"
 msgstr "Choose"
 
+msgid "Choisir un rôle…"
+msgstr "Choose a role…"
+
+msgid "Choisir un salon…"
+msgstr "Choose a channel…"
+
 msgid "Choisissez un rôle ou saisissez l'identifiant numérique d'un membre."
 msgstr "Pick a role or enter a member's numeric ID."
 
@@ -327,7 +345,7 @@ msgid "Cinq mots de passe incorrects bloquent une adresse pendant 15 minutes."
 msgstr "Five wrong passwords block an address for 15 minutes."
 
 msgid "Cochez au moins un module (ou « Tous les modules »)."
-msgstr "Tick at least one module (or \"All modules\")."
+msgstr "Tick at least one module (or “All modules”)."
 
 msgid "Code source (AGPL-3.0)"
 msgstr "Source code (AGPL-3.0)"
@@ -541,8 +559,14 @@ msgstr "Manage Channels"
 msgid "Historique"
 msgstr "History"
 
+msgid "Id du rôle"
+msgstr "Role ID"
+
 msgid "Id du rôle (bot hors ligne)"
 msgstr "Role ID (bot offline)"
+
+msgid "Id du salon"
+msgstr "Channel ID"
 
 msgid "Id du salon (bot hors ligne)"
 msgstr "Channel ID (bot offline)"
@@ -920,6 +944,9 @@ msgstr "Role"
 msgid "Rôle ou membre"
 msgstr "Role or member"
 
+msgid "Rôle à ajouter"
+msgstr "Role to add"
+
 msgid "Salon"
 msgstr "Channel"
 
@@ -931,6 +958,9 @@ msgstr "Log channel"
 
 msgid "Salon inconnu."
 msgstr "Unknown channel."
+
+msgid "Salon à ajouter"
+msgstr "Channel to add"
 
 msgid "Se connecter (vocal)"
 msgstr "Connect (voice)"

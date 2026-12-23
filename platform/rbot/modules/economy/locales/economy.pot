@@ -237,7 +237,7 @@ msgstr ""
 msgid "Aucun résultat"
 msgstr ""
 
-msgid "Aucun salon choisi : partout. Par défaut : 🤖│commandes-bot."
+msgid "Aucun salon choisi : partout."
 msgstr ""
 
 msgid "Aucune opération"
@@ -403,9 +403,6 @@ msgstr ""
 msgid "Croupier (%(v)s)"
 msgstr ""
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr ""
-
 msgid "Description"
 msgstr ""
 
@@ -539,9 +536,6 @@ msgid "Id du rôle"
 msgstr ""
 
 msgid "Identifiant de membre invalide."
-msgstr ""
-
-msgid "Ids de salons, séparés par des virgules"
 msgstr ""
 
 msgid "Il faut au moins une question complète (texte, deux choix et la bonne réponse)."

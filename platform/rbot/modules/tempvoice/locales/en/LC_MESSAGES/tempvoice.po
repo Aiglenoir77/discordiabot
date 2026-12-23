@@ -378,7 +378,7 @@ msgid "Salons temporaires au total"
 msgstr "Total temporary channels"
 
 msgid "Salons « ➕ Créer une Squad » : un vocal temporaire par membre, supprimé quand il est vide."
-msgstr "Channels like \"➕ Create a Squad\": one temporary voice channel per member, deleted when empty."
+msgstr "Channels like “➕ Create a Squad”: one temporary voice channel per member, deleted when empty."
 
 msgid "Seul le propriétaire du salon (ou un modérateur) peut faire cela."
 msgstr "Only the channel owner (or a moderator) can do this."
@@ -429,7 +429,7 @@ msgid ""
 " panneau de boutons ou les commandes <code>/voice</code>. Le salon est supprimé quand il est vide ; le bot "
 "ne supprime que les salons temporaires qu'il a lui-même créés."
 msgstr ""
-"A <strong>hub</strong> is a voice channel (e.g. \"%(name)s\"). When a member joins it, the bot creates a "
+"A <strong>hub</strong> is a voice channel (e.g. “%(name)s”). When a member joins it, the bot creates a "
 "temporary voice channel, moves them in and gives them control of it (rename, limit, lock, kick…) through a "
 "button panel or the <code>/voice</code> commands. The channel is deleted when it is empty; the bot only "
 "deletes temporary channels it created itself."
@@ -498,7 +498,7 @@ msgstr "empty channel at bot startup"
 
 #, python-brace-format
 msgid "{username}, {count} (numéro), {game} (jeu en cours, sinon « Squad »)"
-msgstr "{username}, {count} (number), {game} (current game, otherwise \"Squad\")"
+msgstr "{username}, {count} (number), {game} (current game, otherwise “Squad”)"
 
 msgid "À qui transférer la propriété ?"
 msgstr "Who should receive ownership?"

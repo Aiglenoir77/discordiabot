@@ -2,19 +2,6 @@
 {% import "_macros.html" as ui %}
 {% block title %}{{ _('Niveaux & XP') }} · {{ brand_name }}{% endblock %}
 
-{% macro multi_select(name, items, selected, prefix, hint) %}
-  {% if items %}
-  <select name="{{ name }}" multiple size="6">
-    {% for it in items %}
-    <option value="{{ it.id }}" {{ 'selected' if it.id in selected }}>{{ prefix }}{{ it.name }}{% if it.category %} ({{ it.category }}){% endif %}</option>
-    {% endfor %}
-  </select>
-  <small class="muted">{{ _('Ctrl/Cmd + clic pour en sélectionner plusieurs.') }}</small>
-  {% else %}
-  <input name="{{ name }}" value="{{ selected|join(', ') }}" placeholder="{{ hint }}">
-  {% endif %}
-{% endmacro %}
-
 {% macro id_picker(name, items, selected, prefix, placeholder) %}
   {% if items %}
   <select name="{{ name }}" aria-label="{{ placeholder }}">
@@ -177,7 +164,7 @@
             </select>
             <small class="muted">{{ _('« Salon courant » : là où le membre a écrit.') }}</small>
           </label>
-          {{ ui.channel_select("levelup_channel", text_channels, cfg.levelup_channel, label=_("Salon fixe (si choisi)")) }}
+          <div data-levelup-channel>{{ ui.channel_select("levelup_channel", text_channels, cfg.levelup_channel, label=_("Salon des annonces")) }}</div>
         </div>
         {{ ui.textarea("levelup_message", levelup_message, _("Message"), rows=2) }}
         {{ ui.checkbox("levelup_random", cfg.levelup_random, _("Tirer le message au hasard parmi plusieurs variantes")) }}
@@ -231,8 +218,8 @@
     <summary>{{ ui.fold_title(_('Exclusions'), _('Aucun gain dans ces salons (et leurs fils), ni pour les membres ayant l\'un de ces rôles.')) }}{% set n = cfg.no_xp_channels|length + cfg.no_xp_roles|length %}{% if n %} <span class="badge accent">{{ n }}</span>{% endif %}</summary>
     <div class="stack">
         <div class="row">
-          <label>{{ _('Salons sans XP') }} {{ multi_select("no_xp_channels", channels, cfg.no_xp_channels, "#", _("Ids de salons, séparés par des virgules")) }}</label>
-          <label>{{ _('Rôles sans XP') }} {{ multi_select("no_xp_roles", roles, cfg.no_xp_roles, "@", _("Ids de rôles, séparés par des virgules")) }}</label>
+          {{ ui.id_chips("no_xp_channels", cfg.no_xp_channels, channels, "channel", _('Salons sans XP')) }}
+          {{ ui.id_chips("no_xp_roles", cfg.no_xp_roles, roles, "role", _('Rôles sans XP')) }}
         </div>
     </div>
   </details>
@@ -349,16 +336,14 @@
         {% for r in rows %}
           <tr>
             <td class="num">{{ {1: '🥇', 2: '🥈', 3: '🥉'}.get(r.rank, r.rank) }}</td>
-            <td><div class="lv-user">{{ avatar(r.avatar_url, r.initial) }}<span>{{ r.username or r.user_id }}<br><small class="muted num">{{ r.user_id }}</small></span></div></td>
+            <td><div class="lv-user">{{ avatar(r.avatar_url, r.initial) }}<span title="{{ r.user_id }}">{{ r.username or r.user_id }}</span></div></td>
             <td class="num"><b>{{ r.level }}</b></td>
             <td style="min-width:140px"><div class="lv-bar" title="{{ r.pct }} %"><span style="width: {{ r.pct }}%"></span></div><small class="muted num">{{ r.cur }} / {{ r.req }} XP</small></td>
             <td class="num" title="{{ r.xp }} XP">{{ r.xp_label }}</td>
             <td class="num">{{ r.messages }}</td>
-            <td class="num">{{ _('%(n)s min', n=r.voice_minutes) }}</td>
+            <td class="num">{{ r.voice_label }}</td>
             <td><div class="actions" style="flex-wrap:nowrap;justify-content:flex-end">
-              <button type="button" class="btn small ghost" data-xp-edit data-id="{{ r.user_id }}" data-name="{{ r.username or r.user_id }}" data-xp="{{ r.xp }}">{{ _('Modifier l\'XP') }}</button>
-              <form method="post" action="/modules/levels/reset/{{ r.user_id }}" data-name="{{ r.username or r.user_id }}" data-confirm-reset>
-                <button class="btn small ghost">{{ _('Réinitialiser') }}</button></form>
+              <button type="button" class="btn small ghost" data-xp-edit data-id="{{ r.user_id }}" data-name="{{ r.username or r.user_id }}" data-xp="{{ r.xp }}">{{ _('Modifier') }}</button>
             </div></td>
           </tr>
         {% endfor %}
@@ -402,6 +387,10 @@
         <button type="button" class="btn ghost" data-xp-cancel>{{ _('Annuler') }}</button>
         <button class="btn primary">{{ _('Appliquer la modification') }}</button>
       </div>
+    </form>
+    <form method="post" action="" class="set-row" data-reset-form>
+      <span class="tx"><b>{{ _('Repartir de zéro') }}</b><small>{{ _('Efface l\'XP et les statistiques de ce membre. Irréversible.') }}</small></span>
+      <button class="btn small danger">{{ _('Réinitialiser') }}</button>
     </form>
   </dialog>
 </div>
@@ -516,6 +505,7 @@
     var plain = $("[data-dc-plain]"), box = $("[data-dc-embed]");
     plain.innerHTML = embed ? '<span class="lv-mention">@Lina</span>' : fmt(text);
     box.innerHTML = fmt(text); box.hidden = !embed;
+    $("[data-levelup-channel]").hidden = form.elements.levelup_target.value !== "channel";
     variantsBox.hidden = !form.elements.levelup_random.checked;
   };
 
@@ -547,19 +537,18 @@
   refresh();
 
   /* Classement : modifier l'XP, réinitialiser */
-  var dlg = document.getElementById("lv-xp-dialog"), xpForm = $("[data-xp-form]");
+  var dlg = document.getElementById("lv-xp-dialog"), xpForm = $("[data-xp-form]"), resetForm = $("[data-reset-form]");
   $$("[data-xp-edit]").forEach(function (b) {
     b.addEventListener("click", function () {
       xpForm.action = "/modules/levels/member/" + b.dataset.id + "/xp";
+      resetForm.action = "/modules/levels/reset/" + b.dataset.id; resetForm.dataset.name = b.dataset.name;
       $("[data-xp-who]").textContent = tpl(TXT.xpNow, { name: b.dataset.name, xp: nf(+b.dataset.xp) });
       $("[data-xp-amount]").value = b.dataset.xp;
       dlg.showModal(); $("[data-xp-amount]").select();
     });
   });
   $("[data-xp-cancel]").addEventListener("click", function () { dlg.close(); });
-  $$("[data-confirm-reset]").forEach(function (f) {
-    f.addEventListener("submit", function (e) { if (!confirm(tpl(TXT.confirmReset, { name: f.dataset.name }))) e.preventDefault(); });
-  });
+  resetForm.addEventListener("submit", function (e) { if (!confirm(tpl(TXT.confirmReset, { name: resetForm.dataset.name }))) e.preventDefault(); });
 
   /* Outils */
   $$("[data-boost-hours]").forEach(function (b) {

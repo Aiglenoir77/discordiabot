@@ -5,11 +5,11 @@ Five modules cover a member's path, from arrival to a possible sanction: welcome
 ## AutoMod
 
 <figure class="dx-window" markdown="span">
-[![The current preset, activity over the last 7 days and the most triggered filters.](../assets/screens/automod.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod.webp)
-<figcaption>The current preset, activity over the last 7 days and the most triggered filters.</figcaption>
+[![Activity over the last 7 days, the most triggered filters and the current preset.](../assets/screens/automod.webp){ loading=lazy width=1664 height=1275 }](../assets/screens/automod.webp)
+<figcaption>Activity over the last 7 days, the most triggered filters and the current preset.</figcaption>
 </figure>
 
-Pick a preset to start, then adjust each filter. The **Filters** tab fits on one page: one row per filter, a switch, and detailed settings that unfold when you need them. A single button saves everything.
+Pick a preset to start, then adjust each filter. The **Filters** tab fits on one page: one row per filter with its actions, a switch, and settings that unfold when you click the row. A single button saves everything.
 
 | Preset | Behaviour |
 |---|---|
@@ -116,11 +116,13 @@ The **Add an entry** tab records a warning or an **internal note**, visible to t
 ## Server log
 
 <figure class="dx-window" markdown="span">
-[![Latest events, filterable by category.](../assets/screens/logs.webp){ loading=lazy width=1664 height=1001 }](../assets/screens/logs.webp)
-<figcaption>Latest events, filterable by category.</figcaption>
+[![Latest events, day by day, with a search box and a category filter.](../assets/screens/logs.webp){ loading=lazy width=1664 height=1007 }](../assets/screens/logs.webp)
+<figcaption>Latest events, day by day, with a search box and a category filter.</figcaption>
 </figure>
 
 The log posts to the channel you choose: joins and leaves, edited or deleted messages, roles and nicknames, voice activity, channels, invites, bans. It also receives events from the other modules. Each category can be switched separately and channels can be ignored. History is kept for 30 days by default.
+
+The page opens on **Events**, grouped by day. Search for a word or for the ID of a member or channel, or click a member's name to see only what concerns them.
 
 ### Getting started
 
@@ -133,11 +135,11 @@ The log posts to the channel you choose: joins and leaves, edited or deleted mes
 
 | Setting | What it does | Default |
 |---|---|---|
-| Server events | 10 categories, turned on one by one | All on |
+| Server events | 10 categories, turned on one by one or all together | All on |
 | Module events | Actions from the other extensions: tickets, giveaways, AutoMod… | All on |
 | Keep history | Number of days in the dashboard | 30 days |
 | Ignore bots | Leaves out the activity of other bots | On |
-| Ignored channels | One channel ID per line | The log channel, always |
+| Ignored channels | Choose a channel in the list, then **Add channel** | The log channel, always |
 
 ## Rules and acceptance
 

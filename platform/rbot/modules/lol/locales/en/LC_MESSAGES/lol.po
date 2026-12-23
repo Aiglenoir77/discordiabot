@@ -961,7 +961,7 @@ msgstr "%(p)s win rate over 15 games on a champion"
 
 #, python-format
 msgid "%(pct)s %% %(what)s (%(n)s sur %(len)s) se situent en « %(lower)s »"
-msgstr "%(pct)s %% %(what)s (%(n)s out of %(len)s) fall in \"%(lower)s\""
+msgstr "%(pct)s %% %(what)s (%(n)s out of %(len)s) fall in “%(lower)s”"
 
 #, python-format
 msgid "%(pct)s %% de victoires"
@@ -1405,7 +1405,7 @@ msgid "(proche de la référence)."
 msgstr "(close to the reference)."
 
 msgid "(quand les parties les ont, via les mesures « challenges » de Riot ; sinon l'axe se renormalise sans eux) :"
-msgstr "(when games have them, via Riot's \"challenges\" metrics; otherwise the axis is renormalized without them):"
+msgstr "(when games have them, via Riot's “challenges” metrics; otherwise the axis is renormalized without them):"
 
 msgid "(réservée aux nouveaux joueurs)"
 msgstr "(reserved for new players)"
@@ -1447,7 +1447,7 @@ msgid ""
 "Réparer » dans le tableau de bord)."
 msgstr ""
 "**%(riot_id)s**: %(reason)s. Tracking of this account is suspended; the member must relink it (or use "
-"\"Repair\" in the dashboard)."
+"“Repair” in the dashboard)."
 
 #, python-format
 msgid ""
@@ -2362,7 +2362,7 @@ msgstr "No linked member is ranked in solo/duo yet."
 
 #, python-format
 msgid "Aucun membre lié ne correspond à « %(q)s ». Vérifiez l'orthographe ou essayez le début du pseudo."
-msgstr "No linked member matches \"%(q)s\". Check the spelling or try the start of the name."
+msgstr "No linked member matches “%(q)s”. Check the spelling or try the start of the name."
 
 msgid "Aucun membre masqué"
 msgstr "No hidden member"
@@ -2459,7 +2459,7 @@ msgid "Aucun trio joué au moins deux fois."
 msgstr "No trio played at least twice."
 
 msgid "Aucun « premier »"
-msgstr "No \"first\""
+msgstr "No “first”"
 
 #, python-format
 msgid "Aucun écart net : il faut au moins 8 parties par %(noun)s et 10 points de winrate d'écart (fuseau %(tz)s)."
@@ -2720,7 +2720,7 @@ msgstr ""
 msgid ""
 "Avec les deux salons, /lol equipes propose « Déplacer dans les salons vocaux » (permission Déplacer des "
 "membres)."
-msgstr "With both channels, /lol equipes offers \"Move to voice channels\" (Move Members permission)."
+msgstr "With both channels, /lol equipes offers “Move to voice channels” (Move Members permission)."
 
 #, python-format
 msgid "Avoir %(tgt_txt)s d'or d'avance à 15 min."
@@ -2911,14 +2911,14 @@ msgid "Bonus de jungle initiaux"
 msgstr "Initial jungle buffs"
 
 msgid "Bonus « tout complété »"
-msgstr "\"All completed\" bonus"
+msgstr "“All completed” bonus"
 
 msgid "Bonus « tout complété » :"
-msgstr "\"All completed\" bonus:"
+msgstr "“All completed” bonus:"
 
 #, python-format
 msgid "Bonus « tout complété » : %(bonus)s · tirage n° %(redraw)s"
-msgstr "\"All completed\" bonus: %(bonus)s · draw no. %(redraw)s"
+msgstr "“All completed” bonus: %(bonus)s · draw no. %(redraw)s"
 
 msgid "Bottes"
 msgstr "Boots"
@@ -2940,7 +2940,7 @@ msgid ""
 "Nécessite le module Économie actif et l'annonce des parties en cours. Remake ou partie non résolue sous 2 h"
 " : mises remboursées."
 msgstr ""
-"\"Bet Win / Loss\" buttons under the live game announcement, open for a few minutes. Requires the Economy "
+"“Bet Win / Loss” buttons under the live game announcement, open for a few minutes. Requires the Economy "
 "module active and live game announcements. Remake or unresolved game within 2 h: bets refunded."
 
 msgid "Bronze"
@@ -3158,7 +3158,7 @@ msgstr "Champion and comparison"
 
 #, python-format
 msgid "Champion inconnu : « %(unknown)s ». Choisissez un nom dans la liste proposée."
-msgstr "Unknown champion: \"%(unknown)s\". Pick a name from the suggested list."
+msgstr "Unknown champion: “%(unknown)s”. Pick a name from the suggested list."
 
 msgid "Champion introuvable"
 msgstr "Champion not found"
@@ -3273,7 +3273,7 @@ msgstr ""
 "Each player is compared with the average of the ten players: KDA (25 %%), kill participation (15 %%), "
 "damage to champions (20 %%), vision per minute (10 %%), CS per minute (10 %%, ignored for support) and "
 "objectives (20 %%). 50 points = an average game, with +3 points for a win. The MVP has the best score; the "
-"\"Anchor\" has the lowest, only if clearly behind. No badge in a remake. It's for fun, not a judgment!"
+"“Anchor” has the lowest, only if clearly behind. No badge in a remake. It's for fun, not a judgment!"
 
 #, python-format
 msgid ""
@@ -3403,7 +3403,7 @@ msgid "Choisissez un joueur pour comparer son or et ses sbires à ceux de son vi
 msgstr "Choose a player to compare their gold and CS with their lane opponent."
 
 msgid "Choisissez une autre saison dans le sommaire, ou « Depuis le suivi » pour tout voir."
-msgstr "Choose another season in the summary, or \"Since tracking began\" to see everything."
+msgstr "Choose another season in the summary, or “Since tracking began” to see everything."
 
 msgid "Choix de la saison"
 msgstr "Season choice"
@@ -3422,7 +3422,7 @@ msgstr "Clash"
 
 #, python-format
 msgid "Clash « %(name)s » publié."
-msgstr "Clash \"%(name)s\" published."
+msgstr "Clash “%(name)s” published."
 
 msgid "Classe"
 msgstr "Class"
@@ -3553,7 +3553,7 @@ msgid "Comment lire"
 msgstr "How to read"
 
 msgid "Comment sont calculés le score, le MVP et le « Boulet » ?"
-msgstr "How are the score, MVP and \"Anchor\" calculated?"
+msgstr "How are the score, MVP and “Anchor” calculated?"
 
 msgid "Comment ça marche"
 msgstr "How it works"
@@ -3587,8 +3587,8 @@ msgid ""
 "champions » signifie que 80 %% des champions ont strictement moins de PV (valeurs arrondies comme à "
 "l'affichage). Pour la ressource et sa régénération, seuls les champions qui en ont une sont comptés."
 msgstr ""
-"Comparison: the %(total)s champions of the patch are computed at the same level; \"more HP than 80 %% of "
-"champions\" means 80 %% of champions have strictly less HP (values rounded as displayed). For the resource "
+"Comparison: the %(total)s champions of the patch are computed at the same level; “more HP than 80 %% of "
+"champions” means 80 %% of champions have strictly less HP (values rounded as displayed). For the resource "
 "and its regeneration, only champions that have one are counted."
 
 msgid "Comparaison impossible pour l'instant."
@@ -4443,7 +4443,7 @@ msgstr ""
 "inhibitors); it is not official Riot data."
 
 msgid "Estimation indicative, détails dans l'onglet « Probabilité de victoire »."
-msgstr "Indicative estimate, details in the \"Win probability\" tab."
+msgstr "Indicative estimate, details in the “Win probability” tab."
 
 msgid "Europe Nord & Est (EUNE)"
 msgstr "Europe Nordic & East (EUNE)"
@@ -4857,7 +4857,7 @@ msgid "Il faut au moins deux relevés de rang"
 msgstr "At least two rank snapshots are needed"
 
 msgid "Il faut la permission « Déplacer des membres »."
-msgstr "The \"Move Members\" permission is required."
+msgstr "The “Move Members” permission is required."
 
 msgid "Il faut plus de parties exploitables pour que le coach ait des chiffres à commenter."
 msgstr "More usable games are needed for the coach to have figures to comment on."
@@ -4884,7 +4884,7 @@ msgid ""
 "Ils apparaissent dès qu'une partie détaillée de membre est rechargée avec les mesures « challenges » "
 "(rattrapage de fond ou ouverture de la page de la partie)."
 msgstr ""
-"They appear as soon as a detailed member game is reloaded with the \"challenges\" measurements (background "
+"They appear as soon as a detailed member game is reloaded with the “challenges” measurements (background "
 "catch-up or opening the game page)."
 
 msgid "Images : Riot Games (Data Dragon) · police Cinzel ("
@@ -5415,7 +5415,7 @@ msgid ""
 " 17 × croissance ». Les valeurs excluent objets, runes, bonus de compétences et effets passifs."
 msgstr ""
 "The attack speed bonus per level is expressed as a percentage. Range and movement speed do not grow with "
-"level. At level 18, the factor is exactly 17: the stat is \"base + 17 × growth\". Values exclude items, "
+"level. At level 18, the factor is exactly 17: the stat is “base + 17 × growth”. Values exclude items, "
 "runes, ability bonuses and passive effects."
 
 msgid "Le bot enregistre le rang solo/duo une fois par jour ; la courbe apparaît dès le premier relevé."
@@ -5638,7 +5638,7 @@ msgid "Le vocal duo existe déjà."
 msgstr "The duo voice channel already exists."
 
 msgid "Le « meilleur » joueur a le meilleur winrate puis le meilleur KDA (2 parties minimum quand c'est possible)."
-msgstr "The \"best\" player has the best win rate then the best KDA (2 games minimum when possible)."
+msgstr "The “best” player has the best win rate then the best KDA (2 games minimum when possible)."
 
 msgid "League of Legends"
 msgstr "League of Legends"
@@ -5713,7 +5713,7 @@ msgstr ""
 "when its page is opened."
 
 msgid "Les défis de la semaine sont déjà tirés (utilise « Relancer le tirage »)."
-msgstr "The week's challenges are already drawn (use \"Reroll the draw\")."
+msgstr "The week's challenges are already drawn (use “Reroll the draw”)."
 
 msgid "Les défis hebdomadaires ne sont pas actifs, ou la semaine n'a pas encore été tirée."
 msgstr "Weekly challenges are not active, or the week has not been drawn yet."
@@ -5801,7 +5801,7 @@ msgstr "This player's games appear here as soon as the bot records them."
 msgid ""
 "Les parties des membres de %(guild_name)s, mises à jour toutes les 30 secondes. Les rangs inconnus "
 "s'affichent « ? » jusqu'à leur chargement."
-msgstr "Games of %(guild_name)s members, updated every 30 seconds. Unknown ranks show \"?\" until they load."
+msgstr "Games of %(guild_name)s members, updated every 30 seconds. Unknown ranks show “?” until they load."
 
 msgid "Les parties des membres liés apparaissent ici dès que le bot les enregistre."
 msgstr "Games of linked members appear here as soon as the bot records them."
@@ -5882,7 +5882,7 @@ msgstr "Line %(i)s: missing nickname."
 
 #, python-format
 msgid "Ligne %(i)s : rang « %(rank)s » non reconnu (ex. Or II, Diamant IV, Maître 120, 1500)."
-msgstr "Line %(i)s: rank \"%(rank)s\" not recognized (e.g. Gold II, Diamond IV, Master 120, 1500)."
+msgstr "Line %(i)s: rank “%(rank)s” not recognized (e.g. Gold II, Diamond IV, Master 120, 1500)."
 
 msgid "Ligne pointillée : référence (50). Cliquez un point pour ouvrir la partie."
 msgstr "Dotted line: reference (50). Click a point to open the game."
@@ -6244,15 +6244,15 @@ msgid ""
 "Mesures de l'API Riot (« challenges »), sur %(games)s parties de la période. « Adversaires » = leur "
 "adversaire direct des mêmes parties (moyenne). La tendance compare la période à la précédente ("
 msgstr ""
-"Riot API measures (\"challenges\"), over %(games)s games of the period. \"Opponents\" = their direct "
-"opponent in the same games (average). The trend compares the period with the previous one ("
+"Riot API measures (“challenges”), over %(games)s games of the period. “Opponents” = their direct opponent "
+"in the same games (average). The trend compares the period with the previous one ("
 
 msgid ""
 "Mesures de l'API Riot (« challenges »), sur les parties détaillées des membres visibles. Les parties "
 "stockées à l'ancien format sont rechargées une seule fois, en fond : les records se complètent au fil du "
 "rattrapage."
 msgstr ""
-"Riot API measures (\"challenges\"), over the detailed games of visible members. Games stored in the old "
+"Riot API measures (“challenges”), over the detailed games of visible members. Games stored in the old "
 "format are reloaded once, in the background: records fill in as the catch-up proceeds."
 
 msgid ""
@@ -6261,9 +6261,9 @@ msgid ""
 "masqués sont exclus de la moyenne. Vert : meilleur que l'adversaire direct ; rouge : moins bon (quand « "
 "plus » est mieux)."
 msgstr ""
-"Measures provided by Riot (\"challenges\" object). Bars compare the player with their direct opponent and "
-"the game average; a gap describes what happened, it does not give the cause. Hidden players are excluded "
-"from the average. Green: better than the direct opponent; red: worse (when \"more\" is better)."
+"Measures provided by Riot (“challenges” object). Bars compare the player with their direct opponent and the"
+" game average; a gap describes what happened, it does not give the cause. Hidden players are excluded from "
+"the average. Green: better than the direct opponent; red: worse (when “more” is better)."
 
 msgid "Mettre à jour le rang"
 msgstr "Update the rank"
@@ -7501,7 +7501,7 @@ msgstr "Most recent"
 
 #, python-format
 msgid "Plusieurs joueurs correspondent à « %(q)s »"
-msgstr "Several players match \"%(q)s\""
+msgstr "Several players match “%(q)s”"
 
 msgid "Point de bascule"
 msgstr "Turning point"
@@ -7904,7 +7904,7 @@ msgid "Rang solo"
 msgstr "Solo rank"
 
 msgid "Rang solo de chaque membre ; « – » : non classés."
-msgstr "Solo rank of each member; \"–\": unranked."
+msgstr "Solo rank of each member; “–”: unranked."
 
 msgid ""
 "Rang solo/duo : le rôle du palier est ajouté, les autres rôles de rang sont retirés. Mise à jour chaque "
@@ -7915,7 +7915,7 @@ msgstr ""
 " The bot creates no role and must be placed above them (Manage Roles permission)."
 
 msgid "Rang « ? » : pas encore chargé"
-msgstr "Rank \"?\": not loaded yet"
+msgstr "Rank “?”: not loaded yet"
 
 msgid "Rangs"
 msgstr "Ranks"
@@ -8127,11 +8127,11 @@ msgstr "Riot ID not found: tracking suspended"
 
 #, python-format
 msgid "Riot ID introuvable : « %(game_name)s#%(tag)s ». Vérifie l'orthographe et le tag."
-msgstr "Riot ID not found: \"%(game_name)s#%(tag)s\". Check the spelling and tag."
+msgstr "Riot ID not found: “%(game_name)s#%(tag)s”. Check the spelling and tag."
 
 #, python-format
 msgid "Riot ID introuvable : « %(name)s#%(tag)s »."
-msgstr "Riot ID not found: \"%(name)s#%(tag)s\"."
+msgstr "Riot ID not found: “%(name)s#%(tag)s”."
 
 msgid "Riot n'a pas fourni de mesures détaillées pour ce mode de jeu."
 msgstr "Riot did not provide detailed measures for this game mode."
@@ -8287,10 +8287,10 @@ msgid "Référence : adversaires"
 msgstr "Reference: opponents"
 
 msgid "Référence « adversaires »"
-msgstr "\"Opponents\" reference"
+msgstr "“Opponents” reference"
 
 msgid "Référence « communauté »"
-msgstr "\"Community\" reference"
+msgstr "“Community” reference"
 
 msgid "Réglages avancés"
 msgstr "Advanced settings"
@@ -8495,7 +8495,7 @@ msgid "Rôle de rang calculé sur"
 msgstr "Rank role computed on"
 
 msgid "Rôle « Champion de la ligue » (existant)"
-msgstr "\"League Champion\" role (existing)"
+msgstr "“League Champion” role (existing)"
 
 msgid "Rôles de rang"
 msgstr "Rank roles"
@@ -9180,7 +9180,7 @@ msgstr "Rate"
 msgid ""
 "Taux = part des parties. L'ordre d'achat n'est pas dans l'inventaire final : voir « Pics de puissance » ci-"
 "dessus."
-msgstr "Rate = share of games. Purchase order is not in the final inventory: see \"Power spikes\" above."
+msgstr "Rate = share of games. Purchase order is not in the final inventory: see “Power spikes” above."
 
 msgid ""
 "Teinte : winrate du jour (bleu = victoires, rouge = défaites, ocre = équilibré) ; l'opacité croît avec le "
@@ -9470,7 +9470,7 @@ msgid "Un même rôle est associé à plusieurs paliers : choisis un rôle diff�
 msgstr "The same role is tied to several tiers: choose a different role per tier."
 
 msgid "Un par ligne : « Pseudo, Or II », « Pseudo, 1500 » ou « Pseudo » (non classé)."
-msgstr "One per line: \"Name, Gold II\", \"Name, 1500\" or \"Name\" (unranked)."
+msgstr "One per line: “Name, Gold II”, “Name, 1500” or “Name” (unranked)."
 
 msgid "Un pour tous"
 msgstr "One for all"
@@ -10157,7 +10157,7 @@ msgid "chaque carte ouvre la partie"
 msgstr "each card opens the game"
 
 msgid "chez la référence (« aucun cas observé ») est écarté plutôt que noté 50."
-msgstr "at the reference (\"no case observed\") is discarded rather than scored 50."
+msgstr "at the reference (“no case observed”) is discarded rather than scored 50."
 
 msgid "chimtech"
 msgstr "chemtech"
@@ -10455,7 +10455,7 @@ msgid "démarrage"
 msgstr "startup"
 
 msgid "désactivé (réglage « Résumé hebdomadaire »)"
-msgstr "disabled (\"Weekly summary\" setting)"
+msgstr "disabled (“Weekly summary” setting)"
 
 msgid "détail complet des parties non stocké"
 msgstr "full game detail not stored"
@@ -10924,7 +10924,7 @@ msgid ""
 "monstres épiques volés, dragons, barons et hérauts auxquels vous avez participé. Pour les écarts de lane, "
 "la référence « adversaires » vaut 0. Un indicateur à zéro chez vous"
 msgstr ""
-"epic monsters stolen, dragons, barons and heralds you took part in. For lane gaps, the \"opponents\" "
+"epic monsters stolen, dragons, barons and heralds you took part in. For lane gaps, the “opponents” "
 "reference is 0. An indicator at zero for you"
 
 msgid "mort"
@@ -10959,15 +10959,15 @@ msgstr "levels 1 to 18"
 
 #, python-format
 msgid "nom de compétence « %(shown)s » absent des faits"
-msgstr "ability name \"%(shown)s\" absent from the facts"
+msgstr "ability name “%(shown)s” absent from the facts"
 
 #, python-format
 msgid "nom de compétence « %(strip)s » absent des faits"
-msgstr "ability name \"%(strip)s\" absent from the facts"
+msgstr "ability name “%(strip)s” absent from the facts"
 
 #, python-format
 msgid "nom « %(strip)s » absent des faits"
-msgstr "name \"%(strip)s\" absent from the facts"
+msgstr "name “%(strip)s” absent from the facts"
 
 msgid "nombre absent des faits : "
 msgstr "number absent from the facts: "
@@ -11541,31 +11541,31 @@ msgstr "{n} survivals at 9 HP or less"
 
 #, python-format
 msgid "« %(name)s » est %(pretty)s (et non %(pretty_2)s)"
-msgstr "\"%(name)s\" is %(pretty)s (not %(pretty_2)s)"
+msgstr "“%(name)s” is %(pretty)s (not %(pretty_2)s)"
 
 #, python-format
 msgid "« %(name)s » ne figure pas dans les faits"
-msgstr "\"%(name)s\" does not appear in the facts"
+msgstr "“%(name)s” does not appear in the facts"
 
 #, python-format
 msgid "« %(name)s#%(tag)s » n'est pas un de tes comptes liés (voir `/lol comptes`)."
-msgstr "\"%(name)s#%(tag)s\" is not one of your linked accounts (see `/lol comptes`)."
+msgstr "“%(name)s#%(tag)s” is not one of your linked accounts (see `/lol comptes`)."
 
 #, python-format
 msgid "« %(v)s » est %(pretty)s (et non %(pretty_2)s)"
-msgstr "\"%(v)s\" is %(pretty)s (not %(pretty_2)s)"
+msgstr "“%(v)s” is %(pretty)s (not %(pretty_2)s)"
 
 msgid "« Dépensé » correspond à la valeur des objets achetés (or dépensé en boutique)."
-msgstr "\"Spent\" is the value of purchased items (gold spent in the shop)."
+msgstr "“Spent” is the value of purchased items (gold spent in the shop)."
 
 msgid "« Meilleur » et « moins bon » comparent les mois d'au moins 5 parties."
-msgstr "\"Best\" and \"worst\" compare months of at least 5 games."
+msgstr "“Best” and “worst” compare months of at least 5 games."
 
 msgid ""
 "« Publier maintenant » envoie un message de test sans toucher à l'anti-doublon : l'annonce automatique "
 "partira quand même."
 msgstr ""
-"\"Publish now\" sends a test message without touching the duplicate guard: the automatic announcement will "
+"“Publish now” sends a test message without touching the duplicate guard: the automatic announcement will "
 "still go out."
 
 #, python-format
@@ -11639,7 +11639,7 @@ msgid "· il reste %(remaining)s"
 msgstr "· %(remaining)s left"
 
 msgid "· le « meilleur » a le meilleur winrate puis le meilleur KDA."
-msgstr "· the \"best\" has the best win rate then the best KDA."
+msgstr "· the “best” has the best win rate then the best KDA."
 
 #, python-format
 msgid "· niv. %(level)s"

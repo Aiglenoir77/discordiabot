@@ -247,8 +247,8 @@ msgstr "No wallet matches “%(q)s”."
 msgid "Aucun résultat"
 msgstr "No results"
 
-msgid "Aucun salon choisi : partout. Par défaut : 🤖│commandes-bot."
-msgstr "No channel chosen: everywhere. Default: 🤖│commandes-bot."
+msgid "Aucun salon choisi : partout."
+msgstr "No channel selected: everywhere."
 
 msgid "Aucune opération"
 msgstr "No operations"
@@ -419,9 +419,6 @@ msgstr "Name colour"
 msgid "Croupier (%(v)s)"
 msgstr "Dealer (%(v)s)"
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr "Ctrl/Cmd + click to select several."
-
 msgid "Description"
 msgstr "Description"
 
@@ -556,9 +553,6 @@ msgstr "Role ID"
 
 msgid "Identifiant de membre invalide."
 msgstr "Invalid member id."
-
-msgid "Ids de salons, séparés par des virgules"
-msgstr "Channel IDs, separated by commas"
 
 msgid "Il faut au moins une question complète (texte, deux choix et la bonne réponse)."
 msgstr "At least one complete question is needed (text, two choices and the correct answer)."

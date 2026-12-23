@@ -581,6 +581,12 @@ fieldset.plain { border: 0; margin: 0; padding: 0; min-width: 0; } fieldset.plai
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 4px 0 10px; border-radius: 7px; background: var(--tint); font-size: var(--fs-caption); }
 .chip button { width: 18px; height: 18px; border: 0; border-radius: 5px; background: transparent; color: var(--muted-foreground); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.chip-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.chip-label { font-variation-settings: var(--w-semibold); }
+.chips:empty::before { content: attr(data-empty); color: var(--muted-foreground); font-size: var(--fs-caption); }
+.chip .badge { height: 18px; padding: 0 6px; margin-left: 2px; }
+.chip-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip-add input, .chip-add select { flex: 1 1 180px; width: auto; min-width: 0; }
 .chip button:hover { background: var(--hover); color: var(--foreground); }
 
 /* --- Accueil : à traiter, à venir, activité, derniers changements ------------------------- */

@@ -24,6 +24,9 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - `SECURITY.md`, Dependabot, exemple de service systemd durci, détection de secrets en CI.
 
 ### Modifié
+- Tableau de bord en anglais : confirmations et infobulles qui citent un nom ne sont plus coupées au premier guillemet.
+- Journal : événements d'abord, classés par jour, avec recherche, pages et noms lisibles à la place des identifiants. AutoMod : activité en tête, un filtre par ligne, journal allégé. Niveaux : une seule action par membre dans le classement, temps vocal en heures.
+- Choix de plusieurs rôles ou salons : une liste et des étiquettes à retirer, identiques sur toutes les pages, à la place des listes à sélection multiple.
 - Modération : membres avertis en tête avec la prochaine sanction automatique, historique plus court, dossier d'un membre en un clic. Règlement : aperçu en direct à côté du texte, état publié ou non, lien vers le message sur Discord.
 - Menus de rôles : trois onglets (rôles, message, règles) avec l'aperçu à côté, dupliquer et supprimer en haut de page. Bienvenue : un onglet par message, aperçu en direct, enregistrer et tester en un clic.
 - League of Legends, économie, anniversaires et statistiques suivent `TZ_NAME` et affichent ce fuseau au lieu de « heure de Paris ».

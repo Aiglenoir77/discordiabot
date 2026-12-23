@@ -41,7 +41,7 @@ msgstr "Enable"
 
 #, python-format
 msgid "Activer « %(title)s »"
-msgstr "Enable \"%(title)s\""
+msgstr "Enable “%(title)s”"
 
 msgid "Ajouter un embed"
 msgstr "Add an embed"
@@ -146,7 +146,7 @@ msgstr "Disable"
 
 #, python-format
 msgid "Désactiver « %(title)s »"
-msgstr "Disable \"%(title)s\""
+msgstr "Disable “%(title)s”"
 
 msgid "Détail"
 msgstr "Details"
@@ -171,7 +171,7 @@ msgstr "Send now"
 
 #, python-format
 msgid "Envoyer « %(title)s » maintenant ?"
-msgstr "Send \"%(title)s\" now?"
+msgstr "Send “%(title)s” now?"
 
 msgid "Fréquence"
 msgstr "Frequency"
@@ -419,7 +419,7 @@ msgstr "Delete"
 
 #, python-format
 msgid "Supprimer définitivement « %(title)s » ?"
-msgstr "Permanently delete \"%(title)s\"?"
+msgstr "Permanently delete “%(title)s”?"
 
 msgid "Texte du message"
 msgstr "Message text"
@@ -504,27 +504,27 @@ msgstr "“%(name)s”: %(error)s"
 
 #, python-format
 msgid "« %(title)s » activé."
-msgstr "\"%(title)s\" enabled."
+msgstr "“%(title)s” enabled."
 
 #, python-format
 msgid "« %(title)s » créé."
-msgstr "\"%(title)s\" created."
+msgstr "“%(title)s” created."
 
 #, python-format
 msgid "« %(title)s » désactivé."
-msgstr "\"%(title)s\" disabled."
+msgstr "“%(title)s” disabled."
 
 #, python-format
 msgid "« %(title)s » enregistré."
-msgstr "\"%(title)s\" saved."
+msgstr "“%(title)s” saved."
 
 #, python-format
 msgid "« %(title)s » envoyé."
-msgstr "\"%(title)s\" sent."
+msgstr "“%(title)s” sent."
 
 #, python-format
 msgid "« %(title)s » supprimé."
-msgstr "\"%(title)s\" deleted."
+msgstr "“%(title)s” deleted."
 
 msgid "À intervalle régulier"
 msgstr "At regular intervals"

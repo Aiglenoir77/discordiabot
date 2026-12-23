@@ -433,7 +433,7 @@ msgstr "Edit an existing bot message"
 
 #, python-format
 msgid "Modifier « %(name)s »"
-msgstr "Edit \"%(name)s\""
+msgstr "Edit “%(name)s”"
 
 msgid "Modifié"
 msgstr "Modified"

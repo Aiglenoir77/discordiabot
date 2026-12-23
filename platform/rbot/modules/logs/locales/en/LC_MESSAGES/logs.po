@@ -95,17 +95,23 @@ msgstr "Joined on"
 msgid "Arrivées de membres"
 msgstr "Member joins"
 
+msgid "Aucun salon choisi : rien n'est publié sur Discord."
+msgstr "No channel selected: nothing is posted to Discord."
+
 msgid "Aucun événement"
 msgstr "No events"
 
 msgid "Aucun événement dans cette catégorie"
 msgstr "No events in this category"
 
+msgid "Aucun événement pour ces critères"
+msgstr "No events match these criteria"
+
+msgid "Aujourd'hui"
+msgstr "Today"
+
 msgid "AutoMod"
 msgstr "AutoMod"
-
-msgid "Autres salons (ids)"
-msgstr "Other channels (ids)"
 
 msgid "Avant"
 msgstr "Before"
@@ -127,9 +133,6 @@ msgstr "What the bot observes directly on Discord."
 
 msgid "Ceci est un message de test envoyé depuis le tableau de bord : le journal fonctionne !"
 msgstr "This is a test message sent from the dashboard: the log works!"
-
-msgid "Choisis « Toutes » pour revoir l'ensemble du journal."
-msgstr "Choose \"All\" to see the whole log again."
 
 msgid "Commandes personnalisées"
 msgstr "Custom commands"
@@ -161,12 +164,6 @@ msgstr "Channel creation / deletion"
 msgid "Création d'invitations"
 msgstr "Invite creation"
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr "Ctrl/Cmd + click to select several."
-
-msgid "Date"
-msgstr "Date"
-
 msgid "Derniers événements"
 msgstr "Latest events"
 
@@ -180,7 +177,7 @@ msgid "Enregistrer les réglages"
 msgstr "Save settings"
 
 msgid "Envoie un embed de test dans le salon de logs, même si la catégorie « Général » est décochée."
-msgstr "Sends a test embed to the log channel, even if the \"General\" category is unchecked."
+msgstr "Sends a test embed to the log channel, even if the “General” category is unchecked."
 
 msgid "Envoyer un log de test"
 msgstr "Send a test log"
@@ -203,8 +200,14 @@ msgstr "Giveaways"
 msgid "Général / autres"
 msgstr "General / other"
 
-msgid "Historique local, plus récent en premier."
-msgstr "Local history, newest first."
+msgid "Hier"
+msgstr "Yesterday"
+
+#, python-format
+msgid "Historique conservé %(num)s jour."
+msgid_plural "Historique conservé %(num)s jours."
+msgstr[0] "History kept for %(num)s day."
+msgstr[1] "History kept for %(num)s days."
 
 msgid "ID"
 msgstr "ID"
@@ -216,11 +219,8 @@ msgstr "Message ID"
 msgid "ID utilisateur : %(id)s"
 msgstr "User ID: %(id)s"
 
-msgid "Ids des salons ignorés"
-msgstr "Ignored channel ids"
-
-msgid "Ignorer les bots (messages, vocal, rôles et pseudos)"
-msgstr "Ignore bots (messages, voice, roles and nicknames)"
+msgid "Ignorer les bots"
+msgstr "Ignore bots"
 
 msgid "Journal (logs)"
 msgstr "Log (logs)"
@@ -255,9 +255,14 @@ msgid ""
 msgstr "Messages and voice activity in these channels are not logged. The log channel is always ignored."
 
 msgid ""
-"Les événements apparaîtront ici dès que le bot en observera ; « Envoyer un log de test » permet de vérifier"
-" le salon."
-msgstr "Events will appear here as soon as the bot sees some; \"Send a test log\" lets you check the channel."
+"Les événements apparaîtront ici dès que le bot en observera ; « Envoyer un log de test », dans Réglages, "
+"permet de vérifier le salon."
+msgstr ""
+"Events will appear here as soon as the bot observes some; “Send a test log”, in Settings, lets you check "
+"the channel."
+
+msgid "Leurs messages, leur activité vocale, leurs rôles et leurs pseudos."
+msgstr "Their messages, voice activity, roles and nicknames."
 
 msgid "Lien"
 msgstr "Link"
@@ -267,6 +272,9 @@ msgstr "Test log sent to the log channel."
 
 msgid "Logs envoyés par les autres modules (règlement, bienvenue, modération…)."
 msgstr "Logs sent by the other modules (rules, welcome, moderation…)."
+
+msgid "Membre, salon ou texte"
+msgstr "Member, channel or text"
 
 msgid "Membres"
 msgstr "Members"
@@ -303,6 +311,19 @@ msgstr "Levels & XP"
 msgid "Nouveau pseudo"
 msgstr "New nickname"
 
+#, python-format
+msgid "Page %(page)s / %(pages)s"
+msgstr "Page %(page)s / %(pages)s"
+
+msgid "Page précédente"
+msgstr "Previous page"
+
+msgid "Page suivante"
+msgstr "Next page"
+
+msgid "Pages du journal"
+msgstr "Log pages"
+
 msgid "Par"
 msgstr "By"
 
@@ -310,8 +331,15 @@ msgstr "By"
 msgid "Pièces jointes (%(n)s)"
 msgstr "Attachments (%(n)s)"
 
+#, python-format
+msgid "Publiés dans #%(channel)s."
+msgstr "Posted in #%(channel)s."
+
 msgid "Raison"
 msgstr "Reason"
+
+msgid "Rechercher dans le journal"
+msgstr "Search the log"
 
 msgid "Règlement"
 msgstr "Rules"
@@ -322,8 +350,11 @@ msgstr "Settings"
 msgid "Réglages du journal enregistrés."
 msgstr "Log settings saved."
 
-msgid "Résumé"
-msgstr "Summary"
+msgid "Réinitialiser les critères"
+msgstr "Reset the criteria"
+
+msgid "Réinitialisez les critères pour revoir l'ensemble du journal."
+msgstr "Reset the criteria to see the whole log again."
 
 msgid "Rôles"
 msgstr "Roles"
@@ -346,14 +377,8 @@ msgstr "Channel and options"
 msgid "Salon où le bot publie le journal, et durée de conservation de l'historique affiché ici."
 msgstr "Channel where the bot posts the log, and how long the history shown here is kept."
 
-msgid "Salons actuellement ignorés"
-msgstr "Currently ignored channels"
-
 msgid "Salons ignorés"
 msgstr "Ignored channels"
-
-msgid "Salons textuels"
-msgstr "Text channels"
 
 msgid "Sondages"
 msgstr "Polls"
@@ -367,21 +392,29 @@ msgstr "Text"
 msgid "Tickets de support"
 msgstr "Support tickets"
 
-msgid "Toutes"
-msgstr "All"
+msgid "Tout cocher"
+msgstr "Select all"
+
+#, python-format
+msgid "Tout cocher : %(group)s"
+msgstr "Select all: %(group)s"
+
+msgid "Tout décocher"
+msgstr "Clear all"
+
+#, python-format
+msgid "Tout décocher : %(group)s"
+msgstr "Clear all: %(group)s"
+
+msgid "Toutes les catégories"
+msgstr "All categories"
 
 msgid "Type"
 msgstr "Type"
 
-msgid "Un id par ligne (salons vocaux, salons Stats…)."
-msgstr "One id per line (voice channels, Stats channels…)."
-
 #, python-format
 msgid "Un message ancien (absent du cache, contenu inconnu) a été supprimé dans %(channel)s."
 msgstr "An old message (not in the cache, content unknown) was deleted in %(channel)s."
-
-msgid "Utilisateur"
-msgstr "User"
 
 msgid "Utilisations max."
 msgstr "Max uses"
@@ -391,6 +424,9 @@ msgstr "Voice"
 
 msgid "Vocaux temporaires"
 msgstr "Temporary voice channels"
+
+msgid "Voir les événements de ce membre"
+msgstr "See this member's events"
 
 #, python-format
 msgid "[aller au message](%(url)s)"
@@ -420,8 +456,8 @@ msgstr "temporary"
 msgid "Échec de l'envoi : vérifiez le salon de logs et les permissions du bot."
 msgstr "Sending failed: check the log channel and the bot permissions."
 
-msgid "Événement"
-msgstr "Event"
+msgid "Événements"
+msgstr "Events"
 
 msgid "Événements des modules"
 msgstr "Module events"

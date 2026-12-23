@@ -155,6 +155,7 @@ def build_router(module: "AutomodModule") -> APIRouter:
             actions=engine.ACTIONS, actions_short=engine.ACTIONS_SHORT, severity_labels=engine.SEVERITY_LABELS,
             roles=core.roles(), channels=core.text_channels(), names=names,
             rows=rows, current_filter=jfilter, current_category=jcat, current_user=juser,
+            current_user_name=next((r["user_name"] for r in rows if r["user_name"]), juser),
             summary=summary, top_sources=top_sources, top_users=top_users,
             recent=rows[:5] if not (jfilter or jcat or juser) else (await module.repo.recent(5)),
             presets=presets, preset_current=current, preset_last=last, preview=preview,
@@ -359,7 +360,7 @@ def build_router(module: "AutomodModule") -> APIRouter:
         if cid and cid not in ex:
             ex.append(cid)
         return await save(request, cfg, "exemptions",
-                          _("Salon 📸│clips-et-screenshots exempté du filtre des liens."), "exemptions")
+                          _("Salon #%(channel)s exempté du filtre des liens.", channel=names_map().get(cid, cid)), "filtres")
 
     # --- testeur -------------------------------------------------------------------------
     @router.post("/test")

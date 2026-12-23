@@ -48,9 +48,6 @@ msgstr ""
 msgid "Couleur de l'embed"
 msgstr ""
 
-msgid "Ctrl/Cmd + clic pour en choisir plusieurs."
-msgstr ""
-
 msgid "Départ"
 msgstr ""
 

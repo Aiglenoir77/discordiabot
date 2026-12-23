@@ -184,9 +184,6 @@ msgstr ""
 msgid "Cible"
 msgstr ""
 
-msgid "Ctrl/Cmd + clic pour en sélectionner plusieurs."
-msgstr ""
-
 msgid "Date"
 msgstr ""
 
@@ -287,9 +284,6 @@ msgid "Identifiant du membre invalide (nombre attendu)."
 msgstr ""
 
 msgid "Identifiant invalide : il doit être numérique."
-msgstr ""
-
-msgid "Ids de rôles, séparés par des virgules (bot hors ligne)"
 msgstr ""
 
 msgid "Impossible d'agir sur le propriétaire du serveur."
@@ -487,9 +481,6 @@ msgid "Révoqué"
 msgstr ""
 
 msgid "Rôles exemptés"
-msgstr ""
-
-msgid "Rôles exemptés des sanctions automatiques"
 msgstr ""
 
 #, python-format

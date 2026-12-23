@@ -149,12 +149,29 @@ class LogsModule(Module):
         await self.core.db.conn.commit()
         return cur.rowcount or 0
 
-    async def recent(self, category: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
+    @staticmethod
+    def _where(category: str | None, q: str) -> tuple[str, tuple[Any, ...]]:
+        """Critères du journal : catégorie, et texte du résumé ou id exact d'un membre ou d'un salon."""
+        parts: list[str] = []
+        params: list[Any] = []
         if category:
-            return await self.core.db.fetchall(
-                "SELECT * FROM logs_entries WHERE category = ? ORDER BY id DESC LIMIT ?", (category, limit)
-            )
-        return await self.core.db.fetchall("SELECT * FROM logs_entries ORDER BY id DESC LIMIT ?", (limit,))
+            parts.append("category = ?")
+            params.append(category)
+        if q:
+            escaped = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            parts.append("(summary LIKE ? ESCAPE '\\' OR user_id = ? OR channel_id = ?)")
+            params += [f"%{escaped}%", q, q]
+        return (" WHERE " + " AND ".join(parts) if parts else ""), tuple(params)
+
+    async def recent(self, category: str | None = None, limit: int = 100, offset: int = 0, q: str = "") -> list[dict[str, Any]]:
+        where, params = self._where(category, q)
+        return await self.core.db.fetchall(
+            f"SELECT * FROM logs_entries{where} ORDER BY id DESC LIMIT ? OFFSET ?", (*params, limit, offset))
+
+    async def count(self, category: str | None = None, q: str = "") -> int:
+        where, params = self._where(category, q)
+        rows = await self.core.db.fetchall(f"SELECT COUNT(*) AS n FROM logs_entries{where}", params)
+        return rows[0]["n"]
 
 
 MODULE = LogsModule
