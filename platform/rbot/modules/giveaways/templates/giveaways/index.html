@@ -8,7 +8,6 @@
   .gw-actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: nowrap; }
   .gw-actions form { display: inline-flex; margin: 0; }
   td small { display: block; }
-  select[multiple] { min-height: 112px; }
   .flash ul { margin: 4px 0 0; padding-left: 18px; }
 </style>
 {% if not core.connected %}<div class="flash info"><span>{{ _("Le bot est hors ligne : la publication sera impossible tant qu'il n'est pas connecté.") }}</span></div>{% endif %}
@@ -39,7 +38,7 @@
               <button class="btn small" {% if not core.connected %}disabled title="{{ _('Bot hors ligne') }}"{% endif %}>{{ _('Tirer maintenant') }}</button>
             </form>
             <form method="post" action="/modules/giveaways/{{ g.id }}/cancel" data-confirm="{{ _('Annuler « %(prize)s » sans tirage ?', prize=g.prize) }}" onsubmit="return confirm(this.dataset.confirm);">
-              <button class="btn small danger">{{ _('Annuler le tirage') }}</button>
+              <button class="btn small ghost danger">{{ _('Annuler le tirage') }}</button>
             </form>
           </div>
         </td>
@@ -51,7 +50,7 @@
   <div class="empty">
     <div class="empty-icon">{{ module_icon(module) }}</div>
     <h3>{{ _('Aucun giveaway en cours') }}</h3>
-    <p>{{ _('Lance un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la fin.') }}</p>
+    <p>{{ _('Lancez un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la fin.') }}</p>
     <button type="button" class="btn primary" onclick="document.querySelector('[data-tab=nouveau]').click()">{{ _('Lancer un giveaway') }}</button>
   </div>
   {% endif %}

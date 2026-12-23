@@ -59,11 +59,11 @@ def build_router(module: "BirthdaysModule") -> APIRouter:
         if errors:
             for e in errors:
                 flash(request, e, "error")
-            return redirect(BASE)
+            return redirect(BASE + "#reglages")
         await module.update_config(**data)
         await module.core.db.audit("birthdays_config", "")
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(BASE + "#reglages")
 
     @router.post("/save")
     async def save(request: Request):

@@ -123,11 +123,11 @@ msgstr "Retention"
 msgid "Conservation des données (jours)"
 msgstr "Data retention (days)"
 
-msgid "Crée un salon compteur ci-dessous, ou transforme un salon vocal existant."
-msgstr "Create a counter channel below, or turn an existing voice channel into one."
-
 msgid "Créer un salon compteur"
 msgstr "Create a counter channel"
+
+msgid "Créez un salon compteur ci-dessous, ou transformez un salon vocal existant."
+msgstr "Create a counter channel below, or turn an existing voice channel into one."
 
 msgid "Dernière mise à jour"
 msgstr "Last update"
@@ -254,6 +254,14 @@ msgstr "Voice minutes per day (%(period)s)"
 msgid "Minutes sur la période"
 msgstr "Minutes over the period"
 
+#, python-format
+msgid ""
+"Mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2"
+" par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés."
+msgstr ""
+"Updated at most every %(n)s min, only when the value changes (Discord limits renaming to 2 per 10 minutes"
+" per channel). Protected channels are never used."
+
 msgid "Modèle de nom"
 msgstr "Name template"
 
@@ -329,7 +337,9 @@ msgstr "Previous week"
 msgid "Sept derniers jours"
 msgstr "Last seven days"
 
-msgid "Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des messages."
+msgid ""
+"Seuls des compteurs agrégés sont enregistrés (jour, salon, membre, nombre) : jamais le contenu des "
+"messages."
 msgstr "Only aggregated counters are stored (day, channel, member, count): never message content."
 
 msgid "Statistiques du serveur"
@@ -430,14 +440,6 @@ msgstr "Member count over time"
 
 msgid "— aucune —"
 msgstr "— none —"
-
-#, python-format
-msgid ""
-"— mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2"
-" par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés."
-msgstr ""
-"— updated at most every %(n)s min, only when the value changes (Discord limits renaming to 2 per 10 minutes"
-" per channel). Protected channels are never used."
 
 msgid "🏆 Salon le plus actif"
 msgstr "🏆 Most active channel"

@@ -199,7 +199,7 @@ def build_router(module: "AlertsModule") -> APIRouter:
         interval, err = logic.validate_interval(form.get("interval_minutes"))
         if err:
             flash(request, err, "error")
-            return redirect(BASE)
+            return redirect(BASE + "#reglages")
         changes: dict[str, Any] = {"interval_minutes": interval}
         if form_bool(form, "twitch_clear"):
             changes.update(twitch_client_id="", twitch_client_secret="")
@@ -218,6 +218,6 @@ def build_router(module: "AlertsModule") -> APIRouter:
             await module.core.db.audit("alerts_twitch_credentials", "modifiés")
         await module.update_config(**changes)
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(BASE + "#reglages")
 
     return router

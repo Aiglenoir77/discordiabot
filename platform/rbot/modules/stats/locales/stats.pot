@@ -121,10 +121,10 @@ msgstr ""
 msgid "Conservation des données (jours)"
 msgstr ""
 
-msgid "Crée un salon compteur ci-dessous, ou transforme un salon vocal existant."
+msgid "Créer un salon compteur"
 msgstr ""
 
-msgid "Créer un salon compteur"
+msgid "Créez un salon compteur ci-dessous, ou transformez un salon vocal existant."
 msgstr ""
 
 msgid "Dernière mise à jour"
@@ -250,6 +250,12 @@ msgid "Minutes de vocal par jour (%(period)s)"
 msgstr ""
 
 msgid "Minutes sur la période"
+msgstr ""
+
+#, python-format
+msgid ""
+"Mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2 "
+"par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés."
 msgstr ""
 
 msgid "Modèle de nom"
@@ -427,12 +433,6 @@ msgid "Évolution du nombre de membres"
 msgstr ""
 
 msgid "— aucune —"
-msgstr ""
-
-#, python-format
-msgid ""
-"— mis à jour au plus toutes les %(n)s min, seulement si la valeur change (Discord limite les renommages à 2"
-" par 10 minutes et par salon). Les salons protégés ne sont jamais utilisés."
 msgstr ""
 
 msgid "🏆 Salon le plus actif"

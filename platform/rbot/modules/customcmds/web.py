@@ -104,7 +104,7 @@ def build_router(module: "CustomCommandsModule") -> APIRouter:
         prefix = str(form.get("prefix") or "").strip()
         if not prefix or len(prefix) > 5 or any(ch.isspace() for ch in prefix):
             flash(request, _("Préfixe invalide : 1 à 5 caractères, sans espace."), "error")
-            return redirect(BASE)
+            return redirect(BASE + "#reglages")
         await module.update_config(
             prefix=prefix,
             permission_message=str(form.get("permission_message") or "").strip()[:500],
@@ -112,7 +112,7 @@ def build_router(module: "CustomCommandsModule") -> APIRouter:
         )
         await core.db.audit("customcmds_settings", f"préfixe {prefix}")
         flash(request, _("Réglages enregistrés."))
-        return redirect(BASE)
+        return redirect(BASE + "#reglages")
 
     @router.get("/new")
     async def new(request: Request):
@@ -173,7 +173,7 @@ def build_router(module: "CustomCommandsModule") -> APIRouter:
             return redirect(BASE)
         copy = await module.repo.get(new_id)
         await core.db.audit("customcmds_duplicate", f"{cmd_id} -> {copy['name']}")
-        flash(request, _("Copie « %(name)s » créée (désactivée) : modifie-la puis active-la.", name=copy["name"]))
+        flash(request, _("Copie « %(name)s » créée (désactivée) : modifiez-la puis activez-la.", name=copy["name"]))
         return redirect(f"{BASE}/{new_id}")
 
     @router.post("/{cmd_id:int}/toggle")

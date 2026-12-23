@@ -366,7 +366,7 @@ def test_dashboard_pages(client_factory):
 
         r = c.post("/modules/stats/config", data={"retention_days": "3", "counter_interval_minutes": "10"},
                    follow_redirects=False)
-        assert r.status_code == 303
+        assert r.status_code == 303 and r.headers["location"].endswith("#reglages")
         r = c.post("/modules/stats/config", data={"retention_days": "180", "counter_interval_minutes": "5"})
         assert "Intervalle" in r.text
         r = c.post("/modules/stats/config", data={"retention_days": "180", "counter_interval_minutes": "15"})

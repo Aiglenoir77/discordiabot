@@ -138,13 +138,13 @@ msgstr "Today"
 
 #, python-format
 msgid ""
-"Aujourd'hui : %(today)s (fuseau %(tz)s). Annonce automatique chaque jour à <strong>%(time)s</strong> ; si "
-"le bot était hors ligne à cette heure, l'annonce est faite à son retour tant que c'est encore le même jour."
-" Les membres ayant quitté le serveur ne sont pas annoncés."
+"Aujourd'hui : %(today)s (fuseau %(tz)s). Annonce automatique chaque jour à <strong>%(time)s</strong> ; si"
+" le bot était hors ligne à cette heure, l'annonce est faite à son retour tant que c'est encore le même "
+"jour. Les membres ayant quitté le serveur ne sont pas annoncés."
 msgstr ""
-"Today: %(today)s (%(tz)s time zone). Automatic announcement every day at <strong>%(time)s</strong>; if the "
-"bot was offline at that time, the announcement is made when it comes back as long as it is still the same "
-"day. Members who left the server are not announced."
+"Today: %(today)s (%(tz)s time zone). Automatic announcement every day at <strong>%(time)s</strong>; if "
+"the bot was offline at that time, the announcement is made when it comes back as long as it is still the "
+"same day. Members who left the server are not announced."
 
 msgid "Bot hors ligne"
 msgstr "Bot offline"
@@ -257,7 +257,7 @@ msgstr "Both message templates are required."
 msgid "Les membres enregistrent leur date d'anniversaire ; le bot la fête chaque année dans le salon choisi."
 msgstr "Members save their birthday; the bot celebrates it every year in the chosen channel."
 
-msgid "Les membres utilisent <code>/anniversaire définir</code>, ou ajoute-les toi-même."
+msgid "Les membres utilisent <code>/anniversaire définir</code>, ou ajoutez-les vous-même."
 msgstr "Members use <code>/birthday set</code>, or add them yourself."
 
 #, python-format

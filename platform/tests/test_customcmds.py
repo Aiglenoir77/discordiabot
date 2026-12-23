@@ -351,6 +351,7 @@ def test_web_pages_and_crud(client_factory):
 
         r = c.get("/modules/customcmds/1")
         assert r.status_code == 200 and "Bonjour {user}" in r.text
+        assert "/modules/customcmds/1/duplicate" in r.text and "/modules/customcmds/1/delete" in r.text
         saved = form_data(r.text, "/modules/customcmds/save")
         assert ["111", "222"] in saved.values()   # rôles gardés, un par puce
         r = c.post("/modules/customcmds/save", data={**FORM, "id": "1", "content": "Modifié"}, follow_redirects=False)
@@ -376,7 +377,7 @@ def test_web_settings(client_factory):
         r = c.post("/modules/customcmds/settings",
                    data={"prefix": "?", "permission_message": "Non.", "silent_cooldown": "on"},
                    follow_redirects=False)
-        assert r.status_code == 303
+        assert r.status_code == 303 and r.headers["location"].endswith("#reglages")
         page = c.get("/modules/customcmds").text
         assert 'value="?"' in page and "Non." in page
         r = c.post("/modules/customcmds/settings", data={"prefix": ""}, follow_redirects=True)

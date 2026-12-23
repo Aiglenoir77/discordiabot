@@ -134,7 +134,7 @@ msgid ""
 "modèle."
 msgstr ""
 
-msgid "Clique sur un modèle pour l'éditer, le publier ou mettre à jour ses messages."
+msgid "Cliquez sur un modèle pour l'éditer, le publier ou mettre à jour ses messages."
 msgstr ""
 
 msgid "Collez un JSON à importer."
@@ -146,12 +146,12 @@ msgid ""
 "sera remplacé."
 msgstr ""
 
-msgid "Compose un message avec embeds et boutons-liens, puis publie-le dans le salon de ton choix."
-msgstr ""
-
 msgid ""
 "Composez des messages riches (embeds, champs, boutons-liens) avec aperçu en direct, puis publiez-les ou "
 "mettez-les à jour."
+msgstr ""
+
+msgid "Composez un message avec embeds et boutons-liens, puis publiez-le dans le salon de votre choix."
 msgstr ""
 
 msgid "Constructeur d'embeds"

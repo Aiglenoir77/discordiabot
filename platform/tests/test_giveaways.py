@@ -346,7 +346,7 @@ def test_web_pages(client_factory):
         r = c.post("/modules/giveaways/create", data={"prize": "", "channel_id": "", "duration": "zz"})
         assert r.status_code == 422 and "Le prix est obligatoire" in r.text and "Durée invalide" in r.text
         r = c.post("/modules/giveaways/config", data={"default_channel_id": "123"}, follow_redirects=False)
-        assert r.status_code == 303
+        assert r.status_code == 303 and r.headers["location"].endswith("#reglages")
         assert c.get("/modules/giveaways/999", follow_redirects=False).status_code == 303
 
 

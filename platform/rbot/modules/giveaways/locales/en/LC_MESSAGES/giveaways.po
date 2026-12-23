@@ -239,14 +239,16 @@ msgstr "The end date must be in the future (at least 1 minute)."
 msgid "La description dépasse %(max)s caractères."
 msgstr "The description is longer than %(max)s characters."
 
-msgid "Lance un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la fin."
-msgstr "Start a giveaway: the bot posts a message with a join button and draws the winners at the end."
-
 msgid "Lancer le giveaway"
 msgstr "Start the giveaway"
 
 msgid "Lancer un giveaway"
 msgstr "Start a giveaway"
+
+msgid ""
+"Lancez un giveaway : le bot publie un message avec un bouton de participation et tire les gagnants à la "
+"fin."
+msgstr "Start a giveaway: the bot posts a message with a join button and draws the winners at the end."
 
 msgid "Le bot est hors ligne : impossible de publier le giveaway."
 msgstr "The bot is offline: the giveaway cannot be published."
@@ -590,8 +592,8 @@ msgid ""
 "✅ Giveaway **#%(id)s** lancé dans <#%(channel)s> (fin <t:%(ts)s:R>). Conditions avancées (niveau, âge du "
 "compte, rôles bonus) : depuis le tableau de bord."
 msgstr ""
-"✅ Giveaway **#%(id)s** started in <#%(channel)s> (ends <t:%(ts)s:R>). Advanced conditions (level, account "
-"age, bonus roles): from the dashboard."
+"✅ Giveaway **#%(id)s** started in <#%(channel)s> (ends <t:%(ts)s:R>). Advanced conditions (level, account"
+" age, bonus roles): from the dashboard."
 
 msgid "✅ Tu participes déjà à ce giveaway. Veux-tu te retirer ?"
 msgstr "✅ You are already in this giveaway. Do you want to withdraw?"

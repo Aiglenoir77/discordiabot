@@ -3,10 +3,6 @@
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
 <style>
-  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
-  .table-wrap { width: 0; min-width: calc(100% + 16px); }
-  .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-  .list-head p { margin: 0; }
   .row-link { color: var(--foreground); }
   .row-actions { display: flex; gap: 4px; justify-content: flex-end; white-space: nowrap; }
   .row-actions form { display: contents; }
@@ -23,7 +19,7 @@
 <div data-tab-panel="modeles">
   <section class="card">
     <div class="list-head">
-      <div><h2>{{ _('Modèles enregistrés') }}</h2><p class="muted">{{ _('Clique sur un modèle pour l\'éditer, le publier ou mettre à jour ses messages.') }}</p></div>
+      <div><h2>{{ _('Modèles enregistrés') }}</h2><p class="muted">{{ _('Cliquez sur un modèle pour l\'éditer, le publier ou mettre à jour ses messages.') }}</p></div>
       <a class="btn primary" href="/modules/embeds/new">{{ _('Créer un message') }}</a>
     </div>
     {% if templates %}
@@ -55,7 +51,7 @@
     <div class="empty">
       <div class="empty-icon">{{ icon('layout') }}</div>
       <h3>{{ _('Aucun modèle pour l\'instant') }}</h3>
-      <p>{{ _('Compose un message avec embeds et boutons-liens, puis publie-le dans le salon de ton choix.') }}</p>
+      <p>{{ _('Composez un message avec embeds et boutons-liens, puis publiez-le dans le salon de votre choix.') }}</p>
       <a class="btn primary" href="/modules/embeds/new">{{ _('Créer un message') }}</a>
     </div>
     {% endif %}

@@ -233,6 +233,6 @@ def build_router(module: "EmbedsModule") -> APIRouter:
         form = await request.form()
         if form.get("back") == "editor" and post["template_id"]:
             return redirect(f"{BASE}/{post['template_id']}/edit")
-        return redirect(BASE)
+        return redirect(BASE + "#publications")
 
     return router

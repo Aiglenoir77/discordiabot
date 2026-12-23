@@ -558,6 +558,7 @@ fieldset.plain { border: 0; margin: 0; padding: 0; min-width: 0; } fieldset.plai
 
 /* --- En-têtes de liste, lien retour, éditeur avec aperçu --------------------------------- */
 .list-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.list-head > div { flex: 1 1 260px; min-width: 0; }
 .list-head h2, .list-head h3 { margin: 0 0 2px; }
 .list-head p { margin: 0; color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }

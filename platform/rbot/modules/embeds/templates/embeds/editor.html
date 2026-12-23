@@ -3,8 +3,6 @@
 {% block title %}{{ module.title }} · {{ brand_name }}{% endblock %}
 {% block content %}
 <style>
-  /* En attendant le socle : tableaux défilants sans élargir la page, pied qui passe à la ligne */
-  .table-wrap { width: 0; min-width: calc(100% + 16px); }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 460px); gap: 16px; align-items: start; }
   .split > aside { position: sticky; top: 16px; }
   @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } .split > aside { position: static; } }
