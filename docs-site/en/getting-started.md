@@ -92,7 +92,7 @@ Something stuck? See [Troubleshooting](troubleshooting.md).
 
 ## Try the demo { #try-the-demo }
 
-The demo runs the real interface with fictional data. It needs no Discord token and no Riot key, and sends nothing to the Internet.
+The demo runs the real interface with every module enabled and fictional data (members, channels, tickets, sessions, LoL ladder, and more). It needs no Discord token and no Riot key, and sends nothing to the Internet.
 
 === "Docker"
 
@@ -111,7 +111,7 @@ The demo runs the real interface with fictional data. It needs no Discord token 
 
 Then open `http://127.0.0.1:8790`.
 
-The password is `demo-discordia`. The `--host`, `--port` and `--dir` options change the address, port and database folder.
+The password is `demo-discordia`. The `--host`, `--port`, `--dir` and `--lang` (`fr` or `en`) options change the address, port, database folder and language.
 
 ## Back up and update
 
