@@ -77,7 +77,7 @@ async def test_champdata_cache_refresh_atomic(tmp_path):
 
 async def test_champ_images_spell_passive_skin_capped(tmp_path):
     assert {"spell", "passive", "skin", "skinload"} <= set(lol_assets.KINDS)
-    from rbot.modules.lol.riot import DDRAGON
+    from discordiabot.modules.lol.riot import DDRAGON
     assert lol_assets.cdn_url("16.24.1", "spell", "AhriQ") == f"{DDRAGON}/cdn/16.24.1/img/spell/AhriQ.png"
     assert lol_assets.cdn_url("16.24.1", "passive", "Ahri_SoulEater2") == f"{DDRAGON}/cdn/16.24.1/img/passive/Ahri_SoulEater2.png"
     assert lol_assets.cdn_url("16.24.1", "skin", "Ahri_1") == f"{DDRAGON}/cdn/img/champion/splash/Ahri_1.jpg"
@@ -142,7 +142,7 @@ def test_champion_page_without_community_data(client_factory, tmp_path, monkeypa
 
 
 async def test_champion_flags_rotation_and_patch():
-    from rbot.modules.lol import public as pub
+    from discordiabot.modules.lol import public as pub
 
     async def hist(n):
         return [{"week": "2025-12-09", "label": "9 déc.", "start_ts": NOW - 2 * 86400, "level": 10, "regular": [103, 64], "newbies": [22]}]
@@ -218,7 +218,7 @@ def test_champdata_population_and_compare():
 
 
 def test_builds_community_order():
-    from rbot.modules.lol import builds as bl
+    from discordiabot.modules.lol import builds as bl
     seq_a = "QWEQQRQEQEREEWWRWW"
     seq_b = "QEWQQRQWQWRWWEERE E".replace(" ", "")
     g = lambda s, win, ch="Ahri", tl=True: {"mid": "x", "champion": ch, "win": win, "tl": tl, "skills": s, "items": []}  # noqa: E731
@@ -291,7 +291,7 @@ def test_champion_skill_and_stat_tabs(client_factory, tmp_path, monkeypatch):
 
 
 def test_champstats_duration_damage_patch_fine():
-    from rbot.modules.lol import champstats as cs
+    from discordiabot.modules.lol import champstats as cs
     rows = [_cr(0, True, 600), _cr(1, False, 1200), _cr(2, True, 1499), _cr(3, False, 1500), _cr(4, True, 2399), _cr(5, True, 2400)]
     curve = cs.duration_curve(rows)
     assert [b["label"] for b in curve] == ["0-20 min", "20-25 min", "25-30 min", "30-35 min", "35-40 min", "40 min et +"]
@@ -325,7 +325,7 @@ def test_champstats_duration_damage_patch_fine():
 
 
 def test_champstats_roles_duels_takeaways_timeline():
-    from rbot.modules.lol import champstats as cs
+    from discordiabot.modules.lol import champstats as cs
     rows = [_cr(i, win=i < 6, role="MIDDLE", opp=("238", "Zed"), allies=(("412", "Thresh"),)) for i in range(7)] + \
            [_cr(10 + i, win=i < 1, role="TOP", dur=2500) for i in range(5)] + [_cr(20, role="")]
     roles = cs.role_performance(rows)
@@ -526,7 +526,7 @@ def test_champion_page_patch_card_and_compare_link_and_patch_links(client_factor
 
 
 def test_champion_ai_summary_flow(client_factory, tmp_path, monkeypatch):
-    from rbot.modules.lol import coach, champai
+    from discordiabot.modules.lol import coach, champai
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass
@@ -616,7 +616,7 @@ def test_champion_ai_invalid_numbers_lines_and_escape(client_factory, tmp_path, 
 
 
 def test_champion_ai_facts_pure():
-    from rbot.modules.lol import champai
+    from discordiabot.modules.lol import champai
     c = champdata.parse_full(_full_fixture())["Ahri"]
     rows = [{"win": i % 2 == 0, "k": 5, "d": 2, "a": 7, "cs_min": 6.1, "role": "MIDDLE", "dmg_min": 600, "vision": 20, "vision_min": 0.5,
              "kp": 60, "duration": 1800, "penta": 0, "quadra": 0} for i in range(9)]
@@ -651,7 +651,7 @@ def test_champion_pending_riot_cache_page_and_compare(client_factory, tmp_path, 
 
 
 async def test_tracking_records_prediction_without_any_visit(lol):
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     await _linked(lol, 111, PUUID_A, "Exampleplayer")
     await _rank_member(lol)
     row = (await lol.repo.all())[0]
@@ -677,7 +677,7 @@ async def test_tracking_records_prediction_without_any_visit(lol):
 
 
 async def test_tracking_judges_in_background_then_freezes(lol):
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     await _linked(lol, 111, PUUID_A, "Exampleplayer")
     await _rank_member(lol, tier="EMERALD", div="I")
     row = (await lol.repo.all())[0]
@@ -701,7 +701,7 @@ async def test_tracking_judges_in_background_then_freezes(lol):
 
 
 async def test_tracking_remake_and_even_prediction_not_counted(lol):
-    from rbot.modules.lol import live, predictions as pr
+    from discordiabot.modules.lol import live, predictions as pr
     for gid, a, b in ((8001, 50, 50), (8002, 60, 40)):
         await lol.repo.pred_upsert(pr.make_record(f"EUW1_{gid}", {"blue": a, "red": b, "known": 4, "total": 10}, [1], [2], NOW))
     even = logic.trim_match(match("EUW1_8001", end_offset=30))
@@ -720,7 +720,7 @@ async def test_tracking_remake_and_even_prediction_not_counted(lol):
 
 
 async def test_tracking_hidden_member_and_finished_game_get_no_prediction(lol):
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     await _linked(lol, 111, PUUID_A, "Exampleplayer")
     await _rank_member(lol)
     row = (await lol.repo.all())[0]
@@ -745,7 +745,7 @@ def test_stats_precision_state_and_admin_line(client_factory, monkeypatch):
     async def seed():
         await c.core.db.connect()
         repo = c.core.modules["lol"].repo
-        from rbot.modules.lol import predictions as pr
+        from discordiabot.modules.lol import predictions as pr
         for i in range(2):
             await repo.pred_upsert(pr.make_record(f"EUW1_p{i}", {"blue": 58, "red": 42, "known": 8, "total": 10}, [1], [2], NOW))
         await c.core.db.close()
@@ -758,7 +758,7 @@ def test_stats_precision_state_and_admin_line(client_factory, monkeypatch):
 
 
 def test_aiguard_skill_names_keys_and_whitelist():
-    from rbot.modules.lol import aiguard as g
+    from discordiabot.modules.lol import aiguard as g
     f = _ahri_facts()
     assert g.sentence_problems("Q — Orbe d'illusion inflige 40 dégâts.", f) == []          # nom correct, bonne touche
     assert g.sentence_problems("Utilisez Assaut spirituel (R) pour fuir.", f) == []
@@ -775,7 +775,7 @@ def test_aiguard_skill_names_keys_and_whitelist():
 
 
 def test_aiguard_sentence_split_keeps_block_and_drops_copied_instructions():
-    from rbot.modules.lol import aiguard as g
+    from discordiabot.modules.lol import aiguard as g
     f = _ahri_facts()
     text = ("Identité : Une mage mobile. Elle utilise W — Assaut spirituel pour fuir.\n"
             "Kit : R — Assaut spirituel bondit 3 fois. Q — Orbe d'illusion inflige 999 dégâts.\n"
@@ -791,7 +791,7 @@ def test_aiguard_sentence_split_keeps_block_and_drops_copied_instructions():
 
 
 async def test_coach_sentence_validation_regenerates_once_with_precise_correction(lol, monkeypatch):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     await lol.update_config(**_coach_cfg(ai_temperature=0.9))
     facts = _ahri_facts()
     seen: list = []
@@ -810,7 +810,7 @@ async def test_coach_sentence_validation_regenerates_once_with_precise_correctio
 
 
 async def test_coach_keeps_good_sentences_without_regeneration(lol, monkeypatch):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     await lol.update_config(**_coach_cfg())
     seen: list = []
     text = ("Identité : Une mage mobile. Elle utilise W — Assaut spirituel pour fuir.\nKit : Q — Orbe d'illusion inflige 40 dégâts.\n"
@@ -824,7 +824,7 @@ async def test_coach_keeps_good_sentences_without_regeneration(lol, monkeypatch)
 
 
 async def test_coach_too_little_left_twice_gives_neutral_message(lol, monkeypatch):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     await lol.update_config(**_coach_cfg())
     seen: list = []
     _fake_sequence(monkeypatch, ["Identité : Une mage.\nKit : Q — Rafale spirituelle.\nConseils : W — Tempête d'âme."], seen)
@@ -833,11 +833,11 @@ async def test_coach_too_little_left_twice_gives_neutral_message(lol, monkeypatc
 
 
 def test_champai_facts_label_each_skill_with_key_and_prompt_demands_it():
-    from rbot.modules.lol import champai, champdata
+    from discordiabot.modules.lol import champai, champdata
     c = champdata.parse_full(_full_fixture())["Ahri"]
     f = champai.build_facts(c, ["Mage"], [])
     assert [s["etiquette"].split(" — ")[0] for s in f["competences"]] == ["Passif", "Q", "W", "E", "R"]
     assert f["competences"][1]["etiquette"] == "Q — " + f["competences"][1]["nom"] and f["competences"][0]["touche"] == "Passif"
     assert "touche puis le nom" in champai.SYSTEM and "etiquette" in champai.SYSTEM and "Exemple de style" in champai.SYSTEM
-    assert "valeur" in __import__("rbot.modules.lol.coach", fromlist=["SYSTEM"]).SYSTEM
+    assert "valeur" in __import__("discordiabot.modules.lol.coach", fromlist=["SYSTEM"]).SYSTEM
     assert champai.universe({"Ahri": c}) >= {"Ahri"}

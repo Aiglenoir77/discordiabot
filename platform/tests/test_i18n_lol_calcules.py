@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from rbot import i18n
-from rbot.modules.lol import analysis, evenings, logic, matchview, news, og, season, statcharts
+from discordiabot import i18n
+from discordiabot.modules.lol import analysis, evenings, logic, matchview, news, og, season, statcharts
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import i18n as tool  # noqa: E402

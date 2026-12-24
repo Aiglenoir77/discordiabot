@@ -4,10 +4,10 @@ from pathlib import Path
 
 import pytest
 
-import rbot
-from rbot.modules.lol import clock
+import discordiabot
+from discordiabot.modules.lol import clock
 
-MODULES = Path(rbot.__file__).parent / "modules"
+MODULES = Path(discordiabot.__file__).parent / "modules"
 
 
 @pytest.fixture

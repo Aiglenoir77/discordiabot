@@ -1,6 +1,6 @@
 """Restauration de la base SQLite de DiscordiaBot depuis une sauvegarde de ``backup.py``.
 
-Usage : .venv/bin/python scripts/restore.py data/backups/rbot-AAAAMMJJ-HHMMSS.db.gz [--db chemin.db] [--yes]
+Usage : .venv/bin/python scripts/restore.py data/backups/discordiabot-AAAAMMJJ-HHMMSS.db.gz [--db chemin.db] [--yes]
 
 ARRÊTER LE BOT AVANT (le fichier est remplacé). La base actuelle n'est jamais écrasée : elle est renommée
 ``<base>.avant-restauration-<horodatage>`` et la sauvegarde est vérifiée (PRAGMA integrity_check) avant tout remplacement.
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from rbot.config import load_settings  # noqa: E402
+from discordiabot.config import load_settings  # noqa: E402
 
 
 def restore(backup: Path, db_path: Path, now: datetime | None = None) -> Path | None:

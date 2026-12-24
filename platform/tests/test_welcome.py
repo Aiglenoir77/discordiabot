@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-from rbot.modules.welcome.formatting import (
+from discordiabot.modules.welcome.formatting import (
     build_join_message,
     member_values,
     parse_id_list,
@@ -127,7 +127,7 @@ async def test_leave(core, channel):
 
 @pytest.mark.asyncio
 async def test_send_test_offline(core):
-    from rbot.modules.welcome import SendError
+    from discordiabot.modules.welcome import SendError
 
     with pytest.raises(SendError, match="hors ligne"):
         await core.modules["welcome"].send_test()

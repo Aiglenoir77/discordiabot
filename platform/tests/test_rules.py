@@ -3,7 +3,7 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-from rbot.modules.rules import (
+from discordiabot.modules.rules import (
     DEFAULT_LABEL,
     PublishError,
     build_embed,
@@ -11,7 +11,7 @@ from rbot.modules.rules import (
     normalize_color,
     parse_color,
 )
-from rbot.modules.rules.views import CUSTOM_ID, RulesView
+from discordiabot.modules.rules.views import CUSTOM_ID, RulesView
 
 
 # --- fonctions pures ---------------------------------------------------------------

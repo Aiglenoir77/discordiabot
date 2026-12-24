@@ -69,7 +69,7 @@ To get the ID, turn on developer mode in Discord, then right-click your server a
     ```bash
     python -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
-    python -m rbot.main
+    python -m discordiabot.main
     ```
 
     To start automatically, install the [systemd service](maintenance.md#systemd).
@@ -97,7 +97,7 @@ The demo runs the real interface with every module enabled and fictional data (m
 === "Docker"
 
     ```bash
-    docker run --rm -p 127.0.0.1:8790:8790 ghcr.io/aiglenoir77/discordiabot python -m rbot.demo --host 0.0.0.0
+    docker run --rm -p 127.0.0.1:8790:8790 ghcr.io/aiglenoir77/discordiabot python -m discordiabot.demo --host 0.0.0.0
     ```
 
 === "Python"
@@ -106,7 +106,7 @@ The demo runs the real interface with every module enabled and fictional data (m
     git clone https://github.com/Aiglenoir77/discordiabot && cd discordiabot/platform
     python -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
-    python -m rbot.demo
+    python -m discordiabot.demo
     ```
 
 Then open `http://127.0.0.1:8790`.

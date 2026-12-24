@@ -7,9 +7,9 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from rbot import home, i18n
-from rbot.api import HomeEvent, HomePanel, HomeTask, Module
-from rbot.web import icons
+from discordiabot import home, i18n
+from discordiabot.api import HomeEvent, HomePanel, HomeTask, Module
+from discordiabot.web import icons
 
 NAMES = ["tickets", "scheduler", "alerts", "automod", "sessions", "giveaways", "birthdays", "stats", "moderation"]
 NOW = datetime.now(timezone.utc)
@@ -46,7 +46,7 @@ def main_of(html):
 
 def as_staff(client, monkeypatch, allowed):
     """La session devient celle d'un membre du staff limité à ``allowed``."""
-    from rbot.web import auth
+    from discordiabot.web import auth
 
     async def modules(core, user):
         return set(allowed)
@@ -202,7 +202,7 @@ def test_premiere_configuration_avec_ses_etapes(web):
     html = main_of(web.get("/").text)
     assert "Première configuration" in html and 'href="/setup#' in html and "étapes prêtes sur" in html
     assert "Rien ne vous attend" not in html
-    from rbot.web import auth, setup
+    from discordiabot.web import auth, setup
     run(auth.set_meta(web.core.db, setup.DONE_KEY, "1"))
     html = main_of(web.get("/").text)
     assert "Première configuration" not in html and "Rien ne vous attend" in html
@@ -241,7 +241,7 @@ def test_module_tiers_garde_son_emoji_et_les_methodes_ont_un_defaut(core):
 
 
 def test_icones(core):
-    from rbot.core import discover_modules
+    from discordiabot.core import discover_modules
     for cls in discover_modules(core.settings):
         assert cls.external or cls.glyph in icons.ICONS, cls.name
 

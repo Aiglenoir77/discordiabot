@@ -10,12 +10,12 @@ import re
 import discord
 import pytest
 
-from rbot.modules.automod import MODULE, engine
-from rbot.modules.automod.engine import (
+from discordiabot.modules.automod import MODULE, engine
+from discordiabot.modules.automod.engine import (
     AutomodState, check_message, count_emojis, domain_allowed, extract_invite_codes, extract_urls,
     find_banned_word, merge_config, normalize_text, plan_actions,
 )
-from rbot.modules.automod.web import run_test
+from discordiabot.modules.automod.web import run_test
 
 from _forms import form_data
 
@@ -402,7 +402,7 @@ def test_merge_config_drops_unknown_actions():
 
 
 def test_plan_actions_combines_and_cooldown():
-    from rbot.modules.moderation.logic import parse_duration
+    from discordiabot.modules.moderation.logic import parse_duration
 
     cfg = merge_config({})
     cfg["filters"]["invites"]["actions"] = ["delete", "notify", "warn", "timeout"]
@@ -421,7 +421,7 @@ def test_plan_actions_combines_and_cooldown():
 
 
 def test_plan_actions_bad_duration_fallback():
-    from rbot.modules.moderation.logic import parse_duration
+    from discordiabot.modules.moderation.logic import parse_duration
 
     cfg = merge_config({})
     cfg["filters"]["caps"]["actions"] = ["timeout"]
@@ -762,7 +762,7 @@ def test_web_with_moderation(client_factory):
 # ==========================================================================================
 # Dictionnaires intégrés
 # ==========================================================================================
-from rbot.modules.automod import dictionaries as dico  # noqa: E402
+from discordiabot.modules.automod import dictionaries as dico  # noqa: E402
 
 STD = engine.default_config()
 
@@ -1031,7 +1031,7 @@ def test_preset_diff_labels():
     ("free nitro", {"delete": True, "notify": False, "warn": 0, "timeout": 86400}),
 ])
 def test_actions_by_severity_standard(text, expected):
-    from rbot.modules.moderation.logic import parse_duration
+    from discordiabot.modules.moderation.logic import parse_duration
 
     vs = words_hits(text)
     plan = plan_actions(vs, STD, parse_duration)
@@ -1123,8 +1123,8 @@ def test_legacy_substring_mode_migrated():
 
 
 async def test_hits_table_migration(tmp_path):
-    from rbot.db import Database
-    from rbot.modules.automod.repo import HitRepo, migrate
+    from discordiabot.db import Database
+    from discordiabot.modules.automod.repo import HitRepo, migrate
 
     db = Database(tmp_path / "old.db")
     await db.connect()

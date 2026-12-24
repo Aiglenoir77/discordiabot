@@ -45,7 +45,7 @@ def test_compact_timeline_positions_compact_and_backward_compatible():
 
 
 def test_heat_pure_functions():
-    from rbot.modules.lol import heat
+    from discordiabot.modules.lol import heat
     assert heat.normalize(10, 20, 100) == (10, 20) and heat.normalize(120, 30, 200) == (119, 29)
     assert heat.region(10, 10) == "Base alliée" and heat.region(140, 140) == "Base adverse"
     assert heat.region(15, 100) == "Lane du haut" and heat.region(100, 15) == "Lane du bas"
@@ -73,7 +73,7 @@ def test_heat_pure_functions():
 
 
 def test_turning_point_pure():
-    from rbot.modules.lol import turning, winprob
+    from discordiabot.modules.lol import turning, winprob
     team_of = {i: 100 if i <= 5 else 200 for i in range(1, 11)}
     frames = [[[m * 300 + (m >= 8) * 3000 * (i <= 5), m * 300, m, m * 5] for i in range(1, 11)] for m in range(14)]
     ev = [{"t": 8 * 60 - 30, "k": "baron", "a": 1, "tm": 100},
@@ -93,7 +93,7 @@ def test_turning_point_pure():
 
 
 def test_power_spikes_pure():
-    from rbot.modules.lol import turning
+    from discordiabot.modules.lol import turning
     items = {"1001": {"c": 300, "f": []}, "3000": {"c": 3000, "f": ["1001"]}, "3100": {"c": 1500, "f": ["1001"]},
              "3200": {"c": 900, "f": ["1001"]}, "2003": {"c": 50, "f": []}, "1500": {"c": 1500, "f": []},
              "3300": {"c": 2500, "f": ["3100"]}}
@@ -140,7 +140,7 @@ def test_match_analysis_tab_without_timeline(client_factory, monkeypatch):
 
 def test_match_analysis_power_spikes_render(client_factory, monkeypatch):
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
-    from rbot.modules.lol import tips as lol_tips
+    from discordiabot.modules.lol import tips as lol_tips
     raw = _tl_raw()
     for fr, (pid, iid, ts) in zip((raw["info"]["frames"][4], raw["info"]["frames"][6], raw["info"]["frames"][3]),
                                   ((1, 3000, 250000), (6, 3000, 390000), (2, 3000, 200000))):
@@ -215,7 +215,7 @@ def test_public_analysis_insufficient(client_factory, monkeypatch):
 
 
 def test_radar_svg_pure():
-    from rbot.modules.lol import radar
+    from discordiabot.modules.lol import radar
     axes = [{"label": f"A<{i}>", "score": 80.0 if i != 2 else None} for i in range(8)]
     svg = radar.radar_svg(axes, "t")
     assert svg.startswith("<svg") and "A<0>" not in svg and "A&lt;0&gt;" in svg and "n/d" in svg
@@ -224,7 +224,7 @@ def test_radar_svg_pure():
 
 # --- lot E : détail par axe (décomposition, courbe, position, défi) ---------------------------------------------
 def test_profile_game_scores_and_series():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     games, _ = _prof_games()
     g = games[0]
     sc = profile.game_axis_scores(g)
@@ -239,7 +239,7 @@ def test_profile_game_scores_and_series():
 
 
 def test_profile_axis_detail_tiles_stats_goal():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     games, _ = _prof_games()
     axes = {a["key"]: a for a in profile.build_profile(games, requested=10)["radar"]["axes"]}
     c = axes["combat"]
@@ -261,7 +261,7 @@ def test_profile_axis_detail_tiles_stats_goal():
 
 
 def test_profile_axis_detail_no_data_states():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     games, _ = _prof_games(with_tl=False)
     axes = {a["key"]: a for a in profile.build_profile(games, requested=10)["radar"]["axes"]}
     ob = axes["objectives"]
@@ -279,7 +279,7 @@ def test_profile_axis_detail_no_data_states():
 
 
 def test_profile_goal_rules():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     tile = lambda key, mine, ref, kind, score: {"key": key, "label": key, "mine": mine, "ref": ref, "kind": kind, "score": score,
                                                   "mine_txt": str(mine), "ref_txt": str(ref)}
     games = [{"minutes": 30.0, "champion": "A", "role": "MIDDLE"}] * 4
@@ -296,7 +296,7 @@ def test_profile_goal_rules():
 
 
 def test_profile_positions_privacy_and_threshold():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     mine, _ = _prof_games()
     axes = profile.build_profile(mine, requested=10)["radar"]["axes"]
     peer = lambda v: {k: v for k, _l in profile.AXES}
@@ -311,7 +311,7 @@ def test_profile_positions_privacy_and_threshold():
 
 
 def test_trend_svg_pure():
-    from rbot.modules.lol import radar
+    from discordiabot.modules.lol import radar
     pts = [{"score": 30.0 + 10 * i, "win": bool(i % 2), "champion": "A<b>", "kda": "1/2/3", "mid": f"EUW1_{7000 + i}"} for i in range(4)]
     svg = radar.trend_svg(pts, "Axe <x>", lambda mid: f"/public/lol/partie/{mid}")
     assert svg.startswith("<svg") and svg.count("<a ") == 4 and 'href="/public/lol/partie/EUW1_7000"' in svg
@@ -348,7 +348,7 @@ def test_public_analysis_axis_detail_page(client_factory, monkeypatch):
 
 
 def test_profile_objectives_from_full_data_and_reason_when_missing():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     ok = profile.extract_games([_obj_match(i) for i in range(6)], PUUID_A, [], 10)
     ax = {a["key"]: a for a in profile.build_profile(ok, requested=10)["radar"]["axes"]}
     assert ax["objectives"]["score"] is not None and ax["objectives"]["reason"] is None
@@ -389,7 +389,7 @@ def test_compact_timeline_skills_and_buys():
 
 
 def test_builds_pure_functions():
-    from rbot.modules.lol import builds
+    from discordiabot.modules.lol import builds
     assert builds.skill_sequence([1, 2, 1, 3, "x", 9, 4]) == "QWQER"
     seq = builds.skill_sequence([1, 2, 1, 3, 1, 4, 1, 3, 1, 3, 4, 3, 3, 2, 2, 4, 2, 2])
     assert seq == "QWQEQRQEQEREEWWRWW" and builds.max_order(seq) == "Q > E > W" and builds.opening(seq) == "QWQEQR"
@@ -403,7 +403,7 @@ def test_builds_pure_functions():
 
 
 def test_builds_aggregate_most_frequent():
-    from rbot.modules.lol import builds
+    from discordiabot.modules.lol import builds
     games = [_bgame(True), _bgame(True), _bgame(False, "WEWQWR", (3089, 3020)), _bgame(False, tl=False),
              _bgame(True, champ="Zed")]
     a = builds.aggregate(games, "Ahri")
@@ -437,7 +437,7 @@ async def test_repo_builds_privacy_and_cache_only(lol):
 
 
 def test_mastery_compact_and_stale():
-    from rbot.modules.lol import mastery
+    from discordiabot.modules.lol import mastery
     rows = [{"championId": 103, "championLevel": 7, "championPoints": 250000, "lastPlayTime": 1_764_000_000_000, "x": 1},
             {"championId": 238, "championLevel": 5, "championPoints": 900000, "lastPlayTime": 0},
             {"championId": "zz"}, "bad", {"championId": 0}] + [
@@ -450,7 +450,7 @@ def test_mastery_compact_and_stale():
 
 
 async def test_mastery_loader_cache_cap_and_privacy(lol, monkeypatch):
-    from rbot.modules.lol import mastery
+    from discordiabot.modules.lol import mastery
     await _linked(lol)
     clock = {"t": NOW}
     monkeypatch.setattr(logic, "now_ts", lambda: clock["t"])
@@ -523,7 +523,7 @@ def test_public_analysis_mastery_pending_state(client_factory, monkeypatch):
 
 
 def test_prediction_pure_functions():
-    from rbot.modules.lol import predictions as pr
+    from discordiabot.modules.lol import predictions as pr
     assert pr.favorite(60, 40) == "blue" and pr.favorite(40, 60) == "red" and pr.favorite(50, 50) is None
     assert pr.favorite(None, 3) is None
     assert pr.judge(60, 40, "blue") == 1 and pr.judge(60, 40, "red") == 0 and pr.judge(50, 50, "red") is None
@@ -539,7 +539,7 @@ def test_prediction_pure_functions():
 
 
 def test_prediction_accuracy_bins_and_small_sample():
-    from rbot.modules.lol import predictions as pr
+    from discordiabot.modules.lol import predictions as pr
     rows = [_pred_row(52, 48, 1), _pred_row(48, 52, 0), _pred_row(57, 43, 1), _pred_row(57, 43, 1), _pred_row(43, 57, 0),
             _pred_row(65, 35, 1), _pred_row(60, 40, 0), _pred_row(50, 50, None), _pred_row(55, 45, None, resolved=False)]
     a = pr.accuracy(rows)
@@ -556,7 +556,7 @@ def test_prediction_accuracy_bins_and_small_sample():
 
 
 async def test_prediction_stored_updated_then_resolved(lol):
-    from rbot.modules.lol import predictions as pr
+    from discordiabot.modules.lol import predictions as pr
     snap = {"id": "EUW1_7001", "pl": [{"c": 103, "t": 100}, {"c": 11, "t": 200}]}
     await pr.record_live(lol.repo, snap, {"blue": 55, "red": 45, "known": 4, "total": 10}, NOW)
     await pr.record_live(lol.repo, snap, {"blue": 58, "red": 42, "known": 6, "total": 10}, NOW + 60)  # mise à jour
@@ -604,7 +604,7 @@ def test_stats_page_precision_section(client_factory, monkeypatch):
     async def seed():
         await c.core.db.connect()
         repo = c.core.modules["lol"].repo
-        from rbot.modules.lol import predictions as pr
+        from discordiabot.modules.lol import predictions as pr
         for i in range(6):
             await repo.pred_upsert(pr.make_record(f"EUW1_x{i}", {"blue": 58, "red": 42, "known": 8, "total": 10}, [1], [2], NOW))
             await repo.pred_resolve(f"EUW1_x{i}", "blue" if i < 4 else "red", 1 if i < 4 else 0, NOW + 1)
@@ -617,7 +617,7 @@ def test_stats_page_precision_section(client_factory, monkeypatch):
 
 
 def test_insights_need_ten_games_and_hidden_gives_nothing():
-    from rbot.modules.lol import insights
+    from discordiabot.modules.lol import insights
     rows = _evening_rows()
     assert insights.observations(rows[:9])["items"] == [] and insights.observations(rows[:9])["enough"] is False
     assert insights.observations(rows, hidden=True)["items"] == []
@@ -625,7 +625,7 @@ def test_insights_need_ten_games_and_hidden_gives_nothing():
 
 
 def test_insights_fatigue_exact_numbers_and_no_causal_wording():
-    from rbot.modules.lol import insights
+    from discordiabot.modules.lol import insights
     rows = _evening_rows()
     s = insights.sessions(rows)
     assert [r["pos"] for r in s[:4]] == [1, 2, 3, 1] and s[1]["prev_win"] == s[0]["win"] and s[0]["prev_win"] is None
@@ -643,7 +643,7 @@ def test_insights_fatigue_exact_numbers_and_no_causal_wording():
 
 
 def test_insights_never_with_small_groups_or_flat_results():
-    from rbot.modules.lol import insights
+    from discordiabot.modules.lol import insights
     # 12 parties, alternance parfaite : aucun écart net, aucune observation
     base = 1_764_000_000
     flat = [_irow(i, i % 2 == 0, base + i * 90000, hour=(i * 5) % 24, weekday=i % 7, key=str(i % 4), champion=f"C{i % 4}") for i in range(12)]
@@ -654,7 +654,7 @@ def test_insights_never_with_small_groups_or_flat_results():
 
 
 def test_insights_champions_slots_lane_vision_and_mates():
-    from rbot.modules.lol import insights
+    from discordiabot.modules.lol import insights
     base = 1_764_000_000
     rows = []
     for i in range(24):
@@ -681,7 +681,7 @@ def test_insights_champions_slots_lane_vision_and_mates():
 
 
 def test_duels_and_synergies_pure():
-    from rbot.modules.lol import analytics as an
+    from discordiabot.modules.lol import analytics as an
     def r(i, win, opp, allies):
         return {"win": win, "opp": opp, "allies": allies, "mid": f"M{i}", "team": 100, "uid": "111"}
     zed, syn = ("238", "Zed"), ("134", "Syndra")
@@ -856,7 +856,7 @@ async def test_backfill_backoff_on_error_and_never_raises(lol, monkeypatch):
     # dépôt en panne : le passage ne lève jamais
     async def boom(*_a, **_k):
         raise RuntimeError("base indisponible")
-    from rbot.modules.lol.repo import Repo
+    from discordiabot.modules.lol.repo import Repo
     monkeypatch.setattr(Repo, "backfill_rows", boom)
     assert (await lol.backfill_run(t + 5000)) == {"did": None, "why": "error"}
     lol.backfill_tick(t)  # ne lève pas non plus
@@ -935,7 +935,7 @@ def test_match_page_no_refresh_when_complete_and_timeline_refresh(client_factory
 
 # --- page Analyse poussée : filtres, évolution, comparaison, résumé, sommaire, carte à partager --------------------
 def test_profile_filters_pure():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     assert profile.parse_period("20") == 20 and profile.parse_period("30") == 30
     assert profile.parse_period("99") == profile.DEFAULT_N and profile.parse_period("x") == profile.DEFAULT_N
     assert profile.parse_queue("solo") == "solo" and profile.parse_queue("<x>") == "all"
@@ -952,7 +952,7 @@ def test_profile_filters_pure():
 
 
 def test_profile_evolution_pure():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     cur, _ = _prof_games(10, with_tl=False)
     weak, _ = _prof_games(10, with_tl=False, strong=False)
     ev = profile.evolution(cur, weak)
@@ -971,7 +971,7 @@ def test_profile_evolution_pure():
 
 
 def test_profile_compare_axes_pure():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     a, _ = _prof_games(8, with_tl=False)
     b, _ = _prof_games(8, with_tl=False, strong=False)
     ax_a, ax_b = profile.build_profile(a)["radar"]["axes"], profile.build_profile(b)["radar"]["axes"]
@@ -987,7 +987,7 @@ def test_profile_compare_axes_pure():
 
 
 def test_analysis_tldr_pure():
-    from rbot.modules.lol import analysis, profile
+    from discordiabot.modules.lol import analysis, profile
     games, _ = _prof_games(10)
     pf = profile.build_profile(games, requested=10)
     weak, _ = _prof_games(10, strong=False)
@@ -1010,7 +1010,7 @@ def test_analysis_tldr_pure():
 
 
 def test_radar_overlay_unique_ids():
-    from rbot.modules.lol import radar
+    from discordiabot.modules.lol import radar
     ax = [{"key": k, "label": k, "score": 40 + 5 * i} for i, k in enumerate(("combat", "farm", "vision", "aggression", "survival", "objectives", "consistency", "versatility"))]
     other = [dict(a, score=a["score"] - 10) for a in ax]
     one = radar.radar_svg(ax, "t")
@@ -1024,7 +1024,7 @@ def test_radar_overlay_unique_ids():
 def test_render_analysis_card_pure():
     import io
     from PIL import Image
-    from rbot.modules.lol import analysis, card, profile
+    from discordiabot.modules.lol import analysis, card, profile
     games, _ = _prof_games(10)
     pf = profile.build_profile(games, requested=10)
     png = card.render_analysis_card(analysis.card_data("Red", pf, "solo"))
@@ -1112,7 +1112,7 @@ def test_public_analysis_compare_and_hidden(client_factory, monkeypatch):
 def test_public_analysis_card_png(client_factory, monkeypatch):
     import io
     from PIL import Image
-    from rbot.web import security
+    from discordiabot.web import security
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass
@@ -1179,13 +1179,13 @@ async def test_analysis_data_cache_only_privacy_and_memo(lol):
 
 
 def test_public_links_analysis():
-    from rbot.modules.lol.module import PublicLinks
+    from discordiabot.modules.lol.module import PublicLinks
     pl = PublicLinks("https://x.example", True, {"1": "red-euw"})
     assert pl.analysis(1) == "https://x.example/public/lol/joueur/red-euw/analyse" and pl.analysis(2) is None
     assert PublicLinks("", True, {"1": "red-euw"}).analysis(1) is None
 
 
 def test_cog_analyse_command_top_level():
-    from rbot.modules.lol import cog
+    from discordiabot.modules.lol import cog
     assert cog.LolCog.analyse.name == "analyse"
     assert len(cog.LolCog.lol.commands) <= 25  # maximum de Discord : /lol est plein, d'où une commande de premier niveau

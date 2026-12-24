@@ -10,8 +10,8 @@ import discord
 import pytest
 from discord import app_commands
 
-from rbot.modules.birthdays import logic
-from rbot.modules.birthdays.cog import BirthdaysCog
+from discordiabot.modules.birthdays import logic
+from discordiabot.modules.birthdays.cog import BirthdaysCog
 
 PARIS = ZoneInfo("Europe/Paris")
 TODAY = date(2026, 11, 30)

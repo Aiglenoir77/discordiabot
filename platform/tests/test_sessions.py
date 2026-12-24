@@ -9,9 +9,9 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-from rbot.modules.sessions import dates, logic
-from rbot.modules.sessions.dates import DateError, parse_when
-from rbot.modules.sessions.views import TEMPLATE, SessionButton, build_embed, build_view, custom_id
+from discordiabot.modules.sessions import dates, logic
+from discordiabot.modules.sessions.dates import DateError, parse_when
+from discordiabot.modules.sessions.views import TEMPLATE, SessionButton, build_embed, build_view, custom_id
 
 UTC = timezone.utc
 TZ = "Europe/Paris"
@@ -365,7 +365,7 @@ async def test_seeded_games(sm):
 
 
 async def test_create_requires_bot_and_enabled(sm, core):
-    from rbot.modules.sessions import SessionError
+    from discordiabot.modules.sessions import SessionError
 
     with pytest.raises(SessionError, match="hors ligne"):
         await _create(sm)
@@ -393,7 +393,7 @@ async def test_publish_with_thread_role_and_event(sm, core):
 
 
 async def test_publish_failure_rolls_back(sm, core):
-    from rbot.modules.sessions import SessionError
+    from discordiabot.modules.sessions import SessionError
 
     w = World(core)
     w.announce.send = AsyncMock(side_effect=discord.Forbidden(MagicMock(status=403), "non"))

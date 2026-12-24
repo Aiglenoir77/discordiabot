@@ -8,16 +8,16 @@ from pathlib import Path
 
 # Les tests ne doivent JAMAIS écrire dans data/ddragon (images et caches de production) : dossier temporaire,
 # défini avant l'import des modules (le chemin est lu à l'import).
-os.environ.setdefault("RBOT_DDRAGON_DIR", tempfile.mkdtemp(prefix="rbot-ddragon-test-"))
+os.environ.setdefault("DISCORDIABOT_DDRAGON_DIR", tempfile.mkdtemp(prefix="discordiabot-ddragon-test-"))
 
 import pytest
 import pytest_asyncio
 from fastapi.testclient import TestClient
 
-from rbot.config import Settings
-from rbot.core import Core, discover_modules
-from rbot.db import Database
-from rbot.web.app import create_app
+from discordiabot.config import Settings
+from discordiabot.core import Core, discover_modules
+from discordiabot.db import Database
+from discordiabot.web.app import create_app
 
 
 def make_settings(tmp_path: Path) -> Settings:

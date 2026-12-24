@@ -38,9 +38,9 @@ The backup holds the **database**: settings, members, sanctions, statistics. It 
     Two systemd files are provided in `deploy/systemd`. Adapt the paths, then:
 
     ```bash
-    cp deploy/systemd/rbot-backup.service.example /etc/systemd/system/rbot-backup.service
-    cp deploy/systemd/rbot-backup.timer.example /etc/systemd/system/rbot-backup.timer
-    systemctl daemon-reload && systemctl enable --now rbot-backup.timer
+    cp deploy/systemd/discordiabot-backup.service.example /etc/systemd/system/discordiabot-backup.service
+    cp deploy/systemd/discordiabot-backup.timer.example /etc/systemd/system/discordiabot-backup.timer
+    systemctl daemon-reload && systemctl enable --now discordiabot-backup.timer
     ```
 
 ## Restore { #restore }
@@ -52,7 +52,7 @@ Stop the bot before replacing its database. The old one is kept next to it, with
     ```bash
     docker compose run --rm discordiabot ls /data/backups      # choose the file
     docker compose stop
-    docker compose run --rm discordiabot python scripts/restore.py /data/backups/rbot-….db.gz --yes
+    docker compose run --rm discordiabot python scripts/restore.py /data/backups/discordiabot-….db.gz --yes
     docker compose up -d
     ```
 
@@ -60,7 +60,7 @@ Stop the bot before replacing its database. The old one is kept next to it, with
 
     ```bash
     systemctl stop discordiabot
-    python scripts/restore.py data/backups/rbot-….db.gz --yes
+    python scripts/restore.py data/backups/discordiabot-….db.gz --yes
     systemctl start discordiabot
     ```
 
@@ -95,7 +95,7 @@ A service restarts the bot when the machine boots and after an error. The exampl
 ```bash
 useradd --system --home /opt/discordiabot --shell /usr/sbin/nologin discordiabot
 chown -R discordiabot:discordiabot /opt/discordiabot
-cp /opt/discordiabot/deploy/systemd/rbot.service.example /etc/systemd/system/discordiabot.service
+cp /opt/discordiabot/deploy/systemd/discordiabot.service.example /etc/systemd/system/discordiabot.service
 systemctl daemon-reload && systemctl enable --now discordiabot
 ```
 

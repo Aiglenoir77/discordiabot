@@ -12,8 +12,8 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-from rbot.modules.giveaways import logic
-from rbot.modules.giveaways.views import JOIN_TEMPLATE, LEAVE_TEMPLATE, build_embed, build_view, join_custom_id
+from discordiabot.modules.giveaways import logic
+from discordiabot.modules.giveaways.views import JOIN_TEMPLATE, LEAVE_TEMPLATE, build_embed, build_view, join_custom_id
 
 UTC = timezone.utc
 NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
@@ -205,7 +205,7 @@ async def gwm(core):
 
 @pytest.mark.asyncio
 async def test_start_requires_bot(gwm):
-    from rbot.modules.giveaways import GiveawayError
+    from discordiabot.modules.giveaways import GiveawayError
 
     with pytest.raises(GiveawayError):
         await _start(gwm)

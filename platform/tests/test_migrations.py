@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from rbot import migrations
-from rbot.core import Core
-from rbot.db import Database
-from rbot.modules.base import Module
+from discordiabot import migrations
+from discordiabot.core import Core
+from discordiabot.db import Database
+from discordiabot.modules.base import Module
 from conftest import make_settings
 
 
@@ -148,5 +148,5 @@ def test_validation_des_migrations_d_un_module_tiers(steps, ok):
 
 
 def test_modules_internes_sans_migration_et_a_jour():
-    from rbot.core import discover_modules
+    from discordiabot.core import discover_modules
     assert all(c.migrations == () for c in discover_modules())

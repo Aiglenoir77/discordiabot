@@ -12,11 +12,11 @@ from zoneinfo import ZoneInfo
 import discord
 import pytest
 
-from rbot.modules.economy import EconomyError, logic
-from rbot.modules.economy.views import (BJ_TEMPLATE, DUEL_TEMPLATE, QUIZ_TEMPLATE, SHOP_TEMPLATE, BlackjackButton,
+from discordiabot.modules.economy import EconomyError, logic
+from discordiabot.modules.economy.views import (BJ_TEMPLATE, DUEL_TEMPLATE, QUIZ_TEMPLATE, SHOP_TEMPLATE, BlackjackButton,
                                         DuelButton, QuizButton, ShopSelect, blackjack_embed, quiz_embed, shop_embed,
                                         shop_view)
-from rbot.modules.economy.web import questions_from_form
+from discordiabot.modules.economy.web import questions_from_form
 
 PARIS = ZoneInfo("Europe/Paris")
 CMD = "1500000000000013865"
@@ -734,7 +734,7 @@ def test_settings_are_clamped(client_factory):
         import asyncio
 
         # la base est ouverte dans la boucle du client : on la relit via une seconde connexion
-        from rbot.db import Database
+        from discordiabot.db import Database
         db = Database(c.core.db.path)
         async def read2():
             await db.connect()

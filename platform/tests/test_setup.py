@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import discord
 import pytest
 
-from rbot import main
-from rbot.web import setup
+from discordiabot import main
+from discordiabot.web import setup
 from tests._forms import form_data
 
 GUILD = 800000000000002000
@@ -66,7 +66,7 @@ def test_page_lists_steps_without_secret(client):
 
 
 def test_page_reserved_to_managers(client, monkeypatch):
-    from rbot.web import auth
+    from discordiabot.web import auth
     monkeypatch.setattr(auth, "is_manager", lambda user: False)
 
     async def allowed(core, user):
@@ -128,7 +128,7 @@ def test_role_at_the_bottom(client):
 
 
 def test_module_permissions_exist_and_are_named():
-    from rbot.core import discover_modules
+    from discordiabot.core import discover_modules
     for cls in discover_modules():
         for name in cls.bot_permissions:
             assert name in discord.Permissions.VALID_FLAGS, (cls.name, name)

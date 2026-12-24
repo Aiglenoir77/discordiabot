@@ -4,7 +4,7 @@ from __future__ import annotations
 from lol_support import *  # noqa: F401,F403
 
 def test_clean_public_url():
-    from rbot.modules.lol.module import clean_public_url
+    from discordiabot.modules.lol.module import clean_public_url
     assert clean_public_url(" https://lol.example.org/ ") == "https://lol.example.org"
     assert clean_public_url("http://10.0.0.1:8790") == "http://10.0.0.1:8790"
     assert clean_public_url("") == "" and clean_public_url("ftp://x.fr") == "" and clean_public_url("lol.fr") == ""
@@ -92,7 +92,7 @@ async def test_live_buttons_and_finish_link(lol):
 
 
 async def test_live_buttons_keep_bet_view_limits(lol):
-    from rbot.modules.lol.views import bet_view, link_view
+    from discordiabot.modules.lol.views import bet_view, link_view
     view = link_view([(f"L{i}", f"https://x.fr/{i}") for i in range(30)], bet_view("live:euw1_1"))
     assert len(view.children) == 25
     assert [c.custom_id for c in view.children[:2]] == ["rbot:lolbet:w:euw1_1", "rbot:lolbet:l:euw1_1"]
@@ -117,7 +117,7 @@ async def test_announcements_fiche_links(lol):
     row = await lol.repo.get(111)
     assert await lol.announce_badges(111, [("games", "bronze")], {})  or True
     stats = await lol.badge_stats(111)
-    from rbot.modules.lol import progress
+    from discordiabot.modules.lol import progress
     k = next(iter(progress.BY_KEY))
     ch.calls.clear()
     await lol.announce_badges(111, [(k, progress.TIER_NAMES[0])], stats)
@@ -278,7 +278,7 @@ def test_match_page_without_timeline_shows_load_button(client_factory, monkeypat
 
 
 def test_group_matches_sizes_and_kinds():
-    from rbot.modules.lol import community
+    from discordiabot.modules.lol import community
     solo = community.group_matches([_gm("M1", "1", 100, True)])
     assert len(solo) == 1 and solo[0]["kind"] is None and solo[0]["win"] is True
     allies = community.group_matches([_gm("M2", "1", 100, True), _gm("M2", "2", 100, True)])
@@ -292,7 +292,7 @@ def test_group_matches_sizes_and_kinds():
 
 
 def test_group_matches_same_member_and_profiles_off():
-    from rbot.modules.lol import community
+    from discordiabot.modules.lol import community
     g = community.group_matches([_gm("M1", "1", 100, True, puuid="a"), _gm("M1", "1", 100, True, puuid="b")])
     assert len(g[0]["members"]) == 1 and g[0]["kind"] is None  # deux comptes d'un même membre = un membre
     g = community.group_matches([_gm("M1", "1", 100, True), _gm("M1", "2", 100, True)], profiles=False)
@@ -306,7 +306,7 @@ async def test_site_groups_members_from_participants(lol):
     assert len(site.match_groups) == 1
     grp = site.match_groups[0]
     assert {e["user_id"] for e in grp["members"]} == {"111", "222"} and grp["kind"] == "allies"
-    from rbot.modules.lol import public
+    from discordiabot.modules.lol import public
     feed, pages = public._feed(site, 1)
     assert len(feed) == 1 and feed[0]["badge"] == "Partie entre amis" and len(feed[0]["members"]) == 2
     assert public._mates_of(site, "111", "EUW1_F1") == ["Keen"]
@@ -318,7 +318,7 @@ async def test_site_duel_hidden_and_profiles_off(lol):
     site = await _site_with(lol, m=_friends_match(team_b=200))
     assert site.match_groups[0]["kind"] == "duel"
     await lol.toggle_private(222)  # masqué : exclu du regroupement
-    from rbot.modules.lol import public
+    from discordiabot.modules.lol import public
     site = await public.Site(lol).load()
     assert len(site.match_groups[0]["members"]) == 1 and site.match_groups[0]["kind"] is None
     await lol.toggle_private(222)
@@ -451,7 +451,7 @@ def test_public_search_and_sort(client_factory, monkeypatch):
 
 
 async def test_client_detects_decrypting_400_only():
-    from rbot.modules.lol.riot import PuuidInvalid, RiotError
+    from discordiabot.modules.lol.riot import PuuidInvalid, RiotError
 
     async def key():
         return "RGAPI-k"

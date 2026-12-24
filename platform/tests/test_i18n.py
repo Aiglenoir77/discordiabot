@@ -14,9 +14,9 @@ import pytest
 from discord import app_commands
 from jinja2 import DictLoader, Environment, select_autoescape
 
-from rbot import i18n, testing
-from rbot.core import RTree
-from rbot.modules.base import Module
+from discordiabot import i18n, testing
+from discordiabot.core import RTree
+from discordiabot.modules.base import Module
 
 _spec = importlib.util.spec_from_file_location("i18n_tool", Path(__file__).resolve().parents[1] / "scripts" / "i18n.py")
 tool = importlib.util.module_from_spec(_spec)
@@ -272,7 +272,7 @@ def test_login_en_anglais_via_accept_language(client_factory):
         c.cookies.clear()
         html = c.get("/login", headers={"Accept-Language": "en-GB,en;q=0.9"}).text
         assert '<html lang="en"' in html and "Server dashboard, staff only." in html and "Sign in" in html
-        assert "rbot_lang" not in c.cookies  # l'en-tête seul ne pose pas de cookie
+        assert "discordiabot_lang" not in c.cookies  # l'en-tête seul ne pose pas de cookie
 
 
 def test_choix_de_langue_memorise_en_cookie(client_factory):
@@ -281,19 +281,19 @@ def test_choix_de_langue_memorise_en_cookie(client_factory):
         r = c.get("/login?lang=en")
         assert "Server dashboard, staff only." in r.text
         cookie = r.headers["set-cookie"].lower()
-        assert "rbot_lang=en" in cookie and "samesite=lax" in cookie and "httponly" in cookie
+        assert "discordiabot_lang=en" in cookie and "samesite=lax" in cookie and "httponly" in cookie
         again = c.get("/login")  # sans paramètre : le cookie suffit
-        assert "Server dashboard, staff only." in again.text and "rbot_lang" not in again.headers.get("set-cookie", "")
+        assert "Server dashboard, staff only." in again.text and "discordiabot_lang" not in again.headers.get("set-cookie", "")
         back = c.get("/login?lang=fr")
         assert "Tableau de bord du serveur, réservé au staff." in back.text
-        assert "rbot_lang=fr" in back.headers["set-cookie"].lower()
+        assert "discordiabot_lang=fr" in back.headers["set-cookie"].lower()
 
 
 def test_langue_invalide_ignoree(client_factory):
     with client_factory(["levels"]) as c:
         c.cookies.clear()
         r = c.get("/login?lang=<script>", headers={"Accept-Language": "en"})
-        assert "Server dashboard, staff only." in r.text and "rbot_lang" not in r.headers.get("set-cookie", "")
+        assert "Server dashboard, staff only." in r.text and "discordiabot_lang" not in r.headers.get("set-cookie", "")
         assert "<script>" not in r.text.split("<body>")[1]
 
 
@@ -306,7 +306,7 @@ def test_selecteur_de_langue_present(client_factory):
 
 
 def test_accueil_et_acces_en_anglais(client):
-    client.cookies.set("rbot_lang", "en")
+    client.cookies.set("discordiabot_lang", "en")
     home = client.get("/").text
     assert "Coming up" in home and "Create a session" not in home and 'aria-label="Navigation"' in home
     access = client.get("/access").text
@@ -329,7 +329,7 @@ def test_langue_du_serveur_modifiable_par_un_gestionnaire(client):
 
 
 async def _stored(core):
-    from rbot.db import Database
+    from discordiabot.db import Database
     db = Database(core.db.path)
     await db.connect()
     try:
@@ -339,7 +339,7 @@ async def _stored(core):
 
 
 def test_horodatage_suit_la_langue():
-    from rbot.web.app import _localtime_filter
+    from discordiabot.web.app import _localtime_filter
     f = _localtime_filter("Europe/Paris")
     assert f("2026-11-30 19:08:00") == "30/11/2026 20:08"
     assert f("2026-11-30 19:08:00", "%H:%M") == "20:08"
@@ -361,9 +361,9 @@ def test_aucun_msgid_ne_contient_de_pourcent_isole():
 
 
 def test_check_detecte_les_ecarts(tmp_path, monkeypatch, capsys):
-    root = tmp_path / "rbot"
+    root = tmp_path / "discordiabot"
     (root / "locales" / "en" / "LC_MESSAGES").mkdir(parents=True)
-    (root / "a.py").write_text('from rbot.i18n import _\nx = _("Bonjour %(nom)s")\ny = _("Au revoir")\n')
+    (root / "a.py").write_text('from discordiabot.i18n import _\nx = _("Bonjour %(nom)s")\ny = _("Au revoir")\n')
     (root / "modules").mkdir()
     monkeypatch.setattr(tool, "PLATFORM", tmp_path)
     tool.cmd_update("en")
@@ -376,7 +376,7 @@ def test_check_detecte_les_ecarts(tmp_path, monkeypatch, capsys):
     po.write_text(po.read_text().replace('msgstr "Hello %(name)s"', 'msgstr "Hello %(nom)s"').replace(
         'msgid "Au revoir"\nmsgstr ""', 'msgid "Au revoir"\nmsgstr "Bye"'))
     assert tool.cmd_check(["en"]) == 0
-    (root / "a.py").write_text('from rbot.i18n import _\nx = _("Bonjour %(nom)s")\nz = _("Nouveau")\n')
+    (root / "a.py").write_text('from discordiabot.i18n import _\nx = _("Bonjour %(nom)s")\nz = _("Nouveau")\n')
     assert tool.cmd_check(["en"]) == 1
     assert "n'est pas à jour" in capsys.readouterr().out
 

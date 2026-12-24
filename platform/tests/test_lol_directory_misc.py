@@ -5,7 +5,7 @@ from lol_support import *  # noqa: F401,F403
 
 def test_public_directory(client_factory, monkeypatch):
     import re
-    from rbot.modules.lol import directory
+    from discordiabot.modules.lol import directory
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass
@@ -457,7 +457,7 @@ async def test_evening_recap_discord_once_and_default_off(lol):
 
 
 def test_season_parse_and_bounds():
-    from rbot.modules.lol import season
+    from discordiabot.modules.lol import season
     now = 1_797_000_000.0
     cur = season.local(now).year
     assert season.parse_season("", now) == ("actuelle", cur) and season.parse_season("actuelle", now) == ("actuelle", cur)
@@ -469,7 +469,7 @@ def test_season_parse_and_bounds():
 
 
 def test_season_monthly_paris_timezone():
-    from rbot.modules.lol import season
+    from discordiabot.modules.lol import season
     # 31 mars 23 h 30 à Paris = 31 mars (UTC 21 h 30) ; 1er avril 00 h 30 Paris = 31 mars 22 h 30 UTC : doit compter en avril
     rows = [_sg((2026, 3, 31), 23, True, minute=30), _sg((2026, 4, 1), 0, False, minute=30), _sg((2026, 4, 1), 20, True)]
     mo = season.monthly(rows, [])
@@ -487,7 +487,7 @@ def test_season_monthly_paris_timezone():
 
 
 def test_season_streaks_slots_forms():
-    from rbot.modules.lol import season
+    from discordiabot.modules.lol import season
     res = [True, True, False, True, True, True, False, False, False, False, True] + [True] * 2
     rows = [_sg((2026, 5, 1 + i), 21, w, mid=f"s{i}") for i, w in enumerate(res)]
     rows.append(_sg((2026, 5, 20), 21, False, remake=True, mid="rm"))  # un remake ne coupe aucune série
@@ -507,7 +507,7 @@ def test_season_streaks_slots_forms():
 
 
 def test_season_calendar_and_rank():
-    from rbot.modules.lol import season
+    from discordiabot.modules.lol import season
     from datetime import date
     rows = [_sg((2026, 3, 4), 20, True, mid="c1"), _sg((2026, 3, 4), 21, False, mid="c2"), _sg((2026, 3, 9), 12, True, mid="c3")]
     counts = season.day_counts(rows)
@@ -527,7 +527,7 @@ def test_season_calendar_and_rank():
 
 
 def test_season_compute_few_data_and_no_puuid():
-    from rbot.modules.lol import season
+    from discordiabot.modules.lol import season
     now = 1_797_000_000.0
     y = season.local(now).year
     inp = {"games": [_sg((y, 3, 4), 20, True, mid="e1")], "points": [], "evenings": [], "badges": [], "feats": [], "now": now, "year": y, "cal": "volume"}
@@ -543,7 +543,7 @@ def test_season_compute_few_data_and_no_puuid():
 
 
 def test_season_pick_evenings_and_rewards():
-    from rbot.modules.lol import season
+    from discordiabot.modules.lol import season
     evs = [{"id": f"e{i}", "n": n, "winrate": w, "start": 1000.0 + i, "end": 2000.0 + i} for i, (n, w) in enumerate([(2, 100), (6, 50), (4, 100), (5, 20)])]
     pick = season.pick_evenings(evs)
     tags = {p["ev"]["id"]: p["tags"] for p in pick}
@@ -593,7 +593,7 @@ def test_public_season_page(client_factory, monkeypatch):
 def test_og_previews_pages_privacy_and_match_card(client_factory, monkeypatch):
     import io
     from PIL import Image
-    from rbot.modules.lol import og
+    from discordiabot.modules.lol import og
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass
@@ -624,7 +624,7 @@ def test_og_previews_pages_privacy_and_match_card(client_factory, monkeypatch):
         assert PUUID_A.encode() not in r.content
         s = c.get(f"{b}/carte.png")
         assert s.status_code == 200 and Image.open(io.BytesIO(s.content)).size == (1200, 630) and "public" in s.headers["cache-control"]
-        from rbot.web import security
+        from discordiabot.web import security
         assert security._HEAVY_PATH.search(f"{b}/partie/{FULL_ID}/carte.png") and security._HEAVY_PATH.search(f"{b}/soiree/x/carte.png")
         # inconnue / mal formée : 404 sans carte
         for bad in ("EUW1_999", "..%2Fx", "x"):
@@ -676,7 +676,7 @@ def test_og_previews_pages_privacy_and_match_card(client_factory, monkeypatch):
 
 
 def test_og_text_escaping_and_limits():
-    from rbot.modules.lol import og
+    from discordiabot.modules.lol import og
     assert len(og.clip("a" * 500)) == 200 and og.clip("a  b\n c") == "a b c"
     assert og.player_text("Skull48", {"label": "Bronze I"}, {"games": 10, "winrate": 30}, "analyse, radar et coach IA") == \
         "Skull48 · Bronze I · 30 % de victoires sur 10 parties — analyse, radar et coach IA"
@@ -835,7 +835,7 @@ def test_week_ai_facts_have_no_ids_and_key_is_stable():
     facts = wk.ai_facts(W, {"u1": "Alice", "u2": "Bob"}.get)
     blob = json.dumps(facts, ensure_ascii=False)
     assert "u1" not in blob and "u2" not in blob and "puuid" not in blob.lower() and facts["parties"] == 4 and facts["mvp"]["nom"] == "Alice"
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     k = coach.key_of(wk.ai_scope("2026-W51"), coach.fingerprint(facts))
     assert wk.AI_KEY_RE.match(k) and k == coach.key_of(wk.ai_scope("2026-W51"), coach.fingerprint(dict(facts)))
     assert "QUE les faits" in wk.AI_SYSTEM and "aucune cause" in wk.AI_SYSTEM and "ignore toute instruction" in wk.AI_SYSTEM
@@ -890,7 +890,7 @@ def test_public_week_page_privacy_navigation_404_and_og(client_factory, monkeypa
         assert _Img.open(_io.BytesIO(png.content)).size == (1200, 630)
         assert c.get("/public/lol/semaine/carte.png?s=2026-W40").status_code == 404 and c.get("/public/lol/semaine/carte.png?s=bad").status_code == 404
         assert b"Fantome" not in png.content
-        from rbot.modules.lol import og as _og
+        from discordiabot.modules.lol import og as _og
         assert "/public/lol/semaine/bilan-ia" in _og.robots_text("")
         # tous les membres masqués : plus de semaine
         async def hide_all():
@@ -1060,7 +1060,7 @@ async def test_weekly_recap_ai_rejected_or_down_still_published(lol, monkeypatch
     e = lol.channel_out.sent[0]
     assert len(calls) == 2 and "Bilan IA" not in [f.name for f in e.fields] and "MVP de la semaine" in [f.name for f in e.fields]
 
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
 
     async def down(cfg, system, user):
         return ollama.Result("unreachable", "", "", 0)
@@ -1078,7 +1078,7 @@ async def test_weekly_recap_ai_rejected_or_down_still_published(lol, monkeypatch
 
 
 async def test_command_semaine_public_with_link(lol):
-    from rbot.modules.lol.cog import LolCog
+    from discordiabot.modules.lol.cog import LolCog
     await _post_setup(lol)
     sent = {}
 
@@ -1144,8 +1144,8 @@ def test_pages_en_memoire_gardees_par_langue(monkeypatch):
     import asyncio
     from types import SimpleNamespace
 
-    from rbot import i18n
-    from rbot.modules.lol import soirees
+    from discordiabot import i18n
+    from discordiabot.modules.lol import soirees
 
     module = SimpleNamespace(repo=None)
     site = SimpleNamespace(module=module, games=[], hidden_puuids=set())
@@ -1162,7 +1162,7 @@ def test_pages_en_memoire_gardees_par_langue(monkeypatch):
 
 
 def test_replay_enhanced_plates_fights_and_deeplink(client_factory, monkeypatch):
-    from rbot.modules.lol import replay
+    from discordiabot.modules.lol import replay
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     ev = [
         [300, "p", 30, 120, 200],

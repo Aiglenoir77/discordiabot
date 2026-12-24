@@ -18,7 +18,7 @@ Un bot communautaire Discord libre et auto-hébergé, avec tableau de bord web. 
 cd platform
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-python -m rbot.demo        # http://127.0.0.1:8790/public/lol, mot de passe du tableau de bord : demo-discordia
+python -m discordiabot.demo        # http://127.0.0.1:8790/public/lol, mot de passe du tableau de bord : demo-discordia
 ```
 
 La démo utilise une base neuve avec des données fictives et une fausse API Riot ; rien ne sort de votre machine.
@@ -26,7 +26,7 @@ La démo utilise une base neuve avec des données fictives et une fausse API Rio
 ## Installer
 
 Voir le [guide d'installation](https://aiglenoir77.github.io/discordiabot/getting-started/) : application Discord,
-`platform/.env.example`, image Docker prête à l'emploi (`docker compose up -d`, voir [docs/docker.md](docs/docker.md)) ou `python -m rbot.main`. Construire le site de documentation :
+`platform/.env.example`, image Docker prête à l'emploi (`docker compose up -d`, voir [docs/docker.md](docs/docker.md)) ou `python -m discordiabot.main`. Construire le site de documentation :
 `pip install -r requirements-docs.txt && zensical build && zensical build -f zensical.en.toml`.
 
 ## Ouvrir le site public

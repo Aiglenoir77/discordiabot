@@ -21,7 +21,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from rbot.demo import BASE_ID, DEMO_PASSWORD, DEMO_TEXT as TEXT, NAMES, uid  # noqa: E402
+from discordiabot.demo import BASE_ID, DEMO_PASSWORD, DEMO_TEXT as TEXT, NAMES, uid  # noqa: E402
 
 COLORS = ["#6b97ff", "#2dd4bf", "#f59e0b", "#ef6f6c", "#34d399", "#22a3ee", "#e879a6", "#94a3b8"]
 
@@ -149,9 +149,9 @@ async def main() -> None:
     os.environ["BRAND_NAME"] = "DiscordiaBot"
     stay_local()
     import uvicorn
-    from rbot import demo
-    from rbot.modules.lol import web as _lol_web  # noqa: F401  (échoue tôt si le module est absent)
-    from rbot.web.app import create_app
+    from discordiabot import demo
+    from discordiabot.modules.lol import web as _lol_web  # noqa: F401  (échoue tôt si le module est absent)
+    from discordiabot.web.app import create_app
 
     with tempfile.TemporaryDirectory(prefix="discordiabot-shots-") as tmp:
         core = await demo.build_core(Path(tmp), port=args.port, dashboard=True, lang=args.lang, avatar_urls=True)

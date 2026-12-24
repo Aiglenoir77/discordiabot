@@ -8,10 +8,10 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from tests._forms import form_data
-from rbot.modules.moderation import MODULE
-from rbot.modules.moderation import logic
-from rbot.modules.moderation.cog import ModerationCog
-from rbot.modules.moderation.logic import (
+from discordiabot.modules.moderation import MODULE
+from discordiabot.modules.moderation import logic
+from discordiabot.modules.moderation.cog import ModerationCog
+from discordiabot.modules.moderation.logic import (
     DurationError, check_target, format_duration, next_escalation, normalize_steps, parse_duration,
 )
 

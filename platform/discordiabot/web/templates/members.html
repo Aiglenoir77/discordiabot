@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _("Membres") }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  .mb-filter { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 14px; }
+  .mb-filter .actions { flex-wrap: nowrap; }
+  .mb-table { min-width: 720px; }
+  .mb-table td { vertical-align: middle; }
+  .mb-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mb-who .tx { display: grid; gap: 2px; min-width: 0; }
+  .mb-who .mb-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-variation-settings: var(--w-semibold); }
+  .mb-who small { color: var(--muted-foreground); font-size: var(--fs-caption); overflow-wrap: anywhere; }
+  .mb-roles { display: flex; flex-wrap: wrap; gap: 4px; max-width: 240px; }
+  .mb-date { white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .mb-act { text-align: right; white-space: nowrap; }
+  .mb-act .actions { justify-content: flex-end; flex-wrap: nowrap; }
+  .mb-pager { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 14px; }
+  .mb-dialog {
+    width: min(460px, calc(100vw - 24px)); margin: auto; padding: 20px; border: 0;
+    border-radius: var(--radius-outer); background: var(--surface-2); color: var(--foreground);
+    box-shadow: var(--shadow-surface-4), 0 0 0 1px var(--border);
+  }
+  .mb-dialog::backdrop { background: color-mix(in srgb, var(--background) 70%, transparent); }
+  .mb-dialog h2 { margin: 0 0 6px; font-size: var(--fs-h2); }
+  .mb-dialog .actions { justify-content: flex-end; margin-top: 16px; }
+  @media (max-width: 820px) {
+    .mb-filter { grid-template-columns: 1fr; }
+    .mb-table { min-width: 0; }
+    .mb-table thead { display: none; }
+    .mb-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .mb-table tr:first-child { border-top: 0; }
+    .mb-table td { display: block; padding: 0; border: 0; }
+    .mb-table td.mb-cell-who { grid-column: 1 / -1; }
+    .mb-table td.mb-act { grid-column: 1 / -1; text-align: left; }
+    .mb-table td.mb-act .actions { justify-content: flex-start; }
+  }
+</style>
+
+{{ ui.page_header("users", _("Membres"), _("Liste complète des membres du serveur, avec filtres et expulsion ou bannissement.")) }}
+
+{% if not connected %}
+<div class="card">
+  <div class="empty">
+    <div class="empty-icon">{{ icon('users') }}</div>
+    <h3>{{ _("Bot hors ligne") }}</h3>
+    <p>{{ _("Connectez le bot à Discord pour consulter la liste des membres et effectuer une action de modération.") }}</p>
+  </div>
+</div>
+{% else %}
+
+{% if not presence_enabled %}
+<div class="flash info" role="status"><span>{{ _("Le statut en ligne/hors ligne est désactivé (PRESENCE_INTENT=0). Activez Presence Intent dans le portail développeur et PRESENCE_INTENT=1 dans .env puis redémarrez pour le voir. Les membres en salon vocal restent visibles.") }}</span></div>
+{% endif %}
+
+<div class="tiles">
+  <div class="tile"><div class="k">{{ _("Membres") }}</div><div class="v">{{ totals.total|number }}</div></div>
+  <div class="tile"><div class="k">{{ pgettext("presence", "En ligne") }}</div><div class="v">{% if totals.online is not none %}{{ totals.online|number }}{% else %}—{% endif %}</div></div>
+  <div class="tile"><div class="k">{{ _("En vocal") }}</div><div class="v">{{ totals.voice|number }}</div></div>
+  <div class="tile"><div class="k">{{ _("Bots") }}</div><div class="v">{{ totals.bots|number }}</div></div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2>{{ _("Annuaire du serveur") }}</h2>
+      <p>{% trans n=total_filtered %}{{ n }} membre affiché{% pluralize %}{{ n }} membres affichés{% endtrans %}</p>
+    </div>
+  </div>
+
+  <form method="get" action="/members" class="mb-filter">
+    {{ ui.input("q", filters.q, _("Rechercher (nom, pseudo, identifiant)")) }}
+    <label>{{ _("Statut") }}
+      <select name="statut">
+        <option value="">{{ _("— tous —") }}</option>
+        {% if presence_enabled %}<option value="online" {{ 'selected' if filters.statut == 'online' }}>{{ pgettext("presence", "En ligne") }}</option>{% endif %}
+        <option value="voice" {{ 'selected' if filters.statut == 'voice' }}>{{ _("En vocal") }}</option>
+        <option value="timeout" {{ 'selected' if filters.statut == 'timeout' }}>{{ _("Exclus temporairement") }}</option>
+        <option value="humans" {{ 'selected' if filters.statut == 'humans' }}>{{ _("Humains uniquement") }}</option>
+        <option value="bots" {{ 'selected' if filters.statut == 'bots' }}>{{ _("Bots") }}</option>
+      </select>
+    </label>
+    <label>{{ _("Rôle") }}
+      <select name="role">
+        <option value="">{{ _("— tous —") }}</option>
+        {% for r in roles %}
+        <option value="{{ r.id }}" {{ 'selected' if filters.role == r.id }}>{{ r.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="actions">
+      <button class="btn">{{ _("Filtrer") }}</button>
+      {% if filters.q or filters.statut or filters.role %}<a class="btn ghost" href="/members">{{ _("Effacer") }}</a>{% endif %}
+    </div>
+  </form>
+
+  {% if rows %}
+  <div class="table-wrap">
+    <table class="mb-table">
+      <thead>
+        <tr>
+          <th>{{ _("Membre") }}</th>
+          <th>{{ _("Statut") }}</th>
+          <th>{{ _("Rôles") }}</th>
+          <th>{{ _("Membre depuis") }}</th>
+          <th class="mb-act">{{ _("Actions") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for m in rows %}
+        <tr>
+          <td class="mb-cell-who">
+            <div class="mb-who">
+              {% if m.avatar %}<img class="avatar" src="{{ m.avatar }}" alt="" width="32" height="32" referrerpolicy="no-referrer">
+              {% else %}<span class="avatar" aria-hidden="true">{{ (m.display_name or '?')[:1] | upper }}</span>{% endif %}
+              <div class="tx">
+                <span class="mb-name">
+                  <span>{{ m.display_name }}</span>
+                  {% if m.is_owner %}<span class="badge accent">{{ _("Propriétaire") }}</span>{% endif %}
+                  {% if m.is_bot %}<span class="badge">{{ _("Bot") }}</span>{% endif %}
+                  {% if m.timed_out %}<span class="badge error">{{ _("Exclu") }}</span>{% endif %}
+                </span>
+                <small>@{{ m.handle }} · {{ m.id }}</small>
+              </div>
+            </div>
+          </td>
+          <td>
+            {% if presence_enabled and m.presence_label %}
+              <span class="badge {{ m.presence_cls }}">{{ m.presence_label }}</span>
+            {% endif %}
+            {% if m.voice %}
+              <span class="badge info">{{ icon('speaker') }} {{ m.voice }}</span>
+            {% elif not presence_enabled %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if m.roles %}
+              <div class="mb-roles">
+                {% for r in m.roles %}<span class="badge">{{ r.name }}</span>{% endfor %}
+                {% if m.extra_roles %}<span class="badge">+{{ m.extra_roles }}</span>{% endif %}
+              </div>
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+          <td class="mb-date">{% if m.joined_at %}{{ m.joined_at|localtime }}{% else %}—{% endif %}</td>
+          <td class="mb-act">
+            {% if m.can_moderate and (can_kick or can_ban) %}
+            <div class="actions">
+              {% if can_kick %}
+              <button type="button" class="btn small ghost" data-mb-action="kick" data-id="{{ m.id }}" data-name="{{ m.display_name }}">{{ _("Expulser") }}</button>
+              {% endif %}
+              {% if can_ban %}
+              <button type="button" class="btn small danger" data-mb-action="ban" data-id="{{ m.id }}" data-name="{{ m.display_name }}">{{ _("Bannir") }}</button>
+              {% endif %}
+            </div>
+            {% elif m.block_reason %}
+              <span class="muted" title="{{ m.block_reason }}">—</span>
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if pages > 1 %}
+  <div class="mb-pager">
+    {% if page > 1 %}<a class="btn small ghost" href="{{ page_url(page - 1) }}">← {{ _("Précédent") }}</a>{% endif %}
+    <span class="muted">{{ _("Page %(page)s sur %(pages)s", page=page, pages=pages) }}</span>
+    {% if page < pages %}<a class="btn small ghost" href="{{ page_url(page + 1) }}">{{ _("Suivant") }} →</a>{% endif %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">{{ icon('users') }}</div>
+    <h3>{{ _("Aucun membre trouvé") }}</h3>
+    <p>{{ _("Essayez d'élargir vos filtres de recherche.") }}</p>
+  </div>
+  {% endif %}
+</div>
+
+<dialog class="mb-dialog" id="mb-action-dialog" aria-labelledby="mb-dlg-title">
+  <form method="post" id="mb-dlg-form" class="stack">
+    <h2 id="mb-dlg-title"></h2>
+    <p class="muted" id="mb-dlg-hint"></p>
+    <input type="hidden" name="next" value="{{ current_url }}">
+    <label>{{ _("Raison (facultative)") }}
+      <input type="text" name="reason" maxlength="400" placeholder="{{ _('Ex. : comportement inapproprié') }}">
+    </label>
+    <label id="mb-dlg-days-wrap" hidden>{{ _("Supprimer les messages récents") }}
+      <select name="delete_days">
+        <option value="0">{{ _("Ne rien supprimer") }}</option>
+        <option value="1">{{ _("Dernières 24 heures") }}</option>
+        <option value="3">{{ _("3 derniers jours") }}</option>
+        <option value="7">{{ _("7 derniers jours") }}</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="send_dm" value="1" {{ 'checked' if dm_default }}>
+      <span>{{ _("Prévenir le membre par message privé avant l'action") }}</span>
+    </label>
+    <div class="actions">
+      <button type="button" class="btn ghost" id="mb-dlg-cancel">{{ _("Annuler") }}</button>
+      <button type="submit" class="btn danger" id="mb-dlg-submit"></button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById("mb-action-dialog");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  var form = document.getElementById("mb-dlg-form");
+  var title = document.getElementById("mb-dlg-title");
+  var hint = document.getElementById("mb-dlg-hint");
+  var daysWrap = document.getElementById("mb-dlg-days-wrap");
+  var submit = document.getElementById("mb-dlg-submit");
+  var cancel = document.getElementById("mb-dlg-cancel");
+  var TXT = {
+    kickTitle: {{ _("Expulser %(name)s ?", name="{name}") | tojson }},
+    banTitle: {{ _("Bannir %(name)s ?", name="{name}") | tojson }},
+    kickHint: {{ _("Le membre quittera le serveur, mais pourra revenir avec une nouvelle invitation.") | tojson }},
+    banHint: {{ _("Le membre sera banni définitivement du serveur (révocable dans les paramètres Discord).") | tojson }},
+    kickBtn: {{ _("Confirmer l'expulsion") | tojson }},
+    banBtn: {{ _("Confirmer le bannissement") | tojson }}
+  };
+  document.querySelectorAll("[data-mb-action]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var act = btn.dataset.mbAction;
+      var name = btn.dataset.name || "";
+      var isBan = act === "ban";
+      form.action = "/members/" + encodeURIComponent(btn.dataset.id) + "/" + act;
+      title.textContent = (isBan ? TXT.banTitle : TXT.kickTitle).replace("{name}", name);
+      hint.textContent = isBan ? TXT.banHint : TXT.kickHint;
+      submit.textContent = isBan ? TXT.banBtn : TXT.kickBtn;
+      daysWrap.hidden = !isBan;
+      form.reason.value = "";
+      dlg.showModal();
+      form.reason.focus();
+    });
+  });
+  cancel.addEventListener("click", function () { dlg.close(); });
+})();
+</script>
+{% endif %}
+{% endblock %}

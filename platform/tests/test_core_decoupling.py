@@ -5,9 +5,9 @@ import re
 
 import pytest
 
-from rbot.core import discover_modules
-from rbot.modules.base import Module
-from rbot.web import security
+from discordiabot.core import discover_modules
+from discordiabot.modules.base import Module
+from discordiabot.web import security
 from conftest import _make_client
 
 
@@ -69,10 +69,10 @@ def test_groupe_tiers_affiche_a_la_fin(tmp_path, monkeypatch):
         title = "Zed"
         group = "Mon groupe"
     import asyncio
-    from rbot.core import Core
-    from rbot.db import Database
+    from discordiabot.core import Core
+    from discordiabot.db import Database
     from conftest import make_settings
-    from rbot.web.app import create_app
+    from discordiabot.web.app import create_app
     from fastapi.testclient import TestClient
     classes = [c for c in discover_modules() if c.name == "levels"] + [Zed]
     core = Core(make_settings(tmp_path), Database(tmp_path / "z.db"))
@@ -105,7 +105,7 @@ def test_accueil_public_via_public_home(tmp_path):
 
 def test_accueil_public_sans_module_public_home(tmp_path, monkeypatch):
     from test_security import make_client
-    from rbot.modules.lol.module import LolModule
+    from discordiabot.modules.lol.module import LolModule
     monkeypatch.setattr(LolModule, "public_home", False)
     with make_client(tmp_path, login=False, public_only=True) as c:
         assert c.get("/", follow_redirects=False).headers["location"] == "/public/levels"
@@ -120,7 +120,7 @@ def test_robots_txt_fourni_par_le_module(tmp_path):
 
 def test_robots_txt_par_defaut_sans_module(tmp_path, monkeypatch):
     from test_security import make_client
-    from rbot.modules.lol.module import LolModule
+    from discordiabot.modules.lol.module import LolModule
 
     async def none(self):
         return None
@@ -131,7 +131,7 @@ def test_robots_txt_par_defaut_sans_module(tmp_path, monkeypatch):
 
 def test_coeur_sans_reference_a_lol():
     from pathlib import Path
-    import rbot
-    root = Path(rbot.__file__).parent
+    import discordiabot
+    root = Path(discordiabot.__file__).parent
     for rel in ("web/app.py", "web/security.py", "web/templates/base.html", "core.py"):
         assert not re.search(r"\blol\b|ddragon", (root / rel).read_text(), re.I), rel

@@ -38,7 +38,7 @@ journalctl -u rbot -n 200 --no-pager     # 200 dernières lignes
 journalctl -u rbot --since "1 hour ago"
 journalctl -u rbot -p warning --since today   # avertissements et erreurs
 systemctl status rbot                    # état, dernier redémarrage
-journalctl -u rbot-backup.service -n 20  # dernière sauvegarde quotidienne
+journalctl -u discordiabot-backup.service -n 20  # dernière sauvegarde quotidienne
 journalctl --disk-usage                  # place prise par les journaux
 ```
 Quand `/ready` passe en 503 : `"failing":["bot"]` -> bot déconnecté de Discord (chercher `gateway`, `login` dans les

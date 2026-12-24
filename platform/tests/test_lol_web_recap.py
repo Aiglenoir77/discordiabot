@@ -355,7 +355,7 @@ async def test_feats_win_streak_from_history(lol):
 
 
 async def test_command_exploits(lol):
-    from rbot.modules.lol.cog import LolCog
+    from discordiabot.modules.lol.cog import LolCog
     await lol.repo.add_feat("111", "EUW1_1", "penta", NOW)
     sent = {}
 
@@ -511,7 +511,7 @@ def test_public_images_rendered(client_factory, monkeypatch):
             (d / kind).mkdir(parents=True, exist_ok=True)
             (d / kind / f"{name}.{ext}").write_bytes(PNG if ext == "png" else JPG)
         home = c.get("/public/lol").text
-        from rbot.modules.lol.public import ICON_REV
+        from discordiabot.modules.lol.public import ICON_REV
         assert f'src="/public/lol/icone/splash/Ahri.jpg?v={ICON_REV}"' in home and "/public/lol/icone/champion/Ahri.png" in home
         assert f'src="/public/lol/icone/loading/Ahri.jpg?v={ICON_REV}"' in c.get("/public/lol/champions").text
         assert "/public/lol/icone/splash/Ahri.jpg" in c.get("/public/lol/joueur/exampleplayer-euw").text

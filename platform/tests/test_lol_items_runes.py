@@ -4,7 +4,7 @@ from __future__ import annotations
 import html
 
 from lol_support import *  # noqa: F401,F403
-from rbot.modules.lol import codex as lol_codex
+from discordiabot.modules.lol import codex as lol_codex
 
 ITEMS_SAMPLE = {
     "data": {

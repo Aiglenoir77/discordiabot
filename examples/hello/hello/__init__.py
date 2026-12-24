@@ -1,7 +1,7 @@
 """Module d'exemple « hello » : le plus petit module complet (commande slash, page web, table, migration).
 
 Deux façons de le charger :
-  * dossier : ``RBOT_EXTRA_MODULES=/chemin/vers/examples/hello`` (le dossier qui CONTIENT ``hello/``) ;
+  * dossier : ``DISCORDIABOT_EXTRA_MODULES=/chemin/vers/examples/hello`` (le dossier qui CONTIENT ``hello/``) ;
   * paquet pip : ``pip install ./examples/hello`` (entry point ``discordiabot.modules``).
 Un module tiers est désactivé par défaut : activez-le depuis le tableau de bord.
 """
@@ -13,8 +13,8 @@ from discord import Interaction, app_commands
 from discord.ext import commands
 from fastapi import APIRouter, Request
 
-from rbot.api import Module
-from rbot.web.deps import flash, redirect, render
+from discordiabot.api import Module
+from discordiabot.web.deps import flash, redirect, render
 
 MAX_GREETING = 200
 

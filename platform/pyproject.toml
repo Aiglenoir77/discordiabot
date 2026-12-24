@@ -14,14 +14,14 @@ dynamic = ["version", "dependencies"]
 dev = ["pytest", "pytest-asyncio", "httpx"]
 
 [project.scripts]
-discordiabot = "rbot.main:main"
+discordiabot = "discordiabot.main:main"
 
 [tool.setuptools.dynamic]
-version = {attr = "rbot.__version__"}
+version = {attr = "discordiabot.__version__"}
 dependencies = {file = ["requirements.txt"]}
 
 [tool.setuptools.packages.find]
-include = ["rbot*"]
+include = ["discordiabot*"]
 
 [tool.setuptools.package-data]
 "*" = ["*.html", "*.css", "*.js", "*.svg", "*.json", "*.po", "*.mo", "*.png", "*.ico", "*.txt", "*.ttf", "*.woff2"]

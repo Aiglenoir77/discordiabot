@@ -23,7 +23,7 @@ python scripts/check_instance_leaks.py       # aucune donnée d'instance
 La CI exécute ces contrôles plus `ruff` (erreurs réelles) ; la PR doit être verte (l'audit des dépendances est informatif).
 
 ## Conventions
-- **Modules** : un dossier `rbot/modules/<nom>/` avec `MODULE = MaClasse` ; voir [docs/writing-a-module.md](docs/writing-a-module.md) et `examples/hello`.
+- **Modules** : un dossier `discordiabot/modules/<nom>/` avec `MODULE = MaClasse` ; voir [docs/writing-a-module.md](docs/writing-a-module.md) et `examples/hello`.
 - **Textes** : le texte français du code sert d'identifiant de traduction ; tout texte visible passe par `_()` (Python) ou
   `{{ _('…') }}` (gabarits), avec le catalogue anglais complet. `python scripts/i18n.py update` met les catalogues à jour.
 - **Web** : CSP stricte, aucune ressource externe (polices, scripts, images distantes).

@@ -9,9 +9,9 @@ import pytest
 from discord import app_commands
 
 from tests._forms import form_data
-from rbot.modules.customcmds import logic, runner
-from rbot.modules.customcmds.repo import CommandRepo
-from rbot.modules.customcmds.slash import build_slash_command
+from discordiabot.modules.customcmds import logic, runner
+from discordiabot.modules.customcmds.repo import CommandRepo
+from discordiabot.modules.customcmds.slash import build_slash_command
 
 GUILD_ID = 800000000000002000
 

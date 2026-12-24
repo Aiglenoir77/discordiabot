@@ -4,9 +4,9 @@ from __future__ import annotations
 from lol_support import *  # noqa: F401,F403
 
 async def test_migration_from_old_database(tmp_path, monkeypatch):
-    from rbot.core import Core
-    from rbot.db import Database
-    from rbot.modules.lol.repo import migrate
+    from discordiabot.core import Core
+    from discordiabot.db import Database
+    from discordiabot.modules.lol.repo import migrate
     from tests.conftest import make_settings
 
     path = tmp_path / "old.db"
@@ -397,7 +397,7 @@ async def test_import_silent_does_not_mark_fresh_games(lol):
 
 
 async def test_import_start_background_and_command(lol):
-    from rbot.modules.lol.cog import LolCog
+    from discordiabot.modules.lol.cog import LolCog
     await _two_accounts(lol)
     _seed_import(lol, ["EUW1_b1", "EUW1_b2"])
     assert lol.start_import(111, 50) is True and lol.start_import() is False

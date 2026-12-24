@@ -12,10 +12,10 @@ from unittest.mock import AsyncMock
 import pytest
 from fastapi.testclient import TestClient
 
-from rbot import testing
-from rbot.core import Core, discover_modules
-from rbot.db import Database
-from rbot.web.app import create_app
+from discordiabot import testing
+from discordiabot.core import Core, discover_modules
+from discordiabot.db import Database
+from discordiabot.web.app import create_app
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "examples" / "hello"
 
@@ -48,7 +48,7 @@ def ep_cls(tmp_path, monkeypatch):
 
 def test_charge_par_dossier(folder_cls):
     assert folder_cls.external is True and folder_cls.enabled_by_default is False
-    assert folder_cls.__module__ == "rbot_ext.hello" and folder_cls.version == "1.0.0"
+    assert folder_cls.__module__ == "discordiabot_ext.hello" and folder_cls.version == "1.0.0"
 
 
 def test_charge_par_entry_point(ep_cls):

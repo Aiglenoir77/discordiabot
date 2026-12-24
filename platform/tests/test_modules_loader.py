@@ -10,15 +10,15 @@ from types import SimpleNamespace
 
 import pytest
 
-import rbot
-from rbot import loader
-from rbot.core import Core, discover_modules
-from rbot.db import Database
-from rbot.modules.base import Module
+import discordiabot
+from discordiabot import loader
+from discordiabot.core import Core, discover_modules
+from discordiabot.db import Database
+from discordiabot.modules.base import Module
 from conftest import make_settings
 
 GOOD = '''
-from rbot.api import Module
+from discordiabot.api import Module
 
 class Hello(Module):
     name = "{name}"
@@ -45,7 +45,7 @@ def settings_for(tmp_path, **kw):
 @pytest.fixture(autouse=True)
 def _clean_ext_modules():
     yield
-    for key in [k for k in sys.modules if k.startswith("rbot_ext")]:
+    for key in [k for k in sys.modules if k.startswith("discordiabot_ext")]:
         del sys.modules[key]
 
 
@@ -60,7 +60,7 @@ def test_internal_modules_unchanged(tmp_path):
 
 
 def test_internal_modules_are_valid_and_templates_dir_is_unchanged(tmp_path):
-    import rbot.modules as pkg
+    import discordiabot.modules as pkg
     base = Path(list(pkg.__path__)[0]).resolve()
     for cls in discover_modules():
         assert cls.validate() == [], cls.name
@@ -76,7 +76,7 @@ def test_external_module_loaded_from_folder_and_disabled_by_default(tmp_path):
     write_module(root, "hello")
     cls = [c for c in discover_modules(settings_for(tmp_path, extra_modules=(str(root),))) if c.name == "hello"][0]
     assert cls.external is True and cls.enabled_by_default is False and cls.version == "1.2.3"
-    assert cls.__module__ == "rbot_ext.hello"
+    assert cls.__module__ == "discordiabot_ext.hello"
 
 
 def test_external_module_started_and_row_is_disabled(tmp_path):
@@ -105,7 +105,7 @@ def test_broken_external_module_does_not_block_others(tmp_path, caplog):
     write_module(root, "good")
     write_module(root, "broken", body="raise RuntimeError('boom')\n")
     write_module(root, "nomodule", body="X = 1\n")
-    with caplog.at_level(logging.ERROR, logger="rbot.loader"):
+    with caplog.at_level(logging.ERROR, logger="discordiabot.loader"):
         found = names(discover_modules(settings_for(tmp_path, extra_modules=(str(root),))))
     assert "good" in found and "broken" not in found and "nomodule" not in found
     assert "broken" in caplog.text
@@ -224,17 +224,17 @@ def test_core_start_isolates_a_failing_module(tmp_path):
 
 
 def test_api_facade():
-    from rbot import api
-    assert api.Module is Module and api.__version__ == rbot.__version__
+    from discordiabot import api
+    assert api.Module is Module and api.__version__ == discordiabot.__version__
 
 
 def test_settings_parse_module_env(monkeypatch, tmp_path):
-    from rbot.config import load_settings
+    from discordiabot.config import load_settings
     monkeypatch.setenv("GUILD_ID", "123456789012345678")
     monkeypatch.setenv("DATA_DIR", str(tmp_path))
-    monkeypatch.setenv("RBOT_EXTRA_MODULES", f"{tmp_path}/a::{tmp_path}/b")
-    monkeypatch.setenv("RBOT_ALLOWED_MODULES", "one, two")
-    monkeypatch.setenv("RBOT_ALLOW_OVERRIDE", "1")
+    monkeypatch.setenv("DISCORDIABOT_EXTRA_MODULES", f"{tmp_path}/a::{tmp_path}/b")
+    monkeypatch.setenv("DISCORDIABOT_ALLOWED_MODULES", "one, two")
+    monkeypatch.setenv("DISCORDIABOT_ALLOW_OVERRIDE", "1")
     s = load_settings()
     assert s.extra_modules == (f"{tmp_path}/a", f"{tmp_path}/b")
     assert s.allowed_modules == frozenset({"one", "two"}) and s.allow_override is True
@@ -242,9 +242,9 @@ def test_settings_parse_module_env(monkeypatch, tmp_path):
 
 def test_dashboard_warns_about_external_module(tmp_path):
     from jinja2 import Environment, FileSystemLoader
-    env = Environment(loader=FileSystemLoader(str(Path(rbot.__file__).parent / "web" / "templates")))
-    from rbot import i18n
-    from rbot.web import icons
+    env = Environment(loader=FileSystemLoader(str(Path(discordiabot.__file__).parent / "web" / "templates")))
+    from discordiabot import i18n
+    from discordiabot.web import icons
     i18n.install_jinja(env)
     env.globals.update(icon=icons.icon, module_icon=icons.module_icon)
     module = SimpleNamespace(icon="x", title="T", description="d", name="n", external=True)

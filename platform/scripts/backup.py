@@ -17,9 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from rbot.config import load_settings  # noqa: E402
+from discordiabot.config import load_settings  # noqa: E402
 
-PREFIX = "rbot-"
+PREFIX = "discordiabot-"
 
 
 def backup(db_path: Path, dest: Path, keep: int, now: datetime | None = None) -> Path:

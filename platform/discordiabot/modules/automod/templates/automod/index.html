@@ -1,0 +1,643 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}AutoMod · {{ brand_name }}{% endblock %}
+
+{% macro sev_badge(s) -%}
+{% set sev_text = _('Gravité %(s)s', s=s) %}<span class="badge {{ {1: '', 2: 'info', 3: 'error'}[s|int] if s|int in (1, 2, 3) else '' }}" title="{{ sev_text }}">{{ sev_text }}</span>
+{%- endmacro %}
+
+{# Rôles et salons ignorés par un seul filtre #}
+{% macro filter_exemptions(fid) %}{% set f = cfg.filters[fid] %}
+<input type="hidden" name="{{ fid }}__exempt_present" value="1">
+<div class="row">
+  {{ ui.id_chips(fid ~ "__exempt_roles", f.exempt_roles, roles, "role", _('Rôles exemptés'), names=names) }}
+  {{ ui.id_chips(fid ~ "__exempt_channels", f.exempt_channels, channels, "channel", _('Salons exemptés'), names=names) }}
+</div>
+{% endmacro %}
+
+{% block content %}
+<style>
+  .am-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .am-toolbar h2 { margin: 0; }
+  .am-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .am-preset { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+  .am-preset p { flex: 1; margin: 0; color: var(--muted-foreground); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+  .am-preset.is-current { box-shadow: 0 0 0 1px var(--fluid-accent), var(--shadow-surface-2); }
+  .am-preset h3 { display: flex; align-items: center; gap: 8px; }
+  .am-list { display: flex; flex-direction: column; gap: 2px; margin: 0 -8px; }
+  .am-list > a, .am-list > .am-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px 8px; border-radius: var(--radius); color: var(--foreground); }
+  .am-list .am-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .am-list .am-main span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .am-num { font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+  .am-status { display: flex; flex-wrap: wrap; gap: 6px; }
+  .am-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 4px 12px; }
+  .am-cats label.check { justify-content: flex-start; padding: 6px 8px; border-radius: var(--radius); }
+  .am-cats .am-meta { white-space: nowrap; margin-left: auto; color: var(--muted-foreground); font-size: var(--fs-caption); }
+  .am-matrix td, .am-matrix th { text-align: center; }
+  .am-matrix td:first-child, .am-matrix th:first-child { text-align: left; }
+  .am-matrix input[type=checkbox] { vertical-align: middle; }
+  .am-matrix td input:not([type=checkbox]) { width: 88px; min-height: 30px; padding: 4px 8px; }
+  .am-dict details { padding: 4px 0; border-top: 1px solid var(--border); }
+  .am-dict details:first-of-type { border-top: 0; }
+  .am-dict summary { justify-content: flex-start; }
+  .am-dict summary .am-meta { margin-left: auto; display: flex; gap: 6px; align-items: center; font-variation-settings: var(--w-normal); }
+  .am-term { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fs-caption); }
+  .am-filter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; border-top: 1px solid var(--border); padding: 12px 0; }
+  .am-filter > .toggle { margin-top: 9px; }
+  .am-filter summary { padding: 0; gap: 12px; }
+  .am-filter summary, .am-more summary { justify-content: flex-start; }
+  .am-filter summary .am-meta { flex: 0 1 auto; color: var(--muted-foreground); font-size: var(--fs-caption); font-variation-settings: var(--w-normal); text-align: right; }
+  .am-body { display: flex; flex-direction: column; gap: 16px; padding: 12px 0 8px; }
+  .am-k { margin-bottom: 6px; color: var(--muted-foreground); font-size: var(--fs-caption); }
+  .am-diff td:nth-child(3) { color: var(--foreground); }
+  .am-diff td:nth-child(2) { color: var(--muted-foreground); }
+  .am-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .am-hit + .am-hit { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+  .am-hit h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .am-toolbar .am-inline { min-width: 0; max-width: 100%; }
+  .am-toolbar .am-inline select { width: auto; max-width: 100%; min-width: 0; flex: 0 1 220px; }
+  .am-hint { display: block; margin: 2px 0 0 26px; }
+  .am-detail { display: block; margin-top: 4px; }
+  .am-nowrap { white-space: nowrap; }
+  .am-dur { flex-direction: row; align-items: center; gap: 8px; margin-left: auto; font-variation-settings: var(--w-normal); color: var(--muted-foreground); }
+  .am-dur input { min-height: 30px; padding: 4px 8px; }
+  .am-inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 640px) {
+    .am-matrix td input:not([type=checkbox]) { width: 64px; }
+    .am-dict summary { flex-wrap: wrap; }
+    .am-dict summary .am-meta { margin-left: 20px; flex-basis: 100%; flex-wrap: wrap; }
+    .am-dur { margin-left: 0; }
+    .am-filter summary { flex-wrap: wrap; }
+    .am-filter summary .tx { flex-basis: calc(100% - 24px); }
+    .am-filter summary .am-meta { margin-left: 24px; text-align: left; }
+  }
+</style>
+
+{{ ui.module_header(module, enabled) }}
+
+<div class="tabs" data-tabs="automod" data-default="{{ tab or 'vue' }}">
+  <button type="button" class="tab" data-tab="vue"><span class="lbl">{{ _('Vue d\'ensemble') }}</span></button>
+  <button type="button" class="tab" data-tab="filtres"><span class="lbl">{{ _('Filtres') }}</span></button>
+  <button type="button" class="tab" data-tab="mots"><span class="lbl">{{ _('Mots interdits') }}</span></button>
+  <button type="button" class="tab" data-tab="testeur"><span class="lbl">{{ _('Testeur') }}</span></button>
+  <button type="button" class="tab" data-tab="journal"><span class="lbl">{{ _('Journal') }}</span></button>
+</div>
+
+{# ============================== VUE D'ENSEMBLE ============================== #}
+<div data-tab-panel="vue">
+  {% if preview %}
+  <section class="card" id="apercu">
+    <div class="am-toolbar">
+      <h2>{{ _('Aperçu du préréglage « %(title)s »', title=preview.preset.title) }}</h2>
+      <span class="badge">{{ ngettext('%(num)s changement', '%(num)s changements', preview.diff|length) }}</span>
+    </div>
+    <p class="muted">{{ preview.preset.summary }} {{ _('Vos mots personnalisés, la liste blanche, les domaines autorisés et les exemptions ne sont pas modifiés.') }}</p>
+    {% if preview.diff %}
+    <div class="table-wrap">
+      <table class="am-diff">
+        <thead><tr><th>{{ _('Réglage') }}</th><th>{{ _('Actuellement') }}</th><th>{{ _('Après') }}</th></tr></thead>
+        <tbody>
+        {% for d in preview.diff %}<tr><td>{{ d.label }}</td><td>{{ d.before }}</td><td>{{ d.after }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Déjà en place') }}</h3><p>{{ _('La configuration actuelle correspond exactement à ce préréglage.') }}</p></div>
+    {% endif %}
+    <form method="post" action="/modules/automod/preset/{{ preview.id }}" class="actions" style="margin-top:12px">
+      <button class="btn primary">{{ _('Appliquer le préréglage') }}</button>
+      <a class="btn ghost" href="/modules/automod#vue">{{ _('Fermer l\'aperçu') }}</a>
+    </form>
+  </section>
+  {% endif %}
+
+  {% set protection_card %}
+  <section class="card">
+    <div class="am-toolbar">
+      <div>
+        <h2>{{ _('Protection') }}</h2>
+        <p class="muted" style="margin:4px 0 0">
+          {% if not enabled %}{{ _('Module désactivé : aucune action sur Discord.') }} {% endif %}
+          {% if preset_current != 'custom' %}{{ _('Préréglage « %(title)s » en place.', title=presets[preset_current].title) }}
+          {% elif preset_last in presets %}{{ _('Personnalisé, à partir du préréglage « %(title)s ».', title=presets[preset_last].title) }}
+          {% else %}{{ _('Configuration personnalisée.') }}{% endif %}
+        </p>
+      </div>
+      <div class="am-status">
+        <span class="badge {{ 'ok' if enabled else '' }}">{{ _('Protection active') if enabled else _('Protection inactive') }}</span>
+        <span class="badge accent">{{ presets[preset_current].title if preset_current != 'custom' else _('Personnalisé') }}</span>
+        <span class="badge">{% if active_cats %}{{ ngettext('%(num)s dictionnaire', '%(num)s dictionnaires', active_cats|length) }}{% else %}{{ _('Dictionnaires inactifs') }}{% endif %}</span>
+        <span class="badge">{{ ngettext('%(num)s filtre actif', '%(num)s filtres actifs', protection|length) }}</span>
+      </div>
+    </div>
+    <div class="am-presets">
+      {% for pid, p in presets.items() %}
+      <div class="card am-preset {{ 'is-current' if preset_current == pid }}">
+        <h3>{{ p.title }}
+          {% if p.recommended %}<span class="badge accent">{{ _('Recommandé') }}</span>{% endif %}
+          {% if preset_current == pid %}<span class="badge ok">{{ _('Appliqué') }}</span>{% endif %}</h3>
+        <p>{{ p.summary }}</p>
+        <div class="actions">
+          {% if preset_current == pid %}
+          <button class="btn small" disabled>{{ _('Préréglage en place') }}</button>
+          {% else %}
+          <a class="btn small {{ 'primary' if p.recommended }}" href="/modules/automod?apercu={{ pid }}#vue">{{ _('Voir les changements') }}</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endset %}
+  {% if not recent %}{{ protection_card }}{% endif %}
+
+  <div class="tiles">
+    <div class="tile"><div class="k">{{ _('Détections · 7 jours') }}</div><div class="v">{{ summary.hits }}</div></div>
+    <div class="tile"><div class="k">{{ _('Membres signalés') }}</div><div class="v">{{ summary.users }}</div></div>
+    <div class="tile"><div class="k">{{ _('Messages supprimés') }}</div><div class="v">{{ summary.deleted }}</div></div>
+    <div class="tile"><div class="k">{{ _('Sanctions appliquées') }}</div><div class="v">{{ summary.sanctions }}</div></div>
+  </div>
+
+  <div class="cols-main">
+  <section class="card">
+    <div class="am-toolbar"><h2>{{ _('Dernières détections') }}</h2>{% if recent %}<a class="btn small ghost" href="#journal" data-goto-tab="journal">{{ _('Ouvrir le journal') }}</a>{% endif %}</div>
+    {% if recent %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Détection') }}</th><th>{{ _('Extrait') }}</th></tr></thead>
+        <tbody>
+        {% for r in recent %}
+        <tr>
+          <td><small>{{ r.ts_local or r.ts }}</small></td>
+          <td>{{ r.user_name }}</td>
+          <td>{{ r.icon }} {{ r.label }}{% if r.severity %} {{ sev_badge(r.severity) }}{% endif %}</td>
+          <td><small class="muted">{{ r.content_excerpt or '—' }}</small></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">{{ icon('list') }}</div><h3>{{ _('Journal vide') }}</h3><p>{{ _('Chaque message retiré par l\'AutoMod sera listé ici avec sa catégorie et sa gravité.') }}</p></div>
+    {% endif %}
+  </section>
+    <div class="side">
+    <section class="card">
+      <h2>{{ _('Filtres les plus déclenchés') }}</h2>
+      {% if top_sources %}
+      <div class="am-list" data-fluid-hover>
+        {% for s in top_sources %}
+        <a href="/modules/automod?filter={{ s.filter }}{% if s.category %}&category={{ s.category }}{% endif %}#journal">
+          <span class="am-main"><span aria-hidden="true">{{ s.icon }}</span><span>{{ s.label }}</span></span>
+          <span class="am-num">{{ s.n }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Aucune détection') }}</h3><p>{{ _('Rien à signaler sur les 7 derniers jours.') }}</p></div>
+      {% endif %}
+    </section>
+    <section class="card">
+      <h2>{{ _('Membres les plus signalés') }}</h2>
+      {% if top_users %}
+      <div class="am-list" data-fluid-hover>
+        {% for u in top_users %}
+        <a href="/modules/automod?user={{ u.user_id }}#journal">
+          <span class="am-main"><span>{{ u.user_name or u.user_id }}</span></span>
+          <span class="am-inline">{% if u.max_sev %}{{ sev_badge(u.max_sev) }}{% endif %}<span class="am-num">{{ u.n }}</span></span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty"><div class="empty-icon">{{ icon('users') }}</div><h3>{{ _('Aucun membre signalé') }}</h3><p>{{ _('Les membres détectés apparaîtront ici.') }}</p></div>
+      {% endif %}
+    </section>
+  </div>
+  </div>
+  {% if recent %}{{ protection_card }}{% endif %}
+</div>
+
+{# ============================== FILTRES ============================== #}
+<div data-tab-panel="filtres" hidden>
+  {% if not moderation_active %}<div class="flash info"><span>{{ _('Le module Modération est inactif : l\'action « Avertissement » sera ignorée.') }}</span></div>{% endif %}
+  {% if clips_channel and clips_channel not in cfg.filters.links.exempt_channels %}
+  <section class="card">
+    <div class="set-row"><span class="tx"><b>{{ _('Suggestion') }}</b><small>{{ _('Exempter #%(channel)s du filtre des liens : on y partage des clips de toutes sources.', channel=names.get(clips_channel, clips_channel)) }}</small></span>
+      <form method="post" action="/modules/automod/exempt-clips"><button class="btn small">{{ _('Exempter le salon') }}</button></form></div>
+  </section>
+  {% endif %}
+  <form method="post" action="/modules/automod/filters">
+    <section class="card">
+      <h2>{{ _('Filtres de messages') }}</h2>
+      <p class="muted">{{ _('Activez ce dont vous avez besoin : les réglages de départ conviennent à la plupart des serveurs. Cliquez sur un filtre pour le régler.') }}</p>
+      {% for fid in card_filters %}{% set meta = filters_meta[fid] %}{% set f = cfg.filters[fid] %}{% set n = f.exempt_roles|length + f.exempt_channels|length %}
+      <div class="am-filter" id="f-{{ fid }}">
+        <input type="hidden" name="{{ fid }}__present" value="1">
+        <details id="reglages-{{ fid }}">
+          <summary>{{ ui.fold_title(meta.title, meta.description) }}<span class="am-meta">{% for a in actions if a in f.actions %}{{ actions_short[a] }}{{ ' · ' if not loop.last }}{% else %}{{ _('journal seulement') }}{% endfor %}{% if n %} · {{ ngettext('%(num)s exemption', '%(num)s exemptions', n) }}{% endif %}</span></summary>
+          <div class="am-body">
+            {% set opts = filter_options[fid] %}
+            {% set ints = opts|selectattr(1, 'equalto', 'int')|list %}
+            {% if ints %}
+            <div class="row">
+              {% for key, kind, label, hint, lo, hi in ints %}
+              <label>{{ label }}
+                <input type="number" name="{{ fid }}__{{ key }}" value="{{ f[key] }}" {% if lo is not none %}min="{{ lo }}"{% endif %} {% if hi is not none %}max="{{ hi }}"{% endif %}>
+                {% if hint %}<small class="muted">{{ hint }}</small>{% endif %}
+              </label>
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% for key, kind, label, hint, lo, hi in opts if kind == 'bool' %}
+              <div><label class="check"><input type="checkbox" name="{{ fid }}__{{ key }}" {{ 'checked' if f[key] }}> {{ label }}</label>{% if hint %}<small class="muted am-hint">{{ hint }}</small>{% endif %}</div>
+            {% endfor %}
+            {% if fid == 'links' %}
+            <div class="chip-field" data-chip-field data-name="links__allowed_domains" data-remove-label="{{ _('Retirer') }}" data-kind="domain">
+              <label style="margin:0">{{ _('Domaines autorisés') }} <small class="muted">{{ _('Les sous-domaines sont inclus ; un chemin est possible (discord.com/channels).') }}</small></label>
+              <div class="chips" data-empty="{{ _('Aucun domaine : tous les liens seront bloqués') }}">{% for d in f.allowed_domains %}<span class="chip">{{ d }}<input type="hidden" name="links__allowed_domains" value="{{ d }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
+              <div class="chip-add">
+                <input data-chip-input placeholder="{{ _('exemple.com') }}" aria-label="{{ _('Domaine à autoriser') }}">
+                <button type="button" class="btn small" data-chip-add>{{ _('Ajouter le domaine') }}</button>
+                <button type="button" class="btn small ghost" data-chip-preset='{{ gaming_domains|tojson }}'>{{ _('Ajouter le préréglage gaming') }}</button>
+              </div>
+            </div>
+            {% endif %}
+            <div>
+              <div class="am-k">{{ _('Actions') }}</div>
+              <div class="actions">
+                {% for a, label in actions.items() %}
+                <label class="check"><input type="checkbox" name="{{ fid }}__action_{{ a }}" {{ 'checked' if a in f.actions }}> {{ actions_short[a] }}</label>
+                {% endfor %}
+                <label class="am-dur">{{ _('Durée d\'exclusion') }} <input name="{{ fid }}__timeout_duration" value="{{ f.timeout_duration }}" style="width:88px"></label>
+              </div>
+            </div>
+            {{ filter_exemptions(fid) }}
+          </div>
+        </details>
+        <input type="checkbox" class="toggle" name="{{ fid }}__enabled" aria-label="{{ _('Activer le filtre « %(title)s »', title=meta.title) }}" {{ 'checked' if f.enabled }}>
+      </div>
+      {% endfor %}
+    </section>
+
+    <details class="card fold" id="exemptions">
+      <summary>{{ ui.fold_title(_('Exemptions générales'), _('Rôles et salons ignorés par tous les filtres')) }}{% set n = cfg.exempt_roles|length + cfg.exempt_channels|length %}{% if n %} <span class="badge accent">{{ ngettext('%(num)s exemption', '%(num)s exemptions', n) }}</span>{% endif %}</summary>
+      <div class="stack">
+        <input type="hidden" name="exemptions_form" value="1">
+        <p class="muted" style="margin:0">{{ _('Les bots et webhooks sont toujours ignorés. Les fils suivent l\'exemption de leur salon parent.') }}</p>
+        {{ ui.checkbox("exempt_manage_messages", cfg.exempt_manage_messages, _('Exempter les membres ayant la permission « Gérer les messages »')) }}
+        <div class="row">
+          {{ ui.id_chips("exempt_roles", cfg.exempt_roles, roles, "role", _('Rôles exemptés'), names=names) }}
+          {{ ui.id_chips("exempt_channels", cfg.exempt_channels, channels, "channel", _('Salons exemptés'), names=names) }}
+        </div>
+      </div>
+    </details>
+
+    <details class="card fold" id="avertissement">
+      <summary>{{ ui.fold_title(_('Message d\'avertissement'), _('Envoyé dans le salon puis supprimé au bout de 5 s. Variables : {user}, {rule}.')) }}</summary>
+      <div class="stack">
+          <label>{{ _('Texte') }}
+            <input name="notify_template" value="{{ cfg.notify_template }}" placeholder="{{ default_notify }}" data-notify-input maxlength="500">
+          </label>
+          <div class="dc-preview"><span class="dc-name">{{ brand_name }}</span><div data-notify-preview>{{ (cfg.notify_template or default_notify)|replace('{user}', _('@Membre'))|replace('{rule}', _('les insultes ne sont pas tolérées ici')) }}</div></div>
+      </div>
+    </details>
+    <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les filtres') }}</button></div>
+  </form>
+</div>
+
+{# ============================== MOTS INTERDITS ============================== #}
+<div data-tab-panel="mots" hidden>
+  {% if not moderation_active %}<div class="flash info"><span>{{ _('Le module Modération est inactif : l\'action « Avertissement » sera ignorée.') }}</span></div>{% endif %}
+  {% set w = cfg.filters.words %}
+  <form method="post" action="/modules/automod/words">
+    <input type="hidden" name="dictionaries_form" value="1">
+    <input type="hidden" name="entries_present" value="1">
+    <section class="card">
+      {{ ui.toggle_row("words_enabled", w.enabled, _('Filtre des mots'), _('Analyse chaque message avec les dictionnaires cochés et vos mots personnalisés.')) }}
+      {{ ui.toggle_row("detect_bypass", w.detect_bypass, _('Détecter les contournements'), _('Par exemple : c0nn4rd, c.o.n.n.a.r.d, cooonnard, c o n n a r d')) }}
+    </section>
+    <section class="card">
+      <div class="section" id="dictionnaires">
+        <div class="section-head"><h3>{{ _('Dictionnaires') }}</h3><p>{{ _('Listes intégrées et versionnées. Les arnaques ont leur propre filtre (onglet Filtres).') }}</p></div>
+        <div class="section-body">
+          <div class="am-cats" data-fluid-hover>
+            {% for cid in word_categories %}{% set c = categories[cid] %}
+            <label class="check"><input type="checkbox" name="cat_{{ cid }}" {{ 'checked' if w.categories.get(cid) }}> <span aria-hidden="true">{{ c.icon }}</span> {{ c.title }} <span class="am-meta">{{ c.lang|upper }} · {{ cat_stats[cid].on }}</span></label>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="section" id="mots-personnalises">
+        <div class="section-head"><h3>{{ _('Mots personnalisés') }}</h3><p>{{ _('S\'ajoutent aux dictionnaires, avec leur propre gravité.') }}</p></div>
+        <div class="section-body">
+          <div class="chip-field" data-chip-field data-name="custom_word" data-remove-label="{{ _('Retirer') }}" data-kind="word">
+            <div class="chips" data-empty="{{ _('Aucun mot personnalisé') }}">{% for cw in custom_words %}<span class="chip">{{ cw.terme }}{% if cw.mode != 'mot' %} <small class="muted">({{ modes[cw.mode]|string|lower }})</small>{% endif %}{{ sev_badge(cw.gravite) }}<input type="hidden" name="custom_word" value="{{ cw.terme }}|{{ cw.gravite }}|{{ cw.mode }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
+            <div class="chip-add">
+              <input data-chip-input placeholder="{{ _('Mot ou expression') }}" aria-label="{{ _('Mot à ajouter') }}" maxlength="60">
+              <select data-chip-sev aria-label="{{ _('Gravité') }}"><option value="1">{{ _('Gravité %(s)s', s=1) }}</option><option value="2" selected>{{ _('Gravité %(s)s', s=2) }}</option><option value="3">{{ _('Gravité %(s)s', s=3) }}</option></select>
+              <select data-chip-mode aria-label="{{ _('Mode') }}">{% for m, label in modes.items() if m != 'domaine' %}<option value="{{ m }}">{{ label }}</option>{% endfor %}</select>
+              <button type="button" class="btn small" data-chip-add>{{ _('Ajouter le mot') }}</button>
+            </div>
+          </div>
+          <details class="am-more">
+            <summary>{{ _('Import en masse') }}</summary>
+            <div class="am-body">
+              <small class="muted">{{ _('Un mot par ligne. « mot;3 » fixe la gravité ; « mot* » = début de mot ; « *mot* » = n\'importe où.') }}</small>
+          <textarea name="bulk_words" rows="5" placeholder="{{ _('tryhard de merde;1
+va te faire voir;2') }}"></textarea>
+          <label>{{ _('Gravité par défaut') }}
+            <select name="bulk_severity"><option value="1">{{ _('Gravité %(s)s', s=1) }}</option><option value="2" selected>{{ _('Gravité %(s)s', s=2) }}</option><option value="3">{{ _('Gravité %(s)s', s=3) }}</option></select>
+          </label>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="section" id="mots-autorises">
+        <div class="section-head"><h3>{{ _('Mots autorisés') }}</h3><p>{{ _('Priment sur les dictionnaires : un mot autorisé identique à une entrée la désactive ; sinon il est retiré du message avant l\'analyse.') }}</p></div>
+        <div class="section-body">
+          <div class="chip-field" data-chip-field data-name="whitelist" data-remove-label="{{ _('Retirer') }}">
+            <div class="chips" data-empty="{{ _('Aucun mot autorisé') }}">{% for x in cfg.filters.words.whitelist %}<span class="chip">{{ x }}<input type="hidden" name="whitelist" value="{{ x }}"><button type="button" aria-label="{{ _('Retirer') }}" title="{{ _('Retirer') }}">×</button></span>{% endfor %}</div>
+            <div class="chip-add">
+              <input data-chip-input placeholder="{{ _('Mot autorisé (« mot* » pour inclure les suites)') }}" aria-label="{{ _('Mot autorisé') }}" maxlength="60">
+              <button type="button" class="btn small" data-chip-add>{{ _('Ajouter le mot autorisé') }}</button>
+            </div>
+          </div>
+          <details>
+            <summary>{{ _('Exceptions intégrées') }}</summary>
+            <p class="muted" style="margin:6px 0 0">{{ _('Scunthorpe, analyse, bassin, classe, assassin, cocktail, salopette, Pakistan, Niger, connexion, contenu, second… Toujours actives.') }}</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <details class="card fold" id="gravite">
+      <summary>{{ ui.fold_title(_('Gravité et sanctions'), _('À partir de quand agir, et avec quelle action')) }}</summary>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Seuil de gravité') }}</h3><p>{{ _('Les entrées des dictionnaires sous ce seuil sont ignorées. Les mots personnalisés s\'appliquent toujours.') }}</p></div>
+        <div class="section-body">
+          <label>{{ _('Agir à partir de') }}
+            <select name="min_severity">
+              {% for s in (1, 2, 3) %}<option value="{{ s }}" {{ 'selected' if w.min_severity|int == s }}>{{ severity_labels[s|string] }}</option>{% endfor %}
+            </select>
+            <small class="muted">{{ _('1 : insultes légères (con, débile, ta gueule) · 2 : insultes fortes, contenu sexuel · 3 : haine, harcèlement, menaces.') }}</small>
+          </label>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-head"><h3>{{ _('Actions par gravité') }}</h3><p>{{ _('Appliquées aux dictionnaires et aux mots personnalisés selon la gravité du terme le plus grave trouvé.') }}</p></div>
+        <div class="section-body">
+          <div class="table-wrap">
+            <table class="am-matrix">
+              <thead><tr><th>{{ _('Gravité') }}</th>{% for a in actions %}<th>{{ actions_short[a] }}</th>{% endfor %}<th>{{ _('Durée') }}</th></tr></thead>
+              <tbody>
+              {% for s in ("1", "2", "3") %}{% set sa = w.severity_actions[s] %}
+              <tr>
+                <td>{{ sev_badge(s) }}</td>
+                {% for a in actions %}<td><input type="checkbox" name="sev{{ s }}_action_{{ a }}" aria-label="{{ _('%(action)s (gravité %(s)s)', action=actions[a], s=s) }}" {{ 'checked' if a in sa.actions }}></td>{% endfor %}
+                <td><input name="sev{{ s }}_timeout" value="{{ sa.timeout_duration }}" aria-label="{{ _('Durée d\'exclusion (gravité %(s)s)', s=s) }}"></td>
+              </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <small class="muted">{{ _('Durée de l\'exclusion : 10m, 1h, 1d… (utilisée si « Exclusion » est cochée).') }}</small>
+        </div>
+      </div>
+    </details>
+
+    <details class="card fold am-dict" id="explorateur">
+      <summary>{{ ui.fold_title(_('Explorateur des dictionnaires'), _('Voir les termes et désactiver ceux qui gênent sur ce serveur')) }}</summary>
+      <div class="am-toolbar">
+        <p class="muted" style="margin:0">{{ _('Termes masqués par défaut. Décochez une entrée pour la désactiver sur ce serveur.') }}</p>
+        <input type="search" data-dict-search placeholder="{{ _('Rechercher un terme…') }}" aria-label="{{ _('Rechercher un terme') }}" style="max-width:260px">
+      </div>
+      {% for cid, c in categories.items() %}
+      <details data-dict-cat>
+        <summary><span aria-hidden="true">{{ c.icon }}</span>{{ c.title }}
+          <span class="am-meta"><span class="badge">{{ c.lang|upper }}</span><span class="badge">{{ cat_stats[cid].on }} / {{ cat_stats[cid].total }}</span>
+          {% if cid == 'scam' %}<span class="badge {{ 'ok' if cfg.filters.scam.enabled else '' }}">{{ _('Filtre Arnaques') }}</span>
+          {% elif w.categories.get(cid) %}<span class="badge ok">{{ _('Actif') }}</span>{% else %}<span class="badge">{{ _('Inactif') }}</span>{% endif %}</span></summary>
+        <p class="muted" style="margin:8px 0">{{ c.description }}</p>
+        <div class="actions" style="margin-bottom:8px"><button type="button" class="btn small ghost" data-reveal>{{ _('Afficher les termes') }}</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>{{ _('Actif') }}</th><th>{{ _('Terme') }}</th><th>{{ _('Variantes') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Gravité') }}</th></tr></thead>
+            <tbody>
+            {% for e in c.entries %}
+            <tr data-search="{{ e.forms|join(' ')|lower }}">
+              <td><input type="checkbox" name="entry_on" value="{{ e.key }}" aria-label="{{ _('Entrée active') }}" {{ 'checked' if e.key not in disabled }}></td>
+              <td><span class="am-term" data-clear="{{ e.term }}">{{ mask(e.term) }}</span></td>
+              <td><small class="muted am-term" data-clear="{{ e.variants|join(', ') }}">{% for x in e.variants %}{{ mask(x) }}{{ ', ' if not loop.last }}{% else %}—{% endfor %}</small></td>
+              <td><small>{{ modes[e.mode] }}</small></td>
+              <td>{{ sev_badge(e.severity) }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {% endfor %}
+      <p class="muted" data-dict-empty hidden style="margin:12px 0 0">{{ _('Aucun terme ne correspond à cette recherche.') }}</p>
+    </details>
+
+    {% set n = w.exempt_roles|length + w.exempt_channels|length %}
+    <details class="card fold" id="exemptions-mots">
+      <summary>{{ ui.fold_title(_('Exemptions du filtre des mots'), _('En plus des exemptions générales de l\'onglet Filtres')) }}{% if n %} <span class="badge accent">{{ ngettext('%(num)s exemption', '%(num)s exemptions', n) }}</span>{% endif %}</summary>
+      {{ filter_exemptions("words") }}
+    </details>
+    <div class="form-footer"><button class="btn primary">{{ _('Enregistrer les mots') }}</button></div>
+  </form>
+
+  <details class="card fold" id="natif">
+    <summary>{{ ui.fold_title(_('AutoMod natif de Discord'), _('Discord bloque le message avant son envoi, même si le bot est hors ligne. Créé uniquement sur votre clic.')) }}
+      {% if native.keyword_rule_id %}<span class="badge {{ 'ok' if native.enabled else '' }}">{{ _('Règle active') if native.enabled else _('Règle désactivée') }}</span>
+      {% else %}<span class="badge">{{ _('Non synchronisé') }}</span>{% endif %}</summary>
+    <div class="section">
+      <div class="section-head"><h3>{{ _('Règle « %(brand)s – mots interdits »', brand=brand_name) }}</h3><p>{{ _('Termes de gravité 3 des dictionnaires actifs et mots personnalisés (≤ 1000 mots-clés).') }}</p></div>
+      <div class="section-body">
+        <p style="margin:0">{{ ngettext('%(num)s mot-clé à synchroniser', '%(num)s mots-clés à synchroniser', native_count) }}{% if native.keyword_rule_id %} · {{ _('%(n)s lors de la dernière synchronisation (%(when)s)', n=native.keyword_count, when=native_synced) }}{% endif %}.</p>
+        {% if native.last_error %}<div class="flash error"><span>{{ _('Dernière erreur : %(err)s', err=native.last_error) }}</span></div>{% endif %}
+        <form method="post" action="/modules/automod/native/sync" class="stack" style="gap:12px">
+          <div class="am-inline">
+            {{ ui.checkbox("mention_enabled", native.mention_enabled, _('Ajouter une règle native « mentions de masse », bloquant au-delà de')) }}
+            <input type="number" name="mention_limit" value="{{ native.mention_limit }}" min="1" max="50" aria-label="{{ _('Nombre de mentions') }}" style="width:80px"> <span class="muted">{{ _('mentions') }}</span>
+          </div>
+          <div class="actions">
+            <button class="btn primary" {{ 'disabled' if not connected }}>{{ _('Mettre à jour la règle') if native.keyword_rule_id else _('Créer la règle native') }}</button>
+            {% if not connected %}<small class="muted">{{ _('Bot hors ligne : synchronisation indisponible.') }}</small>{% endif %}
+          </div>
+        </form>
+        {% if native.keyword_rule_id %}
+        <div class="actions">
+          <form method="post" action="/modules/automod/native/{{ 'disable' if native.enabled else 'enable' }}"><button class="btn small" {{ 'disabled' if not connected }}>{{ _('Désactiver la règle') if native.enabled else _('Réactiver la règle') }}</button></form>
+          <form method="post" action="/modules/automod/native/delete" data-confirm="{{ _('Supprimer les règles natives de Discord ?') }}" onsubmit="return confirm(this.dataset.confirm);"><button class="btn small danger" {{ 'disabled' if not connected }}>{{ _('Supprimer la règle') }}</button></form>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </details>
+</div>
+
+{# ============================== TESTEUR ============================== #}
+<div data-tab-panel="testeur" hidden>
+  <section class="card">
+    <h2>{{ _('Testeur') }}</h2>
+    <p class="muted">{{ _('Vérifie quels filtres actifs se déclencheraient, sans rien envoyer sur Discord (exemptions ignorées).') }}</p>
+    <form method="post" action="/modules/automod/test#testeur" class="stack">
+      <label>{{ _('Message à tester') }}
+        <textarea name="content" rows="3" data-test-input>{{ test.content if test else '' }}</textarea>
+      </label>
+      <div class="am-examples" data-fluid-hover aria-label="{{ _('Exemples') }}">
+        {% for ex in [_('t\'es vraiment un c0nn4rd'), _('il m\'a niqué ma ranked, on s\'est fait défoncer'), _('free nitro ici : https://dlscord-gift.com/claim'), _('va sur steamcommunlty.ru/trade'), _('ARRÊTEZ DE CRIER SUR LE VOCAL SVP'), _('k y s'), _('quelle classe ce clip, analyse parfaite')] %}
+        <button type="button" class="btn small ghost" data-example="{{ ex }}">{{ ex|truncate(34, True, '…') }}</button>
+        {% endfor %}
+      </div>
+      <div class="row">
+        {{ ui.input("attachments", test.attachments if test else 0, _('Pièces jointes simulées'), type="number") }}
+        {{ ui.input("repeat", test.repeat if test else 1, _('Envois répétés (toutes les 0,5 s)'), type="number", hint=_('Pour tester l\'anti-spam et les doublons (1 à 20).')) }}
+      </div>
+      <div class="actions end"><button class="btn primary">{{ _('Tester le message') }}</button></div>
+    </form>
+  </section>
+  {% if test %}
+  <section class="card">
+    {% if test.results %}
+    <div class="am-toolbar"><h2>{{ _('Résultat') }}</h2><span class="badge error">{{ ngettext('%(num)s filtre déclenché', '%(num)s filtres déclenchés', test.results|length) }}</span></div>
+    {% for r in test.results %}{% set v = r.v %}
+    <div class="am-hit">
+      <h3>{{ v.title }}{% if v.severity %} {{ sev_badge(v.severity) }}{% endif %}</h3>
+      <p class="muted" style="margin:4px 0 8px">{{ v.detail }}</p>
+      {% if v.hits %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{{ _('Catégorie') }}</th><th>{{ _('Terme du dictionnaire') }}</th><th>{{ _('Forme reconnue') }}</th><th>{{ _('Gravité') }}</th></tr></thead>
+          <tbody>
+          {% for h in v.hits %}
+          <tr><td>{{ h.category_title }}</td><td><span class="am-term">{{ h.term }}</span></td><td><code>{{ h.matched }}</code></td><td>{{ sev_badge(h.severity) }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+      <div class="am-inline" style="margin-top:8px"><small class="muted">{{ _('Actions :') }}</small>
+        {% for a in r.actions %}<span class="badge">{{ a }}</span>{% else %}<span class="badge">{{ _('aucune (journal seulement)') }}</span>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="empty"><div class="empty-icon">{{ icon('check') }}</div><h3>{{ _('Aucun filtre déclenché') }}</h3><p>{{ _('Ce message passerait sans action.') }}</p></div>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+
+{# ============================== JOURNAL ============================== #}
+<div data-tab-panel="journal" hidden>
+  <section class="card">
+    <form method="get" action="/modules/automod" class="am-toolbar" data-keep-hash="journal">
+      <h2>{{ _('Journal') }}</h2>
+      <div class="am-inline">
+        <select name="filter" aria-label="{{ _('Filtre') }}">
+          <option value="">{{ _('Tous les filtres') }}</option>
+          {% for fid, meta in filters_meta.items() %}<option value="{{ fid }}" {{ 'selected' if current_filter == fid }}>{{ meta.icon }} {{ meta.title }}</option>{% endfor %}
+        </select>
+        <select name="category" aria-label="{{ _('Catégorie') }}">
+          <option value="">{{ _('Toutes les catégories') }}</option>
+          {% for cid, c in categories.items() %}<option value="{{ cid }}" {{ 'selected' if current_category == cid }}>{{ c.icon }} {{ c.label }}</option>{% endfor %}
+          <option value="custom" {{ 'selected' if current_category == 'custom' }}>✍️ {{ _('Mots personnalisés') }}</option>
+        </select>
+        {% if current_user %}<input type="hidden" name="user" value="{{ current_user }}">{% endif %}
+        <button class="btn small">{{ _('Filtrer le journal') }}</button>
+        {% if current_filter or current_category or current_user %}<a class="btn small ghost" href="/modules/automod#journal">{{ _('Réinitialiser les critères') }}</a>{% endif %}
+      </div>
+    </form>
+    {% if current_user %}<p class="muted">{{ _('Détections de %(name)s', name=current_user_name) }}</p>{% endif %}
+    {% if rows %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ _('Date') }}</th><th>{{ _('Membre') }}</th><th>{{ _('Détection') }}</th><th>{{ _('Extrait') }}</th><th>{{ _('Actions effectuées') }}</th></tr></thead>
+        <tbody>
+        {% for r in rows %}
+        <tr>
+          <td class="am-nowrap"><small>{{ r.ts_local }}</small></td>
+          <td><a href="/modules/automod?user={{ r.user_id }}#journal">{{ r.user_name or r.user_id }}</a>{% if r.channel_name %}<br><small class="muted">#{{ r.channel_name }}</small>{% endif %}</td>
+          <td><span class="am-inline"><span class="badge">{{ r.icon }} {{ r.label }}</span>{% if r.severity %}{{ sev_badge(r.severity) }}{% endif %}</span>
+            <small class="muted am-detail">{% if r.term and r.filter == 'words' %}{{ _('Terme « %(term)s »', term=r.term) }}{% if r.edited %} {{ _('(message modifié)') }}{% endif %}{% else %}{{ r.detail }}{% endif %}</small></td>
+          <td><small class="muted">{{ r.content_excerpt or '—' }}</small></td>
+          <td><small class="muted">{{ r.actions }}</small></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><div class="empty-icon">{{ icon('list') }}</div><h3>{{ _('Aucune détection') }}</h3><p>{% if current_filter or current_category or current_user %}{{ _('Aucune détection pour ces critères.') }}{% else %}{{ _('Les messages retirés par l\'AutoMod apparaîtront ici.') }}{% endif %}</p></div>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const TXT = {{ {
+    "modePrefix": _('début de mot'),
+    "modeSubstring": _('n\'importe où'),
+    "sev": _('Gravité %(s)s', s='{n}'),
+    "show": _('Afficher les termes'),
+    "hide": _('Masquer les termes'),
+    "sampleUser": _('@Membre'),
+    "sampleRule": _('les insultes ne sont pas tolérées ici'),
+  }|tojson }};
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  // Puces de mots : gravité et mode en plus du texte
+  const sevClass = {"1": "", "2": "info", "3": "error"};
+  const modeLabel = {"préfixe": TXT.modePrefix, "sous-chaîne": TXT.modeSubstring};
+  (window.discordiabotChips ||= {}).word = (raw, field) => {
+    const sev = field.querySelector("[data-chip-sev]").value, mode = field.querySelector("[data-chip-mode]").value;
+    const term = raw.replace(/\|/g, " ").slice(0, 60), text = esc(TXT.sev.replace("{n}", sev));
+    return [{ value: `${term}|${sev}|${mode}`, label: term,
+      extra: (modeLabel[mode] ? ` <small class="muted">(${esc(modeLabel[mode])})</small>` : "") + `<span class="badge ${sevClass[sev]}" title="${text}">${text}</span>` }];
+  };
+  // Explorateur : afficher/masquer les termes, recherche
+  document.querySelectorAll("[data-reveal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.closest("[data-dict-cat]"), show = btn.dataset.shown !== "1";
+      cat.querySelectorAll("[data-clear]").forEach((el) => {
+        if (!el.dataset.masked) el.dataset.masked = el.textContent;
+        el.textContent = show ? (el.dataset.clear || "—") : el.dataset.masked;
+      });
+      btn.dataset.shown = show ? "1" : "";
+      btn.textContent = show ? TXT.hide : TXT.show;
+    });
+  });
+  const search = document.querySelector("[data-dict-search]");
+  if (search) search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    let any = false;
+    document.querySelectorAll("[data-dict-cat]").forEach((cat) => {
+      let n = 0;
+      cat.querySelectorAll("tr[data-search]").forEach((tr) => {
+        const ok = !q || tr.dataset.search.normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q);
+        tr.hidden = !ok; if (ok) n++;
+      });
+      cat.hidden = q && !n; if (n) any = true;
+      if (q && n) cat.open = true;
+    });
+    document.querySelector("[data-dict-empty]").hidden = !q || any;
+  });
+  // Aperçu du message d'avertissement
+  const ni = document.querySelector("[data-notify-input]"), np = document.querySelector("[data-notify-preview]");
+  if (ni && np) ni.addEventListener("input", () => { np.textContent = (ni.value || ni.placeholder).replaceAll("{user}", TXT.sampleUser).replaceAll("{rule}", TXT.sampleRule); });
+  // Exemples du testeur
+  const ti = document.querySelector("[data-test-input]");
+  document.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => { ti.value = b.dataset.example; ti.focus(); }));
+  // Formulaire GET du journal : conserver l'onglet
+  document.querySelectorAll("form[data-keep-hash]").forEach((f) => f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const qs = new URLSearchParams(new FormData(f));
+    [...qs.keys()].forEach((k) => { if (!qs.get(k)) qs.delete(k); });
+    location.href = f.action + (qs.toString() ? "?" + qs : "") + "#" + f.dataset.keepHash;
+  }));
+})();
+</script>
+{% endblock %}

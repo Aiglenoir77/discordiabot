@@ -1,7 +1,7 @@
 # Design system du tableau de bord : « Fluid Functionalism » (portage vanilla)
 
 Référence : Fluid Functionalism (micka_design), https://www.ui-skills.com/skills/mickadesign/fluid-functionalism.
-Socle : `platform/rbot/web/static/style.css` (jetons + composants) et `platform/rbot/web/static/fluid.js` (interactions).
+Socle : `platform/discordiabot/web/static/style.css` (jetons + composants) et `platform/discordiabot/web/static/fluid.js` (interactions).
 Pas de React, pas de CDN : HTML Jinja + CSS + JS vanilla. Police Inter variable hébergée localement.
 
 ## Principes (à respecter partout)
@@ -75,9 +75,9 @@ Référence : taste-skill 2.5.1 (Leonxlnx), `references/motion.md` et `copy.md`,
 - Point d'état : `.dot` (`.ok`, `.warn`, `.error`).
 - Puces : `.chips > .chip` (avec `<button aria-label="Retirer">×</button>`).
 - Tuiles chiffres : `.tiles > .tile > .k + .v` ; compteur animé : `data-ticker="1234"` sur `.v`.
-- **Icônes** : `{{ icon('ticket') }}` et `{{ module_icon(module) }}` (`rbot/web/icons.py`, tracés SVG de la couleur du texte). Pas d'emoji
+- **Icônes** : `{{ icon('ticket') }}` et `{{ module_icon(module) }}` (`discordiabot/web/icons.py`, tracés SVG de la couleur du texte). Pas d'emoji
   d'interface dans le tableau de bord (restent : aperçus Discord, médailles, listes déroulantes) ; l'emoji d'un module tiers sans `glyph` sert de repli.
-- **Accueil** (`home.html`, données de `rbot/home.py`) : à traiter, à venir, cartes de module, derniers changements. Pas de héros, pas de
+- **Accueil** (`home.html`, données de `discordiabot/home.py`) : à traiter, à venir, cartes de module, derniers changements. Pas de héros, pas de
   compteur décoratif : une ligne n'existe que si elle mène à une action ou à une date. Repère du menu : `.n`.
 - **Menu sur téléphone** : replié derrière le bouton `data-menu`, fermé par Échap.
 - Vitrines (classement public, stats) seulement : `.hero` (aurora + grille), `.spotlight` (lueur qui suit

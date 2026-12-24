@@ -1,7 +1,7 @@
 """Politique SSRF (docs/ssrf.md) : garde-fou des liens saisis par les membres."""
 import pytest
 
-from rbot.modules.music import netguard
+from discordiabot.modules.music import netguard
 
 
 async def _resolver_prive(host, port):

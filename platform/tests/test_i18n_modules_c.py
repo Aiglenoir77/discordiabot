@@ -9,13 +9,13 @@ import discord
 import pytest
 from discord import app_commands
 
-from rbot import i18n
-from rbot.modules.moderation import logic as mod_logic
-from rbot.modules.customcmds import logic as cc_logic
-from rbot.modules.customcmds.slash import build_slash_command
-from rbot.modules.moderation.embeds import log_embed
-from rbot.modules.tempvoice import logic as tv_logic
-from rbot.modules.tempvoice.views import button_look
+from discordiabot import i18n
+from discordiabot.modules.moderation import logic as mod_logic
+from discordiabot.modules.customcmds import logic as cc_logic
+from discordiabot.modules.customcmds.slash import build_slash_command
+from discordiabot.modules.moderation.embeds import log_embed
+from discordiabot.modules.tempvoice import logic as tv_logic
+from discordiabot.modules.tempvoice.views import button_look
 
 _spec = importlib.util.spec_from_file_location("i18n_tool", Path(__file__).resolve().parents[1] / "scripts" / "i18n.py")
 tool = importlib.util.module_from_spec(_spec)
@@ -81,7 +81,7 @@ def test_commandes_slash_moderation(core):
     tr = i18n.make_command_translator()
     ctx = app_commands.TranslationContext
     loc = app_commands.TranslationContextLocation
-    i18n.register_domain("moderation", Path(__file__).resolve().parents[1] / "rbot" / "modules" / "moderation" / "locales")
+    i18n.register_domain("moderation", Path(__file__).resolve().parents[1] / "discordiabot" / "modules" / "moderation" / "locales")
 
     async def t(text, kind):
         return await tr.translate(app_commands.locale_str(text), discord.Locale.american_english,
@@ -149,7 +149,7 @@ def test_customcmds_slash_dynamique():
     tr = i18n.make_command_translator()
     ctx = app_commands.TranslationContext
     loc = app_commands.TranslationContextLocation
-    i18n.register_domain("customcmds", Path(__file__).resolve().parents[1] / "rbot" / "modules" / "customcmds" / "locales")
+    i18n.register_domain("customcmds", Path(__file__).resolve().parents[1] / "discordiabot" / "modules" / "customcmds" / "locales")
 
     async def t(text, kind):
         return await tr.translate(app_commands.locale_str(text), discord.Locale.american_english,
@@ -160,8 +160,8 @@ def test_customcmds_slash_dynamique():
 
 
 def test_embeds_et_alertes_textes_logiques():
-    from rbot.modules.alerts import logic as al_logic
-    from rbot.modules.embeds import logic as em_logic
+    from discordiabot.modules.alerts import logic as al_logic
+    from discordiabot.modules.embeds import logic as em_logic
     assert em_logic.validate_name("") == ["Le nom du modèle est obligatoire."]
     with i18n.using("en"):
         assert em_logic.validate_name("") == ["The template name is required."]
@@ -170,8 +170,8 @@ def test_embeds_et_alertes_textes_logiques():
 
 
 def test_stats_textes_et_jours():
-    from rbot.modules.stats import logic as st_logic
-    from rbot.modules.stats import svg as st_svg
+    from discordiabot.modules.stats import logic as st_logic
+    from discordiabot.modules.stats import svg as st_svg
     assert st_logic.validate_template("")[1] == "Le modèle de nom est vide."
     assert st_logic.weekday_short(3) == "Jeu" and str(st_logic.PERIODS[7]) == "7 jours"
     with i18n.using("en"):
@@ -185,8 +185,8 @@ def test_stats_textes_et_jours():
 
 def test_sessions_textes_dates_et_inscriptions():
     from datetime import datetime, timezone
-    from rbot.modules.sessions import dates as se_dates
-    from rbot.modules.sessions import logic as se_logic
+    from discordiabot.modules.sessions import dates as se_dates
+    from discordiabot.modules.sessions import logic as se_logic
     now = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
     start = datetime(2026, 12, 5, 20, 0, tzinfo=timezone.utc)  # samedi 5 décembre, 21:00 à Paris
     assert se_dates.format_local(start, "Europe/Paris") == "sam. 5 déc. à 21:00"
@@ -213,8 +213,8 @@ def test_sessions_textes_dates_et_inscriptions():
 
 def test_tickets_textes_et_durees():
     from datetime import datetime, timedelta, timezone
-    from rbot.modules.tickets import logic as tk_logic
-    from rbot.modules.tickets.transcript import render_transcript_html
+    from discordiabot.modules.tickets import logic as tk_logic
+    from discordiabot.modules.tickets.transcript import render_transcript_html
     now = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
     assert tk_logic.format_duration(3 * 3600 + 5 * 60) == "3 h 05" and tk_logic.format_duration(90) == "1 min"
     assert tk_logic.check_can_open(open_count=1, max_open=1, last_opened_at=None, now=now, cooldown=0).startswith(
@@ -234,8 +234,8 @@ def test_tickets_textes_et_durees():
 
 
 def test_levels_textes_et_nombres():
-    from rbot.modules.levels import logic as lv_logic
-    from rbot.modules.levels import web as lv_web
+    from discordiabot.modules.levels import logic as lv_logic
+    from discordiabot.modules.levels import web as lv_web
     assert lv_logic.format_xp(12345) == "12,3 k" and lv_logic.format_factor(1.5) == "×1,5"
     assert lv_web.ago(0, 30) == "à l'instant" and lv_web.ago(0, 600) == "il y a 10 min"
     assert lv_logic.render_levelup(None, user="@a", username="a", level=3, xp=1) == (
@@ -257,7 +257,7 @@ def test_levels_textes_et_nombres():
 
 
 def test_levels_public_et_carte_en_anglais(client_factory):
-    from rbot.modules.levels.card import render_rank_card
+    from discordiabot.modules.levels.card import render_rank_card
     with client_factory(["levels"]) as c:
         module = c.core.modules["levels"]
         c.app.include_router(module.public_router(), prefix="/public/levels")
@@ -270,8 +270,8 @@ def test_levels_public_et_carte_en_anglais(client_factory):
 
 
 def test_economy_textes_et_nombres():
-    from rbot.modules.economy import logic as ec_logic
-    from rbot.modules.economy import web as ec_web
+    from discordiabot.modules.economy import logic as ec_logic
+    from discordiabot.modules.economy import web as ec_web
     assert ec_logic.fmt_decimal(1.5) == "1,5" and ec_logic.fmt_mult2(2.5) == "2,50"
     assert str(ec_logic.ITEM_KINDS["role"]) == "Rôle permanent"
     assert ec_web.ago(0, 600) == "il y a 10 min"
@@ -295,7 +295,7 @@ def test_economy_page_publique_en_anglais(client_factory):
 
 
 def test_music_textes_en_anglais():
-    from rbot.modules.music import logic as mu_logic
+    from discordiabot.modules.music import logic as mu_logic
     assert mu_logic.format_duration(30) == "moins d'une minute"
     with i18n.using("en"):
         assert mu_logic.format_duration(30) == "less than a minute"
@@ -313,9 +313,9 @@ def test_music_page_en_anglais(client):
 
 
 def test_automod_textes_en_anglais():
-    from rbot.modules.automod import engine
-    from rbot.modules.automod.repo import _DELETED, _like_patterns
-    from rbot.modules.automod.web import run_test
+    from discordiabot.modules.automod import engine
+    from discordiabot.modules.automod.repo import _DELETED, _like_patterns
+    from discordiabot.modules.automod.web import run_test
     cfg = engine.default_config()
     assert str(engine.ACTIONS["delete"]) == "Supprimer le message"
     with i18n.using("en"):
@@ -338,7 +338,7 @@ def test_automod_page_en_anglais(client):
 
 
 def test_lol_durees_relatives_traduites():
-    from rbot.modules.lol import coach, logic as lol_logic
+    from discordiabot.modules.lol import coach, logic as lol_logic
 
     i18n.set_locale("fr")
     assert lol_logic.ago(1000, 1000 + 3 * 3600) == "il y a 3 h"

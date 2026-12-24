@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 TABS = ["apercu", "membres", "suivi", "competition", "reglages"]
-RBOT = Path(__file__).resolve().parents[1] / "rbot"
+RBOT = Path(__file__).resolve().parents[1] / "discordiabot"
 
 
 @pytest.fixture

@@ -9,9 +9,9 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from rbot.modules.polls import PollError, logic
-from rbot.modules.polls.cog import can_create
-from rbot.modules.polls.views import VOTE_TEMPLATE, build_embed, build_view, vote_custom_id
+from discordiabot.modules.polls import PollError, logic
+from discordiabot.modules.polls.cog import can_create
+from discordiabot.modules.polls.views import VOTE_TEMPLATE, build_embed, build_view, vote_custom_id
 
 UTC = timezone.utc
 OPTS = [{"emoji": "🍕", "label": "Pizza"}, {"emoji": "", "label": "Burger"}, {"emoji": "🥗", "label": ""}]

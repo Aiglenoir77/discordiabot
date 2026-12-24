@@ -10,11 +10,11 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-from rbot.modules.embeds import PublishError, logic
-from rbot.modules.embeds.logic import (
+from discordiabot.modules.embeds import PublishError, logic
+from discordiabot.modules.embeds.logic import (
     parse_json_text, parse_message_link, payload_to_discord, total_length, validate_payload,
 )
-from rbot.modules.embeds.repo import Repo
+from discordiabot.modules.embeds.repo import Repo
 
 GUILD = 800000000000002000
 CHAN = 1500000000000010000

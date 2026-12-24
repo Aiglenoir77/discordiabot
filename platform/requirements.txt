@@ -1,9 +1,9 @@
-packaging>=24
-discord.py>=2.4
+packaging>=26.4
+discord.py>=2.7.1
 fastapi
 uvicorn[standard]
 jinja2
-Babel>=2.17,<3  # i18n : lecture des catalogues .po et formats de dates/nombres
+Babel>=2.19.0,<3  # i18n : lecture des catalogues .po et formats de dates/nombres
 aiosqlite
 python-dotenv
 itsdangerous

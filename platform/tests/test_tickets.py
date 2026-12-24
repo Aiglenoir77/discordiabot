@@ -11,11 +11,11 @@ import discord
 import pytest
 import pytest_asyncio
 
-from rbot.config import Settings
-from rbot.core import Core
-from rbot.db import Database
-from rbot.modules.tickets import MODULE, TicketError, TicketsModule
-from rbot.modules.tickets.logic import (
+from discordiabot.config import Settings
+from discordiabot.core import Core
+from discordiabot.db import Database
+from discordiabot.modules.tickets import MODULE, TicketError, TicketsModule
+from discordiabot.modules.tickets.logic import (
     build_overwrites_spec,
     can_close,
     check_can_open,
@@ -31,9 +31,9 @@ from rbot.modules.tickets.logic import (
     render_welcome,
     validate_panel,
 )
-from rbot.modules.tickets.module import overwrites_from_spec
-from rbot.modules.tickets.transcript import message_to_dict, render_transcript_html, safe_url
-from rbot.modules.tickets.views import (
+from discordiabot.modules.tickets.module import overwrites_from_spec
+from discordiabot.modules.tickets.transcript import message_to_dict, render_transcript_html, safe_url
+from discordiabot.modules.tickets.views import (
     CONTROL_TEMPLATE,
     OPEN_BUTTON_TEMPLATE,
     OPEN_SELECT_TEMPLATE,
@@ -660,7 +660,7 @@ def test_web_open_tickets_waiting_first(client_factory):
 
 
 def test_age_of_unreadable_date_is_unknown():
-    from rbot.modules.tickets.web import age_seconds
+    from discordiabot.modules.tickets.web import age_seconds
     assert age_seconds(None) is None and age_seconds("?") is None and age_seconds("2999-01-01 00:00:00") == 0
 
 

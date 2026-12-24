@@ -5,8 +5,8 @@ DiscordiaBot is licensed under [AGPL-3.0](LICENSE). It includes or uses the work
 ## Included in this repository
 | Work | Where | Licence |
 |---|---|---|
-| Inter typeface | `platform/rbot/web/static/fonts/`, `docs-site/*/assets/fonts/` | SIL OFL 1.1 ([text](platform/rbot/web/static/fonts/LICENSE-Inter.txt)) |
-| Cinzel typeface | `platform/rbot/modules/lol/static/` | SIL OFL 1.1 ([text](platform/rbot/modules/lol/static/OFL-Cinzel.txt)) |
+| Inter typeface | `platform/discordiabot/web/static/fonts/`, `docs-site/*/assets/fonts/` | SIL OFL 1.1 ([text](platform/discordiabot/web/static/fonts/LICENSE-Inter.txt)) |
+| Cinzel typeface | `platform/discordiabot/modules/lol/static/` | SIL OFL 1.1 ([text](platform/discordiabot/modules/lol/static/OFL-Cinzel.txt)) |
 
 ## Python packages installed by `platform/requirements.txt`
 | Package | Licence |
