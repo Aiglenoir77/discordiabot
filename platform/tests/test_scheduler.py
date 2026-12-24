@@ -9,8 +9,8 @@ from zoneinfo import ZoneInfo
 import discord
 import pytest
 
-from rbot.modules.scheduler import logic
-from rbot.modules.scheduler.logic import build_payload, compute_next_run, validate_config, validate_message
+from discordiabot.modules.scheduler import logic
+from discordiabot.modules.scheduler.logic import build_payload, compute_next_run, validate_config, validate_message
 
 TZ = ZoneInfo("Europe/Paris")
 UTC = timezone.utc
@@ -374,7 +374,7 @@ async def test_tick_errors_never_raise(core, monkeypatch):
     assert row["next_run_utc"] == "2026-11-30T08:00:00+00:00"  # pas de nouvelle tentative en boucle
     assert (await m.repo.get(missing))["last_status"] == "erreur : salon introuvable"
     # même une base cassée ne fait pas planter la boucle
-    from rbot.modules.scheduler.repo import Repo
+    from discordiabot.modules.scheduler.repo import Repo
 
     monkeypatch.setattr(Repo, "due", AsyncMock(side_effect=RuntimeError("boom")))
     assert await m.tick(utc(2026, 11, 29, 9)) == 0

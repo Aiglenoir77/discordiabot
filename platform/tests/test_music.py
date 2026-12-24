@@ -9,15 +9,15 @@ import discord
 import pytest
 import pytest_asyncio
 
-from rbot.core import Core
-from rbot.db import Database
-from rbot.modules.music import MODULE, MusicModule, logic
-from rbot.modules.music import icy
-from rbot.modules.music import module as music_module
-from rbot.modules.music.cog import MusicCog
-from rbot.modules.music.repo import MusicRepo
-from rbot.modules.music.sources import FileSource, RadioSource, SourceError, Track
-from rbot.modules.music.views import (
+from discordiabot.core import Core
+from discordiabot.db import Database
+from discordiabot.modules.music import MODULE, MusicModule, logic
+from discordiabot.modules.music import icy
+from discordiabot.modules.music import module as music_module
+from discordiabot.modules.music.cog import MusicCog
+from discordiabot.modules.music.repo import MusicRepo
+from discordiabot.modules.music.sources import FileSource, RadioSource, SourceError, Track
+from discordiabot.modules.music.views import (
     BUTTON_RE, SELECT_RE, ControlButton, StationSelect, build_controls_view, now_playing_embed,
     parse_custom_id, stations_embed,
 )
@@ -827,7 +827,7 @@ async def _rows(c):
 
 
 def test_web_station_test(client_factory, monkeypatch):
-    from rbot.modules.music import web as music_web
+    from discordiabot.modules.music import web as music_web
 
     async def fake_probe(url, **kw):
         if "fip" in url:
@@ -892,7 +892,7 @@ async def test_cog_registers_radio_group(mod):
 # =====================================================================================
 # Liens libres : anti-SSRF, listes m3u/pls
 # =====================================================================================
-from rbot.modules.music import library, netguard  # noqa: E402
+from discordiabot.modules.music import library, netguard  # noqa: E402
 
 
 def resolver_for(mapping):
@@ -1317,7 +1317,7 @@ async def test_queue_skips_broken_files(mod, tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_queue_embed_and_controls(mod, tmp_path):
-    from rbot.modules.music.views import queue_embed
+    from discordiabot.modules.music.views import queue_embed
 
     assert "vide" in queue_embed(mod.state_dict()).description
     ids = await add_tracks(mod, tmp_path, 2)

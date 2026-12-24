@@ -1,6 +1,6 @@
 import json
 
-from rbot import instance
+from discordiabot import instance
 
 
 def _fresh(monkeypatch, tmp_path, content=None):

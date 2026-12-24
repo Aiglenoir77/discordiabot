@@ -7,9 +7,9 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-from rbot.modules.alerts import AlertsModule, logic
-from rbot.modules.alerts.fetch import FetchError, TwitchClient
-from rbot.modules.alerts.logic import (
+from discordiabot.modules.alerts import AlertsModule, logic
+from discordiabot.modules.alerts.fetch import FetchError, TwitchClient
+from discordiabot.modules.alerts.logic import (
     normalize_source, parse_rss, parse_twitch_streams, parse_youtube_feed, render_alert, render_live_ended,
     resolve_youtube_handle, select_new_items, validate_feed, validate_interval,
 )

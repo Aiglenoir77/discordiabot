@@ -7,8 +7,8 @@ import sqlite3
 
 import pytest
 
-from rbot import main
-from rbot.web import auth
+from discordiabot import main
+from discordiabot.web import auth
 from tests.test_auth import _prepare, audit_rows, discord_login
 from tests.test_security import make_client
 
@@ -90,7 +90,7 @@ def test_login_survives_a_failed_write(web, monkeypatch):
 
 # --- confidentialité ----------------------------------------------------------------------------
 def test_audit_log_never_holds_an_address(web, monkeypatch):
-    monkeypatch.setattr("rbot.web.security.client_ip", lambda *a: "203.0.113.9")
+    monkeypatch.setattr("discordiabot.web.security.client_ip", lambda *a: "203.0.113.9")
     for _ in range(7):
         web.post("/login", data={"password": "non"})
     assert {r["ip"] for r in rows(web.db_path)[1:]} == {"203.0.113.9"}

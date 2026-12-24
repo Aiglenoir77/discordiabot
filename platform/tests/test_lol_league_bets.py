@@ -167,7 +167,7 @@ async def test_balancer_with_league_elo(lol):
 
 
 def test_league_view_items():
-    from rbot.modules.lol.views import LeagueResultButton, team_pairs
+    from discordiabot.modules.lol.views import LeagueResultButton, team_pairs
     b = LeagueResultButton(42)
     assert b.item.custom_id == "rbot:lolcm:42" and b.item.label == "Enregistrer le résultat"
     sol = {"blue": [{"id": "1", "name": "A"}, {"id": "x:Bob", "name": "Bob"}], "red": [{"id": "2", "name": "B"}]}

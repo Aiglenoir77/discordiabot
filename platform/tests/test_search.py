@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import asyncio
 
-from rbot.web import auth
+from discordiabot.web import auth
 
 ALL_MODULES = [
     "logs", "moderation", "automod", "rules", "welcome", "levels", "economy",
@@ -80,4 +80,4 @@ def test_search_english_translation(client_factory):
         assert "Birthday calendar" in titles
         assert "DJ role, volume and 24/7 mode" in titles
         html = c.get("/").text
-        assert 'id="rbot-search"' in html and "Quick search" in html
+        assert 'id="discordiabot-search"' in html and "Quick search" in html

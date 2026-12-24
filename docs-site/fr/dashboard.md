@@ -76,6 +76,12 @@ L'onglet **Journal** garde la trace des actions faites depuis le tableau de bord
 
 Les droits de plusieurs rôles s'additionnent. Enregistrer de nouveau un rôle remplace sa liste. Un rôle retiré sur Discord cesse d'ouvrir le tableau de bord en 10 minutes au plus.
 
+## Annuaire des membres
+
+La page **Membres** (`/members`), accessible aux gestionnaires et aux modérateurs autorisés sur **Modération**, recense tous les membres du serveur avec recherche, filtres (rôle, salon vocal, exclusions temporaires, humains/bots) et actions **Expulser** ou **Bannir** sécurisées (hiérarchie des rôles, raison, message privé facultatif et journal `📋│logs`).
+
+Pour afficher aussi le statut en ligne/hors ligne de chaque membre, activez *Presence Intent* dans le portail développeur Discord et définissez `PRESENCE_INTENT=1` dans `.env`.
+
 ## Suivre les connexions
 
 <figure class="dx-window" markdown="span">

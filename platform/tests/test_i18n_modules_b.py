@@ -10,10 +10,10 @@ import discord
 import pytest
 from discord import app_commands
 
-from rbot import i18n
-from rbot.modules.giveaways import logic as gw_logic
-from rbot.modules.rolemenus import logic as rm_logic
-from rbot.modules.scheduler import logic as sc_logic, status_label
+from discordiabot import i18n
+from discordiabot.modules.giveaways import logic as gw_logic
+from discordiabot.modules.rolemenus import logic as rm_logic
+from discordiabot.modules.scheduler import logic as sc_logic, status_label
 
 _spec = importlib.util.spec_from_file_location("i18n_tool", Path(__file__).resolve().parents[1] / "scripts" / "i18n.py")
 tool = importlib.util.module_from_spec(_spec)
@@ -84,9 +84,9 @@ def test_commandes_slash_traduites():
         return await tr.translate(app_commands.locale_str(text), discord.Locale.american_english,
                                   ctx(location=getattr(loc, kind), data=None))
 
-    from rbot.modules import giveaways, polls  # noqa: F401
+    from discordiabot.modules import giveaways, polls  # noqa: F401
     for name in ("polls", "giveaways"):
-        mod = __import__(f"rbot.modules.{name}", fromlist=["x"])
+        mod = __import__(f"discordiabot.modules.{name}", fromlist=["x"])
         i18n.register_domain(name, Path(mod.__file__).parent / "locales")
     assert asyncio.run(t("sondage", "command_name")) == "poll"
     assert asyncio.run(t("créer", "command_name")) == "create"

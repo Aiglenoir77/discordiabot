@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-import rbot
+import discordiabot
 
-ROOT = Path(rbot.__file__).parent
+ROOT = Path(discordiabot.__file__).parent
 ADMIN = [p for p in [*ROOT.glob("web/templates/*.html"), *ROOT.glob("modules/*/templates/*/*.html")]
          if not p.name.startswith("public") and p.name != "transcript.html"]
 
@@ -36,5 +36,5 @@ def test_pages_share_the_same_header(client_factory):
 
 def test_no_multiple_select():
     """Plusieurs rôles ou salons : ``ui.id_chips``, jamais une liste à sélection multiple."""
-    found = [p for p in (ROOT / "rbot").rglob("*.html") if re.search(r"<select[^>]*\smultiple", p.read_text(encoding="utf-8"))]
+    found = [p for p in ROOT.rglob("*.html") if re.search(r"<select[^>]*\smultiple", p.read_text(encoding="utf-8"))]
     assert not found, found

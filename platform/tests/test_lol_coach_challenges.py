@@ -4,7 +4,7 @@ from __future__ import annotations
 from lol_support import *  # noqa: F401,F403
 
 def test_ollama_validate_url():
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
     ok = lambda u: ollama.validate_url(u)  # noqa: E731
     assert ok("") == ("", "")
     assert ok("http://ollama.lan.exemple:11434/") == ("http://ollama.lan.exemple:11434", "")
@@ -19,7 +19,7 @@ def test_ollama_validate_url():
 
 
 def test_ollama_clean_text_and_settings():
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
     assert ollama.clean_text("<think>je réfléchis\nplus</think>\n\nBonjour 12") == "Bonjour 12"
     assert ollama.clean_text("avant <think>sans fin") == "avant"
     assert ollama.clean_text("raisonnement orphelin</think>Réponse") == "Réponse"
@@ -32,7 +32,7 @@ def test_ollama_clean_text_and_settings():
 
 def test_ollama_client_fallback_timeout_and_never_raises():
     from aiohttp import web
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
 
     async def run():
         async def chat(req, body):
@@ -87,7 +87,7 @@ def test_ollama_client_fallback_timeout_and_never_raises():
 
 
 def test_coach_number_validation_and_prompt():
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     facts = {"parties": 12, "taux_victoires_pct": 58.3, "kda": 2.41, "axes": [{"axe": "Combat", "note": 71.6}],
              "observations": ["Avec de l'avance d'or à 15 min, 70 % de victoires (8 parties)"], "reference_notes": 50}
     assert coach.foreign_numbers("Sur 12 parties, 58 % de victoires, KDA 2,4 et un Combat à 72/100.", facts) == []
@@ -198,7 +198,7 @@ def test_public_coach_invalid_numbers_retry_and_escape(client_factory, monkeypat
 
 
 def test_coach_lock_and_hourly_limit_service(client_factory, monkeypatch):
-    from rbot.modules.lol import coach, ollama
+    from discordiabot.modules.lol import coach, ollama
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         mod = c.core.modules["lol"]
@@ -239,7 +239,7 @@ def test_coach_lock_and_hourly_limit_service(client_factory, monkeypatch):
 
 def test_dashboard_coach_settings_and_test_button(client_factory, monkeypatch):
     from aiohttp import web
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         mod = c.core.modules["lol"]
@@ -301,7 +301,7 @@ def test_dashboard_coach_settings_and_test_button(client_factory, monkeypatch):
 
 
 def test_discord_analyse_shows_cached_coach_only(client_factory, monkeypatch):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         mod = c.core.modules["lol"]
@@ -318,14 +318,14 @@ def test_discord_analyse_shows_cached_coach_only(client_factory, monkeypatch):
 
 
 def test_coach_retire_les_lignes_de_consignes():
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     ok, _ = coach.check_text("Situation : 40 % de victoires.", {"wr": 40})
     assert ok
 
 
 async def test_ollama_resolution_refuse_les_adresses_publiques(monkeypatch):
     import asyncio, socket
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
     def fake(addr):
         async def ga(self, host, port, **kw):
             return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (addr, 0))]
@@ -397,7 +397,7 @@ def test_fine_match_view_opponent_average_and_hidden_excluded():
 
 
 def test_profile_fine_metrics_renormalise_and_old_format_unchanged():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     games, _ = _prof_games()
     old = {a["key"]: a for a in profile.build_profile(games, requested=10)["radar"]["axes"]}
     assert all(not any(k in profile.FINE_KEYS for k in a["used"]) for a in old.values())  # rien sans challenges
@@ -456,7 +456,7 @@ def test_fine_analysis_view_trend_records_and_reasons():
     assert not lol_fine.analysis_view(_fine_games(4), [], None)["ok"]
     assert lol_fine.trend("skillshotsDodged", 10.0, None)["dir"] == "na"  # période précédente trop courte : pas de tendance
     assert lol_fine.trend("dead_pct", 12.0, 8.0)["tone"] == "ko" and lol_fine.trend("dead_pct", 8.0, 12.0)["tone"] == "ok"
-    from rbot.modules.lol import analysis
+    from discordiabot.modules.lol import analysis
     assert "fines" not in analysis.reasons(lane_games=8, games=8, obj_games=8, heat_games=8, heat_recent=8, backfilling=False)
     assert "fines" in analysis.reasons(lane_games=8, games=8, obj_games=8, heat_games=8, heat_recent=8, backfilling=True, fine_games=3)
     assert any(i == "fines" for i, _l in analysis.SECTIONS)
@@ -627,7 +627,7 @@ def test_card_inline_no_download_on_profile_and_analysis(client_factory, monkeyp
 
 
 def test_coach_band_on_top_and_poll_json(client_factory, monkeypatch):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass
@@ -655,7 +655,7 @@ def test_coach_band_on_top_and_poll_json(client_factory, monkeypatch):
 
 
 def test_heat_real_map_fallback_kills_and_hidden(client_factory, monkeypatch, tmp_path):
-    from rbot.modules.lol import assets, heat
+    from discordiabot.modules.lol import assets, heat
     # kills : dp [t, x, y, victime, tueur] ; position de la victime, uniquement quand le tueur est le joueur
     pts = [[1, 10, 20, 2, 1], [2, 30, 40, 1, 2], [3, 50, 60, 3, 4], [4, 70, 80, 5]]
     parts = [{"puuid": "me", "participantId": 1, "teamId": 100}]
@@ -708,7 +708,7 @@ def test_heat_page_real_map_and_privacy(client_factory, monkeypatch):
 
 def test_site_champ_tip_keys_unique_without_numeric_id(monkeypatch):
     from types import SimpleNamespace as NS
-    from rbot.modules.lol import public as pub, tips
+    from discordiabot.modules.lol import public as pub, tips
     monkeypatch.setattr(tips, "champs_of", lambda dd: None)
     dd = NS(champions={"21": {"id": "MissFortune", "name": "Miss Fortune"}, "89": {"id": "Leona", "name": "Leona"},
                        "18": {"id": "Tristana", "name": "Tristana"}}, directory=None)
@@ -744,7 +744,7 @@ def test_analysis_champion_tips_match_and_links(client_factory, monkeypatch):
 
 
 def test_ask_stats_helpers_and_prompt_isolation():
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     assert coach.clean_question("  <x>  Pourquoi   mon\nwinrate\tbaisse ?  ") == "<x> Pourquoi mon winrate baisse ?"
     assert coach.clean_question("ab") == ""
     assert coach.clean_question("???") == ""
@@ -759,12 +759,12 @@ def test_ask_stats_helpers_and_prompt_isolation():
 
 
 def test_public_ask_stats_route_cache_guard_and_privacy(client_factory, monkeypatch):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass
     _analysis_seed(c, 12)
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
     calls: list = []
     ans = {"text": "Sur 10 parties, vous avez 7 victoires, soit 70 % de victoires."}
 

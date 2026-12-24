@@ -7,8 +7,8 @@ import time
 
 from fastapi.testclient import TestClient
 
-from rbot import demo
-from rbot.web.app import create_app
+from discordiabot import demo
+from discordiabot.web.app import create_app
 
 
 def test_generation_deterministe_et_coherente():
@@ -65,8 +65,8 @@ def test_demo_complete_site_public(tmp_path):
 
 def test_demo_ne_touche_pas_a_data(tmp_path):
     from pathlib import Path
-    import rbot
-    data = Path(rbot.__file__).resolve().parent.parent / "data"
+    import discordiabot
+    data = Path(discordiabot.__file__).resolve().parent.parent / "data"
     before = sorted(p.name for p in data.glob("*")) if data.exists() else None
     core = asyncio.run(demo.build_core(tmp_path / "d"))
     asyncio.run(core.db.close())
@@ -82,7 +82,7 @@ def test_demo_tous_les_modules_actifs_et_accessibles(tmp_path):
         assert set(core.modules).issubset(enabled) and len(core.modules) >= 21
         with TestClient(create_app(core), base_url="http://127.0.0.1:8790") as c:
             assert c.post("/login", data={"password": demo.DEMO_PASSWORD}, follow_redirects=False).status_code == 303
-            for path in ["/", "/extensions", "/setup", "/access", "/logins", "/search.json", "/public/levels", "/public/lol"]:
+            for path in ["/", "/extensions", "/members", "/setup", "/access", "/logins", "/search.json", "/public/levels", "/public/lol"]:
                 assert c.get(path).status_code == 200, path
             assert "items" in c.get("/search.json").text
             for name in sorted(core.modules):

@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from rbot.web import auth, nav
+from discordiabot.web import auth, nav
 
 
 def menu(client, path="/"):
@@ -95,7 +95,7 @@ def test_rubriques_modules_tiers():
 
 
 def test_page_en_anglais(client):
-    client.cookies.set("rbot_lang", "en")
+    client.cookies.set("discordiabot_lang", "en")
     html = client.get("/extensions").text
     assert "Your next game" in html and "Games" in html and "/discordiabot/en/writing-a-module/" in html
     assert "Toutes" not in html and "Régler" not in html

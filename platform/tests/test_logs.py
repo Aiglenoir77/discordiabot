@@ -8,10 +8,10 @@ from unittest.mock import AsyncMock
 import discord
 import pytest
 
-from rbot.modules.logs import DEFAULT_IGNORED
-from rbot.modules.logs import embeds as E
-from rbot.modules.logs.cog import LogsCog
-from rbot.modules.logs.web import parse_ids
+from discordiabot.modules.logs import DEFAULT_IGNORED
+from discordiabot.modules.logs import embeds as E
+from discordiabot.modules.logs.cog import LogsCog
+from discordiabot.modules.logs.web import parse_ids
 
 NOW = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
 
@@ -249,10 +249,10 @@ def logs_client(tmp_path):
 
     from fastapi.testclient import TestClient
 
-    from rbot.core import Core
-    from rbot.db import Database
-    from rbot.modules.logs import LogsModule
-    from rbot.web.app import create_app
+    from discordiabot.core import Core
+    from discordiabot.db import Database
+    from discordiabot.modules.logs import LogsModule
+    from discordiabot.web.app import create_app
     from tests.conftest import make_settings
 
     c = Core(make_settings(tmp_path), Database(tmp_path / "logs.db"))
@@ -325,7 +325,7 @@ class _Guild:
 
 
 def test_readable_summary():
-    from rbot.modules.logs.web import readable
+    from discordiabot.modules.logs.web import readable
 
     text = "**<@111111111111111111>** a écrit dans <#222222222222222222> (`<@&333333333333333333>`), <@444444444444444444>"
     assert readable(text, _Guild()) == "@Alice a écrit dans #général (@Modo), 444444444444444444"
@@ -336,7 +336,7 @@ def test_readable_summary():
 def test_day_label():
     from datetime import date
 
-    from rbot.modules.logs.web import _day_label
+    from discordiabot.modules.logs.web import _day_label
 
     today = date(2026, 12, 23)
     assert _day_label(today, today) == "Aujourd'hui" and _day_label(date(2026, 12, 22), today) == "Hier"

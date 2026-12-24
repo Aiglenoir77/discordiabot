@@ -82,12 +82,13 @@ See also: [HTTPS and public site](reverse-proxy.md), with the Caddy and nginx ex
 
 | Variable | Purpose | Default |
 |---|---|---|
+| `PRESENCE_INTENT` | `1` enables *Presence Intent* to show members' online status (must also be enabled in the Discord developer portal). | `0` |
 | `PURGE_ON_LEAVE` | `1` erases a member's data when they leave. | `0` |
 | `AUDIT_RETENTION_DAYS` | How long the dashboard log is kept, 0 for unlimited. | `365` |
 | `RIOT_API_KEY` | Riot key, takes priority over the one in the dashboard. | empty |
-| `RBOT_EXTRA_MODULES` | Third-party module folders, separated by `:`. | empty |
-| `RBOT_ALLOWED_MODULES` | List of accepted third-party modules. | empty |
-| `RBOT_ALLOW_OVERRIDE` | `1`: a third-party module may replace a built-in one. | `0` |
+| `DISCORDIABOT_EXTRA_MODULES` | Third-party module folders, separated by `:`. | empty |
+| `DISCORDIABOT_ALLOWED_MODULES` | List of accepted third-party modules. | empty |
+| `DISCORDIABOT_ALLOW_OVERRIDE` | `1`: a third-party module may replace a built-in one. | `0` |
 
 !!! warning "Third-party modules"
     A third-party module runs with all the bot's rights. Install only code you trust.

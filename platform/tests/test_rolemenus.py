@@ -7,8 +7,8 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-from rbot.modules.rolemenus import PublishError
-from rbot.modules.rolemenus.logic import (
+from discordiabot.modules.rolemenus import PublishError
+from discordiabot.modules.rolemenus.logic import (
     compute_role_changes,
     emoji_key,
     parse_emoji,
@@ -16,7 +16,7 @@ from rbot.modules.rolemenus.logic import (
     summary_message,
     validate_menu,
 )
-from rbot.modules.rolemenus.views import (
+from discordiabot.modules.rolemenus.views import (
     BUTTON_TEMPLATE,
     SELECT_TEMPLATE,
     RoleMenuButton,
@@ -24,7 +24,7 @@ from rbot.modules.rolemenus.views import (
     build_embed,
     build_view,
 )
-from rbot.modules.rolemenus.web import menu_from_form
+from discordiabot.modules.rolemenus.web import menu_from_form
 
 MENU = [1, 2, 3]
 

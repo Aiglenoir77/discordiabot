@@ -7,8 +7,8 @@ Usage (depuis ``platform/``) :
     python scripts/i18n.py check [--require en]   contrôle : modèles à jour, catalogues complets et cohérents
     python scripts/i18n.py lint               repère le texte français écrit hors de _() dans les modules traduits
 
-Domaines : ``core`` (``rbot/``, hors modules) et un domaine par module ayant un dossier ``locales/``
-(``rbot/modules/<nom>/locales``). Les msgids sont le texte français du code ; le français n'a pas de catalogue.
+Domaines : ``core`` (``discordiabot/``, hors modules) et un domaine par module ayant un dossier ``locales/``
+(``discordiabot/modules/<nom>/locales``). Les msgids sont le texte français du code ; le français n'a pas de catalogue.
 Le ``.pot`` est déterministe (pas de date, pas de numéros de ligne) pour que ``check`` puisse le comparer.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ from babel.messages.pofile import read_po, write_po  # noqa: E402
 
 from jinja2 import Environment, nodes  # noqa: E402
 
-import rbot  # noqa: E402
+import discordiabot  # noqa: E402
 
 METHODS = [("**.py", "python"), ("**/templates/**.html", "jinja2")]
 OPTIONS = {"**/templates/**.html": {"extensions": "jinja2.ext.i18n", "trimmed": "true", "newstyle_gettext": "true"}}
@@ -44,8 +44,8 @@ _PLACEHOLDER = re.compile(r"%\((\w+)\)[sd]")
 
 def domains() -> dict[str, tuple[Path, Path]]:
     """domaine -> (dossier des sources, dossier des catalogues)."""
-    found = {"core": (PLATFORM / "rbot", PLATFORM / "rbot" / "locales")}
-    modules = PLATFORM / "rbot" / "modules"
+    found = {"core": (PLATFORM / "discordiabot", PLATFORM / "discordiabot" / "locales")}
+    modules = PLATFORM / "discordiabot" / "modules"
     for loc in sorted(modules.glob("*/locales")):
         found[loc.parent.name] = (loc.parent, loc)
     return found
@@ -62,7 +62,7 @@ def _skip(domain: str, root: Path):
 
 def extract(domain: str) -> Catalog:
     root, _loc = domains()[domain]
-    catalog = Catalog(project="DiscordiaBot" if domain == "core" else domain, version=rbot.__version__,
+    catalog = Catalog(project="DiscordiaBot" if domain == "core" else domain, version=discordiabot.__version__,
                       creation_date=FIXED_DATE, revision_date=FIXED_DATE, charset="utf-8", fuzzy=False,
                       header_comment=HEADER.format(domain=domain), msgid_bugs_address=BUGS,
                       last_translator=TEAM, language_team=TEAM)

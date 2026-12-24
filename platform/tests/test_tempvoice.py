@@ -10,13 +10,13 @@ import discord
 import pytest
 import pytest_asyncio
 
-from rbot.config import Settings
-from rbot.core import Core
-from rbot.db import Database
-from rbot.modules.tempvoice import MODULE, TempVoiceModule
-from rbot.modules.tempvoice import logic
-from rbot.modules.tempvoice.repo import TempVoiceRepo
-from rbot.modules.tempvoice.views import (
+from discordiabot.config import Settings
+from discordiabot.core import Core
+from discordiabot.db import Database
+from discordiabot.modules.tempvoice import MODULE, TempVoiceModule
+from discordiabot.modules.tempvoice import logic
+from discordiabot.modules.tempvoice.repo import TempVoiceRepo
+from discordiabot.modules.tempvoice.views import (
     ACTIONS, CUSTOM_ID_RE, PanelButton, build_panel_view, custom_id, parse_custom_id,
 )
 

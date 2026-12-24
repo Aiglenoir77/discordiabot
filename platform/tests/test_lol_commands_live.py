@@ -220,7 +220,7 @@ def test_challenges_pages(client_factory, monkeypatch):
 
 
 def test_live_snapshot_is_compact_and_pure():
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     snap = live.snapshot(_live_game(), "euw1", [PUUID_A], NOW)
     assert snap["id"] == "EUW1_7001" and snap["q"] == 420 and len(snap["pl"]) == 10 and snap["bans"] == [[55, 100], [77, 200]]
     assert "SECRET" not in json.dumps(snap) and snap["mem"] == {PUUID_A: 0}
@@ -233,7 +233,7 @@ def test_live_snapshot_is_compact_and_pure():
 
 
 async def test_live_cache_records_groups_and_expires(lol):
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     await _linked(lol, 111, PUUID_A, "Exampleplayer")
     await _linked(lol, 222, PUUID_B, "Keen")
     rows = {r["puuid"]: r for r in await lol.repo.all()}
@@ -244,7 +244,7 @@ async def test_live_cache_records_groups_and_expires(lol):
     snap = lol.live_cache.games["EUW1_7001"]
     assert set(snap["mem"]) == {PUUID_A, PUUID_B} and len(await lol.repo.live_rows()) == 1
     # le cache survit à un redémarrage (table)
-    from rbot.modules.lol.live import LiveCache
+    from discordiabot.modules.lol.live import LiveCache
     fresh = LiveCache()
     await fresh.load(lol.repo, NOW + 10)
     assert list(fresh.games) == ["EUW1_7001"]
@@ -343,7 +343,7 @@ def test_live_page_with_games_and_privacy(client_factory, monkeypatch):
 
 
 def test_live_ended_card_links_to_detail(client_factory, monkeypatch):
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass
@@ -387,7 +387,7 @@ def test_live_templates_tolerate_missing_variables(client_factory, monkeypatch):
 
 
 def test_prematch_prediction():
-    from rbot.modules.lol import winprob
+    from discordiabot.modules.lol import winprob
     even = [_pm(1600, 50, 100)] * 5
     r = winprob.prematch(even, even)
     assert r == {"blue": 50, "red": 50, "known": 10, "total": 10}
@@ -680,7 +680,7 @@ def test_live_fragment_banner_classes_and_no_replayed_animation(client_factory, 
 
 
 def test_live_ended_card_shows_winner_and_members(client_factory, monkeypatch):
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass

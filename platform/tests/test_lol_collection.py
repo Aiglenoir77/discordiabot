@@ -7,7 +7,7 @@ from lol_support import *  # noqa: F401,F403
 
 
 def test_riot_challenges_compaction_and_view_model():
-    from rbot.modules.lol import riot_challenges as rc
+    from discordiabot.modules.lol import riot_challenges as rc
 
     cfg_raw = [
         {"id": 101101, "state": "ENABLED", "leaderboard": True,
@@ -47,7 +47,7 @@ def test_riot_challenges_compaction_and_view_model():
 
 
 def test_collection_loader_background_cache_and_privacy(client_factory, monkeypatch):
-    from rbot.modules.lol import riot_challenges as rc
+    from discordiabot.modules.lol import riot_challenges as rc
     monkeypatch.delenv("RIOT_API_KEY", raising=False)
     with client_factory(["lol"]) as c:
         pass

@@ -1,12 +1,12 @@
 # Writing a module
 
 A module adds features to DiscordiaBot: slash commands, a dashboard page, a public page, SQLite tables. The smallest complete example is
-`examples/hello`; this guide summarises the contract. Only `rbot.api` is stable: anything not re-exported there may change.
+`examples/hello`; this guide summarises the contract. Only `discordiabot.api` is stable: anything not re-exported there may change.
 
 ## 1. Skeleton
 
 ```python
-from rbot.api import Module
+from discordiabot.api import Module
 
 class MyModule(Module):
     name = "my_module"                 # [a-z0-9_]{2,32}, same as the folder name
@@ -16,7 +16,7 @@ class MyModule(Module):
     group = "Jeux"                     # section, by its internal name: Serveur, Communauté, Jeux (games), Contenu, Vocal & support, Analyse, or yours
     bot_permissions = ("manage_roles",)   # Discord permissions it needs, checked by the Setup page (discord.py names)
     version = "1.0.0"                  # semver
-    requires_core = ">=1,<2"           # range compatible with rbot.__version__
+    requires_core = ">=1,<2"           # range compatible with discordiabot.__version__
     default_config = {"message": "Hi {user}!"}
     schema = "CREATE TABLE IF NOT EXISTS my_module_items (id INTEGER PRIMARY KEY, user_id TEXT NOT NULL);"
     migrations = ("ALTER TABLE my_module_items ADD COLUMN note TEXT;",)   # ordered, never edited once published
@@ -33,9 +33,9 @@ MODULE = MyModule
 
 ## 2. Loading a third-party module
 
-- folder: `RBOT_EXTRA_MODULES=/path/containing/my_module`;
+- folder: `DISCORDIABOT_EXTRA_MODULES=/path/containing/my_module`;
 - pip package: an entry point in the `discordiabot.modules` group;
-- `RBOT_ALLOWED_MODULES=a,b` restricts the accepted list.
+- `DISCORDIABOT_ALLOWED_MODULES=a,b` restricts the accepted list.
 
 A third-party module is **disabled by default**, its tables must be prefixed with `<name>_`, and it runs with all the bot's rights.
 
@@ -78,7 +78,7 @@ An address such as `/modules/mygame#ligue` opens the tab holding the `id="ligue"
 
 ### Dashboard home page
 
-A module can feed the home page. Everything is optional, with `from rbot.api import HomeEvent, HomePanel, HomeTask`:
+A module can feed the home page. Everything is optional, with `from discordiabot.api import HomeEvent, HomePanel, HomeTask`:
 
 | Method | What it shows |
 | --- | --- |
@@ -87,7 +87,7 @@ A module can feed the home page. Everything is optional, with `from rbot.api imp
 | `home_panel()` | One `HomePanel`: a card drawn by a template of the module |
 | `home_facts()` | Short texts under the community name |
 
-`glyph` picks a menu icon from `rbot/web/icons.py`; without it, the `icon` emoji is shown. `home_action = (text, address)` adds a button at the top of the home page.
+`glyph` picks a menu icon from `discordiabot/web/icons.py`; without it, the `icon` emoji is shown. `home_action = (text, address)` adds a button at the top of the home page.
 
 ```python
 async def home_tasks(self):
@@ -102,7 +102,7 @@ These methods are called only when the module is on and open to the signed-in pe
 
 The French text in the code is the message identifier; the English catalogue is complete.
 
-- Python: `from rbot.i18n import _, ngettext, lazy_gettext`; use `lazy_gettext` for module constants (`title`, `description`).
+- Python: `from discordiabot.i18n import _, ngettext, lazy_gettext`; use `lazy_gettext` for module constants (`title`, `description`).
 - Templates: `{{ _('Text') }}`, `ngettext` for plurals.
 - Create `locales/` in the module folder, run `python scripts/i18n.py update --init en`, fill in the English `.po` file and check with
   `i18n.py check --require en`. The translation domain is the module name.
@@ -117,5 +117,5 @@ policy). For special logic, override `export_member` / `erase_member`.
 
 ## 6. Testing
 
-`rbot.testing.make_core(tmp_path, [MyModule])` creates a `Core` without a Discord connection and with a temporary database (see
+`discordiabot.testing.make_core(tmp_path, [MyModule])` creates a `Core` without a Discord connection and with a temporary database (see
 `platform/tests/test_example_hello.py`). Tests never make real network calls.

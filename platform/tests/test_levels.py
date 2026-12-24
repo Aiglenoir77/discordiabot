@@ -9,10 +9,10 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from PIL import Image
 
-from rbot.modules.levels import MODULE, logic
-from rbot.modules.levels.card import render_rank_card
-from rbot.modules.levels.cog import LevelsCog
-from rbot.modules.levels.logic import (
+from discordiabot.modules.levels import MODULE, logic
+from discordiabot.modules.levels.card import render_rank_card
+from discordiabot.modules.levels.cog import LevelsCog
+from discordiabot.modules.levels.logic import (
     apply_multiplier, can_gain_xp, is_on_cooldown, level_from_total_xp, multiplier, normalize_rewards,
     parse_id_list, parse_multipliers, render_levelup, reward_roles, role_changes, roll_xp,
     total_xp_for_level, voice_eligible, xp_for_level,
@@ -206,7 +206,7 @@ def test_render_rank_card_bad_avatar_and_empty():
 
 
 def test_render_rank_card_font_fallback(monkeypatch):
-    from rbot.modules.levels import card
+    from discordiabot.modules.levels import card
 
     card._font.cache_clear()
     monkeypatch.setattr(card, "FONT_DIR", "/nexistepas/")
@@ -821,7 +821,7 @@ def test_web_save_unchanged(client_factory):
 
 
 def test_voice_time():
-    from rbot.modules.levels.web import voice_time
+    from discordiabot.modules.levels.web import voice_time
 
     assert [voice_time(n) for n in (0, 45, 60, 1908)] == ["0 min", "45 min", "1 h 00", "31 h 48"]
 

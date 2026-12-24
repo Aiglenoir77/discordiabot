@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
-from rbot.web import auth
+from discordiabot.web import auth
 
 GUILD_OWNER = "100"
 ADMIN_ROLE = "900"
@@ -89,7 +89,7 @@ def logged_in(c) -> bool:
 
 
 def session_data(c) -> dict:
-    raw = c.cookies.get("rbot_session")
+    raw = c.cookies.get("discordiabot_session")
     payload = raw.split(".")[0]
     return json.loads(base64.b64decode(payload + "=" * (-len(payload) % 4)))
 

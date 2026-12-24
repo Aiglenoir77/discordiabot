@@ -260,8 +260,8 @@ async def test_clash_disabled_and_no_tournaments(lol):
 
 
 async def test_commands_rotation_patch_clash(lol, monkeypatch):
-    from rbot.modules.lol.cog import LolCog
-    from rbot.modules.lol import logic as _logic
+    from discordiabot.modules.lol.cog import LolCog
+    from discordiabot.modules.lol import logic as _logic
     monkeypatch.setattr(_logic, "now_ts", lambda: CLASH_REG - 5 * 86400)  # le week-end de test doit rester à venir
     _, cog = _cog(lol)
     await _linked(lol)
@@ -301,10 +301,10 @@ async def test_clash_lft_creates_duo_request_in_discussion_channel(lol):
     assert url == "https://discord.test/m" and "cherche une équipe pour le **Clash**" in msgs[0]
     row = await lol.core.db.fetchone("SELECT * FROM lol_duo_requests")
     assert row["queue"] == "clash" and row["message_id"] == "5"
-    from rbot.modules.lol.news import NewsError
+    from discordiabot.modules.lol.news import NewsError
     with pytest.raises(NewsError):
         await lol.clash_lft(999, w["id"], "MIDDLE")  # pas de compte lié
-    from rbot.modules.lol.views import ClashLftButton
+    from discordiabot.modules.lol.views import ClashLftButton
     assert ClashLftButton(w["id"]).item.custom_id == f"rbot:lolclash:lft:{w['id']}"
 
 
@@ -317,7 +317,7 @@ async def test_publish_now_does_not_consume_antidoublon(lol):
     assert "Patch" in await lol.publish_now("patch", TUE)
     assert "Clash" in await lol.publish_now("clash", CLASH_REG - 86400 * 6)
     assert len(lol.channel_out.sent) == 3
-    from rbot.modules.lol.news import NewsError
+    from discordiabot.modules.lol.news import NewsError
     with pytest.raises(NewsError):
         await lol.publish_now("autre")
     data = await lol.news_dashboard(TUE)
@@ -532,7 +532,7 @@ def test_web_hidden_members_listing_and_unhide(client_factory, monkeypatch):
 
 
 def test_lane_nominal():
-    from rbot.modules.lol import lane
+    from discordiabot.modules.lol import lane
     r = lane.lane_stats(_lane_tl(), _lane_players(), PUUID_A, 1800)
     assert (r["cs10"], r["cs15"], r["gold10"], r["xp15"]) == (90, 135, 3500, 6750)
     assert (r["cs_diff10"], r["cs_diff15"], r["gold_diff15"], r["xp_diff10"]) == (20, 30, 750, 500)
@@ -543,7 +543,7 @@ def test_lane_nominal():
 
 
 def test_lane_unknown_role_no_diff():
-    from rbot.modules.lol import lane
+    from discordiabot.modules.lol import lane
     for role in ("", "Invalid"):
         r = lane.lane_stats(_lane_tl(), _lane_players(me_role=role), PUUID_A, 1800)
         assert r["cs15"] == 135 and r["gold_diff15"] is None and r["cs_diff10"] is None and r["opp_champion"] is None
@@ -554,14 +554,14 @@ def test_lane_unknown_role_no_diff():
 
 @pytest.mark.parametrize("tl", [None, {}, {"v": 1, "f": [], "e": []}, {"f": "x", "e": [1, None]}])
 def test_lane_empty_timeline(tl):
-    from rbot.modules.lol import lane
+    from discordiabot.modules.lol import lane
     r = lane.lane_stats(tl, _lane_players(), PUUID_A, 1800)
     assert r["has_timeline"] is False and not lane.usable(r)
     assert all(r[k] is None for k in lane.STATS) and r["first_blood_got"] is None and r["first_tower_got"] is None
 
 
 def test_lane_short_game_and_remake():
-    from rbot.modules.lol import lane
+    from discordiabot.modules.lol import lane
     r = lane.lane_stats(_lane_tl(13), _lane_players(), PUUID_A, 12 * 60 + 30)  # 12 min 30 : repère 10 seulement
     assert r["cs10"] == 90 and r["cs15"] is None and r["gold_diff15"] is None and r["deaths15"] is None and r["deaths10"] == 1
     # dernière image = fin de partie (14 min 30) : ne compte pas comme la minute 15
@@ -573,7 +573,7 @@ def test_lane_short_game_and_remake():
 
 
 def test_lane_aggregate():
-    from rbot.modules.lol import lane
+    from discordiabot.modules.lol import lane
     good = lane.lane_row(match(players=_lane_players()), _lane_tl(), PUUID_A)
     bad = dict(good, gold_diff15=-200, cs_diff15=-5, cs10=70, first_blood_got=False, first_blood_lost=True)
     empty = lane.lane_row(match(mid="EUW1_7000000002", players=_lane_players()), None, PUUID_A)
@@ -623,14 +623,14 @@ async def test_rotation_backfill_hors_fenetre(lol):
 
 
 def test_parse_rotation_nouveau_format_riot():
-    from rbot.modules.lol import news
+    from discordiabot.modules.lol import news
     r = news.parse_rotation({"sr": [1, 2, "3"], "newplayer": [4], "maxNewPlayerLevel": 10})
     assert r == {"regular": [1, 2, 3], "newbies": [4], "level": 10}
     assert news.parse_rotation({"sr": []}) is None
 
 
 def test_profile_nominal():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     games, _ = _prof_games()
     r = profile.build_profile(games, requested=10)
     assert r["insufficient"] is False and r["games"] == 8 and r["lane_games"] == 4
@@ -649,7 +649,7 @@ def test_profile_nominal():
 
 
 def test_profile_insufficient():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     games, _ = _prof_games(4)
     r = profile.build_profile(games, requested=10)
     assert r["insufficient"] is True and r["radar"] is None and r["weak"] is None and r["style"] is None
@@ -658,7 +658,7 @@ def test_profile_insufficient():
 
 
 def test_profile_partial_data_without_timelines():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     games, _ = _prof_games(with_tl=False)
     rad = profile.build_profile(games, requested=10)["radar"]
     assert rad["lane_games"] == 0
@@ -670,7 +670,7 @@ def test_profile_partial_data_without_timelines():
 
 
 def test_profile_caps_and_scores():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     assert profile.sub_score(1000, 10, "hi") == 100 and profile.sub_score(10, 10, "hi") == 50
     assert profile.sub_score(0, 0, "hi") == 50 and profile.sub_score(1, 0, "hi") == 100
     assert profile.sub_score(0, 5, "lo") == 100 and profile.sub_score(10, 5, "lo") == 25
@@ -681,7 +681,7 @@ def test_profile_caps_and_scores():
 
 
 def test_profile_style_rules():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
 
     def g(diff, win):
         return {"me": {"gold_diff15": diff}, "win": win}
@@ -695,7 +695,7 @@ def test_profile_style_rules():
 
 
 def test_profile_community_reference():
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     mine, _ = _prof_games()
     weak, _ = _prof_games(strong=False)
     assert profile.community_reference([weak, weak], "MIDDLE") is None  # moins de 3 membres
@@ -708,7 +708,7 @@ def test_profile_community_reference():
 
 
 async def test_profile_repo_cache_only_privacy(lol):
-    from rbot.modules.lol import profile
+    from discordiabot.modules.lol import profile
     await _linked(lol)
     for i, m in enumerate(_prof_matches(6)):
         mid = f"EUW1_p{i}"

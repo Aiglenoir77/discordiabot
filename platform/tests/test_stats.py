@@ -9,9 +9,9 @@ from unittest.mock import AsyncMock, MagicMock
 import discord
 import pytest
 
-import rbot.modules.stats as stats_module
-from rbot.modules.stats import logic, svg
-from rbot.modules.stats.cog import StatsCog
+import discordiabot.modules.stats as stats_module
+from discordiabot.modules.stats import logic, svg
+from discordiabot.modules.stats.cog import StatsCog
 
 GUILD = 800000000000002000
 UTC = timezone.utc
@@ -411,8 +411,8 @@ def test_dashboard_with_data_and_counter(client_factory):
 def test_counter_voice_variable():
     """{voice} : humains en vocal, hors bots et hors salon AFK."""
     from types import SimpleNamespace
-    from rbot.modules.stats import StatsModule
-    from rbot.modules.stats import logic as slogic
+    from discordiabot.modules.stats import StatsModule
+    from discordiabot.modules.stats import logic as slogic
 
     human = lambda i: SimpleNamespace(id=i, bot=False)
     bot = SimpleNamespace(id=99, bot=True)

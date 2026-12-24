@@ -29,7 +29,7 @@ def _read(path):
 
 
 def test_aller_retour_et_ancienne_base_conservee(tmp_path):
-    db = tmp_path / "rbot.db"
+    db = tmp_path / "discordiabot.db"
     _make(db, "avant")
     saved = backup.backup(db, tmp_path / "bk", keep=5)
     _make(db, "apres")
@@ -39,7 +39,7 @@ def test_aller_retour_et_ancienne_base_conservee(tmp_path):
 
 
 def test_sauvegarde_corrompue_laisse_la_base_intacte(tmp_path):
-    db = tmp_path / "rbot.db"
+    db = tmp_path / "discordiabot.db"
     _make(db, "intacte")
     bad = tmp_path / "bad.db.gz"
     with gzip.open(bad, "wb") as f:
@@ -54,11 +54,11 @@ def test_restauration_sans_base_existante(tmp_path):
     src = tmp_path / "src.db"
     _make(src, "neuve")
     saved = backup.backup(src, tmp_path / "bk", keep=5)
-    target = tmp_path / "new" / "rbot.db"
+    target = tmp_path / "new" / "discordiabot.db"
     assert restore.restore(saved, target) is None
     assert _read(target) == "neuve"
 
 
 def test_sauvegarde_introuvable(tmp_path):
     with pytest.raises(FileNotFoundError):
-        restore.restore(tmp_path / "absent.db.gz", tmp_path / "rbot.db")
+        restore.restore(tmp_path / "absent.db.gz", tmp_path / "discordiabot.db")

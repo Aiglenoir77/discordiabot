@@ -61,8 +61,8 @@ async def test_member_data_declarations_valides(core):
 
 
 def test_commande_donnees_en_deux_langues():
-    from rbot import i18n
-    from rbot.privacy import PrivacyCog
+    from discordiabot import i18n
+    from discordiabot.privacy import PrivacyCog
     assert {c.name for c in PrivacyCog.group.commands} == {"exporter", "effacer"}
     assert PrivacyCog.group.name == "donnees"
     with i18n.using("en"):
@@ -83,7 +83,7 @@ class _Member:
 async def test_purge_au_depart_desactivee_par_defaut_puis_activee(core):
     from dataclasses import replace
 
-    from rbot.privacy import PrivacyCog
+    from discordiabot.privacy import PrivacyCog
     await _seed(core.db)
     cog = PrivacyCog(core)
     assert core.settings.purge_on_leave is False

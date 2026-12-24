@@ -5,9 +5,9 @@ import asyncio
 
 from fastapi.testclient import TestClient
 
-from rbot import demo
+from discordiabot import demo
 from test_security import make_client
-from rbot.web.app import create_app
+from discordiabot.web.app import create_app
 
 
 def test_page_publique_desactivee_par_defaut_et_validation_invite(client_factory):

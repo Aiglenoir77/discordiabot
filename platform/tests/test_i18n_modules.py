@@ -12,9 +12,9 @@ import discord
 import pytest
 from discord import app_commands
 
-from rbot import i18n
-from rbot.modules.birthdays import logic
-from rbot.modules.birthdays.cog import BirthdaysCog
+from discordiabot import i18n
+from discordiabot.modules.birthdays import logic
+from discordiabot.modules.birthdays.cog import BirthdaysCog
 
 _spec = importlib.util.spec_from_file_location("i18n_tool", Path(__file__).resolve().parents[1] / "scripts" / "i18n.py")
 tool = importlib.util.module_from_spec(_spec)
@@ -113,8 +113,8 @@ def test_commandes_slash_traduites():
                                   ctx(location=getattr(loc, kind), data=None))
 
     import asyncio
-    from rbot.modules import birthdays  # noqa: F401  (enregistre le domaine à l'import du module)
-    from rbot.modules.birthdays import __file__ as init_file
+    from discordiabot.modules import birthdays  # noqa: F401  (enregistre le domaine à l'import du module)
+    from discordiabot.modules.birthdays import __file__ as init_file
     i18n.register_domain("birthdays", Path(init_file).parent / "locales")
     assert asyncio.run(t("anniversaire", "command_name")) == "birthday"
     assert asyncio.run(t("définir", "command_name")) == "set"
@@ -141,7 +141,7 @@ def test_lint_du_depot_propre():
 
 def test_lint_detecte_du_francais(tmp_path, capsys):
     py = tmp_path / "m.py"
-    py.write_text('"""Docstring en français, ignorée."""\nfrom rbot.i18n import _\n'
+    py.write_text('"""Docstring en français, ignorée."""\nfrom discordiabot.i18n import _\n'
                   'a = _("Bonjour à tous")\nb = "Aucun salon trouvé"\nc = "annoncé"  # i18n: ok\n'
                   'log.info("message de journal en français")\nd = "ok"\n', encoding="utf-8")
     found = tool.lint_python(py)
@@ -159,7 +159,7 @@ def test_lint_detecte_du_francais(tmp_path, capsys):
 
 def test_meme_texte_sens_differents_entre_modules(monkeypatch, tmp_path):
     """Les domaines sont fusionnés : « Jeu » doit valoir Thu dans les graphiques et Game dans les alertes."""
-    from rbot.modules.lol import statcharts
+    from discordiabot.modules.lol import statcharts
     base = Path(i18n.__file__).parent / "modules"
     for name in ("alerts", "lol", "sessions"):
         i18n.register_domain(name, base / name / "locales")

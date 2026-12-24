@@ -20,4 +20,4 @@ Seule la dernière version publiée reçoit des correctifs de sécurité.
 - les **modules tiers** s'exécutent dans le processus du bot avec tous ses droits : n'installez que du code en qui vous avez confiance ;
 - régénérer le token du bot, la clé Riot et le secret OAuth s'ils ont pu fuiter ;
 - appliquer les mises à jour (une alerte Dependabot ouvre une PR pour les dépendances Python et les actions CI) ;
-- durcir le service systemd : voir `deploy/systemd/rbot.service.example`.
+- durcir le service systemd : voir `deploy/systemd/discordiabot.service.example`.

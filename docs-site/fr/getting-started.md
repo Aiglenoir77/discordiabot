@@ -69,7 +69,7 @@ Pour obtenir l'identifiant, activez le mode développeur dans Discord, puis fait
     ```bash
     python -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
-    python -m rbot.main
+    python -m discordiabot.main
     ```
 
     Pour un démarrage automatique, installez le [service systemd](maintenance.md#systemd).
@@ -97,7 +97,7 @@ La démo lance la vraie interface avec tous les modules actifs et des données f
 === "Docker"
 
     ```bash
-    docker run --rm -p 127.0.0.1:8790:8790 ghcr.io/aiglenoir77/discordiabot python -m rbot.demo --host 0.0.0.0
+    docker run --rm -p 127.0.0.1:8790:8790 ghcr.io/aiglenoir77/discordiabot python -m discordiabot.demo --host 0.0.0.0
     ```
 
 === "Python"
@@ -106,7 +106,7 @@ La démo lance la vraie interface avec tous les modules actifs et des données f
     git clone https://github.com/Aiglenoir77/discordiabot && cd discordiabot/platform
     python -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
-    python -m rbot.demo
+    python -m discordiabot.demo
     ```
 
 Ouvrez ensuite `http://127.0.0.1:8790`.

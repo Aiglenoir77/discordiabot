@@ -27,7 +27,7 @@ cp .env.example .env && chmod 600 .env
 2. Toujours dans **OAuth2 → Redirects** : ajouter exactement `http://192.0.2.10:8790/auth/callback`
    (= `PUBLIC_URL` + `/auth/callback`), puis enregistrer.
 3. Dans `.env` : `DISCORD_CLIENT_ID=…`, `DISCORD_CLIENT_SECRET=…`, `PUBLIC_URL=http://192.0.2.10:8790`, puis
-   `systemctl restart rbot`.
+   `systemctl restart discordiabot`.
 
 Fonctionnement : bouton « Se connecter avec Discord » (scopes `identify` + `guilds.members.read`). Le propriétaire du
 serveur et les membres Administrateur ont tous les droits ; les autres n'ont que les modules donnés à leurs rôles (ou à
@@ -38,10 +38,10 @@ passe est proposé.
 
 ## 3. Lancer
 ```bash
-.venv/bin/python -m rbot.main               # test au premier plan
-cp ../deploy/systemd/rbot.service.example /etc/systemd/system/rbot.service   # chemins et utilisateur à adapter
-systemctl daemon-reload && systemctl enable --now rbot
-journalctl -u rbot -f                        # suivre les journaux
+.venv/bin/python -m discordiabot.main               # test au premier plan
+cp ../deploy/systemd/discordiabot.service.example /etc/systemd/system/discordiabot.service   # chemins et utilisateur à adapter
+systemctl daemon-reload && systemctl enable --now discordiabot
+journalctl -u discordiabot -f                        # suivre les journaux
 ```
 Tableau de bord : `http://<ip-de-la-machine>:8790`. Sans token, seule l'interface web démarre.
 
@@ -73,13 +73,13 @@ Quand `PUBLIC_SITE_URL` est définie, le site public (port `PUBLIC_PORT`) appliq
   si** `PUBLIC_SITE_URL` est en `https://` **et** que la requête est réellement arrivée en HTTPS : soit vue en `https` par
   le serveur, soit transmise par un pair direct listé dans `TRUSTED_PROXY` avec `X-Forwarded-Proto: https`. Un client
   quelconque ne peut pas forcer l'en-tête (ignoré hors proxy de confiance).
-- Le cookie de session `rbot_session` reçoit `Secure` dans les mêmes conditions (seulement sur les réponses arrivées en HTTPS).
+- Le cookie de session `discordiabot_session` reçoit `Secure` dans les mêmes conditions (seulement sur les réponses arrivées en HTTPS).
 - Le contrôle d'origine des POST accepte l'hôte de `PUBLIC_SITE_URL`.
 - L'accès direct en http (`http://192.0.2.10:8791`) continue de fonctionner : pas de redirection forcée, pas de HSTS,
   cookie sans `Secure`.
 Le tableau de bord (port 8790) n'est pas modifié : HSTS/`Secure` seulement si `PUBLIC_URL` est en `https://`.
 Checklist : proxy HTTPS en place et certificat valide -> `TRUSTED_PROXY` = IP du proxy -> le proxy envoie
-`X-Forwarded-Proto https` -> `PUBLIC_SITE_URL=https://...` -> redémarrer `rbot` -> `curl -sI https://<site>/health | grep -i strict`
+`X-Forwarded-Proto https` -> `PUBLIC_SITE_URL=https://...` -> redémarrer `discordiabot` -> `curl -sI https://<site>/health | grep -i strict`
 (présent) et `curl -sI http://<ip-lan>:8791/health | grep -i strict` (absent).
 
 ### Sondes `/health` et `/ready`
@@ -129,18 +129,18 @@ Checklist : [ ] `PUBLIC_PORT` défini, port non ouvert sur le pare-feu/NAT (seul
 .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
-Ajouter un module : créer `rbot/modules/<nom>/__init__.py` exposant `MODULE` (voir `rbot/modules/base.py`).
+Ajouter un module : créer `discordiabot/modules/<nom>/__init__.py` exposant `MODULE` (voir `discordiabot/modules/base.py`).
 
 ## Traductions (i18n)
 
 Le français est la langue source : le texte français du code sert d'identifiant (`msgid`) et il n'existe pas de catalogue `fr`.
 L'anglais (`en`) est le catalogue de référence, toujours complet. Langue du serveur : réglage « Langue du serveur » de la page
 `/access`, sinon `DEFAULT_LOCALE` (défaut `fr`). Sur le web, chaque visiteur peut changer de langue (`?lang=en`, mémorisé dans le cookie
-`rbot_lang`) ; à défaut, `Accept-Language` puis la langue du serveur sont utilisés.
+`discordiabot_lang`) ; à défaut, `Accept-Language` puis la langue du serveur sont utilisés.
 
-- Python : `from rbot.i18n import _` puis `_("Texte français")` ; avec variables `_("Bonjour %(nom)s", nom=x)`. Un `%` littéral s'écrit `%%`.
+- Python : `from discordiabot.i18n import _` puis `_("Texte français")` ; avec variables `_("Bonjour %(nom)s", nom=x)`. Un `%` littéral s'écrit `%%`.
 - Gabarits : `{{ _("Texte") }}` ou `{% trans name=user %}Salut {{ name }}{% endtrans %}`.
-- Un catalogue par composant : `rbot/locales/` (domaine `core`) et `<dossier du module>/locales/` (domaine = nom du module).
+- Un catalogue par composant : `discordiabot/locales/` (domaine `core`) et `<dossier du module>/locales/` (domaine = nom du module).
   Fichiers : `<domaine>.pot` (généré), `<langue>/LC_MESSAGES/<domaine>.po` (à traduire). Aucun fichier compilé n'est nécessaire.
 - Outil : `python scripts/i18n.py extract|update [--init xx]|check [--require en]|lint`. `check` (lancé par la CI) échoue si un `.pot` est périmé,
   si `en` est incomplet ou si les `%(variables)s` ne correspondent pas. `lint` échoue si un module traduit (dossier `locales/`) contient
@@ -156,9 +156,9 @@ L'anglais (`en`) est le catalogue de référence, toujours complet. Langue du se
   docstrings et commentaires restent en français.
 
 ## Sauvegardes
-Timer systemd `rbot-backup.timer` (tous les jours à 04:17, exemples dans `deploy/systemd/`) → `data/backups/rbot-AAAAMMJJ-HHMMSS.db.gz`, 14 conservées.
-Sauvegarde manuelle : `.venv/bin/python scripts/backup.py`. Restauration : `systemctl stop rbot`,
-`gunzip -c data/backups/<fichier> > data/rbot.db`, `systemctl start rbot`.
+Timer systemd `discordiabot-backup.timer` (tous les jours à 04:17, exemples dans `deploy/systemd/`) → `data/backups/discordiabot-AAAAMMJJ-HHMMSS.db.gz`, 14 conservées.
+Sauvegarde manuelle : `.venv/bin/python scripts/backup.py`. Restauration : `systemctl stop discordiabot`,
+`gunzip -c data/backups/<fichier> > data/discordiabot.db`, `systemctl start discordiabot`.
 
 ## Valeurs propres à votre serveur (instance.json)
 
@@ -166,23 +166,23 @@ Les IDs de salons et de rôles Discord ne sont jamais codés en dur. Copiez `pla
 
 ## Modules tiers
 
-Un module est une classe `Module` (voir `rbot/api.py`, le seul point d'entrée stable) exposée par `MODULE = MaClasse`.
+Un module est une classe `Module` (voir `discordiabot/api.py`, le seul point d'entrée stable) exposée par `MODULE = MaClasse`.
 Deux voies de chargement, après les modules internes :
 
-1. **Dossier** : `RBOT_EXTRA_MODULES=/data/modules` (plusieurs dossiers séparés par `:`) ; chaque sous-dossier avec un `__init__.py`
-   est chargé sous l'espace `rbot_ext.<nom>`.
+1. **Dossier** : `DISCORDIABOT_EXTRA_MODULES=/data/modules` (plusieurs dossiers séparés par `:`) ; chaque sous-dossier avec un `__init__.py`
+   est chargé sous l'espace `discordiabot_ext.<nom>`.
 2. **Entry point pip** : groupe `discordiabot.modules`.
 
-Règles : un module tiers est **désactivé par défaut**, ne remplace pas un module interne (sauf `RBOT_ALLOW_OVERRIDE=1`),
-doit déclarer un `name` (`[a-z0-9_]{2,32}`), une `version` semver, un `requires_core` compatible avec `rbot.__version__` et
-préfixer ses tables par `<nom>_`. `RBOT_ALLOWED_MODULES` (noms séparés par des virgules) restreint la liste. Chaque module tiers est
+Règles : un module tiers est **désactivé par défaut**, ne remplace pas un module interne (sauf `DISCORDIABOT_ALLOW_OVERRIDE=1`),
+doit déclarer un `name` (`[a-z0-9_]{2,32}`), une `version` semver, un `requires_core` compatible avec `discordiabot.__version__` et
+préfixer ses tables par `<nom>_`. `DISCORDIABOT_ALLOWED_MODULES` (noms séparés par des virgules) restreint la liste. Chaque module tiers est
 journalisé avec l'empreinte SHA-256 de son fichier. **Un module tiers s'exécute dans le processus du bot avec tous ses droits
 (jeton, base, fichiers, réseau) : n'installez que du code audité.** Un module qui échoue au chargement, au démarrage ou au montage
 de ses routes est ignoré sans bloquer le bot.
 
 
 Un module complet et minimal (commande slash, page web, table, migration, entry point pip) est fourni dans
-`examples/hello/` ; `rbot.testing.make_core(tmp_path, [MaClasse])` crée un `Core` de test sans connexion Discord.
+`examples/hello/` ; `discordiabot.testing.make_core(tmp_path, [MaClasse])` crée un `Core` de test sans connexion Discord.
 
 ### Migrations de schéma
 

@@ -82,12 +82,13 @@ Voir aussi : [HTTPS et site public](reverse-proxy.md), avec les exemples Caddy e
 
 | Variable | Rôle | Défaut |
 |---|---|---|
+| `PRESENCE_INTENT` | `1` active *Presence Intent* pour afficher le statut en ligne des membres (à activer aussi sur le portail Discord). | `0` |
 | `PURGE_ON_LEAVE` | `1` efface les données d'un membre à son départ. | `0` |
 | `AUDIT_RETENTION_DAYS` | Conservation du journal du tableau de bord, 0 pour illimitée. | `365` |
 | `RIOT_API_KEY` | Clé Riot, prioritaire sur celle du tableau de bord. | vide |
-| `RBOT_EXTRA_MODULES` | Dossiers de modules tiers, séparés par `:`. | vide |
-| `RBOT_ALLOWED_MODULES` | Liste des modules tiers acceptés. | vide |
-| `RBOT_ALLOW_OVERRIDE` | `1` : un module tiers peut remplacer un module interne. | `0` |
+| `DISCORDIABOT_EXTRA_MODULES` | Dossiers de modules tiers, séparés par `:`. | vide |
+| `DISCORDIABOT_ALLOWED_MODULES` | Liste des modules tiers acceptés. | vide |
+| `DISCORDIABOT_ALLOW_OVERRIDE` | `1` : un module tiers peut remplacer un module interne. | `0` |
 
 !!! warning "Modules tiers"
     Un module tiers s'exécute avec tous les droits du bot. N'installez que du code en qui vous avez confiance.

@@ -4,7 +4,7 @@
 > (AGPL-3.0) : ses auteurs n'ont accès à aucune donnée de votre serveur. DiscordiaBot n'est affilié ni à Discord ni à Riot Games.
 
 ## Données traitées
-Tout est stocké dans la base SQLite de votre installation (`data/rbot.db`) ; rien n'est envoyé aux auteurs du logiciel.
+Tout est stocké dans la base SQLite de votre installation (`data/discordiabot.db`) ; rien n'est envoyé aux auteurs du logiciel.
 
 | Module | Données personnelles | Conservation |
 |---|---|---|
@@ -33,7 +33,7 @@ Chaque membre dispose sur le serveur de deux commandes :
 - ne pas utiliser les données Riot pour autre chose que le suivi de parties et respecter les conditions de Riot Games.
 
 ## Modules tiers
-Un module tiers déclare ses tables personnelles dans `member_data` (voir `rbot.modules.base.Module`) : elles sont alors incluses dans
+Un module tiers déclare ses tables personnelles dans `member_data` (voir `discordiabot.modules.base.Module`) : elles sont alors incluses dans
 l'export et l'effacement. Sans déclaration, ses données ne sont pas couvertes.
 
 ## Départ d’un membre

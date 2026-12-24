@@ -8,9 +8,9 @@ from contextlib import contextmanager
 import pytest
 from fastapi.testclient import TestClient
 
-from rbot.core import Core, discover_modules
-from rbot.db import Database
-from rbot.web import security
+from discordiabot.core import Core, discover_modules
+from discordiabot.db import Database
+from discordiabot.web import security
 from tests.conftest import make_settings
 
 
@@ -21,7 +21,7 @@ def make_client(tmp_path, login=True, peer="testclient", **overrides):
     asyncio.run(c.start(classes, with_bot=False))
     asyncio.run(c.db.close())
     c.db = Database(tmp_path / "s.db")
-    from rbot.web.app import create_app
+    from discordiabot.web.app import create_app
     app = create_app(c)
 
     @app.on_event("startup")
@@ -158,7 +158,7 @@ def test_csrf_origine(tmp_path):
 
 def test_images_locales_comptees_a_part():
     """Une page de détail charge ~100 icônes : elles ne doivent pas épuiser la limite des pages (429)."""
-    from rbot.web import security
+    from discordiabot.web import security
 
     assert security.is_asset("GET", "/public/lol/icone/item/3089.png")
     assert security.is_asset("GET", "/public/lol/static/Cinzel.woff2")
@@ -234,7 +234,7 @@ def test_cookie_secure_seulement_si_https():
         return PlainTextResponse("ok")
 
     app = Starlette(routes=[Route("/", home)])
-    app.add_middleware(SessionMiddleware, secret_key="k" * 32, session_cookie="rbot_session", https_only=False)
+    app.add_middleware(SessionMiddleware, secret_key="k" * 32, session_cookie="discordiabot_session", https_only=False)
     app.add_middleware(security.SecureCookieMiddleware, trusted=PROXY)
     with TestClient(app, client=("127.0.0.1", 1)) as c:
         assert "secure" in c.get("/", headers={"X-Forwarded-Proto": "https"}).headers["set-cookie"].lower()
@@ -282,7 +282,7 @@ def test_ready_dashboard(tmp_path, monkeypatch):
 
 
 def test_is_https_fallback_hote_public_seulement_via_proxy_de_confiance():
-    from rbot.web.security import is_https
+    from discordiabot.web.security import is_https
     trusted = frozenset({"10.0.0.2"})
     def scope(peer, host, extra=()):
         return {"scheme": "http", "client": (peer, 1234), "headers": [(b"host", host.encode()), *extra]}

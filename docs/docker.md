@@ -49,7 +49,7 @@ mettez `DISCORDIABOT_TAG=sha-xxxxxxx` dans `.env` ; les étiquettes sont listée
 docker compose exec discordiabot python scripts/backup.py --dest /data/backups
 docker compose cp discordiabot:/data/backups ./sauvegardes      # à copier aussi hors de la machine
 docker compose stop
-docker compose run --rm discordiabot python scripts/restore.py /data/backups/rbot-….db.gz --yes
+docker compose run --rm discordiabot python scripts/restore.py /data/backups/discordiabot-….db.gz --yes
 docker compose up -d
 ```
 

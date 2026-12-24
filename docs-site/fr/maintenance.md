@@ -38,9 +38,9 @@ La sauvegarde contient la **base** : réglages, membres, sanctions, statistiques
     Deux fichiers systemd sont fournis dans `deploy/systemd`. Adaptez les chemins, puis :
 
     ```bash
-    cp deploy/systemd/rbot-backup.service.example /etc/systemd/system/rbot-backup.service
-    cp deploy/systemd/rbot-backup.timer.example /etc/systemd/system/rbot-backup.timer
-    systemctl daemon-reload && systemctl enable --now rbot-backup.timer
+    cp deploy/systemd/discordiabot-backup.service.example /etc/systemd/system/discordiabot-backup.service
+    cp deploy/systemd/discordiabot-backup.timer.example /etc/systemd/system/discordiabot-backup.timer
+    systemctl daemon-reload && systemctl enable --now discordiabot-backup.timer
     ```
 
 ## Restaurer { #restaurer }
@@ -52,7 +52,7 @@ Arrêtez le bot avant de remplacer sa base. L'ancienne est conservée à côté,
     ```bash
     docker compose run --rm discordiabot ls /data/backups      # choisir le fichier
     docker compose stop
-    docker compose run --rm discordiabot python scripts/restore.py /data/backups/rbot-….db.gz --yes
+    docker compose run --rm discordiabot python scripts/restore.py /data/backups/discordiabot-….db.gz --yes
     docker compose up -d
     ```
 
@@ -60,7 +60,7 @@ Arrêtez le bot avant de remplacer sa base. L'ancienne est conservée à côté,
 
     ```bash
     systemctl stop discordiabot
-    python scripts/restore.py data/backups/rbot-….db.gz --yes
+    python scripts/restore.py data/backups/discordiabot-….db.gz --yes
     systemctl start discordiabot
     ```
 
@@ -95,7 +95,7 @@ Un service relance le bot au démarrage de la machine et après une erreur. L'ex
 ```bash
 useradd --system --home /opt/discordiabot --shell /usr/sbin/nologin discordiabot
 chown -R discordiabot:discordiabot /opt/discordiabot
-cp /opt/discordiabot/deploy/systemd/rbot.service.example /etc/systemd/system/discordiabot.service
+cp /opt/discordiabot/deploy/systemd/discordiabot.service.example /etc/systemd/system/discordiabot.service
 systemctl daemon-reload && systemctl enable --now discordiabot
 ```
 

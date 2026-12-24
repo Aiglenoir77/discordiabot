@@ -1,6 +1,6 @@
 # Journal des changements
 
-Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.__version__`) et du contrat des modules.
+Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`discordiabot.__version__`) et du contrat des modules.
 
 ## [Non publié]
 ### Ajouté
@@ -9,7 +9,7 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - LoL : « Demandez à vos statistiques » sur la page Analyse (question libre ou suggérée au coach IA sur les faits calculés de la page, avec garde-fous anti-injection et cache partagé).
 - Pages publiques League of Legends **Objets** (`/public/lol/objets`, `/public/lol/objet/{id}`) et **Runes** (`/public/lol/runes`, `/public/lol/rune/{id}`) : catalogue filtrable, recettes et améliorations, arbres à 4 paliers et statistiques communautaires.
 - Page publique de la communauté (`/public`) et ses réglages dans le tableau de bord (`/community`) : désactivée par défaut, sections choisies (sessions, giveaways, classements XP/économie, activité sur 7 jours, liens publics) sans données privées.
-- Mode démo complet (`python -m rbot.demo`) : tous les 21 modules activés et peuplés avec un serveur fictif en mémoire (membres, salons, rôles, activité) et une option `--lang fr|en`, partagé avec le script de captures.
+- Mode démo complet (`python -m discordiabot.demo`) : tous les 21 modules activés et peuplés avec un serveur fictif en mémoire (membres, salons, rôles, activité) et une option `--lang fr|en`, partagé avec le script de captures.
 - Recherche rapide dans le tableau de bord (`Ctrl+K`, `⌘K`, `/` ou bouton **Rechercher…** du menu) : accès direct aux modules, onglets et réglages accessibles au compte connecté.
 - Accueil du tableau de bord refait : points à traiter, agenda des sept prochains jours, activité de la semaine, derniers changements de l'équipe ; repères dans le menu, icônes au trait, menu repliable sur téléphone. Chacun n'y voit que ses modules.
 - Contrat des modules 1.1.0 : `glyph`, `home_action`, `home_tasks`, `home_events`, `home_panel`, `home_facts` (tous facultatifs).
@@ -20,13 +20,13 @@ Format inspiré de *Keep a Changelog* ; versionnage sémantique du cœur (`rbot.
 - `scripts/restore.py` : restauration vérifiée d'une sauvegarde (l'ancienne base est conservée).
 - Docker : image publiée `ghcr.io/aiglenoir77/discordiabot` (amd64, arm64), `compose.yaml` utilisable seul, `compose.build.yaml` pour la construire (voir `docs/docker.md`).
 - Documentation du site détaillée en français et en anglais : application Discord, Docker, HTTPS, sauvegardes, dépannage, réglages de chaque module ; noms anglais des commandes corrigés.
-- Mode démo hors-ligne : `python -m rbot.demo` (données fictives, fausse API Riot, aucun jeton ni clé nécessaire).
+- Mode démo hors-ligne : `python -m discordiabot.demo` (données fictives, fausse API Riot, aucun jeton ni clé nécessaire).
 - Documentation Zensical bilingue (`docs-site/`, `zensical.toml`, `zensical.en.toml`), contrôle CI informatif, README en anglais et en français.
 - Module lol entièrement traduit (français/anglais).
 - Internationalisation fr/en : cœur, tableau de bord, commandes slash et modules `alerts`, `automod`, `birthdays`, `customcmds`, `economy`,
   `embeds`, `giveaways`, `levels`, `logs`, `moderation`, `music`, `polls`, `rolemenus`, `rules`, `scheduler`, `sessions`, `stats`, `tempvoice`,
   `tickets`, `welcome` ; sélecteur de langue et liens `hreflang` sur le site public lol.
-- Modules externes (dossier ou entry point `discordiabot.modules`), API stable `rbot.api`, migrations de schéma versionnées, module d'exemple `hello`.
+- Modules externes (dossier ou entry point `discordiabot.modules`), API stable `discordiabot.api`, migrations de schéma versionnées, module d'exemple `hello`.
 - Droits des membres : `/donnees exporter` et `/donnees effacer`, `docs/privacy.md`.
 - `SECURITY.md`, Dependabot, exemple de service systemd durci, détection de secrets en CI.
 

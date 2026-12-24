@@ -9,9 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from rbot.modules.lol import embeds, logic
-from rbot.modules.lol.module import LolModule, LinkError, error_text
-from rbot.modules.lol.riot import (DataDragon, KeyMissing, KeyRejected, RateLimited, RateLimiter, RiotClient,
+from discordiabot.modules.lol import embeds, logic
+from discordiabot.modules.lol.module import LolModule, LinkError, error_text
+from discordiabot.modules.lol.riot import (DataDragon, KeyMissing, KeyRejected, RateLimited, RateLimiter, RiotClient,
                                    TTLCache)
 
 NOW = 1_764_600_000.0  # ~ 1er décembre 2025, peu importe : on fixe les horodatages autour
@@ -114,8 +114,8 @@ class FakeChannel:
 
 @pytest.fixture
 async def lol(tmp_path, monkeypatch):
-    from rbot.core import Core
-    from rbot.db import Database
+    from discordiabot.core import Core
+    from discordiabot.db import Database
     from tests.conftest import make_settings
 
     monkeypatch.setenv("RIOT_API_KEY", "RGAPI-test-0000")
@@ -188,7 +188,7 @@ def _seed(c):
 
 
 async def _cfg(c, mod):
-    from rbot.db import Database
+    from discordiabot.db import Database
     db = Database(mod.core.db.path)
     await db.connect()
     row = await db.get_module_row("lol")
@@ -216,7 +216,7 @@ class _Msg:
 
 
 # --- carte image du récap (lot 2) ---------------------------------------------------------------------
-from rbot.modules.lol import card as lolcard  # noqa: E402
+from discordiabot.modules.lol import card as lolcard  # noqa: E402
 
 PNG_SIG = b"\x89PNG\r\n\x1a\n"
 
@@ -272,7 +272,7 @@ async def _feat_linked(lol):
 
 
 # --- site communautaire (lot 4) ----------------------------------------------------------------------
-from rbot.modules.lol import community, detail as lol_detail, public as lol_public  # noqa: E402
+from discordiabot.modules.lol import community, detail as lol_detail, public as lol_public  # noqa: E402
 
 
 def _g(uid, mid, k, d, a, win, end, champ_id=103, champ="Ahri", team=100, remake=False, cs=6.0, penta=0):
@@ -281,7 +281,7 @@ def _g(uid, mid, k, d, a, win, end, champ_id=103, champ="Ahri", team=100, remake
                   "champion": champ, "team_id": team, "remake": remake, "cs_per_min": cs, "pentakills": penta}}
 
 
-from rbot.modules.lol import assets as lol_assets  # noqa: E402
+from discordiabot.modules.lol import assets as lol_assets  # noqa: E402
 
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 300
@@ -298,8 +298,8 @@ class _FakeImgHttp:
 
 
 # --- ligue interne -------------------------------------------------------------------------------------
-from rbot.modules.lol import elo  # noqa: E402
-from rbot.modules.lol.ligue import LeagueError  # noqa: E402
+from discordiabot.modules.lol import elo  # noqa: E402
+from discordiabot.modules.lol.ligue import LeagueError  # noqa: E402
 
 NOV = NOW - 10 * 86400  # novembre 2025 (NOW ≈ 1er décembre 2025)
 
@@ -329,7 +329,7 @@ class FakeMember:
 
 
 # --- progression du rang et badges (lot B) -------------------------------------------------------------
-from rbot.modules.lol import progress  # noqa: E402
+from discordiabot.modules.lol import progress  # noqa: E402
 
 
 def _games(n, champ="Ahri", win=True, start=NOW, **kw):
@@ -339,9 +339,9 @@ def _games(n, champ="Ahri", win=True, start=NOW, **kw):
 
 
 # --- lot C : paris en Pièces ------------------------------------------------------------------------
-from rbot.modules.lol import bets as lolbets, duo as lolduo  # noqa: E402
-from rbot.modules.lol.bets import BetError  # noqa: E402
-from rbot.modules.lol.duo import DuoError  # noqa: E402
+from discordiabot.modules.lol import bets as lolbets, duo as lolduo  # noqa: E402
+from discordiabot.modules.lol.bets import BetError  # noqa: E402
+from discordiabot.modules.lol.duo import DuoError  # noqa: E402
 
 
 class FakeEcoRepo:
@@ -571,7 +571,7 @@ async def _collect(sent, content):
 # --- lot 6 : page de détail complète (score, SVG, onglets, chronologie) ----------------------------------------------
 import xml.etree.ElementTree as ET  # noqa: E402
 
-from rbot.modules.lol import charts as lol_charts, matchview as lol_matchview, perf as lol_perf  # noqa: E402
+from discordiabot.modules.lol import charts as lol_charts, matchview as lol_matchview, perf as lol_perf  # noqa: E402
 
 
 def _pl(team, k, d, a, dmg=20000, vision=20, cs=150, obj=3000, role="MIDDLE", win=True):
@@ -662,7 +662,7 @@ def _urls(view):
 
 
 # ===== infobulles riches et probabilité de victoire =====
-from rbot.modules.lol import tips as lol_tips, winprob as lol_winprob  # noqa: E402
+from discordiabot.modules.lol import tips as lol_tips, winprob as lol_winprob  # noqa: E402
 
 ITEM_RAW = {"data": {"3031": {"name": "Lame d'infini", "plaintext": "Augmente les <b>dégâts</b>", "gold": {"base": 625, "total": 3450, "sell": 2415},
                               "description": "<mainText><stats><attention>80</attention> dégâts d'attaque<br><attention>25 %</attention> critique</stats><br><br><passive>Parfait :</passive> inflige +<scaleAD>40 %</scaleAD> <script>alert(1)</script><img src=x onerror=alert(1)></mainText>",
@@ -699,7 +699,7 @@ def _friends_match(mid="EUW1_F1", team_b=100, extra=()):
 
 
 async def _site_with(lol, hide=None, profiles=True, m=None):
-    from rbot.modules.lol import public
+    from discordiabot.modules.lol import public
     m = m or _friends_match()
     await lol.update_config(public_profiles=profiles)
     await lol.repo.save_match(m["metadata"]["matchId"], m, logic.match_end_ts(m["info"]), NOW)
@@ -749,7 +749,7 @@ def _duo_match(mid, puuids, end_offset=60):
 
 
 # --- point 6 : noms d'objets, bannissements, rangs des adversaires ------------------------------------------
-from rbot.modules.lol import ranks as lol_ranks  # noqa: E402
+from discordiabot.modules.lol import ranks as lol_ranks  # noqa: E402
 
 
 def _prep_tips(mod, items):
@@ -790,7 +790,7 @@ def _league(tier="BRONZE", rank="II", lp=33):
 from datetime import datetime as _dt  # noqa: E402
 from zoneinfo import ZoneInfo as _ZI  # noqa: E402
 
-from rbot.modules.lol import challenges as chl  # noqa: E402
+from discordiabot.modules.lol import challenges as chl  # noqa: E402
 
 _PARIS = _ZI("Europe/Paris")
 
@@ -866,7 +866,7 @@ def _inter(uid=111):
 
 
 def _cog(lol):
-    from rbot.modules.lol.cog import LolCog
+    from discordiabot.modules.lol.cog import LolCog
     cog = LolCog.__new__(LolCog)
     cog.module, cog.core = lol, lol.core
     return LolCog, cog
@@ -910,7 +910,7 @@ def _live_client_seed(c, *, with_rank_cache=True):
 
 
 def _put_live(c, game, platform="euw1", members=(PUUID_A, PUUID_B)):
-    from rbot.modules.lol import live
+    from discordiabot.modules.lol import live
     mod = c.core.modules["lol"]
 
     async def go():
@@ -929,7 +929,7 @@ def _pm(pts, wr=None, games=0):
 
 
 # --- statistiques avancées et pages par champion -------------------------------------------------------
-from rbot.modules.lol import analytics as an, statcharts  # noqa: E402
+from discordiabot.modules.lol import analytics as an, statcharts  # noqa: E402
 
 ROLES5 = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"]
 KEEPERS = [(103, "Ahri", "MIDDLE"), (64, "LeeSin", "JUNGLE"), (22, "Ashe", "BOTTOM"), (86, "Garen", "TOP"),
@@ -1027,7 +1027,7 @@ def _seed_stats_site(c, n=40):
 
 # --- vainqueur sur la page « En direct », animations, infobulles de champions et d'objectifs ---------------
 from types import SimpleNamespace  # noqa: E402
-from rbot.modules.lol import live as lol_live, matchview as lol_mv  # noqa: E402
+from discordiabot.modules.lol import live as lol_live, matchview as lol_mv  # noqa: E402
 
 _TPL_DIR = lol_public.Path(lol_public.__file__).parent / "templates" / "lol"
 
@@ -1053,7 +1053,7 @@ CHAMP_RAW = {"data": {"Ahri": {"key": "103", "id": "Ahri", "name": "Ahri", "titl
 from datetime import datetime as _dt  # noqa: E402
 from zoneinfo import ZoneInfo as _ZI  # noqa: E402
 
-from rbot.modules.lol import news  # noqa: E402
+from discordiabot.modules.lol import news  # noqa: E402
 
 
 def _paris(y, mo, d, h=10, mi=0):
@@ -1221,7 +1221,7 @@ def _prof_matches(n=8, strong=True, champs=("Ahri", "Ahri", "Zed", "Lux")):
 
 
 def _prof_games(n=8, with_tl=True, **kw):
-    from rbot.modules.lol import lane, profile
+    from discordiabot.modules.lol import lane, profile
     ms = _prof_matches(n, **kw)
     rows = [lane.lane_row(m, _lane_tl() if with_tl and i % 2 == 0 else None, PUUID_A) for i, m in enumerate(ms)]
     return profile.extract_games(ms, PUUID_A, rows, 10), rows
@@ -1338,7 +1338,7 @@ def _evening_rows(sessions=6, win_first=5, win_late=1):
 
 
 # --- rattrapage en arrière-plan et rafraîchissement automatique de la page de partie -----------------------
-from rbot.modules.lol import backfill as lol_bf  # noqa: E402
+from discordiabot.modules.lol import backfill as lol_bf  # noqa: E402
 
 
 def _bf_rows():
@@ -1423,7 +1423,7 @@ def _coach_cfg(url="http://127.0.0.1:1", **kw):
 
 def _fake_chat(monkeypatch, calls, text=None, delay=0.0):
     """Remplace ollama.chat : enregistre les invites et répond avec des nombres tirés des faits (ou ``text``)."""
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
 
     async def fake(cfg, system, user):
         calls.append((system, user))
@@ -1438,7 +1438,7 @@ def _fake_chat(monkeypatch, calls, text=None, delay=0.0):
 
 
 def _wait_coach(c, mod, base="/public/lol/joueur/exampleplayer-euw/analyse"):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
 
     async def drain():
         tasks = list(coach.of(mod).tasks)
@@ -1456,7 +1456,7 @@ def coach_keys(c, mod):
 
 
 # --- statistiques fines (challenges) -------------------------------------------------------------------------------
-from rbot.modules.lol import fine as lol_fine, insights as lol_insights  # noqa: E402
+from discordiabot.modules.lol import fine as lol_fine, insights as lol_insights  # noqa: E402
 
 
 def _ch(**kw):
@@ -1535,7 +1535,7 @@ def _fine_member_seed(c, n=8):
 
 
 # --- fiches champions Riot (championFull) : couche de données et page /champion/<id> --------------------------
-from rbot.modules.lol import champdata  # noqa: E402
+from discordiabot.modules.lol import champdata  # noqa: E402
 
 
 def _full_fixture():
@@ -1580,7 +1580,7 @@ def _cr(i, win=True, dur=1800, **kw):
 
 # --- phase 4 : liste des champions (filtres, tri, vues), comparateur, nouveautés du patch ---------------------
 import re as _re  # noqa: E402
-from rbot.modules.lol import champlist  # noqa: E402
+from discordiabot.modules.lol import champlist  # noqa: E402
 
 
 def _cl_visible(html):
@@ -1650,7 +1650,7 @@ def _champ_ai_text(facts_user, **kw):
 
 async def coach_clear(mod):
     await mod.core.db.execute("DELETE FROM lol_ai_coach")
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
     coach.of(mod).last.clear()
 
 
@@ -1662,7 +1662,7 @@ async def _rank_member(lol, puuid=PUUID_A, tier="GOLD", div="II"):
 
 async def _drain_rank_loader(lol):
     """Attend les chargements de rangs de fond lancés par le suivi (comportement existant, hors de la mesure testée)."""
-    from rbot.modules.lol import ranks
+    from discordiabot.modules.lol import ranks
     tasks = list(ranks.loader(lol).tasks)
     if tasks:
         await asyncio.gather(*tasks)
@@ -1684,7 +1684,7 @@ def _ahri_facts():
 
 
 def _fake_sequence(monkeypatch, texts, seen):
-    from rbot.modules.lol import ollama
+    from discordiabot.modules.lol import ollama
 
     async def fake(cfg, system, user):
         seen.append((cfg.get("ai_temperature"), user))
@@ -1739,7 +1739,7 @@ def _visible(html):
 
 
 # ===== Replay de la partie : positions (pp), événements (ev), version (tv), rattrapage, onglet =====
-from rbot.modules.lol import replay as lol_replay  # noqa: E402
+from discordiabot.modules.lol import replay as lol_replay  # noqa: E402
 
 
 def _rp_raw(minutes=30, kills_per_min=1, assists=1):
@@ -1796,7 +1796,7 @@ def _replay_json(html):
 
 
 # --- mode soirée -------------------------------------------------------------------------------------------------
-from rbot.modules.lol import evenings as ev_mod  # noqa: E402
+from discordiabot.modules.lol import evenings as ev_mod  # noqa: E402
 from zoneinfo import ZoneInfo as _ZI  # noqa: E402
 from datetime import datetime as _dt  # noqa: E402
 
@@ -1891,7 +1891,7 @@ def _check_preview(r, path, image=None):
 
 
 # --- résumé hebdomadaire --------------------------------------------------------------------------------------------
-from rbot.modules.lol import weekly as wk  # noqa: E402
+from discordiabot.modules.lol import weekly as wk  # noqa: E402
 
 
 def evenings_local(ts):
@@ -1950,7 +1950,7 @@ def _seed_weeks(c):
 
 
 def _week_page_ai(c, mod, base):
-    from rbot.modules.lol import coach
+    from discordiabot.modules.lol import coach
 
     async def drain():
         tasks = list(coach.of(mod).tasks)

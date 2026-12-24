@@ -18,10 +18,10 @@ def make_db(path: Path) -> None:
 
 
 def test_backup_is_valid_and_restorable(tmp_path):
-    db = tmp_path / "rbot.db"
+    db = tmp_path / "discordiabot.db"
     make_db(db)
     target = bk.backup(db, tmp_path / "backups", keep=5)
-    assert target.exists() and target.name.startswith("rbot-")
+    assert target.exists() and target.name.startswith("discordiabot-")
     restored = tmp_path / "restored.db"
     restored.write_bytes(gzip.decompress(target.read_bytes()))
     con = sqlite3.connect(restored)
@@ -30,13 +30,13 @@ def test_backup_is_valid_and_restorable(tmp_path):
 
 
 def test_rotation_keeps_latest(tmp_path):
-    db = tmp_path / "rbot.db"
+    db = tmp_path / "discordiabot.db"
     make_db(db)
     dest = tmp_path / "backups"
     for day in range(1, 6):
         bk.backup(db, dest, keep=3, now=datetime(2026, 12, day, 4, 0))
-    names = sorted(p.name for p in dest.glob("rbot-*.db.gz"))
-    assert names == ["rbot-20261203-040000.db.gz", "rbot-20261204-040000.db.gz", "rbot-20261205-040000.db.gz"]
+    names = sorted(p.name for p in dest.glob("discordiabot-*.db.gz"))
+    assert names == ["discordiabot-20261203-040000.db.gz", "discordiabot-20261204-040000.db.gz", "discordiabot-20261205-040000.db.gz"]
 
 
 def test_missing_db(tmp_path):

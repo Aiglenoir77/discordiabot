@@ -76,6 +76,12 @@ The **Log** tab records actions made from the dashboard, for 365 days by default
 
 Rights from several roles add up. Saving a role again replaces its list. A role removed on Discord stops opening the dashboard within 10 minutes.
 
+## Member directory
+
+The **Members** page (`/members`), accessible to managers and moderators with access to **Moderation**, lists all server members with search, filters (role, voice channel, timed-out, humans/bots) and guarded **Kick** or **Ban** actions (role hierarchy checks, optional reason, optional DM and `📋│logs` entry).
+
+To also display each member's online/offline status, enable *Presence Intent* in the Discord developer portal and set `PRESENCE_INTENT=1` in `.env`.
+
 ## Following sign-ins
 
 <figure class="dx-window" markdown="span">

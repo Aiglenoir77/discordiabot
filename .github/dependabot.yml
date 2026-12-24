@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # davey >= 0.2 change l API DAVE : incompatible avec discord.py 2.7.1 (son muet).
+      - dependency-name: "davey"
+        versions: [">= 0.2.0"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
