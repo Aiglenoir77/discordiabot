@@ -136,6 +136,7 @@ def test_public_items_and_runes_pages_and_privacy(client_factory, monkeypatch):
         # 3. Catalogue /objets + filtres + recherche + confidentialité
         cat_page = c.get("/public/lol/objets")
         assert cat_page.status_code == 200
+        assert "lx-rc" in cat_page.text and "lx-c it-ch" in cat_page.text and "lx-chip " not in cat_page.text
         assert "Lame d'infini" in html.unescape(cat_page.text) and "Coiffe de Rabadon" in html.unescape(cat_page.text)
         assert "Objet ARAM" not in html.unescape(cat_page.text)
         assert "Objet secret Ornn" not in html.unescape(cat_page.text)

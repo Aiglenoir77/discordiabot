@@ -6,9 +6,11 @@
   .it-fg > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 12.5px; font-weight: 700; color: var(--hx-text); }
   .it-fg > summary::-webkit-details-marker { display: none; } .it-fg > summary::marker { content: ""; }
   .it-fg > summary::before { content: "\25B8"; color: var(--hx-muted); font-size: 11px; width: 10px; } .it-fg[open] > summary::before { content: "\25BE"; }
+  .it-fg > summary:focus-visible { outline: 2px solid var(--hx-blue); outline-offset: 2px; border-radius: 6px; }
   .it-fg .lx-chips { margin-top: 6px; }
-  a.it-ch { min-height: 34px; padding: 0 11px; font-size: 12.5px; }
+  a.it-ch { min-height: 34px; padding: 6px 11px; font-size: 12.5px; line-height: 1.25; }
   a.it-ch[aria-current="true"] { background: rgba(200, 170, 110, .22); border-color: var(--hx-gold); color: #fff; }
+  a.it-ch[aria-current="true"] .muted { color: #d9cfae; }
   .it-sel { display: block; width: 100%; margin-top: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hx-line); border-radius: 12px; background: var(--hx-panel-2); color: var(--hx-text); font: inherit; font-size: 14px; }
   .it-go { min-height: 44px; margin-top: 8px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hx-gold); background: rgba(200, 170, 110, .16); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
   .it-reset { display: inline-block; margin-top: 12px; font-size: 12.5px; }
@@ -31,6 +33,7 @@
   .it-meta .bz-wr { width: 110px; }
   .it-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .it-tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--hx-line); color: var(--hx-muted); }
+  @media (pointer: coarse) { a.it-ch { min-height: 44px; } }
   @media (prefers-reduced-motion: reduce) { .it-card { transition: none; transform: none !important; } }
 </style>{% endblock %}
 {% set rail_left_title = _('Filtres') %}
@@ -49,43 +52,42 @@
   </div>
 </header>
 {% endblock %}
-{% block rail_left %}
-<form method="get" action="{{ base }}/objets">
-  <input type="hidden" name="q" value="{{ v.st.q }}">
-  <input type="hidden" name="tri" value="{{ v.st.tri }}">
+{% block rail_left %}{% if v.ready %}
+<section class="lx-rc" aria-label="{{ _('Filtres') }}">
+  <h2>{{ _('Filtres') }} <span class="sub">{{ v.count }} / {{ v.total_catalog }}</span></h2>
   <details class="it-fg" open>
     <summary>{{ _('Catégories') }}</summary>
-    <div class="lx-chips">
+    <div class="lx-chips" role="group" aria-label="{{ _('Catégories') }}">
       {% for c in v.cats %}
-      <a class="lx-chip it-ch" href="{{ base }}/objets{{ c.href }}" {% if c.active %}aria-current="true"{% endif %}>{{ c.label }} <span class="muted">({{ c.count }})</span></a>
+      <a class="lx-c it-ch" href="{{ base }}/objets{{ c.href }}" {% if c.active %}aria-current="true"{% endif %}>{{ c.label }} <span class="muted">({{ c.count }})</span></a>
       {% endfor %}
     </div>
   </details>
   <details class="it-fg" open>
     <summary>{{ _('Carte') }}</summary>
-    <div class="lx-chips">
+    <div class="lx-chips" role="group" aria-label="{{ _('Carte') }}">
       {% for mp in v.maps %}
-      <a class="lx-chip it-ch" href="{{ base }}/objets{{ mp.href }}" {% if mp.active %}aria-current="true"{% endif %}>{{ mp.label }}</a>
+      <a class="lx-c it-ch" href="{{ base }}/objets{{ mp.href }}" {% if mp.active %}aria-current="true"{% endif %}>{{ mp.label }}</a>
       {% endfor %}
     </div>
   </details>
   <details class="it-fg">
     <summary>{{ _('Disponibilité') }}</summary>
-    <div class="lx-chips">
-      <a class="lx-chip it-ch" href="{{ base }}/objets{{ v.all_href }}" {% if v.st.filtre %}aria-current="true"{% endif %}>{{ _('Inclure objets spéciaux') }}</a>
+    <div class="lx-chips" role="group" aria-label="{{ _('Disponibilité') }}">
+      <a class="lx-c it-ch" href="{{ base }}/objets{{ v.all_href }}" {% if v.st.filtre %}aria-current="true"{% endif %}>{{ _('Inclure objets spéciaux') }}</a>
     </div>
   </details>
   <details class="it-fg" open>
     <summary>{{ _('Trier par') }}</summary>
-    <div class="lx-chips">
+    <div class="lx-chips" role="group" aria-label="{{ _('Trier par') }}">
       {% for s in v.sorts %}
-      <a class="lx-chip it-ch" href="{{ base }}/objets{{ s.href }}" {% if s.active %}aria-current="true"{% endif %}>{{ s.label }}</a>
+      <a class="lx-c it-ch" href="{{ base }}/objets{{ s.href }}" {% if s.active %}aria-current="true"{% endif %}>{{ s.label }}</a>
       {% endfor %}
     </div>
   </details>
   {% if v.has_filters %}<a class="it-reset" href="{{ base }}/objets">{{ _('Réinitialiser les filtres') }}</a>{% endif %}
-</form>
-{% endblock %}
+</section>
+{% endif %}{% endblock %}
 {% block content %}
 {% if not v.ready %}
 <section class="hx-panel">
