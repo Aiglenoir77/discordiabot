@@ -11,6 +11,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader, select_autoescape
 from starlette.middleware.sessions import SessionMiddleware
@@ -50,6 +51,21 @@ def _localtime_filter(tz_name: str):
     return localtime
 
 
+
+class CachedStaticFiles(StaticFiles):
+    """Fichiers statiques avec en-tête Cache-Control (immutable si ?v= ou /fonts/)."""
+
+    async def get_response(self, path: str, scope):
+        resp = await super().get_response(path, scope)
+        if resp.status_code == 200 and "cache-control" not in resp.headers:
+            qs = (scope.get("query_string") or b"").decode("latin-1")
+            if "v=" in qs or path.startswith("fonts/"):
+                resp.headers["Cache-Control"] = "public, max-age=2592000, immutable"
+            else:
+                resp.headers["Cache-Control"] = "public, max-age=86400"
+        return resp
+
+
 def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
     app = FastAPI(title=core.settings.brand_name, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.core = core
@@ -78,7 +94,7 @@ def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
     env.globals["source_url"] = settings.source_url
     env.globals["app_version"] = discordiabot.__version__
     app.state.jinja = env
-    app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
+    app.mount("/static", CachedStaticFiles(directory=str(HERE / "static")), name="static")
 
     @app.middleware("http")
     async def _locale(request: Request, call_next):
@@ -172,6 +188,7 @@ def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
             body["bot"] = True
         return JSONResponse(body, headers={"Cache-Control": "no-store"})
 
+    app.add_middleware(GZipMiddleware, minimum_size=500, compresslevel=6)
     app.add_middleware(security.SecurityMiddleware, limiter=limiter, trusted=settings.trusted_proxy,
                        public_url=settings.public_url, public_only=public_only,
                        site_url=settings.public_site_url, site_hsts_subdomains=settings.public_site_hsts_subdomains,

@@ -10,7 +10,10 @@ platform/instance.json
 platform/build/
 platform/*.egg-info/
 
-# documentation construite (Zensical)
+# documentation construite (Astro Starlight)
+docs-site/node_modules/
+docs-site/dist/
+docs-site/.astro/
 site-build/
 /.cache/
 

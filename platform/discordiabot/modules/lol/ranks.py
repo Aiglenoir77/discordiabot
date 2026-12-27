@@ -137,3 +137,109 @@ def loader(module: "LolModule") -> RankLoader:
     if ld is None:
         ld = module._rank_loader = RankLoader(module)
     return ld
+
+
+# --- seuils Master / Grandmaster / Challenger ---------------------------------------------------
+APEX_MAX_AGE = 6 * 3600.0
+APEX_RETRY_AFTER = 1800.0
+_DIAMOND_DIV = {"I": 0, "II": 1, "III": 2, "IV": 3}
+
+
+def apex_cutoffs(gm_data: Any, chall_data: Any) -> dict[str, int]:
+    """LP minimum observé en Grandmaster et Challenger depuis league-v4."""
+    out: dict[str, int] = {}
+    for key, raw in (("gm", gm_data), ("chall", chall_data)):
+        if not isinstance(raw, dict):
+            continue
+        lps = [int(e["leaguePoints"]) for e in raw.get("entries") or []
+               if isinstance(e, dict) and isinstance(e.get("leaguePoints"), (int, float))]
+        if lps:
+            out[key] = min(lps)
+    return out
+
+
+def apex_progress(tier: str | None, division: str | None, lp: int | None,
+                  cutoffs: dict[str, int] | None = None) -> dict[str, Any] | None:
+    """Distance en LP vers le prochain palier Apex (Master / Grandmaster / Challenger) ; None hors Diamond+."""
+    t = (tier or "").upper()
+    lp_val = max(0, int(lp or 0))
+    cuts = cutoffs or {}
+    if t == "DIAMOND":
+        d = _DIAMOND_DIV.get((division or "").upper(), 0)
+        needed = d * 100 + max(0, 100 - lp_val)
+        return {"target": "Master", "lp_needed": needed, "reached": needed == 0, "cutoff": None}
+    if t == "MASTER" and "gm" in cuts:
+        needed = max(0, cuts["gm"] - lp_val)
+        return {"target": "Grandmaster", "lp_needed": needed, "reached": needed == 0, "cutoff": cuts["gm"]}
+    if t == "GRANDMASTER" and "chall" in cuts:
+        needed = max(0, cuts["chall"] - lp_val)
+        return {"target": "Challenger", "lp_needed": needed, "reached": needed == 0, "cutoff": cuts["chall"]}
+    return None
+
+
+class ApexLoader:
+    """Cache mémoire (6 h) des seuils Grandmaster/Challenger par plateforme, actualisé en tâche de fond."""
+
+    def __init__(self, module: "LolModule"):
+        self.module = module
+        self.cache: dict[str, tuple[float, dict[str, int]]] = {}
+        self.tried: dict[str, float] = {}
+        self.locks: dict[str, asyncio.Lock] = {}
+        self.tasks: set[asyncio.Task] = set()
+
+    def can_try(self, platform: str, now: float) -> bool:
+        return now - self.tried.get(platform, -1e12) >= APEX_RETRY_AFTER
+
+    def is_stale(self, platform: str, now: float) -> bool:
+        hit = self.cache.get(platform)
+        return hit is None or now - hit[0] >= APEX_MAX_AGE
+
+    def cutoffs(self, platform: str, *, spawn: bool = True) -> dict[str, int]:
+        plat = logic.normalize_platform(platform)
+        now = logic.now_ts()
+        if spawn and self.is_stale(plat, now) and self.can_try(plat, now):
+            self.spawn(plat)
+        hit = self.cache.get(plat)
+        return dict(hit[1]) if hit else {}
+
+    async def load(self, platform: str) -> str:
+        plat = logic.normalize_platform(platform)
+        now = logic.now_ts()
+        if not self.is_stale(plat, now):
+            return "cached"
+        lock = self.locks.setdefault(plat, asyncio.Lock())
+        if lock.locked():
+            return "busy"
+        async with lock:
+            if not self.can_try(plat, now):
+                return "recent"
+            self.tried[plat] = now
+            try:
+                gm = await self.module.riot.apex_league("GRANDMASTER", plat, background=True, fresh=True)
+                ch = await self.module.riot.apex_league("CHALLENGER", plat, background=True, fresh=True)
+            except RiotError as exc:
+                return "nokey" if exc.__class__.__name__ in ("KeyMissing", "KeyRejected") else "error"
+            except Exception:
+                return "error"
+            self.cache[plat] = (logic.now_ts(), apex_cutoffs(gm, ch))
+            return "ok"
+
+    def spawn(self, platform: str) -> None:
+        async def run():
+            try:
+                await self.load(platform)
+            except Exception:
+                pass
+        try:
+            task = asyncio.get_running_loop().create_task(run())
+        except RuntimeError:
+            return
+        self.tasks.add(task)
+        task.add_done_callback(self.tasks.discard)
+
+
+def apex_loader(module: "LolModule") -> ApexLoader:
+    ld = getattr(module, "_apex_loader", None)
+    if ld is None:
+        ld = module._apex_loader = ApexLoader(module)
+    return ld

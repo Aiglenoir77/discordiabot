@@ -338,7 +338,7 @@ class OfflineDD:
 # --- données -------------------------------------------------------------------------------------
 async def seed(core, now: float | None = None) -> dict[str, int]:
     """Remplit la base de la démo (idempotent : réécrit les mêmes lignes)."""
-    from discordiabot.modules.lol import logic, riot_challenges
+    from discordiabot.modules.lol import logic, ranks, riot_challenges, status as lol_status
 
     now = now or time.time()
     lol = core.modules["lol"]
@@ -389,6 +389,8 @@ async def seed(core, now: float | None = None) -> dict[str, int]:
             {"cid": CHAMPIONS[c][0], "lvl": 7 - i, "pts": 90000 - i * 20000, "last": int(now) - i * 86400}
             for i, c in enumerate(POOLS[role][:3])
         ], now)
+    lol_status.loader(lol).cache[PLATFORM] = (now, None)
+    ranks.apex_loader(lol).cache[PLATFORM] = (now, {"gm": 320, "chall": 810})
     return {"membres": len(MEMBERS), "parties": len(matches), "ligue": ligue}
 
 

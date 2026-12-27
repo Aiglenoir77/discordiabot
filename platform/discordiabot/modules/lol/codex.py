@@ -221,8 +221,21 @@ def item_qs(state: dict[str, str], **change: str) -> str:
     return "?" + urlencode(pairs) if pairs else "?"
 
 
+def build_items_tips(td: Any, icon_fn: Any) -> dict[str, str]:
+    """Dictionnaire {i<id>: html} des infobulles d'objets pour chargement paresseux."""
+    items = getattr(td, "items", None) or {}
+    out: dict[str, str] = {}
+    for iid in items:
+        if not iid.isdigit():
+            continue
+        tip_html = tips.item_tip(td, iid, icon_fn)
+        if tip_html:
+            out[f"i{iid}"] = tip_html
+    return out
+
+
 def build_items_catalog(td: Any, rows: list[dict[str, Any]], site: Any, params: Any,
-                        bank: dict[str, str] | None = None) -> dict[str, Any]:
+                        bank: dict[str, str] | None = None, *, include_tips: bool = True) -> dict[str, Any]:
     """Catalogue d'objets filtrable et triable, avec statistiques communautaires."""
     st = parse_item_query(params)
     items = getattr(td, "items", None) or {}
@@ -262,7 +275,10 @@ def build_items_catalog(td: Any, rows: list[dict[str, Any]], site: Any, params: 
         icon = site.icon_cached("item", iid) if site is not None else None
         if icon is None and site is not None and len(missing_icons) < ICON_PRELOAD_CAP:
             missing_icons.append(("item", iid))
-        tip = matchview._item_tip(site, bank, td, iid) if (site is not None and td is not None) else ""
+        if include_tips:
+            tip = matchview._item_tip(site, bank, td, iid) if (site is not None and td is not None) else ""
+        else:
+            tip = f"i{iid}" if td is not None else ""
         stat_chips = [f"+{val} {lbl}" for lbl, val in tips.item_stats(it)[:3]]
         rows_out.append({
             "id": iid,

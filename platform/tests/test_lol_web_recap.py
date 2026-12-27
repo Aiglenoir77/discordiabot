@@ -520,5 +520,5 @@ def test_public_images_rendered(client_factory, monkeypatch):
         assert c.get("/public/lol/icone/splash/Ahri.png").status_code == 404
         assert c.get("/public/lol/icone/skin/Ahri.jpg").status_code == 404
         assert c.get("/public/lol/icone/splash/..%2F..%2Fmeta.jpg").status_code == 404
-        assert c.get("/public/lol/static/Cinzel.ttf").status_code == 200
+        assert c.get("/public/lol/static/Cinzel.woff2").status_code == 200
         assert c.get("/public/lol/static/..%2Fpublic.py").status_code == 404

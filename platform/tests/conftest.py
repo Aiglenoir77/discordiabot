@@ -20,6 +20,12 @@ from discordiabot.db import Database
 from discordiabot.web.app import create_app
 
 
+@pytest.fixture(autouse=True)
+def _isolate_dotenv(monkeypatch):
+    """Empêche les tests de charger platform/.env (isolation et confidentialité)."""
+    monkeypatch.setattr("discordiabot.config.load_dotenv", lambda *a, **kw: None)
+
+
 def make_settings(tmp_path: Path) -> Settings:
     return Settings(
         token=None, guild_id=800000000000002000, db_path=tmp_path / "test.db",

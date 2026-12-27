@@ -265,7 +265,7 @@ def render_github_markdown(lang: str = "fr", data: dict[str, Any] | None = None)
 
 
 def render_docs_markdown(lang: str = "fr", data: dict[str, Any] | None = None) -> str:
-    """Génère docs-site/fr/changelog.md ou docs-site/en/changelog.md pour Zensical."""
+    """Génère docs-site/src/content/docs/[en/]changelog.md pour Astro Starlight."""
     code = "en" if str(lang).startswith("en") else "fr"
     raw = data or load_raw()
     releases = raw.get("releases") or []
@@ -276,8 +276,6 @@ def render_docs_markdown(lang: str = "fr", data: dict[str, Any] | None = None) -
             "title: Nouveautés (Changelog)",
             "description: Historique détaillé des versions majeures, mineures et sous-mineures de DiscordiaBot.",
             "---",
-            "",
-            "# Journal des versions",
             "",
             "DiscordiaBot suit le versionnage sémantique (**SemVer**) : **Majeure** (`X.0.0`), **Mineure** (`X.Y.0`) et **Sous-mineure** (`X.Y.Z`).",
             "",
@@ -290,8 +288,6 @@ def render_docs_markdown(lang: str = "fr", data: dict[str, Any] | None = None) -
             "title: Changelog",
             "description: Detailed history of major, minor, and patch releases of DiscordiaBot.",
             "---",
-            "",
-            "# Changelog",
             "",
             "DiscordiaBot follows Semantic Versioning (**SemVer**): **Major** (`X.0.0`), **Minor** (`X.Y.0`), and **Patch** (`X.Y.Z`).",
             "",
@@ -310,10 +306,13 @@ def render_docs_markdown(lang: str = "fr", data: dict[str, Any] | None = None) -
         assert loc is not None
         lines.extend([
             "",
-            f"## v{loc['version']} · {loc['date']} {{#v{loc['version'].replace('.', '-')}}}",
+            f"<a id=\"v{loc['version'].replace('.', '-')}\"></a>",
             "",
-            f'!!! info "{loc["kind_label"]} : {loc["title"]}"',
-            f"    {loc['summary']}",
+            f"## v{loc['version']} · {loc['date']}",
+            "",
+            f":::note[{loc['kind_label']} : {loc['title']}]",
+            f"{loc['summary']}",
+            ":::",
             "",
         ])
         for grp in loc["groups"]:

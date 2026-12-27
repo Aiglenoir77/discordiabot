@@ -807,13 +807,26 @@ class Repo:
         if not row:
             return None
         try:
-            return {"rows": json.loads(row["data"]), "fetched_at": float(row["fetched_at"])}
+            parsed = json.loads(row["data"])
         except ValueError:
             return None
+        if isinstance(parsed, dict):
+            rows = parsed.get("rows") if isinstance(parsed.get("rows"), list) else []
+            return {
+                "rows": rows,
+                "score": parsed.get("score"),
+                "total_pts": parsed.get("total_pts"),
+                "total_champs": parsed.get("total_champs"),
+                "master_plus": parsed.get("master_plus"),
+                "fetched_at": float(row["fetched_at"]),
+            }
+        return {"rows": parsed if isinstance(parsed, list) else [], "fetched_at": float(row["fetched_at"])}
 
-    async def save_mastery(self, puuid: str, rows: list[dict[str, Any]], now: float) -> None:
+    async def save_mastery(self, puuid: str, rows: list[dict[str, Any]], now: float,
+                           *, meta: dict[str, Any] | None = None) -> None:
+        payload: Any = {"rows": rows, **meta} if meta else rows
         await self.db.execute("INSERT OR REPLACE INTO lol_mastery(puuid, data, fetched_at) VALUES (?,?,?)",
-                              (puuid, json.dumps(rows, separators=(",", ":"), default=str), now))
+                              (puuid, json.dumps(payload, separators=(",", ":"), default=str), now))
 
     async def mastery(self, puuid: str) -> dict[str, Any] | None:
         """Lecture publique des maîtrises : None pour un compte inconnu ou masqué (compte ou membre)."""

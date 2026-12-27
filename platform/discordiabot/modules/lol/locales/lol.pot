@@ -769,6 +769,10 @@ msgid ""
 msgstr ""
 
 #, python-format
+msgid "%(n)s pts"
+msgstr ""
+
+#, python-format
 msgid "%(n)s semaine parfaite"
 msgid_plural "%(n)s semaines parfaites"
 msgstr[0] ""
@@ -1922,6 +1926,9 @@ msgstr ""
 msgid "Ajouter la clé API Riot"
 msgstr ""
 
+msgid "All-in"
+msgstr ""
+
 msgid "Aller plus loin"
 msgstr ""
 
@@ -2868,6 +2875,9 @@ msgstr ""
 msgid "Beaucoup"
 msgstr ""
 
+msgid "Besoin de vision"
+msgstr ""
+
 msgid "Bien démarrer"
 msgstr ""
 
@@ -3156,6 +3166,10 @@ msgid "Cette semaine"
 msgstr ""
 
 msgid "Challenger"
+msgstr ""
+
+#, python-format
+msgid "Challenger %(lp)s LP"
 msgstr ""
 
 msgid "Champion"
@@ -3892,6 +3906,9 @@ msgstr ""
 msgid "DA/niveau"
 msgstr ""
 
+msgid "Danger"
+msgstr ""
+
 msgid "Dans la moyenne"
 msgstr ""
 
@@ -4414,6 +4431,9 @@ msgstr ""
 msgid "En bref"
 msgstr ""
 
+msgid "En chemin"
+msgstr ""
+
 msgid "En direct"
 msgstr ""
 
@@ -4433,6 +4453,9 @@ msgid "Enchaîner 3 victoires d'affilée."
 msgstr ""
 
 msgid "Enchaîner 5 victoires d'affilée."
+msgstr ""
+
+msgid "Ennemi manquant"
 msgstr ""
 
 msgid "Enregistrer"
@@ -4734,6 +4757,10 @@ msgstr ""
 msgid "Fusée"
 msgstr ""
 
+#, python-format
+msgid "GM %(lp)s LP"
+msgstr ""
+
 msgid "Gagnants"
 msgstr ""
 
@@ -5003,6 +5030,9 @@ msgid "Inactif depuis 30 jours"
 msgstr ""
 
 msgid "Inarrêtable"
+msgstr ""
+
+msgid "Incident majeur"
 msgstr ""
 
 msgid "Inclure objets spéciaux"
@@ -7413,6 +7443,9 @@ msgstr ""
 msgid "Personnelle"
 msgstr ""
 
+msgid "Perturbation"
+msgstr ""
+
 msgid "Petit effectif : une indication, pas une règle."
 msgstr ""
 
@@ -7458,7 +7491,14 @@ msgstr ""
 msgid "Pilier des customs"
 msgstr ""
 
+msgid "Ping d'ordre"
+msgstr ""
+
 msgid "Pings envoyés"
+msgstr ""
+
+#, python-format
+msgid "Pings par type (%(n)s au total)"
 msgstr ""
 
 #, python-format
@@ -7635,6 +7675,9 @@ msgstr ""
 msgid "Points bleus : victoires, rouges : défaites."
 msgstr ""
 
+msgid "Points cumulés"
+msgstr ""
+
 msgid "Points de ligue"
 msgstr ""
 
@@ -7720,6 +7763,9 @@ msgid "Pour le fun"
 msgstr ""
 
 msgid "Pourcentage moyen annoncé"
+msgstr ""
+
+msgid "Pousser"
 msgstr ""
 
 msgid "Premier"
@@ -7824,6 +7870,9 @@ msgid "Probabilité indisponible pour cette partie."
 msgstr ""
 
 msgid "Prochain départ"
+msgstr ""
+
+msgid "Prochain palier"
 msgstr ""
 
 #, python-format
@@ -8871,6 +8920,9 @@ msgstr ""
 msgid "Score moyen"
 msgstr ""
 
+msgid "Score total de maîtrise"
+msgstr ""
+
 msgid "Score total des défis Riot"
 msgstr ""
 
@@ -8990,6 +9042,13 @@ msgid "Serveur de jeu"
 msgstr ""
 
 msgid "Serveur introuvable."
+msgstr ""
+
+#, python-format
+msgid "Seuil %(tier)s atteint"
+msgstr ""
+
+msgid "Seuils :"
 msgstr ""
 
 msgid "Seul un match enregistré peut être annulé."
@@ -9862,10 +9921,16 @@ msgstr ""
 msgid "Vision de 50"
 msgstr ""
 
+msgid "Vision ennemie"
+msgstr ""
+
 #, python-format
 msgid ""
 "Vision moyenne de %(d)s/min dans vos victoires (%(games)s) contre %(d_2)s/min dans vos défaites "
 "(%(games_2)s)%(split)s : une vision %(side)s s'observe dans les victoires (corrélation, pas une cause)."
+msgstr ""
+
+msgid "Vision nettoyée"
 msgstr ""
 
 msgid "Vision/min"
@@ -11883,7 +11948,14 @@ msgstr ""
 msgid "· écart moyen %(valeur)s%(avg)s or"
 msgstr ""
 
+#, python-format
+msgid "À %(lp)s LP du %(tier)s"
+msgstr ""
+
 msgid "À TRAVAILLER"
+msgstr ""
+
+msgid "À l'aide"
 msgstr ""
 
 #, python-format

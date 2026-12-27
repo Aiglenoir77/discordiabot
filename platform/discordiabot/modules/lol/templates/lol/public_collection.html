@@ -187,10 +187,17 @@
 
 <section class="hx-panel cl-sec" id="maitrise">
   <h2>{{ _('Maîtrise des champions') }}</h2>
+  {% if mastery.score is not none or mastery.total_pts is not none %}
+  <div class="cl-qs" style="margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+    {% if mastery.score is not none %}<div><b>{{ mastery.score }}</b><span>{{ _('Score total de maîtrise') }}</span></div>{% endif %}
+    {% if mastery.total_pts is not none %}<div><b>{{ mastery.total_pts }}</b><span>{{ _('Points cumulés') }}</span></div>{% endif %}
+    {% if mastery.total_champs is not none %}<div><b>{{ mastery.total_champs }}</b><span>{{ _('Champions joués') }}</span></div>{% endif %}
+  </div>
+  {% endif %}
   {% if mastery.rows %}
-  <div style="overflow-x:auto"><table class="cl-ms"><thead><tr><th scope="col">{{ _('Champion') }}</th><th scope="col">{{ _('Niveau') }}</th><th scope="col" class="r">{{ _('Points') }}</th><th scope="col" class="r">{{ _('Dernière partie') }}</th></tr></thead>
+  <div style="overflow-x:auto"><table class="cl-ms"><thead><tr><th scope="col">{{ _('Champion') }}</th><th scope="col">{{ _('Niveau') }}</th><th scope="col" class="r">{{ _('Points') }}</th><th scope="col" class="r">{{ _('Prochain palier') }}</th><th scope="col" class="r">{{ _('Dernière partie') }}</th></tr></thead>
     <tbody>{% for r in mastery.rows %}<tr><th scope="row"><span style="display:inline-flex;align-items:center;gap:8px">{{ m.av(r.champ, 'sm round', true) }}{{ m.chlink(r.champ) }}</span></th>
-      <td><span class="num">{{ r.level }}</span></td><td class="num r">{{ r.points }}</td><td class="r">{{ r.last }}</td></tr>{% endfor %}</tbody></table></div>
+      <td><span class="num">{{ r.level }}</span></td><td class="num r">{{ r.points }}</td><td class="num r muted">{% if r.next_pts %}{{ _('%(n)s pts', n=r.next_pts) }}{% else %}—{% endif %}</td><td class="r">{{ r.last }}</td></tr>{% endfor %}</tbody></table></div>
   {% elif mastery.loaded %}<p class="muted" style="margin:0">{{ _('Aucune maîtrise de champion enregistrée pour ce compte.') }}</p>
   {% else %}<p class="muted" style="margin:0">{{ _('Maîtrise indisponible pour le moment : elle se charge en arrière-plan et apparaîtra à une prochaine visite.') }}</p>{% endif %}
 </section>

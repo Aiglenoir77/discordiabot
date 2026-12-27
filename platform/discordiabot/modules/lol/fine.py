@@ -29,7 +29,43 @@ CH_KEYS = (
     "survivedThreeImmobilizesInFight", "damageTakenOnTeamPercentage")
 #: champs de base ajoutés au format compact (en plus de ceux déjà conservés)
 BASE_EXTRA = ("totalTimeSpentDead", "longestTimeSpentLiving")
-MIN_CH = 10  # un ``challenges`` plus petit (mode sans défis) n'est pas une statistique fine
+MIN_CH = 10
+
+PING_SPECS = (
+    ("enemyMissingPings", lazy_gettext("Ennemi manquant")),
+    ("assistMePings", lazy_gettext("À l'aide")),
+    ("onMyWayPings", lazy_gettext("En chemin")),
+    ("dangerPings", lazy_gettext("Danger")),
+    ("needVisionPings", lazy_gettext("Besoin de vision")),
+    ("enemyVisionPings", lazy_gettext("Vision ennemie")),
+    ("visionClearedPings", lazy_gettext("Vision nettoyée")),
+    ("pushPings", lazy_gettext("Pousser")),
+    ("allInPings", lazy_gettext("All-in")),
+    ("commandPings", lazy_gettext("Ping d'ordre")),
+)
+PING_LABELS = dict(PING_SPECS)
+
+
+def compact_pings(p: dict[str, Any]) -> dict[str, int] | None:
+    """Compteurs de pings non nuls par type pour un participant match-v5."""
+    if not isinstance(p, dict):
+        return None
+    out: dict[str, int] = {}
+    for k, _lbl in PING_SPECS:
+        v = p.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and int(v) > 0:
+            out[k] = int(v)
+    return out or None
+
+
+def pings_breakdown(pg: Any) -> list[dict[str, Any]]:
+    """Détail trié des pings pour l'affichage web."""
+    if not isinstance(pg, dict):
+        return []
+    out = [{"key": k, "label": str(PING_LABELS[k]), "n": int(v)}
+           for k, v in pg.items() if k in PING_LABELS and isinstance(v, (int, float)) and int(v) > 0]
+    out.sort(key=lambda x: (-x["n"], x["label"]))
+    return out  # un ``challenges`` plus petit (mode sans défis) n'est pas une statistique fine
 
 
 def _round(v: Any) -> float | int | None:

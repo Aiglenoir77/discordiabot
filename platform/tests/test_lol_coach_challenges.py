@@ -340,7 +340,7 @@ async def test_ollama_resolution_refuse_les_adresses_publiques(monkeypatch):
 def test_compact_full_v4_whitelist_rounding_and_size():
     raw = _fine_raw()
     full = lol_detail.compact_full(raw)
-    assert lol_detail.FULL_VERSION == 4 and full["v"] == 4 and not lol_detail.needs_upgrade(full)
+    assert lol_detail.FULL_VERSION == 5 and full["v"] == 5 and not lol_detail.needs_upgrade(full)
     p = full["info"]["participants"][0]
     ch = p["ch"]
     assert ch["soloKills"] == 3 and ch["damagePerMinute"] == 812.5 and ch["killParticipation"] == 0.654
@@ -603,7 +603,8 @@ def test_profile_menu_header_and_fluid_navigation(client_factory, monkeypatch):
         assert 'aria-label="Sommaire de la page"' in a and "IntersectionObserver" in a
         assert PUUID_A not in a and "puuid" not in a.lower()
         # navigation fluide : script présent et marqueur ; les liens de filtre restent de vrais liens, le POST du coach aussi
-        assert "data-lx-fluid" in a and "__lxFluid" in a and "#lx-prog" in a and '<div id="lx-prog"' not in a
+        assert "data-lx-fluid" in a and "__lxFluid" in a and '<div id="lx-prog"' not in a
+        assert "#lx-prog" in c.get("/public/lol/static/public.css?v=1").text
         assert 'href="?n=20' in a or f'href="{base}/analyse?n=20' in a or "n=20" in a
         assert '.toLowerCase()!=="get"' in a  # les formulaires POST ne sont jamais interceptés
         assert c.get(base + "/analyse?n=20&ref=communaute").status_code == 200

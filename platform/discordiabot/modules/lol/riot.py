@@ -208,6 +208,8 @@ TTL_LIVE = 60
 TTL_ROTATION = 3600
 TTL_CLASH_TOURNAMENTS = 3 * 3600
 TTL_CLASH_PLAYER = 1800
+TTL_STATUS = 600
+TTL_APEX = 6 * 3600
 
 
 # --- HTTP partagé --------------------------------------------------------------------------------
@@ -357,6 +359,11 @@ class RiotClient:
         url = f"{host}/riot/account/v1/accounts/by-riot-id/{quote(game_name, safe='')}/{quote(tag_line, safe='')}"
         return await self._cached(("account", game_name.lower(), tag_line.lower(), host), TTL_ACCOUNT, url, **kw)
 
+    async def active_shard(self, puuid: str, platform: str, **kw) -> dict | None:
+        host = logic.region_host(platform, "account")
+        url = f"{host}/riot/account/v1/active-shards/by-game/lol/by-puuid/{quote(puuid, safe='')}"
+        return await self._cached(("shard", puuid, host), TTL_ACCOUNT, url, **kw)
+
     async def account_by_puuid(self, puuid: str, platform: str, **kw) -> dict | None:
         host = logic.region_host(platform, "account")
         url = f"{host}/riot/account/v1/accounts/by-puuid/{quote(puuid, safe='')}"
@@ -369,6 +376,25 @@ class RiotClient:
     async def league_entries(self, puuid: str, platform: str, **kw) -> list[dict]:
         url = f"{logic.platform_host(platform)}/lol/league/v4/entries/by-puuid/{quote(puuid, safe='')}"
         return await self._cached(("rank", puuid, platform), TTL_RANK, url, **kw) or []
+
+    async def all_masteries(self, puuid: str, platform: str, **kw) -> list[dict]:
+        url = (f"{logic.platform_host(platform)}/lol/champion-mastery/v4/champion-masteries/by-puuid/"
+               f"{quote(puuid, safe='')}")
+        return await self._cached(("mastery_all", puuid, platform), TTL_MASTERY, url, **kw) or []
+
+    async def mastery_score(self, puuid: str, platform: str, **kw) -> int | None:
+        url = (f"{logic.platform_host(platform)}/lol/champion-mastery/v4/scores/by-puuid/"
+               f"{quote(puuid, safe='')}")
+        val = await self._cached(("mastery_score", puuid, platform), TTL_MASTERY, url, **kw)
+        return int(val) if isinstance(val, (int, float)) and not isinstance(val, bool) else None
+
+    async def apex_league(self, tier: str, platform: str, queue: str = "RANKED_SOLO_5x5", **kw) -> dict | None:
+        ep = {"MASTER": "masterleagues", "GRANDMASTER": "grandmasterleagues",
+              "CHALLENGER": "challengerleagues"}.get(str(tier or "").upper())
+        if not ep:
+            return None
+        url = f"{logic.platform_host(platform)}/lol/league/v4/{ep}/by-queue/{quote(queue, safe='')}"
+        return await self._cached(("apex", ep, queue, platform), TTL_APEX, url, **kw)
 
     async def top_mastery(self, puuid: str, platform: str, count: int = 3, **kw) -> list[dict]:
         url = (f"{logic.platform_host(platform)}/lol/champion-mastery/v4/champion-masteries/by-puuid/"
@@ -411,6 +437,14 @@ class RiotClient:
 
     async def platform_status(self, platform: str) -> dict | None:
         return await self.get(f"{logic.platform_host(platform)}/lol/status/v4/platform-data")
+
+    async def platform_status_cached(self, platform: str, **kw) -> dict | None:
+        url = f"{logic.platform_host(platform)}/lol/status/v4/platform-data"
+        return await self._cached(("status", platform), TTL_STATUS, url, **kw)
+
+    async def challenge_percentiles(self, platform: str, **kw) -> dict[str, Any]:
+        url = f"{logic.platform_host(platform)}/lol/challenges/v1/challenges/percentiles"
+        return await self._cached(("chal_pct", platform), TTL_ROTATION, url, **kw) or {}
 
     async def challenge_configs(self, platform: str, **kw) -> list[dict]:
         url = f"{logic.platform_host(platform)}/lol/challenges/v1/challenges/config"

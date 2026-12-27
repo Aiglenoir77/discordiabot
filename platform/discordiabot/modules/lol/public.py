@@ -17,15 +17,16 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from fastapi import APIRouter, Query, Request
-from fastapi.responses import FileResponse, RedirectResponse, Response
+from fastapi.responses import JSONResponse, FileResponse, RedirectResponse, Response
 
 from discordiabot import changelog
 from discordiabot.web.deps import render
 
+from discordiabot import i18n
 from discordiabot.i18n import _, current_locale, lazy_gettext
 from .module import clean_public_url
 
-from . import analysis, analytics, assets, card, og, champai, champdata, champlist, champstats, coach, codex, builds as bl, community, detail, directory, elo, evenings, fine, heat, insights, lane, live, logic, mastery as mast, matchview, predictions, profile as prof, progress, radar, ranks, riot_challenges as rchal, season, soirees, statsview, tips, weekly
+from . import analysis, analytics, assets, card, og, champai, champdata, champlist, champstats, coach, codex, builds as bl, community, detail, directory, elo, evenings, fine, heat, insights, lane, live, logic, mastery as mast, matchview, predictions, profile as prof, progress, radar, ranks, riot_challenges as rchal, season, soirees, statsview, status as riot_status, tips, weekly
 
 if TYPE_CHECKING:
     from .module import LolModule
@@ -36,7 +37,7 @@ ICON_REV = "2"  # à incrémenter pour forcer les navigateurs à recharger les i
 ICON_KINDS = set(assets.KINDS)
 ICON_NAME = assets.NAME
 STATIC = Path(__file__).resolve().parent / "static"
-STATIC_FILES = {"Cinzel.ttf": "font/ttf", "OFL-Cinzel.txt": "text/plain; charset=utf-8"}
+STATIC_FILES = {"Cinzel.woff2": "font/woff2", "OFL-Cinzel.txt": "text/plain; charset=utf-8", "public.css": "text/css; charset=utf-8"}
 TIER_CLASS = {"IRON": "iron", "BRONZE": "bronze", "SILVER": "silver", "GOLD": "gold", "PLATINUM": "plat",
               "EMERALD": "emerald", "DIAMOND": "diamond", "MASTER": "master", "GRANDMASTER": "gm",
               "CHALLENGER": "chall"}
@@ -909,7 +910,10 @@ def build_public_router(module: "LolModule") -> APIRouter:
         games_n = len({g["match_id"] for g in site.games})
         home_desc = (_("%(len)s joueurs suivis, %(games_n)s parties analysées : classement, soirées et statistiques de %(guild)s sur League of Legends.", len=len(site.accounts), games_n=games_n, guild=guild)
                      if site.accounts else og.site_description(guild))
-        return page(request, site, "lol/public.html", "home", og={"title": f"{guild} · League of Legends", "description": home_desc}, trends=trends, last_evening=last_evening, week_brief=await _week_brief(site), comm=_community_stats(site), hero=hero, hero_champ=champs[0]["champ"] if champs else None, enabled=await module.is_enabled(),
+        plat = logic.normalize_platform(site.cfg.get("platform"))
+        riot_notices = riot_status.loader(module).notices(plat, current_locale())
+        apex_cuts = ranks.apex_loader(module).cutoffs(plat)
+        return page(request, site, "lol/public.html", "home", og={"title": f"{guild} · League of Legends", "description": home_desc}, trends=trends, last_evening=last_evening, week_brief=await _week_brief(site), comm=_community_stats(site), hero=hero, hero_champ=champs[0]["champ"] if champs else None, enabled=await module.is_enabled(), riot_notices=riot_notices, apex_cutoffs=apex_cuts,
                     total=len(site.accounts), games_total=len({g["match_id"] for g in site.games}),
                     games_7d=len({g["match_id"] for g in site.games if g["s"]["end_ts"] >= site.now - 7 * 86400}),
                     ranked=ranked, unranked=unranked, records=_records(site), feats=await _feats(site, None, 6),
@@ -1034,7 +1038,9 @@ def build_public_router(module: "LolModule") -> APIRouter:
             tips.of(module.dd).schedule_refresh()  # infobulles de champions : tâche de fond, jamais bloquant
         except Exception:  # noqa: BLE001
             pass
-        return page(request, site, "lol/public_live.html", "live", live=data, og=False)
+        plat = logic.normalize_platform(site.cfg.get("platform"))
+        riot_notices = riot_status.loader(module).notices(plat, current_locale())
+        return page(request, site, "lol/public_live.html", "live", live=data, riot_notices=riot_notices, og=False)
 
     @router.get("/live/fragment")
     async def live_fragment(request: Request):
@@ -1313,6 +1319,20 @@ def build_public_router(module: "LolModule") -> APIRouter:
         return Response(json.dumps(coach.poll_payload(v), default=str), media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
+    @router.get("/objets/tips.json")
+    async def items_tips_json():
+        td = tips.of(module.dd)
+        ver = getattr(module.dd, "version", "") or "1"
+        loc = i18n.current_locale()
+        cache = getattr(module, "_items_tips_cache", None)
+        key = (ver, loc, len(getattr(td, "items", None) or {}))
+        if cache and cache[0] == key:
+            payload = cache[1]
+        else:
+            payload = codex.build_items_tips(td, lambda kind, name: f"{BASE}/icone/{kind}/{name}.{assets.KINDS.get(kind, "png")}?v={ICON_REV}")
+            module._items_tips_cache = (key, payload)
+        return JSONResponse(payload, headers={"Cache-Control": "public, max-age=86400"})
+
     @router.get("/objets")
     async def items_page(request: Request):
         site = await Site(module).load()
@@ -1322,7 +1342,9 @@ def build_public_router(module: "LolModule") -> APIRouter:
         except Exception:  # noqa: BLE001
             pass
         rows = await site.rows()
-        view = codex.build_items_catalog(td, rows, site, request.query_params)
+        view = codex.build_items_catalog(td, rows, site, request.query_params, include_tips=False)
+        ver = getattr(module.dd, "version", "") or "1"
+        view["tip_src"] = f"{BASE}/objets/tips.json?v={ver}-{i18n.current_locale()}"
         guild = _guild_name(module)
         desc = _("%(n)s objets de League of Legends : statistiques, recettes et taux de victoire de %(guild)s.",
                  n=view["total_catalog"] or len(view["items"]), guild=guild)
@@ -1503,7 +1525,12 @@ def build_public_router(module: "LolModule") -> APIRouter:
             selected=selected, an=analysis, season_n=_season_n(site, uid, sel_puuid),
             solo={"label": logic.format_rank(r.get("solo_tier"), r.get("solo_division")), "lp": r.get("solo_lp"),
                   "record": _("%(wins)s V · %(losses)s D", wins=r.get("solo_wins") or 0, losses=r.get("solo_losses") or 0),
-                  "winrate": logic.winrate(r.get("solo_wins"), r.get("solo_losses")), "tier": r.get("solo_tier")},
+                  "winrate": logic.winrate(r.get("solo_wins"), r.get("solo_losses")), "tier": r.get("solo_tier"),
+                  "apex": ranks.apex_progress(
+                      r.get("solo_tier"), r.get("solo_division"), r.get("solo_lp"),
+                      ranks.apex_loader(module).cutoffs(r.get("platform") or site.cfg.get("platform"),
+                                                        spawn=str(r.get("solo_tier") or "").upper() in ("MASTER", "GRANDMASTER"))
+                  )},
             flex={"label": logic.format_rank(r.get("flex_tier"), r.get("flex_division")), "lp": r.get("flex_lp"),
                   "record": _("%(wins)s V · %(losses)s D", wins=r.get("flex_wins") or 0, losses=r.get("flex_losses") or 0),
                   "winrate": logic.winrate(r.get("flex_wins"), r.get("flex_losses")), "tier": r.get("flex_tier")},
@@ -1547,9 +1574,19 @@ def build_public_router(module: "LolModule") -> APIRouter:
         rows = []
         for r in (cached or {}).get("rows") or []:
             champ = site.champ({"champion_id": r["cid"], "champion": ""}, bank)
+            nxt = r.get("next")
             rows.append({"champ": champ, "level": r["lvl"], "points": logic.fmt_num(r["pts"]).replace(",", " "),
+                         "next_pts": logic.fmt_num(nxt).replace(",", " ") if nxt else None,
                          "last": logic.ago(r["last"], site.now) if r.get("last") else "n/d"})
-        return {"rows": rows, "loaded": cached is not None}
+        score = (cached or {}).get("score")
+        total_pts = (cached or {}).get("total_pts")
+        total_champs = (cached or {}).get("total_champs")
+        return {
+            "rows": rows, "loaded": cached is not None,
+            "score": logic.fmt_num(score).replace(",", " ") if score is not None else None,
+            "total_pts": logic.fmt_num(total_pts).replace(",", " ") if total_pts is not None else None,
+            "total_champs": total_champs,
+        }
 
     def _analysis_target(site: Site, slug: str, compte: str):
         """(uid, compte, slugs des comptes, compte choisi) ou None : membre inconnu, masqué ou fiches coupées."""
@@ -2191,10 +2228,10 @@ def build_public_router(module: "LolModule") -> APIRouter:
         return FileResponse(path, media_type=assets.MEDIA[ext], headers={"Cache-Control": "public, max-age=86400"})
 
     @router.get("/static/{filename}")
-    async def static(filename: str):
+    async def static(request: Request, filename: str):
         if filename not in STATIC_FILES or not (STATIC / filename).is_file():
             return Response(status_code=404)
-        return FileResponse(STATIC / filename, media_type=STATIC_FILES[filename],
-                            headers={"Cache-Control": "public, max-age=2592000"})
+        cc = "public, max-age=2592000, immutable" if (request.query_params.get("v") or filename.endswith(".woff2")) else "public, max-age=2592000"
+        return FileResponse(STATIC / filename, media_type=STATIC_FILES[filename], headers={"Cache-Control": cc})
 
     return router
