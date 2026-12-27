@@ -136,9 +136,6 @@ msgstr "Add at least one ticket category."
 msgid "Ajouter un membre"
 msgstr "Add a member"
 
-msgid "Ajouter un membre à ce ticket (staff)"
-msgstr "Add a member to this ticket (staff)"
-
 msgid "Ajouter une catégorie"
 msgstr "Add a category"
 
@@ -341,9 +338,6 @@ msgstr "Close the ticket first."
 msgid "Fermer"
 msgstr "Close"
 
-msgid "Fermer ce ticket (transcription puis suppression du salon)"
-msgstr "Close this ticket (transcript, then channel deletion)"
-
 msgid "Fermer ce ticket ? Le salon sera supprimé ou archivé."
 msgstr "Close this ticket? The channel will be deleted or archived."
 
@@ -373,9 +367,6 @@ msgstr "Filter tickets"
 
 msgid "Go"
 msgstr "GB"
-
-msgid "Gérer le ticket de support de ce salon"
-msgstr "Manage this channel's support ticket"
 
 msgid "Gérer les permissions"
 msgstr "Manage Permissions"
@@ -480,14 +471,8 @@ msgstr "Limits to avoid duplicates and ticket spam."
 msgid "Lire l'historique"
 msgstr "Read Message History"
 
-msgid "Membre à ajouter"
-msgstr "Member to add"
-
 msgid "Membre à ajouter au ticket"
 msgstr "Member to add to the ticket"
-
-msgid "Membre à retirer"
-msgstr "Member to remove"
 
 msgid "Mentionner les rôles staff à l'ouverture"
 msgstr "Mention the staff roles on opening"
@@ -521,9 +506,6 @@ msgstr "Channel name template"
 
 msgid "Monter"
 msgstr "Move up"
-
-msgid "Nouveau nom du salon"
-msgstr "New channel name"
 
 msgid "Nouveau panneau"
 msgstr "New panel"
@@ -663,20 +645,11 @@ msgstr "Reason (optional)"
 msgid "Raison de la fermeture"
 msgstr "Closing reason"
 
-msgid "Raison de la fermeture (facultatif)"
-msgstr "Closing reason (optional)"
-
 msgid "Recherche"
 msgstr "Search"
 
 msgid "Renommage refusé par Discord."
 msgstr "Rename refused by Discord."
-
-msgid "Renommer le salon de ce ticket (staff)"
-msgstr "Rename this ticket's channel (staff)"
-
-msgid "Retirer un membre de ce ticket (staff)"
-msgstr "Remove a member from this ticket (staff)"
 
 msgid "Réglages"
 msgstr "Settings"
@@ -900,9 +873,6 @@ msgstr "See all tickets"
 msgid "affiche tous les tickets"
 msgstr "show all tickets"
 
-msgid "ajouter"
-msgstr "add"
-
 msgid "envoi dans le salon des transcriptions impossible"
 msgstr "sending to the transcripts channel failed"
 
@@ -912,9 +882,6 @@ msgstr "and"
 msgid "existante"
 msgstr "existing"
 
-msgid "fermer"
-msgstr "close"
-
 msgid "fermé"
 msgstr "closed"
 
@@ -923,12 +890,6 @@ msgstr "file"
 
 msgid "inactif"
 msgstr "inactive"
-
-msgid "membre"
-msgstr "member"
-
-msgid "nom"
-msgstr "name"
 
 msgid "non publié"
 msgstr "not published"
@@ -948,15 +909,6 @@ msgstr "claimed by %(name)s"
 
 msgid "publié"
 msgstr "published"
-
-msgid "raison"
-msgstr "reason"
-
-msgid "renommer"
-msgstr "rename"
-
-msgid "retirer"
-msgstr "remove"
 
 msgid "salon"
 msgstr "channel"

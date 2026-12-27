@@ -421,7 +421,7 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
         for r in await self.repo.accounts(user_id):
             if (r.get("game_name") or "").lower() == name.lower() and (r.get("tag_line") or "").lower() == tag.lower():
                 return r
-        raise LinkError(_("« %(name)s#%(tag)s » n'est pas un de tes comptes liés (voir `/lol comptes`).", name=name, tag=tag))
+        raise LinkError(_("« %(name)s#%(tag)s » n'est pas un de tes comptes liés (voir `/lol profil`).", name=name, tag=tag))
 
     async def unlink(self, user_id: Any, *, member: Any = None, by: str = "", puuid: str | None = None) -> bool:
         """Retire un compte (puuid) ou, sans puuid, tous les comptes du membre.

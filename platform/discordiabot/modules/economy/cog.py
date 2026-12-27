@@ -15,7 +15,7 @@ from discordiabot.i18n import _
 
 from . import logic
 from .module import EconomyError, member_name
-from .views import (COLOR, LOSE, NEUTRAL, WIN, blackjack_embed, blackjack_view, duel_view, quiz_embed, quiz_view,
+from .views import (EcoHubView, COLOR, LOSE, NEUTRAL, WIN, blackjack_embed, blackjack_view, duel_view, quiz_embed, quiz_view,
                     shop_embed, shop_view)
 
 if TYPE_CHECKING:
@@ -133,11 +133,36 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
         except Exception:
             log.info("Identifiant du message de la partie %s introuvable", game_id)
 
-    # --- portefeuille -----------------------------------------------------------------------
-    @app_commands.command(name=locale_str("solde"), description=locale_str("Affiche ton solde (ou celui d'un membre)."))
+    # --- commande unique /eco ---------------------------------------------------------------
+    @app_commands.command(name=locale_str("eco"),
+                          description=locale_str("Ton portefeuille, récompenses, boutique et mini-jeux"))
     @app_commands.describe(membre=locale_str("Membre à afficher (toi par défaut)"))
     @app_commands.rename(membre=locale_str("membre"))
     @app_commands.guild_only()
+    async def eco(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
+        if not await self._guard(interaction):
+            return
+        member = membre or interaction.user
+        cfg = await self._cfg()
+        w = await self.module.repo.wallet(member.id)
+        rank = await self.module.repo.rank(member.id)
+        with self.module.member_locale(interaction):
+            embed = discord.Embed(title=_("%(symbol)s Portefeuille de %(name)s", symbol=cfg["currency_symbol"],
+                                          name=member_name(member)), color=COLOR,
+                                  description=f"**{logic.money(w['balance'] if w else 0, cfg)}**")
+            if rank:
+                embed.add_field(name=_("Classement"), value=f"#{rank}")
+            if w and int(w["daily_streak"]):
+                embed.add_field(name=_("Série quotidienne"), value=_("%(n)s j", n=w["daily_streak"]))
+            if w:
+                embed.add_field(name=_("Gagné au total"), value=logic.money(w["earned"], cfg))
+            view = EcoHubView(self, interaction.user.id) if member.id == interaction.user.id else None
+        kwargs = {"embed": embed}
+        if view is not None:
+            kwargs["view"] = view
+        await self._reply(interaction, **kwargs)
+
+    # --- portefeuille -----------------------------------------------------------------------
     async def solde(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -157,10 +182,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
                 embed.add_field(name=_("Gagné au total"), value=logic.money(w["earned"], cfg))
         await self._reply(interaction, embed=embed)
 
-    @app_commands.command(name=locale_str("payer"), description=locale_str("Envoie des pièces à un membre."))
-    @app_commands.describe(membre=locale_str("Destinataire"), montant=locale_str("Montant à envoyer"))
-    @app_commands.rename(membre=locale_str("membre"), montant=locale_str("montant"))
-    @app_commands.guild_only()
     async def payer(self, interaction: discord.Interaction, membre: discord.Member,
                     montant: app_commands.Range[int, 1, MAX]) -> None:
         if not await self._guard(interaction):
@@ -181,8 +202,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
         await self._reply(interaction, text, ephemeral=False,
                           allowed_mentions=discord.AllowedMentions(users=[membre]))
 
-    @app_commands.command(name=locale_str("classement-coins"), description=locale_str("Les 10 membres les plus riches."))
-    @app_commands.guild_only()
     async def classement(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -196,8 +215,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
                                   description="\n".join(lines) or _("Personne n'a encore de pièces."))
         await self._reply(interaction, embed=embed, ephemeral=False)
 
-    @app_commands.command(name=locale_str("daily"), description=locale_str("Récupère ta récompense quotidienne (bonus de série)."))
-    @app_commands.guild_only()
     async def daily(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -223,8 +240,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
                 text += "\n" + _("Ta série précédente a été remise à zéro : un jour a été manqué.")
         await self._reply(interaction, text, ephemeral=False)
 
-    @app_commands.command(name=locale_str("work"), description=locale_str("Travaille pour gagner des pièces."))
-    @app_commands.guild_only()
     async def work(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -239,8 +254,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
         await self._reply(interaction, text, ephemeral=False)
 
     # --- boutique ---------------------------------------------------------------------------
-    @app_commands.command(name=locale_str("boutique"), description=locale_str("Ouvre la boutique du serveur."))
-    @app_commands.guild_only()
     async def boutique(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -255,8 +268,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
         kwargs = {"view": view} if view else {}
         await self._reply(interaction, embed=embed, **kwargs)
 
-    @app_commands.command(name=locale_str("inventaire"), description=locale_str("Tes achats en cours."))
-    @app_commands.guild_only()
     async def inventaire(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -270,16 +281,11 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
                 exp = _(" · expire <t:%(ts)s:R>", ts=int(p["expires_at"])) if p["expires_at"] else ""
                 lines.append(f"• **{p['item_name']}** ({kind}){exp}")
             embed = discord.Embed(title=_("🎒 Inventaire"), color=COLOR,
-                                  description="\n".join(lines) or _("Rien pour l'instant : jette un œil à /boutique."))
+                                  description="\n".join(lines) or _("Rien pour l'instant : ouvre la boutique depuis `/eco`."))
             embed.set_footer(text=_("Solde : %(balance)s %(currency)s", balance=balance, currency=cfg["currency_name"]))
         await self._reply(interaction, embed=embed)
 
     # --- mini-jeux -----------------------------------------------------------------------------
-    @app_commands.command(name=locale_str("pile-ou-face"), description=locale_str("Mise sur pile ou face."))
-    @app_commands.describe(mise=locale_str("Montant misé"), choix=locale_str("Pile ou face"))
-    @app_commands.rename(mise=locale_str("mise"), choix=locale_str("choix"))
-    @app_commands.choices(choix=COIN_CHOICES)
-    @app_commands.guild_only()
     async def pile_ou_face(self, interaction: discord.Interaction, mise: app_commands.Range[int, 1, MAX],
                            choix: app_commands.Choice[str]) -> None:
         if not await self._guard(interaction):
@@ -301,10 +307,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
                                     currency=cfg["currency_name"]))
         await self._reply(interaction, embed=embed, ephemeral=False)
 
-    @app_commands.command(name=locale_str("des"), description=locale_str("Lance deux dés contre le bot : le plus haut total gagne."))
-    @app_commands.describe(mise=locale_str("Montant misé"))
-    @app_commands.rename(mise=locale_str("mise"))
-    @app_commands.guild_only()
     async def des(self, interaction: discord.Interaction, mise: app_commands.Range[int, 1, MAX]) -> None:
         if not await self._guard(interaction):
             return
@@ -328,10 +330,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
                                     currency=cfg["currency_name"]))
         await self._reply(interaction, embed=embed, ephemeral=False)
 
-    @app_commands.command(name=locale_str("machine-a-sous"), description=locale_str("Tente ta chance à la machine à sous."))
-    @app_commands.describe(mise=locale_str("Montant misé"))
-    @app_commands.rename(mise=locale_str("mise"))
-    @app_commands.guild_only()
     async def machine_a_sous(self, interaction: discord.Interaction, mise: app_commands.Range[int, 1, MAX]) -> None:
         if not await self._guard(interaction):
             return
@@ -370,10 +368,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
         except discord.HTTPException:
             pass
 
-    @app_commands.command(name=locale_str("blackjack"), description=locale_str("Une main de blackjack contre le croupier."))
-    @app_commands.describe(mise=locale_str("Montant misé"))
-    @app_commands.rename(mise=locale_str("mise"))
-    @app_commands.guild_only()
     async def blackjack(self, interaction: discord.Interaction, mise: app_commands.Range[int, 1, MAX]) -> None:
         if not await self._guard(interaction):
             return
@@ -393,10 +387,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
         else:
             await self._reply(interaction, embed=embed, ephemeral=False)
 
-    @app_commands.command(name=locale_str("duel"), description=locale_str("Défie un membre : le gagnant empoche les deux mises."))
-    @app_commands.describe(membre=locale_str("Membre défié"), mise=locale_str("Mise de chacun"))
-    @app_commands.rename(membre=locale_str("membre"), mise=locale_str("mise"))
-    @app_commands.guild_only()
     async def duel(self, interaction: discord.Interaction, membre: discord.Member,
                    mise: app_commands.Range[int, 1, MAX]) -> None:
         if not await self._guard(interaction):
@@ -417,9 +407,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
                           allowed_mentions=discord.AllowedMentions(users=[membre]))
         await self._store_message(interaction, gid)
 
-    @app_commands.command(name=locale_str("defi-du-jour"),
-                          description=locale_str("La question gaming du jour : une seule réponse par membre."))
-    @app_commands.guild_only()
     async def defi_du_jour(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -438,13 +425,6 @@ class EconomyCog(commands.Cog, name="Économie"):  # i18n: ok (nom technique du 
         await self._reply(interaction, embed=embed, view=view, ephemeral=False)
 
     # --- administration ------------------------------------------------------------------------
-    @app_commands.command(name=locale_str("coins"), description=locale_str("Donne, retire ou définit le solde d'un membre."))
-    @app_commands.describe(action=locale_str("Opération"), membre=locale_str("Membre concerné"),
-                           montant=locale_str("Montant"))
-    @app_commands.rename(action=locale_str("action"), membre=locale_str("membre"), montant=locale_str("montant"))
-    @app_commands.choices(action=ADMIN_ACTIONS)
-    @app_commands.default_permissions(manage_guild=True)
-    @app_commands.guild_only()
     async def coins(self, interaction: discord.Interaction, action: app_commands.Choice[str], membre: discord.Member,
                     montant: app_commands.Range[int, 0, MAX]) -> None:
         if not await self._guard(interaction):

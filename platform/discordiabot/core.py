@@ -55,7 +55,12 @@ class RBot(commands.Bot):
             from discordiabot.privacy import PrivacyCog
             await self.add_cog(PrivacyCog(self.core))
         except Exception:
-            log.exception("commande /donnees ignorée")
+            log.exception("cog confidentialité ignoré")
+        try:
+            from discordiabot.profile_cog import ProfileCog
+            await self.add_cog(ProfileCog(self.core))
+        except Exception:
+            log.exception("commande /profil ignorée")
         await self.tree.set_translator(i18n.make_command_translator())
         guild = discord.Object(id=self.core.settings.guild_id)
         self.tree.copy_global_to(guild=guild)

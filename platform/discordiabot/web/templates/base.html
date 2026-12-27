@@ -18,7 +18,7 @@
 </nav>
 {% endmacro %}
 {% if request.session.get('auth') and not bare %}
-{% macro legal() %}<div class="legal">{% if source_url %}<a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ _("Code source (AGPL-3.0)") }}</a>{% endif %}<span>{{ _("Projet communautaire indépendant, non affilié à Discord, Riot Games ou à tout autre éditeur cité.") }}</span></div>{% endmacro %}
+{% macro legal() %}<div class="legal"><a href="/changelog">v{{ app_version }} · {{ _("Nouveautés") }}</a>{% if source_url %}<a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ _("Code source (AGPL-3.0)") }}</a>{% endif %}<span>{{ _("Projet communautaire indépendant, non affilié à Discord, Riot Games ou à tout autre éditeur cité.") }}</span></div>{% endmacro %}
 {% macro nav_link(href, glyph, title, act, n=0) %}<a href="{{ href }}" class="{{ 'active' if act }}" {% if act %}aria-current="page"{% endif %}><span class="ico" aria-hidden="true">{{ glyph }}</span><span class="lbl ghost-text"><span>{{ title }}</span><span aria-hidden="true">{{ title }}</span></span>{% if n %}<span class="n" role="img" aria-label="{{ ngettext('%(num)s point à traiter', '%(num)s points à traiter', n) }}">{{ n }}</span>{% endif %}</a>{% endmacro %}
 <div class="layout">
   <aside class="sidebar">

@@ -92,14 +92,14 @@ async def test_reponse_privee_dans_la_langue_du_membre(core):
     cog = BirthdaysCog(core.modules["birthdays"])
     choice = app_commands.Choice(name="mars", value=3)
     en = _inter(discord.Locale.american_english)
-    await cog.definir.callback(cog, en, 15, choice, 1990)
+    await cog.definir(en, 15, choice, 1990)
     assert "March 15, 1990" in en.response.send_message.await_args.args[0]
     fr = _inter(None)  # pas de langue client : langue du serveur
-    await cog.definir.callback(cog, fr, 15, choice, 1990)
+    await cog.definir(fr, 15, choice, 1990)
     assert "15 mars 1990" in fr.response.send_message.await_args.args[0]
     core.locale = "en"
     srv = _inter(None)
-    await cog.supprimer.callback(cog, srv, )
+    await cog.supprimer(srv, )
     assert "deleted" in srv.response.send_message.await_args.args[0]
 
 
@@ -113,13 +113,9 @@ def test_commandes_slash_traduites():
                                   ctx(location=getattr(loc, kind), data=None))
 
     import asyncio
-    from discordiabot.modules import birthdays  # noqa: F401  (enregistre le domaine à l'import du module)
-    from discordiabot.modules.birthdays import __file__ as init_file
-    i18n.register_domain("birthdays", Path(init_file).parent / "locales")
-    assert asyncio.run(t("anniversaire", "command_name")) == "birthday"
-    assert asyncio.run(t("définir", "command_name")) == "set"
-    assert asyncio.run(t("Enregistrer ta date d'anniversaire", "command_description")) == "Save your birthday"
-    assert asyncio.run(t("mars", "choice_name")) == "March"
+    assert asyncio.run(t("profil", "command_name")) == "profile"
+    assert asyncio.run(t("membre", "parameter_name")) == "member"
+    assert asyncio.run(t("Ton profil sur le serveur (niveau, anniversaire, données)", "command_description")) == "Your server profile (level, birthday, data)"
 
 
 @pytest.mark.parametrize("path,fr_marker,en_marker", [

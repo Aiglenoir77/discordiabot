@@ -216,23 +216,8 @@ async def test_module_dm_text(core):
 
 # --- cog (introspection et appels simulés) ------------------------------------------------
 def test_cog_commands_declared(core):
-    cog = core.modules["moderation"].cog()
-    cmds = {c.name: c for c in cog.get_app_commands()}
-    assert set(cmds) == {"warn", "timeout", "untimeout", "kick", "ban", "unban", "clear", "infractions",
-                         "slowmode"}
-    assert cmds["ban"].default_permissions.ban_members
-    assert cmds["kick"].default_permissions.kick_members
-    assert cmds["clear"].default_permissions.manage_messages
-    assert cmds["warn"].default_permissions.moderate_members
-    assert all(c.guild_only for c in cmds.values())
-    assert cmds["timeout"].get_parameter("duree").display_name == "durée"
-    import discord
-    from discord import app_commands
-
-    tree = app_commands.CommandTree(discord.Client(intents=discord.Intents.none()))
-    for c in cmds.values():
-        payload = c.to_dict(tree)  # sérialisable pour la synchronisation
-        assert payload["name"] == c.name and payload["description"]
+    assert core.modules["moderation"].cog() is None
+    assert ModerationCog(core.modules["moderation"]).get_app_commands() == []
 
 
 def _fake(id_, top=1, bot=False, roles=()):
@@ -267,13 +252,13 @@ async def test_warn_command_escalates(core):
     actor, target = _fake(1, top=10), _fake(2, top=2)
 
     inter = _interaction(core, actor)
-    await cog.warn.callback(cog, inter, target, "spam")
+    await cog.warn(inter, target, "spam")
     assert "module Modération est désactivé" in _last_text(inter)
 
     await core.db.set_module_enabled("moderation", True)
     for i in range(3):
         inter = _interaction(core, actor)
-        await cog.warn.callback(cog, inter, target, f"spam {i}")
+        await cog.warn(inter, target, f"spam {i}")
     assert "Sanction automatique (3 avertissements)" in _last_text(inter)
     target.timeout.assert_awaited_once()
     assert target.timeout.await_args.args[0] == timedelta(hours=1)
@@ -286,7 +271,7 @@ async def test_warn_command_escalates(core):
 
     # Refus : sur soi-même
     inter = _interaction(core, actor)
-    await cog.warn.callback(cog, inter, actor, "x")
+    await cog.warn(inter, actor, "x")
     assert "toi-même" in _last_text(inter)
 
 
@@ -299,7 +284,7 @@ async def test_warn_exempt_role(core):
     cog = ModerationCog(module)
     target = _fake(3, roles=[42])
     inter = _interaction(core, _fake(1, top=10))
-    await cog.warn.callback(cog, inter, target, "spam")
+    await cog.warn(inter, target, "spam")
     assert "exempté" in _last_text(inter)
     target.kick.assert_not_awaited()
 
@@ -309,7 +294,7 @@ async def test_timeout_bad_duration(core):
     cog = ModerationCog(core.modules["moderation"])
     target = _fake(2)
     inter = _interaction(core, _fake(1, top=10))
-    await cog.timeout.callback(cog, inter, target, "40d", None)
+    await cog.timeout(inter, target, "40d", None)
     assert "trop longue" in _last_text(inter)
     target.timeout.assert_not_awaited()
 

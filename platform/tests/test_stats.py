@@ -324,7 +324,7 @@ async def test_stats_command(core):
     module = core.modules["stats"]
     cog = StatsCog(module)
     inter = _interaction()
-    await cog.stats.callback(cog, inter)
+    await cog.stats(inter)
     assert "désactivé" in inter.response.send_message.await_args.args[0]
 
     await _enable(core)
@@ -334,7 +334,7 @@ async def test_stats_command(core):
     await core.db.execute("INSERT INTO stats_members_daily VALUES (?, 2, 1, 16)", (today,))
     module.record_message(11, 3)  # encore dans le tampon : doit être compté
     inter = _interaction()
-    await cog.stats.callback(cog, inter)
+    await cog.stats(inter)
     embed = inter.response.send_message.await_args.kwargs["embed"]
     fields = {f.name: f.value for f in embed.fields}
     assert fields["💬 Messages"] == "6"

@@ -27,7 +27,6 @@ ROLE_CHOICES = [app_commands.Choice(name=locale_str(logic.POSITIONS[r]), value=r
 class LolCog(commands.Cog, name="League of Legends"):
     lol = app_commands.Group(name="lol", description=locale_str("League of Legends : profils, parties, classement, équipes"),
                              guild_only=True)
-    custom = app_commands.Group(name="custom", description=locale_str("Ligue interne : parties personnalisées 5v5"), parent=lol)
 
     def __init__(self, module: "LolModule"):
         self.module = module
@@ -91,9 +90,6 @@ class LolCog(commands.Cog, name="League of Legends"):
                 out.append(app_commands.Choice(name=text[:100], value=rid[:100]))
         return out[:25]
 
-    @lol.command(name="lier", description=locale_str("Lier un compte Riot (Nom#TAG) à ton profil Discord (jusqu'à 5)"))
-    @app_commands.describe(riot_id=locale_str("Ton Riot ID, par exemple Caps#EUW"),
-                           etiquette=locale_str("Étiquette facultative du compte, par exemple smurf"))
     async def lier(self, interaction: discord.Interaction, riot_id: str, etiquette: str | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -106,12 +102,10 @@ class LolCog(commands.Cog, name="League of Legends"):
             return
         rank = logic.format_rank(row.get("solo_tier"), row.get("solo_division"), row.get("solo_lp"), emoji=True)
         n = await self.module.repo.count_accounts(interaction.user.id)
-        extra = "" if row.get("is_main") else _("\nCompte n° %(n)s ajouté : `/lol principal` pour le rendre principal.", n=n)
+        extra = "" if row.get("is_main") else _("\nCompte n° %(n)s ajouté : tu peux le passer en principal depuis `/lol profil`.", n=n)
         await self._reply(interaction,
-                          _("✅ Compte **%(format_riot_id)s** lié (niveau %(v)s, solo : %(rank)s).%(extra)s\nLes récaps de tes parties sont **actifs** par défaut ; pour les couper : `/lol notifications activer:False`.", format_riot_id=logic.format_riot_id(row['game_name'], row['tag_line']), v=row.get('summoner_level') or '?', rank=rank, extra=extra))
+                          _("✅ Compte **%(format_riot_id)s** lié (niveau %(v)s, solo : %(rank)s).%(extra)s\nLes récaps de tes parties sont **actifs** par défaut ; modifiables depuis `/lol profil`.", format_riot_id=logic.format_riot_id(row['game_name'], row['tag_line']), v=row.get('summoner_level') or '?', rank=rank, extra=extra))
 
-    @lol.command(name="principal", description=locale_str("Choisir ton compte Riot principal"))
-    @app_commands.describe(riot_id=locale_str("Un de tes comptes liés"))
     async def principal(self, interaction: discord.Interaction, riot_id: str) -> None:
         if not await self._guard(interaction):
             return
@@ -123,12 +117,9 @@ class LolCog(commands.Cog, name="League of Legends"):
             return
         await self._reply(interaction, _("✅ **%(format_riot_id)s** est maintenant ton compte principal (rôle de rang, classement, ligue).", format_riot_id=logic.format_riot_id(row['game_name'], row['tag_line'])))
 
-    @principal.autocomplete("riot_id")
     async def _principal_ac(self, interaction: discord.Interaction, current: str):
         return await self._my_accounts(interaction, current)
 
-    @lol.command(name="delier", description=locale_str("Retirer un de tes comptes Riot liés"))
-    @app_commands.describe(riot_id=locale_str("Le compte à retirer (facultatif si tu n'en as qu'un)"))
     async def delier(self, interaction: discord.Interaction, riot_id: str | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -142,7 +133,7 @@ class LolCog(commands.Cog, name="League of Legends"):
             elif len(rows) == 1:
                 target = rows[0]
             else:
-                await self._reply(interaction, _("Tu as plusieurs comptes : indique lequel retirer (voir `/lol comptes`)."))
+                await self._reply(interaction, _("Tu as plusieurs comptes : choisis lequel retirer depuis `/lol profil`."))
                 return
         except Exception as exc:  # noqa: BLE001
             await self._reply(interaction, f"❌ {error_text(exc)}")
@@ -154,26 +145,21 @@ class LolCog(commands.Cog, name="League of Legends"):
                 if left and target.get("is_main") else "")
         await self._reply(interaction, _("✅ Compte **%(format_riot_id)s** délié.%(tail)s", format_riot_id=logic.format_riot_id(target['game_name'], target['tag_line']), tail=tail))
 
-    @delier.autocomplete("riot_id")
     async def _delier_ac(self, interaction: discord.Interaction, current: str):
         return await self._my_accounts(interaction, current)
 
-    @lol.command(name="comptes", description=locale_str("Comptes Riot liés d'un membre, rangs et compte principal"))
-    @app_commands.describe(membre=locale_str("Membre (toi par défaut)"))
     async def comptes(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
         who = membre or interaction.user
         rows = await self.module.repo.accounts(who.id)
         if not rows:
-            await self._reply(interaction, _("Aucun compte Riot lié (`/lol lier Nom#TAG`)."))
+            await self._reply(interaction, _("Aucun compte Riot lié (ouvre `/lol profil` pour en ajouter un)."))
             return
         cfg = await self.module.get_config()
         await self._reply(interaction, embed=embeds.accounts_list(getattr(who, "display_name", "membre"), rows,
                                                                   int(cfg.get("max_accounts") or 5)))
 
-    @lol.command(name="recharger", description=locale_str("Administrateurs : recharger l'historique des parties enregistrées"))
-    @app_commands.describe(membre=locale_str("Un seul membre (tous par défaut)"))
     async def recharger(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -185,9 +171,6 @@ class LolCog(commands.Cog, name="League of Legends"):
         await self._reply(interaction, (_("✅ Rechargement lancé") if started else _("Un rechargement est déjà en cours"))
                           + _(" : %(done)s/%(total)s partie(s). Suivi dans le tableau de bord (Membres liés). Aucune annonce ne sera publiée.", done=prog['done'], total=prog['total']))
 
-    @lol.command(name="importer", description=locale_str("Modérateurs : importer les dernières parties absentes (sans annonce)"))
-    @app_commands.describe(membre=locale_str("Un seul membre (tous par défaut)"),
-                           nombre=locale_str("Parties par compte (100 par défaut, 200 au maximum)"))
     async def importer(self, interaction: discord.Interaction, membre: discord.Member | None = None,
                        nombre: int = 100) -> None:
         if not await self._guard(interaction):
@@ -202,21 +185,17 @@ class LolCog(commands.Cog, name="League of Legends"):
                                         else _("Une importation est déjà en cours"))
                           + _(" : %(done)s/%(total)s partie(s). Suivi dans le tableau de bord (Membres liés). Aucune annonce ne sera publiée.", done=prog['done'], total=prog['total']))
 
-    @lol.command(name="notifications", description=locale_str("Activer ou couper les récaps automatiques de tes parties"))
-    @app_commands.describe(activer=locale_str("Publier un récap à la fin de chacune de tes parties"))
     async def notifications(self, interaction: discord.Interaction, activer: bool) -> None:
         if not await self._guard(interaction):
             return
         if not await self.module.set_notify(interaction.user.id, activer):
-            await self._reply(interaction, _("Lie d'abord ton compte avec `/lol lier Nom#TAG`."))
+            await self._reply(interaction, _("Lie d'abord ton compte Riot depuis `/lol profil`."))
             return
         cfg = await self.module.get_config()
         where = f"<#{cfg.get('recap_channel')}>" if cfg.get("recap_channel") else _("le salon des récaps")
         await self._reply(interaction, _("✅ Récaps activés : tes prochaines parties seront résumées dans %(where)s.", where=where)
                           if activer else _("✅ Récaps coupés pour tes parties."))
 
-    @lol.command(name="prive", description=locale_str("Masquer ou réafficher ton profil (ou un compte) sur le site public"))
-    @app_commands.describe(riot_id=locale_str("Un seul compte (tout ton profil si vide)"))
     async def prive(self, interaction: discord.Interaction, riot_id: str | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -228,26 +207,22 @@ class LolCog(commands.Cog, name="League of Legends"):
         hidden = await self.module.toggle_private(interaction.user.id, puuid)
         what = _("Compte **%(riot_id)s**", riot_id=riot_id) if riot_id else _("Profil")
         if hidden is None:
-            await self._reply(interaction, _("Lie d'abord ton compte avec `/lol lier Nom#TAG`."))
+            await self._reply(interaction, _("Lie d'abord ton compte Riot depuis `/lol profil`."))
         elif hidden:
             await self._reply(interaction, _("✅ %(what)s masqué : il n'apparaît plus sur le site public du serveur.", what=what))
         else:
             await self._reply(interaction, _("✅ %(what)s visible à nouveau sur le site public du serveur.", what=what))
 
-    @prive.autocomplete("riot_id")
     async def _prive_ac(self, interaction: discord.Interaction, current: str):
         return await self._my_accounts(interaction, current)
 
-    @lol.command(name="postes", description=locale_str("Indiquer tes postes préférés (pour l'équilibreur d'équipes)"))
-    @app_commands.describe(principal=locale_str("Poste principal"), secondaire=locale_str("Poste secondaire"))
-    @app_commands.choices(principal=ROLE_CHOICES, secondaire=ROLE_CHOICES)
     async def postes(self, interaction: discord.Interaction, principal: app_commands.Choice[str] | None = None,
                      secondaire: app_commands.Choice[str] | None = None) -> None:
         if not await self._guard(interaction):
             return
         roles = [c.value for c in (principal, secondaire) if c is not None]
         if not await self.module.set_roles_pref(interaction.user.id, roles):
-            await self._reply(interaction, _("Lie d'abord ton compte avec `/lol lier Nom#TAG`."))
+            await self._reply(interaction, _("Lie d'abord ton compte Riot depuis `/lol profil`."))
             return
         txt = ", ".join(logic.position_name(r) for r in dict.fromkeys(roles)) or _("aucun (flexible)")
         await self._reply(interaction, _("✅ Postes préférés : %(txt)s.", txt=txt))
@@ -281,8 +256,6 @@ class LolCog(commands.Cog, name="League of Legends"):
                                    (str(msg.channel.id), str(msg.id), req["id"]))
         await self._reply(interaction, _("✅ Demande publiée : %(jump_url)s", jump_url=msg.jump_url))
 
-    @lol.command(name="duo-notifs", description=locale_str("Être mentionné quand une demande de duo te correspond"))
-    @app_commands.describe(activer=locale_str("Recevoir les mentions de recherche de duo"))
     async def duo_notifs(self, interaction: discord.Interaction, activer: bool) -> None:
         if not await self._guard(interaction):
             return
@@ -308,12 +281,23 @@ class LolCog(commands.Cog, name="League of Legends"):
         if not await self._guard(interaction):
             return
         await interaction.response.defer(thinking=True)
+        from .views import LolProfileView
+        member = membre or interaction.user
+        own = (not riot_id) and member.id == interaction.user.id
         try:
-            member = membre or interaction.user
             target = await self.module.resolve_target(user_id=None if riot_id else member.id, riot_id=riot_id,
                                                       account=None if riot_id else compte)
             data = await self.module.profile_data(target)
         except Exception as exc:  # noqa: BLE001
+            if own and not await self.module.repo.accounts(interaction.user.id):
+                embed = discord.Embed(
+                    title=_("Profil League of Legends"),
+                    description=_("Aucun compte Riot n'est encore lié à ton profil.\nClique sur **🔗 Mes comptes Riot** pour lier ton `Nom#TAG`."),
+                    color=embeds.CHALLENGE_COLOR,
+                )
+                view = LolProfileView(self, member=member, owner_id=interaction.user.id, url=None, linked=False)
+                await self._reply(interaction, embed=embed, view=view, ephemeral=True)
+                return
             await self._reply(interaction, f"❌ {error_text(exc)}")
             return
         if not riot_id:
@@ -324,7 +308,9 @@ class LolCog(commands.Cog, name="League of Legends"):
         url = links.player((target.get("row") or {}).get("user_id")) if target.get("row") else None
         if url:
             embed.url = url
-        await self._reply(interaction, embed=embed, ephemeral=False, **self.module._link_view([(_("Voir la fiche"), url)]))
+        view = LolProfileView(self, member=None if riot_id else member, owner_id=interaction.user.id if own else 0,
+                              url=url, linked=True)
+        await self._reply(interaction, embed=embed, view=view, ephemeral=False)
 
     @profil.autocomplete("compte")
     async def _profil_ac(self, interaction: discord.Interaction, current: str):
@@ -333,9 +319,6 @@ class LolCog(commands.Cog, name="League of Legends"):
 
     # Le groupe /lol est plein (25 sous-commandes, maximum de Discord) : l'analyse est donc une commande de premier niveau,
     # /analyse, au même fonctionnement que /lol profil et /lol partie.
-    @app_commands.command(name="analyse", description=locale_str("LoL : analyse de jeu d'un membre (radar, style, point fort, image et lien)"))
-    @app_commands.describe(membre=locale_str("Membre lié (toi par défaut)"), periode=locale_str("Nombre de dernières parties analysées"))
-    @app_commands.choices(periode=[app_commands.Choice(name=f"{k} dernières parties", value=k) for k in (10, 20, 30)])  # i18n: ok (choix numérique)
     async def analyse(self, interaction: discord.Interaction, membre: discord.Member | None = None,
                       periode: int = 20) -> None:
         if not await self._guard(interaction):
@@ -388,7 +371,7 @@ class LolCog(commands.Cog, name="League of Legends"):
                           **self.module._link_view([(_("Voir l'analyse complète"), url)]))
 
     # Commande de premier niveau (le groupe /lol est plein) : résumé de la semaine en cours, public comme /analyse.
-    @app_commands.command(name="semaine", description=locale_str("LoL : résumé de la semaine de la communauté (bilan, MVP, progressions, soirée)"))
+    @lol.command(name="semaine", description=locale_str("Résumé de la semaine de la communauté (bilan, MVP, progressions, soirée)"))
     async def semaine(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -466,8 +449,6 @@ class LolCog(commands.Cog, name="League of Legends"):
         await self._reply(interaction, embed=embeds.live_detail(game, who, target["puuid"], self.module.dd,
                                                                 ranks=ranks), ephemeral=False)
 
-    @lol.command(name="exploits", description=locale_str("Derniers exploits et compteurs (pentas, parties parfaites…)"))
-    @app_commands.describe(membre=locale_str("Membre lié (tout le serveur par défaut)"))
     async def exploits(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -476,8 +457,6 @@ class LolCog(commands.Cog, name="League of Legends"):
         data = await self.module.feats_overview(uid)
         await self._reply(interaction, embed=embeds.feats_overview(data, who), ephemeral=False)
 
-    @lol.command(name="badges", description=locale_str("Badges et succès d'un membre"))
-    @app_commands.describe(membre=locale_str("Membre lié (toi par défaut)"))
     async def badges(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -554,12 +533,6 @@ class LolCog(commands.Cog, name="League of Legends"):
                 pass
 
     # --- ligue interne ----------------------------------------------------------------------------
-    @custom.command(name="resultat", description=locale_str("Enregistrer le résultat d'une partie de ligue interne"))
-    @app_commands.describe(gagnant=locale_str("Équipe gagnante (ou annuler la partie)"),
-                           partie=locale_str("Numéro de la partie (ta dernière partie en attente par défaut)"))
-    @app_commands.choices(gagnant=[app_commands.Choice(name=locale_str("🟦 Équipe bleue"), value="blue"),
-                                   app_commands.Choice(name=locale_str("🟥 Équipe rouge"), value="red"),
-                                   app_commands.Choice(name=locale_str("Annuler la partie"), value="cancel")])
     async def custom_resultat(self, interaction: discord.Interaction, gagnant: app_commands.Choice[str],
                               partie: int | None = None) -> None:
         if not await self._guard(interaction):
@@ -587,8 +560,6 @@ class LolCog(commands.Cog, name="League of Legends"):
         else:
             await self._reply(interaction, embed=embeds.league_result(done), ephemeral=False)
 
-    @lol.command(name="ligue", description=locale_str("Classement de la ligue interne et tes stats"))
-    @app_commands.describe(membre=locale_str("Stats d'un autre membre (toi par défaut)"))
     async def ligue(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -602,8 +573,6 @@ class LolCog(commands.Cog, name="League of Legends"):
                           **self.module._link_view([(_("Voir la ligue"), url)]))
 
     # --- défis hebdomadaires ------------------------------------------------------------------------
-    @lol.command(name="defis", description=locale_str("Défis de la semaine et ta progression"))
-    @app_commands.describe(membre=locale_str("Membre lié (toi par défaut)"))
     async def defis(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -627,7 +596,6 @@ class LolCog(commands.Cog, name="League of Legends"):
         embeds.add_link(e, _("Voir la communauté"), url)
         await self._reply(interaction, embed=e, ephemeral=False, **m._link_view([(_("Voir les défis"), url)]))
 
-    @lol.command(name="defis-historique", description=locale_str("Défis des semaines passées et séries de semaines complétées"))
     async def defis_historique(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -640,7 +608,6 @@ class LolCog(commands.Cog, name="League of Legends"):
                           ephemeral=False)
 
     # --- actus : rotation, patch, Clash ------------------------------------------------------------------
-    @lol.command(name="rotation", description=locale_str("Champions gratuits de la semaine"))
     async def rotation(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -657,7 +624,6 @@ class LolCog(commands.Cog, name="League of Legends"):
             return
         await self._reply(interaction, embed=e, ephemeral=False)
 
-    @lol.command(name="patch", description=locale_str("Dernier patch : notes officielles et résumé des changements"))
     async def patch(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -675,7 +641,6 @@ class LolCog(commands.Cog, name="League of Legends"):
             return
         await self._reply(interaction, embed=e, ephemeral=False)
 
-    @lol.command(name="clash", description=locale_str("Prochain week-end Clash et équipes de la communauté"))
     async def clash(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return

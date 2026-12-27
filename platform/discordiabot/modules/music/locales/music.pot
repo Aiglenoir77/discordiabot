@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: music 1.1.0\n"
+"Project-Id-Version: music 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -168,15 +168,6 @@ msgstr ""
 msgid "Adresse du flux"
 msgstr ""
 
-msgid "Adresse http(s) du flux ou de la liste de lecture"
-msgstr ""
-
-msgid "Afficher la file d'attente"
-msgstr ""
-
-msgid "Afficher la radio en cours avec ses commandes"
-msgstr ""
-
 msgid "Afficher le titre en cours (métadonnées ICY du flux)"
 msgstr ""
 
@@ -216,9 +207,6 @@ msgstr ""
 msgid "Arrêter la lecture"
 msgstr ""
 
-msgid "Arrêter la radio et libérer le salon vocal"
-msgstr ""
-
 msgid "Arrêtée"
 msgstr ""
 
@@ -246,7 +234,7 @@ msgstr ""
 msgid "Aucune liste de lecture pour l'instant."
 msgstr ""
 
-msgid "Aucune radio en cours. Lance-en une avec `/radio jouer`."
+msgid "Aucune radio en cours. Choisis une station ci-dessous ou depuis le tableau de bord."
 msgstr ""
 
 msgid "Aucune station"
@@ -444,12 +432,6 @@ msgstr ""
 msgid "Jouer un lien"
 msgstr ""
 
-msgid "Jouer un lien de flux audio (Icecast, MP3, m3u, pls…)"
-msgstr ""
-
-msgid "Jouer un titre ou une liste de la bibliothèque (ajout à la file)"
-msgstr ""
-
 msgid "L'adresse du flux doit commencer par http:// ou https://."
 msgstr ""
 
@@ -469,7 +451,7 @@ msgstr ""
 msgid "La file d'attente est pleine (%(max)s titres)."
 msgstr ""
 
-msgid "La file d'attente est vide. Ajoute des titres avec `/musique jouer`."
+msgid "La file d'attente est vide. Ajoute des titres depuis le tableau de bord."
 msgstr ""
 
 msgid "La file d'attente ne concerne que la bibliothèque (une radio est en cours)."
@@ -493,9 +475,6 @@ msgid "Lancer la radio"
 msgstr ""
 
 msgid "Lancer une radio"
-msgstr ""
-
-msgid "Lancer une radio dans ton salon vocal"
 msgstr ""
 
 msgid "Lancez une radio ou un lien ci-dessous, ou un titre depuis l'onglet Bibliothèque."
@@ -610,9 +589,6 @@ msgstr ""
 msgid "Liste vide : ajoutez des titres via « Modifier les infos » dans la liste des titres."
 msgstr ""
 
-msgid "Lister les stations disponibles"
-msgstr ""
-
 msgid "Listes de lecture"
 msgstr ""
 
@@ -625,13 +601,7 @@ msgstr ""
 msgid "Mettre en pause"
 msgstr ""
 
-msgid "Mettre la lecture en pause"
-msgstr ""
-
 msgid "Mode 24/7"
-msgstr ""
-
-msgid "Mode de répétition (vide : mode suivant)"
 msgstr ""
 
 msgid "Mode de répétition inconnu."
@@ -662,9 +632,6 @@ msgstr ""
 msgid "Mélanger la file"
 msgstr ""
 
-msgid "Mélanger les titres à venir"
-msgstr ""
-
 msgid "Nom"
 msgstr ""
 
@@ -683,9 +650,6 @@ msgstr ""
 msgid "Nom invalide ou liste introuvable."
 msgstr ""
 
-msgid "Nom ou catégorie de la station"
-msgstr ""
-
 msgid "Nouveau nom"
 msgstr ""
 
@@ -698,9 +662,6 @@ msgid ""
 msgstr ""
 
 msgid "Passer au suivant"
-msgstr ""
-
-msgid "Passer au titre suivant"
 msgstr ""
 
 msgid "Permission refusée : le bot doit pouvoir rejoindre et parler dans ce salon."
@@ -791,16 +752,10 @@ msgstr ""
 msgid "Réglages enregistrés. Choisissez un salon pour activer le mode 24/7."
 msgstr ""
 
-msgid "Régler le volume de la radio (0 à 150)"
-msgstr ""
-
 msgid "Répéter la file"
 msgstr ""
 
 msgid "Répéter le titre"
-msgstr ""
-
-msgid "Répéter le titre, la file, ou rien"
 msgstr ""
 
 msgid "Répétition"
@@ -962,9 +917,6 @@ msgstr ""
 msgid "Titre supprimé : %(title)s."
 msgstr ""
 
-msgid "Titre, artiste ou liste de lecture"
-msgstr ""
-
 msgid "Titre, artiste, album, durée et pochette sont lus dans les fichiers"
 msgstr ""
 
@@ -1003,9 +955,6 @@ msgstr ""
 msgid "Volume de départ et délai avant que le bot quitte un salon vide."
 msgstr ""
 
-msgid "Volume en pourcentage, de 0 à 150"
-msgstr ""
-
 #, python-format
 msgid "Volume par défaut (%%)"
 msgstr ""
@@ -1018,9 +967,6 @@ msgid "adresse invalide"
 msgstr ""
 
 msgid "arrêtée depuis le tableau de bord"
-msgstr ""
-
-msgid "boucle"
 msgstr ""
 
 msgid "déconnecté du salon vocal"
@@ -1040,9 +986,6 @@ msgstr ""
 msgid "ffmpeg n'est pas installé sur la machine : la musique ne peut pas être jouée."
 msgstr ""
 
-msgid "file"
-msgstr ""
-
 msgid "fin de la file d'attente"
 msgstr ""
 
@@ -1053,12 +996,6 @@ msgid "https://exemple.fr/live.mp3"
 msgstr ""
 
 msgid "inconnu"
-msgstr ""
-
-msgid "info"
-msgstr ""
-
-msgid "jouer"
 msgstr ""
 
 #, python-format
@@ -1072,28 +1009,7 @@ msgstr ""
 msgid "le tableau de bord"
 msgstr ""
 
-msgid "lien"
-msgstr ""
-
-msgid "liste"
-msgstr ""
-
-msgid "melanger"
-msgstr ""
-
-msgid "mode"
-msgstr ""
-
 msgid "moins d'une minute"
-msgstr ""
-
-msgid "musique"
-msgstr ""
-
-msgid "niveau"
-msgstr ""
-
-msgid "pause"
 msgstr ""
 
 msgid "personne"
@@ -1102,13 +1018,7 @@ msgstr ""
 msgid "plusieurs titres illisibles"
 msgstr ""
 
-msgid "radio"
-msgstr ""
-
 msgid "relance du flux impossible"
-msgstr ""
-
-msgid "reprendre"
 msgstr ""
 
 #, python-format
@@ -1118,19 +1028,7 @@ msgstr ""
 msgid "sans extension"
 msgstr ""
 
-msgid "station"
-msgstr ""
-
-msgid "stop"
-msgstr ""
-
-msgid "suivant"
-msgstr ""
-
 msgid "tableau de bord"
-msgstr ""
-
-msgid "titre"
 msgstr ""
 
 #, python-format
@@ -1138,12 +1036,6 @@ msgid "type inattendu (%(type)s)"
 msgstr ""
 
 msgid "type inconnu"
-msgstr ""
-
-msgid "url"
-msgstr ""
-
-msgid "volume"
 msgstr ""
 
 #, python-brace-format
@@ -1156,13 +1048,7 @@ msgstr[1] ""
 msgid "À suivre (%(n)s)"
 msgstr ""
 
-msgid "Écouter la bibliothèque musicale du serveur"
-msgstr ""
-
 msgid "Écouter le titre"
-msgstr ""
-
-msgid "Écouter une radio dans ton salon vocal"
 msgstr ""
 
 msgid "État"

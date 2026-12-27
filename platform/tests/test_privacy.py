@@ -63,8 +63,9 @@ async def test_member_data_declarations_valides(core):
 def test_commande_donnees_en_deux_langues():
     from discordiabot import i18n
     from discordiabot.privacy import PrivacyCog
-    assert {c.name for c in PrivacyCog.group.commands} == {"exporter", "effacer"}
-    assert PrivacyCog.group.name == "donnees"
+    from discordiabot.profile_cog import ProfileCog
+    assert PrivacyCog.__dict__.get("group") is None
+    assert [c.name for c in ProfileCog(None).get_app_commands()] == ["profil"]
     with i18n.using("en"):
         assert "Effacer" not in i18n.gettext("Effacer définitivement")
 

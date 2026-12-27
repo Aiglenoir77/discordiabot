@@ -21,7 +21,6 @@ log = logging.getLogger("discordiabot.sessions")
 
 
 class SessionsCog(commands.Cog, name="Sessions"):
-    session = app_commands.Group(name="session", description=locale_str("Sessions de jeu planifiées"), guild_only=True)
 
     def __init__(self, module: "SessionsModule"):
         self.module = module
@@ -87,16 +86,6 @@ class SessionsCog(commands.Cog, name="Sessions"):
         return out[:25]
 
     # --- commandes ---------------------------------------------------------------------------------------
-    @session.command(name=locale_str("créer"), description=locale_str("Planifier une session de jeu"))
-    @app_commands.describe(
-        jeu=locale_str("Jeu (liste ou texte libre)"),
-        quand=locale_str("Ex. ce soir 21h, demain 20:30, samedi 21h, dans 2h, tous les vendredis 21h"),
-        places=locale_str("Nombre de places, organisateur compris"),
-        description=locale_str("Détails (mode, rang, niveau…)"), role=locale_str("Rôle à mentionner"),
-        duree=locale_str("Durée estimée, ex. 2h ou 1h30"))
-    @app_commands.rename(jeu=locale_str("jeu"), quand=locale_str("quand"), places=locale_str("places"),
-                         description=locale_str("description"), role=locale_str("rôle"), duree=locale_str("durée"))
-    @app_commands.autocomplete(jeu=game_autocomplete)
     async def create(self, interaction: discord.Interaction, jeu: app_commands.Range[str, 1, 80],
                      quand: app_commands.Range[str, 1, 80],
                      places: app_commands.Range[int, logic.MIN_SLOTS, logic.MAX_SLOTS] = 5,
@@ -137,14 +126,13 @@ class SessionsCog(commands.Cog, name="Sessions"):
                 text += " " + _("Récurrence : %(rule)s.", rule=dates.describe_recurrence(when.start, self.module.tz))
             await interaction.followup.send(text, ephemeral=True)
 
-    @session.command(name=locale_str("liste"), description=locale_str("Les prochaines sessions de jeu"))
     async def list_(self, interaction: discord.Interaction) -> None:
         with self.module.member_locale(interaction):
             if not await self._guard(interaction):
                 return
             rows = await self.module.repo.upcoming(15)
             if not rows:
-                await interaction.response.send_message(_("Aucune session prévue. Lance-toi avec `/session créer`."),
+                await interaction.response.send_message(_("Aucune session prévue pour le moment."),
                                                         ephemeral=True)
                 return
             lines = []
@@ -161,7 +149,6 @@ class SessionsCog(commands.Cog, name="Sessions"):
                                   color=0x6B97FF)
             await interaction.response.send_message(embed=embed, ephemeral=True)
 
-    @session.command(name=locale_str("moi"), description=locale_str("Mes prochaines sessions"))
     async def mine(self, interaction: discord.Interaction) -> None:
         with self.module.member_locale(interaction):
             if not await self._guard(interaction):
@@ -186,12 +173,6 @@ class SessionsCog(commands.Cog, name="Sessions"):
             embed = discord.Embed(title=_("📅 Mes sessions"), description="\n".join(lines)[:4000], color=0x6B97FF)
             await interaction.response.send_message(embed=embed, ephemeral=True)
 
-    @session.command(name=locale_str("annuler"),
-                     description=locale_str("Annuler une session (organisateur ou modérateur)"))
-    @app_commands.describe(session=locale_str("Session à annuler"),
-                           serie=locale_str("Arrêter aussi les prochaines occurrences (hebdo)"))
-    @app_commands.rename(session=locale_str("session"), serie=locale_str("série"))
-    @app_commands.autocomplete(session=session_autocomplete)
     async def cancel(self, interaction: discord.Interaction, session: int, serie: bool = False) -> None:
         with self.module.member_locale(interaction):
             if not await self._guard(interaction):

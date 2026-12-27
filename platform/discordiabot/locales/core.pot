@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: DiscordiaBot 1.1.0\n"
+"Project-Id-Version: DiscordiaBot 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -12,6 +12,10 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#, python-format
+msgid " (%(age)s ans)"
+msgstr ""
 
 msgid " (classement public inactif dans Économie)"
 msgstr ""
@@ -103,6 +107,10 @@ msgid "%(num)s point à traiter"
 msgid_plural "%(num)s points à traiter"
 msgstr[0] ""
 msgstr[1] ""
+
+#, python-format
+msgid "%(rank)s <@%(uid)s> — niveau **%(lvl)s** · %(xp)s XP"
+msgstr ""
 
 #, python-format
 msgid "%(ready)s étapes prêtes sur %(total)s"
@@ -197,6 +205,9 @@ msgstr ""
 msgid "Accès enregistrés pour %(name)s."
 msgstr ""
 
+msgid "Accès rapide par version"
+msgstr ""
+
 msgid "Accès refusé"
 msgstr ""
 
@@ -226,6 +237,9 @@ msgid "Action Discord impossible : %(error)s"
 msgstr ""
 
 msgid "Action antérieure à l'identification des auteurs"
+msgstr ""
+
+msgid "Action réservée à ton propre profil."
 msgstr ""
 
 msgid "Actions"
@@ -352,10 +366,16 @@ msgstr ""
 msgid "Annuler la modification"
 msgstr ""
 
+msgid "Année de naissance (facultatif)"
+msgstr ""
+
 msgid "Appliquer le préréglage Modérateur"
 msgstr ""
 
 msgid "Aucun accès défini"
+msgstr ""
+
+msgid "Aucun anniversaire enregistré pour l'instant."
 msgstr ""
 
 msgid "Aucun droit sur le tableau de bord"
@@ -397,6 +417,9 @@ msgid "Aucune session prévue pour le moment."
 msgstr ""
 
 msgid "Aucune tentative refusée"
+msgstr ""
+
+msgid "Aucune version ne correspond à ces filtres."
 msgstr ""
 
 msgid "Aujourd'hui"
@@ -461,6 +484,9 @@ msgstr ""
 msgid "Celle du bot, du tableau de bord et des pages publiques."
 msgstr ""
 
+msgid "Cette commande s'utilise uniquement sur un serveur."
+msgstr ""
+
 msgid "Cette page reste accessible dans le menu."
 msgstr ""
 
@@ -477,6 +503,9 @@ msgid "Choisir un rôle…"
 msgstr ""
 
 msgid "Choisir un salon…"
+msgstr ""
+
+msgid "Choisis une action sur tes données personnelles enregistrées sur ce serveur :"
 msgstr ""
 
 msgid "Choisissez un rôle ou saisissez l'identifiant numérique d'un membre."
@@ -498,6 +527,9 @@ msgid "Classement XP"
 msgstr ""
 
 msgid "Classement XP (top 5)"
+msgstr ""
+
+msgid "Classement complet"
 msgstr ""
 
 msgid "Classement économie (top 5)"
@@ -663,6 +695,9 @@ msgid ""
 "DISCORD_TOKEN, puis redémarrez le bot."
 msgstr ""
 
+msgid "Domaine :"
+msgstr ""
+
 msgid "Donnez à vos modérateurs les seules extensions dont ils ont besoin."
 msgstr ""
 
@@ -694,9 +729,6 @@ msgid "Effacer"
 msgstr ""
 
 msgid "Effacer définitivement"
-msgstr ""
-
-msgid "Effacer tes données personnelles (niveaux, économie, LoL…)"
 msgstr ""
 
 msgid "En ce moment"
@@ -782,10 +814,16 @@ msgstr ""
 msgid "Filtrer"
 msgstr ""
 
+msgid "Filtrer par domaine"
+msgstr ""
+
 msgid "Filtrer par rubrique"
 msgstr ""
 
 msgid "Filtrer par résultat"
+msgstr ""
+
+msgid "Filtrer par type de version"
 msgstr ""
 
 msgid "Filtres AutoMod"
@@ -825,6 +863,9 @@ msgid "Historique des envois programmés"
 msgstr ""
 
 msgid "Historique des giveaways"
+msgstr ""
+
+msgid "Historique détaillé des versions majeures, mineures et sous-mineures."
 msgstr ""
 
 msgid "Hors ligne"
@@ -875,6 +916,9 @@ msgstr ""
 msgid "Inconnu"
 msgstr ""
 
+msgid "Installée"
+msgstr ""
+
 msgid "Introuvable"
 msgstr ""
 
@@ -893,6 +937,9 @@ msgstr ""
 msgid "Jeux enregistrés"
 msgstr ""
 
+msgid "Jour (1 à 31)"
+msgstr ""
+
 msgid "Journal"
 msgstr ""
 
@@ -900,6 +947,9 @@ msgid "Journal AutoMod"
 msgstr ""
 
 msgid "Journal de l'équipe"
+msgstr ""
+
+msgid "Journal des versions"
 msgstr ""
 
 msgid "Journal du serveur"
@@ -989,6 +1039,12 @@ msgstr ""
 msgid "Le membre sera banni définitivement du serveur (révocable dans les paramètres Discord)."
 msgstr ""
 
+msgid "Le module Anniversaires est désactivé."
+msgstr ""
+
+msgid "Le module Niveaux & XP est désactivé."
+msgstr ""
+
 msgid "Le propriétaire et les administrateurs ont déjà tous les droits."
 msgstr ""
 
@@ -1075,6 +1131,9 @@ msgstr ""
 msgid "Membre depuis"
 msgstr ""
 
+msgid "Membre à afficher (toi par défaut)"
+msgstr ""
+
 msgid "Membres"
 msgstr ""
 
@@ -1135,6 +1194,9 @@ msgstr ""
 msgid "Modèles d'embeds"
 msgstr ""
 
+msgid "Mois (1 à 12)"
+msgstr ""
+
 msgid "Mot de passe"
 msgstr ""
 
@@ -1179,6 +1241,15 @@ msgid "Nouveau giveaway"
 msgstr ""
 
 msgid "Nouveau sondage"
+msgstr ""
+
+msgid "Nouveautés"
+msgstr ""
+
+msgid "Nouveautés et améliorations récentes de l'application et des espaces publics."
+msgstr ""
+
+msgid "Nouveautés et changelog"
 msgstr ""
 
 msgid "Ouvrir avec le mot de passe"
@@ -1239,10 +1310,16 @@ msgstr ""
 msgid "Permissions du bot"
 msgstr ""
 
+msgid "Personne n'a encore gagné d'XP."
+msgstr ""
+
 msgid "Personnes connectées"
 msgstr ""
 
 msgid "Phrase affichée sous le nom de la communauté (180 caractères max)."
+msgstr ""
+
+msgid "Plateforme"
 msgstr ""
 
 msgid "Portefeuilles des membres"
@@ -1261,6 +1338,10 @@ msgid "Prochaines sessions"
 msgstr ""
 
 msgid "Prochaines sessions de jeu"
+msgstr ""
+
+#, python-format
+msgid "Profil de %(name)s."
 msgstr ""
 
 msgid "Projet communautaire indépendant, non affilié à Discord ou à tout autre éditeur cité."
@@ -1316,9 +1397,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Raison (facultative)"
-msgstr ""
-
-msgid "Recevoir une copie de tes données (fichier JSON)"
 msgstr ""
 
 msgid "Recherche rapide"
@@ -1411,6 +1489,9 @@ msgid "Régler %(module)s"
 msgstr ""
 
 msgid "Régler la connexion avec Discord"
+msgstr ""
+
+msgid "Réinitialiser les filtres"
 msgstr ""
 
 msgid "Réponse de Discord inattendue (pas de jeton)."
@@ -1559,9 +1640,6 @@ msgstr ""
 msgid "Terminer"
 msgstr ""
 
-msgid "Tes données personnelles sur ce serveur"
-msgstr ""
-
 msgid "Testeur AutoMod"
 msgstr ""
 
@@ -1571,7 +1649,13 @@ msgstr ""
 msgid "Tickets ouverts"
 msgstr ""
 
+msgid "Ton profil sur le serveur (niveau, anniversaire, données)"
+msgstr ""
+
 msgid "Toujours tous les modules, ainsi que cette page."
+msgstr ""
+
+msgid "Tous"
 msgstr ""
 
 msgid "Tous les modules"
@@ -1593,6 +1677,12 @@ msgid "Trop court ou trop simple : mettez au moins 12 caractères dans DASHBOARD
 msgstr ""
 
 msgid "Trop d'échecs de connexion : réessayez plus tard."
+msgstr ""
+
+msgid "Tu n'avais pas enregistré d'anniversaire."
+msgstr ""
+
+msgid "Type :"
 msgstr ""
 
 msgid "Un administrateur peut modifier vos droits depuis la page Accès au tableau de bord."
@@ -1628,6 +1718,9 @@ msgstr ""
 msgid "Un ticket sans réponse, un envoi en échec ou un flux en panne s'affichera ici."
 msgstr ""
 
+msgid "Utilise les boutons ci-dessous pour gérer ton anniversaire ou tes données."
+msgstr ""
+
 msgid "Utiliser le mot de passe de secours"
 msgstr ""
 
@@ -1658,6 +1751,9 @@ msgid "Voir les logs du serveur"
 msgstr ""
 
 msgid "Voir les salons"
+msgstr ""
+
+msgid "Voir sur GitHub"
 msgstr ""
 
 msgid "Volume global de messages et temps en vocal des 7 derniers jours."
@@ -1712,16 +1808,11 @@ msgstr ""
 msgid "XP boostée"
 msgstr ""
 
+#, python-format
+msgid "[Voir sur le site](%(url)s)"
+msgstr ""
+
 msgid "choisir"
-msgstr ""
-
-msgid "donnees"
-msgstr ""
-
-msgid "effacer"
-msgstr ""
-
-msgid "exporter"
 msgstr ""
 
 msgid "fermer"
@@ -1729,6 +1820,9 @@ msgstr ""
 
 #, python-format
 msgid "fin %(day)s %(time)s"
+msgstr ""
+
+msgid "membre"
 msgstr ""
 
 msgid "module tiers"
@@ -1744,6 +1838,9 @@ msgid "ou"
 msgstr ""
 
 msgid "ouvrir"
+msgstr ""
+
+msgid "profil"
 msgstr ""
 
 msgid "À compléter"
@@ -1788,8 +1885,42 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "✏️ Définir / Modifier"
+msgstr ""
+
+msgid "❌ Entre des nombres valides pour le jour, le mois et l'année."
+msgstr ""
+
+msgid "🎂 Anniversaire"
+msgstr ""
+
+msgid "🎂 Anniversaires"
+msgstr ""
+
+msgid "🎂 Mon anniversaire"
+msgstr ""
+
+msgid "🎂 Prochains anniversaires"
+msgstr ""
+
+#, python-format
+msgid "🎂 Ton anniversaire est enregistré : **%(when)s**."
+msgstr ""
+
+msgid "🏆 Classement"
+msgstr ""
+
+msgid "🏆 Classement du serveur"
+msgstr ""
+
 #, python-format
 msgid "👢 %(member)s a été expulsé"
+msgstr ""
+
+msgid "📥 Exporter (JSON)"
+msgstr ""
+
+msgid "📦 Mes données"
 msgstr ""
 
 msgid "📦 Voici les données que ce serveur conserve sur toi (les parties des autres joueurs n'y figurent pas)."
@@ -1797,5 +1928,14 @@ msgstr ""
 
 #, python-format
 msgid "🔨 %(member)s a été banni"
+msgstr ""
+
+msgid "🗑️ Effacer"
+msgstr ""
+
+msgid "🗑️ Effacer mes données"
+msgstr ""
+
+msgid "🗑️ Ta date d'anniversaire a été effacée."
 msgstr ""
 

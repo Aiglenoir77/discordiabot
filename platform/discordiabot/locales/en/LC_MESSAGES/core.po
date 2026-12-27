@@ -15,6 +15,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
+#, python-format
+msgid " (%(age)s ans)"
+msgstr " (%(age)s years old)"
+
 msgid " (classement public inactif dans Économie)"
 msgstr " (public leaderboard disabled in Economy)"
 
@@ -105,6 +109,10 @@ msgid "%(num)s point à traiter"
 msgid_plural "%(num)s points à traiter"
 msgstr[0] "%(num)s item to handle"
 msgstr[1] "%(num)s items to handle"
+
+#, python-format
+msgid "%(rank)s <@%(uid)s> — niveau **%(lvl)s** · %(xp)s XP"
+msgstr "%(rank)s <@%(uid)s> — level **%(lvl)s** · %(xp)s XP"
 
 #, python-format
 msgid "%(ready)s étapes prêtes sur %(total)s"
@@ -199,6 +207,9 @@ msgstr "Staff access"
 msgid "Accès enregistrés pour %(name)s."
 msgstr "Access saved for %(name)s."
 
+msgid "Accès rapide par version"
+msgstr "Quick jump by release"
+
 msgid "Accès refusé"
 msgstr "Access denied"
 
@@ -229,6 +240,9 @@ msgstr "Discord action failed: %(error)s"
 
 msgid "Action antérieure à l'identification des auteurs"
 msgstr "Action from before authors were recorded"
+
+msgid "Action réservée à ton propre profil."
+msgstr "This action is only available on your own profile."
 
 msgid "Actions"
 msgstr "Actions"
@@ -358,11 +372,17 @@ msgstr "Cancel"
 msgid "Annuler la modification"
 msgstr "Cancel editing"
 
+msgid "Année de naissance (facultatif)"
+msgstr "Birth year (optional)"
+
 msgid "Appliquer le préréglage Modérateur"
 msgstr "Apply the Moderator preset"
 
 msgid "Aucun accès défini"
 msgstr "No access defined"
+
+msgid "Aucun anniversaire enregistré pour l'instant."
+msgstr "No birthdays saved yet."
 
 msgid "Aucun droit sur le tableau de bord"
 msgstr "No dashboard access"
@@ -406,6 +426,9 @@ msgstr "No upcoming sessions right now."
 
 msgid "Aucune tentative refusée"
 msgstr "No refused attempts"
+
+msgid "Aucune version ne correspond à ces filtres."
+msgstr "No release matches these filters."
 
 msgid "Aujourd'hui"
 msgstr "Today"
@@ -469,6 +492,9 @@ msgstr "This module is not part of your dashboard access."
 msgid "Celle du bot, du tableau de bord et des pages publiques."
 msgstr "Used by the bot, the dashboard and the public pages."
 
+msgid "Cette commande s'utilise uniquement sur un serveur."
+msgstr "This command can only be used in a server."
+
 msgid "Cette page reste accessible dans le menu."
 msgstr "This page stays available in the menu."
 
@@ -486,6 +512,9 @@ msgstr "Choose a role…"
 
 msgid "Choisir un salon…"
 msgstr "Choose a channel…"
+
+msgid "Choisis une action sur tes données personnelles enregistrées sur ce serveur :"
+msgstr "Choose an action for your personal data stored on this server:"
 
 msgid "Choisissez un rôle ou saisissez l'identifiant numérique d'un membre."
 msgstr "Pick a role or enter a member's numeric ID."
@@ -507,6 +536,9 @@ msgstr "XP leaderboard"
 
 msgid "Classement XP (top 5)"
 msgstr "XP leaderboard (top 5)"
+
+msgid "Classement complet"
+msgstr "Full leaderboard"
 
 msgid "Classement économie (top 5)"
 msgstr "Economy leaderboard (top 5)"
@@ -675,6 +707,9 @@ msgstr ""
 "Discord rejects the bot token. Generate a new one (Bot section of the portal), put it in DISCORD_TOKEN, "
 "then restart the bot."
 
+msgid "Domaine :"
+msgstr "Scope:"
+
 msgid "Donnez à vos modérateurs les seules extensions dont ils ont besoin."
 msgstr "Give your moderators only the extensions they need."
 
@@ -707,9 +742,6 @@ msgstr "Clear"
 
 msgid "Effacer définitivement"
 msgstr "Erase permanently"
-
-msgid "Effacer tes données personnelles (niveaux, économie, LoL…)"
-msgstr "Erase your personal data (levels, economy, LoL…)"
 
 msgid "En ce moment"
 msgstr "Happening now"
@@ -794,11 +826,17 @@ msgstr "Close"
 msgid "Filtrer"
 msgstr "Filter"
 
+msgid "Filtrer par domaine"
+msgstr "Filter by scope"
+
 msgid "Filtrer par rubrique"
 msgstr "Filter by section"
 
 msgid "Filtrer par résultat"
 msgstr "Filter by result"
+
+msgid "Filtrer par type de version"
+msgstr "Filter by release type"
 
 msgid "Filtres AutoMod"
 msgstr "AutoMod filters"
@@ -838,6 +876,9 @@ msgstr "Scheduled send history"
 
 msgid "Historique des giveaways"
 msgstr "Giveaway history"
+
+msgid "Historique détaillé des versions majeures, mineures et sous-mineures."
+msgstr "Detailed history of major, minor, and patch releases."
 
 msgid "Hors ligne"
 msgstr "Offline"
@@ -887,6 +928,9 @@ msgstr "Inactive"
 msgid "Inconnu"
 msgstr "Unknown"
 
+msgid "Installée"
+msgstr "Installed"
+
 msgid "Introuvable"
 msgstr "Not found"
 
@@ -905,6 +949,9 @@ msgstr "Games"
 msgid "Jeux enregistrés"
 msgstr "Saved games"
 
+msgid "Jour (1 à 31)"
+msgstr "Day (1 to 31)"
+
 msgid "Journal"
 msgstr "Log"
 
@@ -913,6 +960,9 @@ msgstr "AutoMod log"
 
 msgid "Journal de l'équipe"
 msgstr "Team log"
+
+msgid "Journal des versions"
+msgstr "Changelog"
 
 msgid "Journal du serveur"
 msgstr "Server log"
@@ -1007,6 +1057,12 @@ msgstr "The member will leave the server, but can return with a new invite."
 msgid "Le membre sera banni définitivement du serveur (révocable dans les paramètres Discord)."
 msgstr "The member will be permanently banned from the server (reversible in Discord settings)."
 
+msgid "Le module Anniversaires est désactivé."
+msgstr "The Birthdays module is disabled."
+
+msgid "Le module Niveaux & XP est désactivé."
+msgstr "The Levels & XP module is disabled."
+
 msgid "Le propriétaire et les administrateurs ont déjà tous les droits."
 msgstr "The owner and administrators already have full access."
 
@@ -1095,6 +1151,9 @@ msgstr "Member"
 msgid "Membre depuis"
 msgstr "Joined"
 
+msgid "Membre à afficher (toi par défaut)"
+msgstr "Member to show (you by default)"
+
 msgid "Membres"
 msgstr "Members"
 
@@ -1157,6 +1216,9 @@ msgstr "Allowed modules"
 msgid "Modèles d'embeds"
 msgstr "Embed templates"
 
+msgid "Mois (1 à 12)"
+msgstr "Month (1 to 12)"
+
 msgid "Mot de passe"
 msgstr "Password"
 
@@ -1202,6 +1264,15 @@ msgstr "New giveaway"
 
 msgid "Nouveau sondage"
 msgstr "New poll"
+
+msgid "Nouveautés"
+msgstr "What's new"
+
+msgid "Nouveautés et améliorations récentes de l'application et des espaces publics."
+msgstr "Recent updates and improvements to the app and public pages."
+
+msgid "Nouveautés et changelog"
+msgstr "What's new & changelog"
 
 msgid "Ouvrir avec le mot de passe"
 msgstr "Open with the password"
@@ -1261,11 +1332,17 @@ msgstr "Administrator permission"
 msgid "Permissions du bot"
 msgstr "Bot permissions"
 
+msgid "Personne n'a encore gagné d'XP."
+msgstr "Nobody has earned XP yet."
+
 msgid "Personnes connectées"
 msgstr "People signed in"
 
 msgid "Phrase affichée sous le nom de la communauté (180 caractères max)."
 msgstr "Short line shown below the community name (180 chars max)."
+
+msgid "Plateforme"
+msgstr "Platform"
 
 msgid "Portefeuilles des membres"
 msgstr "Member wallets"
@@ -1284,6 +1361,10 @@ msgstr "Upcoming sessions"
 
 msgid "Prochaines sessions de jeu"
 msgstr "Upcoming game sessions"
+
+#, python-format
+msgid "Profil de %(name)s."
+msgstr "%(name)s's profile."
 
 msgid "Projet communautaire indépendant, non affilié à Discord ou à tout autre éditeur cité."
 msgstr "Independent community project, not affiliated with Discord or any other publisher mentioned."
@@ -1339,9 +1420,6 @@ msgstr[1] "Who signed in to the dashboard, and from where. Everything is erased 
 
 msgid "Raison (facultative)"
 msgstr "Reason (optional)"
-
-msgid "Recevoir une copie de tes données (fichier JSON)"
-msgstr "Get a copy of your data (JSON file)"
 
 msgid "Recherche rapide"
 msgstr "Quick search"
@@ -1434,6 +1512,9 @@ msgstr "Configure %(module)s"
 
 msgid "Régler la connexion avec Discord"
 msgstr "Set up Discord sign-in"
+
+msgid "Réinitialiser les filtres"
+msgstr "Reset the filters"
 
 msgid "Réponse de Discord inattendue (pas de jeton)."
 msgstr "Unexpected response from Discord (no token)."
@@ -1581,9 +1662,6 @@ msgstr "Refused attempts"
 msgid "Terminer"
 msgstr "Finish"
 
-msgid "Tes données personnelles sur ce serveur"
-msgstr "Your personal data on this server"
-
 msgid "Testeur AutoMod"
 msgstr "AutoMod tester"
 
@@ -1593,8 +1671,14 @@ msgstr "Light / dark theme"
 msgid "Tickets ouverts"
 msgstr "Open tickets"
 
+msgid "Ton profil sur le serveur (niveau, anniversaire, données)"
+msgstr "Your server profile (level, birthday, data)"
+
 msgid "Toujours tous les modules, ainsi que cette page."
 msgstr "Always all modules, plus this page."
+
+msgid "Tous"
+msgstr "All"
 
 msgid "Tous les modules"
 msgstr "All modules"
@@ -1616,6 +1700,12 @@ msgstr "Too short or too simple: use at least 12 characters in DASHBOARD_PASSWOR
 
 msgid "Trop d'échecs de connexion : réessayez plus tard."
 msgstr "Too many failed sign-ins: try again later."
+
+msgid "Tu n'avais pas enregistré d'anniversaire."
+msgstr "You hadn't saved a birthday."
+
+msgid "Type :"
+msgstr "Type:"
 
 msgid "Un administrateur peut modifier vos droits depuis la page Accès au tableau de bord."
 msgstr "An administrator can change your rights from the Dashboard access page."
@@ -1652,6 +1742,9 @@ msgstr "A role or a member, and the modules they can open. Rights add up."
 msgid "Un ticket sans réponse, un envoi en échec ou un flux en panne s'affichera ici."
 msgstr "An unanswered ticket, a failed message or a broken feed will show up here."
 
+msgid "Utilise les boutons ci-dessous pour gérer ton anniversaire ou tes données."
+msgstr "Use the buttons below to manage your birthday or personal data."
+
 msgid "Utiliser le mot de passe de secours"
 msgstr "Use the backup password"
 
@@ -1683,6 +1776,9 @@ msgstr "View Audit Log"
 
 msgid "Voir les salons"
 msgstr "View Channels"
+
+msgid "Voir sur GitHub"
+msgstr "View on GitHub"
 
 msgid "Volume global de messages et temps en vocal des 7 derniers jours."
 msgstr "Overall message volume and voice time over the last 7 days."
@@ -1742,17 +1838,12 @@ msgstr "Cannot be checked right now. The address below must be listed under OAut
 msgid "XP boostée"
 msgstr "Boosted XP"
 
+#, python-format
+msgid "[Voir sur le site](%(url)s)"
+msgstr "[View on the website](%(url)s)"
+
 msgid "choisir"
 msgstr "choose"
-
-msgid "donnees"
-msgstr "data"
-
-msgid "effacer"
-msgstr "erase"
-
-msgid "exporter"
-msgstr "export"
 
 msgid "fermer"
 msgstr "close"
@@ -1760,6 +1851,9 @@ msgstr "close"
 #, python-format
 msgid "fin %(day)s %(time)s"
 msgstr "ends %(day)s %(time)s"
+
+msgid "membre"
+msgstr "member"
 
 msgid "module tiers"
 msgstr "third-party module"
@@ -1775,6 +1869,9 @@ msgstr "or"
 
 msgid "ouvrir"
 msgstr "open"
+
+msgid "profil"
+msgstr "profile"
 
 msgid "À compléter"
 msgstr "Needs attention"
@@ -1820,9 +1917,43 @@ msgid_plural ""
 msgstr[0] "✅ %(n)s row erased. Some data is kept (see the privacy policy: moderation, other players' matches)."
 msgstr[1] "✅ %(n)s rows erased. Some data is kept (see the privacy policy: moderation, other players' matches)."
 
+msgid "✏️ Définir / Modifier"
+msgstr "✏️ Set / Edit"
+
+msgid "❌ Entre des nombres valides pour le jour, le mois et l'année."
+msgstr "❌ Enter valid numbers for day, month, and year."
+
+msgid "🎂 Anniversaire"
+msgstr "🎂 Birthday"
+
+msgid "🎂 Anniversaires"
+msgstr "🎂 Birthdays"
+
+msgid "🎂 Mon anniversaire"
+msgstr "🎂 My birthday"
+
+msgid "🎂 Prochains anniversaires"
+msgstr "🎂 Upcoming birthdays"
+
+#, python-format
+msgid "🎂 Ton anniversaire est enregistré : **%(when)s**."
+msgstr "🎂 Your birthday is saved: **%(when)s**."
+
+msgid "🏆 Classement"
+msgstr "🏆 Leaderboard"
+
+msgid "🏆 Classement du serveur"
+msgstr "🏆 Server leaderboard"
+
 #, python-format
 msgid "👢 %(member)s a été expulsé"
 msgstr "👢 %(member)s has been kicked"
+
+msgid "📥 Exporter (JSON)"
+msgstr "📥 Export (JSON)"
+
+msgid "📦 Mes données"
+msgstr "📦 My data"
 
 msgid "📦 Voici les données que ce serveur conserve sur toi (les parties des autres joueurs n'y figurent pas)."
 msgstr "📦 Here is the data this server keeps about you (other players' matches are not included)."
@@ -1830,4 +1961,13 @@ msgstr "📦 Here is the data this server keeps about you (other players' matche
 #, python-format
 msgid "🔨 %(member)s a été banni"
 msgstr "🔨 %(member)s has been banned"
+
+msgid "🗑️ Effacer"
+msgstr "🗑️ Delete"
+
+msgid "🗑️ Effacer mes données"
+msgstr "🗑️ Erase my data"
+
+msgid "🗑️ Ta date d'anniversaire a été effacée."
+msgstr "🗑️ Your birthday has been deleted."
 

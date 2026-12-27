@@ -877,15 +877,8 @@ async def test_cog_registers_radio_group(mod):
 
     bot = commands.Bot(command_prefix="!", intents=discord.Intents.none())
     await bot.add_cog(MusicCog(mod))
-    group = bot.tree.get_command("radio")
-    assert group is not None
-    assert sorted(c.name for c in group.commands) == ["info", "jouer", "liste", "stop", "url", "volume"]
-    musique = bot.tree.get_command("musique")
-    assert sorted(c.name for c in musique.commands) == ["boucle", "file", "jouer", "melanger", "pause",
-                                                         "reprendre", "suivant"]
-    vol = next(c for c in group.commands if c.name == "volume")
-    p = vol.parameters[0]
-    assert (p.min_value, p.max_value) == (0, 150)
+    assert bot.tree.get_command("radio") is None
+    assert bot.tree.get_command("musique") is None
     await bot.close()
 
 

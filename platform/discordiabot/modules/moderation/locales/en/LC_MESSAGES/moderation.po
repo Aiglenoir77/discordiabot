@@ -96,9 +96,6 @@ msgstr "Last 30 days: %(n)s in total"
 msgid "Action"
 msgstr "Action"
 
-msgid "Afficher l'historique de modération d'un membre"
-msgstr "Show a member's moderation history"
-
 msgid "Ajouter l'entrée"
 msgstr "Add the entry"
 
@@ -137,9 +134,6 @@ msgstr "No sanction planned"
 msgid "Automatique"
 msgstr "Automatic"
 
-msgid "Avertir un membre"
-msgstr "Warn a member"
-
 msgid "Avertissement"
 msgstr "Warning"
 
@@ -154,9 +148,6 @@ msgstr "Warnings still active, and the next automatic sanction."
 
 msgid "Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques."
 msgstr "Warnings, timeouts, kicks, bans, history and automatic sanctions."
-
-msgid "Bannir un utilisateur du serveur"
-msgstr "Ban a user from the server"
 
 msgid "Bannissement"
 msgstr "Ban"
@@ -205,9 +196,6 @@ msgstr "Duration"
 msgid "Durée (exclusion)"
 msgstr "Duration (timeout)"
 
-msgid "Durée : 10m, 2h, 1d, 1w, 1h30m…"
-msgstr "Duration: 10m, 2h, 1d, 1w, 1h30m…"
-
 #, python-format
 msgid "Durée invalide : « %(text)s ». %(examples)s"
 msgstr "Invalid duration: “%(text)s”. %(examples)s"
@@ -222,9 +210,6 @@ msgstr "Empty duration. %(examples)s"
 
 msgid "Débannissement"
 msgstr "Unban"
-
-msgid "Délai entre deux messages, en secondes (0 à 21600)"
-msgstr "Delay between two messages, in seconds (0 to 21600)"
 
 msgid "Effacer les filtres"
 msgstr "Clear filters"
@@ -250,17 +235,11 @@ msgid_plural "Et %(n)s autres membres."
 msgstr[0] "And %(n)s more member."
 msgstr[1] "And %(n)s more members."
 
-msgid "Exclure temporairement un membre (28 jours max)"
-msgstr "Temporarily time out a member (28 days max)"
-
 msgid "Exclusion temporaire"
 msgstr "Timeout"
 
 msgid "Exemples : 10m, 2h, 1d, 1w, 1h30m."
 msgstr "Examples: 10m, 2h, 1d, 1w, 1h30m."
-
-msgid "Expulser un membre du serveur"
-msgstr "Kick a member from the server"
 
 msgid "Expulsion"
 msgstr "Kick"
@@ -277,9 +256,6 @@ msgstr "History"
 #, python-format
 msgid "Historique de %(member)s"
 msgstr "History of %(member)s"
-
-msgid "Identifiant Discord de l'utilisateur banni"
-msgstr "Discord ID of the banned user"
 
 msgid "Identifiant Discord du membre"
 msgstr "Member Discord ID"
@@ -338,9 +314,6 @@ msgstr "The Moderation module is disabled."
 msgid "Les sanctions prises sur Discord ou ajoutées ici apparaîtront dans cet historique."
 msgstr "Sanctions taken on Discord or added here will appear in this history."
 
-msgid "Lever l'exclusion temporaire d'un membre"
-msgstr "Lift a member's timeout"
-
 msgid "MP envoyé."
 msgstr "DM sent."
 
@@ -352,18 +325,6 @@ msgstr "Member"
 
 msgid "Membre (id ou nom)"
 msgstr "Member (ID or name)"
-
-msgid "Membre concerné"
-msgstr "Member concerned"
-
-msgid "Membre à avertir"
-msgstr "Member to warn"
-
-msgid "Membre à exclure"
-msgstr "Member to time out"
-
-msgid "Membre à expulser"
-msgstr "Member to kick"
 
 msgid "Membres avertis"
 msgstr "Warned members"
@@ -389,9 +350,6 @@ msgstr "Moderation"
 msgid "Ne plus compter cette entrée"
 msgstr "Stop counting this entry"
 
-msgid "Ne supprimer que les messages de ce membre"
-msgstr "Only delete this member's messages"
-
 msgid "Nettoyage de messages"
 msgstr "Message cleanup"
 
@@ -400,9 +358,6 @@ msgstr "Name (optional)"
 
 msgid "Nombre d'avertissements"
 msgstr "Number of warnings"
-
-msgid "Nombre de messages à supprimer (1 à 100)"
-msgstr "Number of messages to delete (1 to 100)"
 
 msgid "Note"
 msgstr "Note"
@@ -451,35 +406,17 @@ msgstr "Reason"
 msgid "Raison / contenu"
 msgstr "Reason / content"
 
-msgid "Raison de l'avertissement"
-msgstr "Reason for the warning"
-
-msgid "Raison de l'exclusion"
-msgstr "Reason for the timeout"
-
-msgid "Raison de l'expulsion"
-msgstr "Reason for the kick"
-
-msgid "Raison du bannissement"
-msgstr "Reason for the ban"
-
 msgid "Réglages"
 msgstr "Settings"
 
 msgid "Réglages de modération enregistrés."
 msgstr "Moderation settings saved."
 
-msgid "Régler le mode lent du salon (0 pour le désactiver)"
-msgstr "Set the channel slow mode (0 to disable it)"
-
 msgid "Réinitialisez les filtres pour revoir tout l'historique."
 msgstr "Reset the filters to see the whole history again."
 
 msgid "Révoquer"
 msgstr "Revoke"
-
-msgid "Révoquer le bannissement d'un utilisateur"
-msgstr "Revoke a user's ban"
 
 msgid "Révoqué"
 msgstr "Revoked"
@@ -507,12 +444,6 @@ msgstr "Next →"
 #, python-format
 msgid "Suppression interrompue : %(error)s"
 msgstr "Deletion interrupted: %(error)s"
-
-msgid "Supprimer des messages récents (moins de 14 jours)"
-msgstr "Delete recent messages (less than 14 days old)"
-
-msgid "Supprimer ses messages des N derniers jours (0 à 7)"
-msgstr "Delete their messages from the last N days (0 to 7)"
 
 msgid "Tableau de bord"
 msgstr "Dashboard"
@@ -549,14 +480,8 @@ msgstr "An error occurred while running the command."
 msgid "Unité inconnue : « %(unit)s ». %(examples)s"
 msgstr "Unknown unit: “%(unit)s”. %(examples)s"
 
-msgid "Utilisateur à bannir (membre ou non)"
-msgstr "User to ban (member or not)"
-
 msgid "Voir les avertissements"
 msgstr "See warnings"
-
-msgid "durée"
-msgstr "duration"
 
 msgid "désactivé"
 msgstr "disabled"
@@ -564,27 +489,9 @@ msgstr "disabled"
 msgid "ex. 1h, 1d, 1h30m"
 msgstr "e.g. 1h, 1d, 1h30m"
 
-msgid "identifiant"
-msgstr "user_id"
-
-msgid "membre"
-msgstr "member"
-
-msgid "nombre"
-msgstr "count"
-
 #, python-format
 msgid "n° %(id)s"
 msgstr "no. %(id)s"
-
-msgid "raison"
-msgstr "reason"
-
-msgid "secondes"
-msgstr "seconds"
-
-msgid "supprimer_messages"
-msgstr "delete_messages"
 
 #, python-format
 msgid "~~%(label)s~~ (révoqué)"

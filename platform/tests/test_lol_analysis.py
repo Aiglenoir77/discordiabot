@@ -1187,5 +1187,5 @@ def test_public_links_analysis():
 
 def test_cog_analyse_command_top_level():
     from discordiabot.modules.lol import cog
-    assert cog.LolCog.analyse.name == "analyse"
-    assert len(cog.LolCog.lol.commands) <= 25  # maximum de Discord : /lol est plein, d'où une commande de premier niveau
+    assert sorted(c.name for c in cog.LolCog.lol.commands) == ["classement", "duo", "equipes", "live", "partie", "profil", "semaine"]
+    assert cog.LolCog.__dict__.get("analyse") is not None

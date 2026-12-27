@@ -28,7 +28,7 @@ hide:
 
 <ul class="dx-facts">
   <li><strong>21</strong> modules, switched on one by one</li>
-  <li><strong>96</strong> slash commands, subcommands included</li>
+  <li><strong>3</strong> player slash commands (<code>/lol</code>, <code>/eco</code>, <code>/profile</code>) with button panels</li>
   <li><strong>2</strong> languages, English and French</li>
   <li><strong>1</strong> single SQLite file on your machine</li>
 </ul>

@@ -169,27 +169,27 @@ async def test_challenges_friends_and_multi_accounts(lol):
 async def test_command_defis_and_historique(lol):
     LolCog, cog = _cog(lol)
     inter, sent = _inter()
-    await LolCog.defis.callback(cog, inter, None)
+    await cog.defis(inter, None)
     assert "pas activés" in sent["content"]
     await _linked(lol)
     await lol.update_config(challenges_enabled=True)
     now = logic.now_ts()
     await lol.draw_week(now)
     inter, sent = _inter()
-    await LolCog.defis.callback(cog, inter, None)
+    await cog.defis(inter, None)
     e = sent["embed"]
     assert "Défis de la semaine" in e.title and len(e.fields) == 3 and "▱" in e.fields[0].value
     assert "temps restant" in e.description and sent["ephemeral"] is False
     inter, sent = _inter()
-    await LolCog.defis.callback(cog, inter, SimpleNamespace(id=999, display_name="X"))
+    await cog.defis(inter, SimpleNamespace(id=999, display_name="X"))
     assert "pas lié" in sent["content"]
     await lol.repo.upsert(222, puuid=PUUID_B, game_name="Keen", tag_line="EUW", platform="euw1", linked_at=NOW)
     await lol.repo.set_hidden(222, True)
     inter, sent = _inter()
-    await LolCog.defis.callback(cog, inter, SimpleNamespace(id=222, display_name="Keen"))
+    await cog.defis(inter, SimpleNamespace(id=222, display_name="Keen"))
     assert "masqué" in sent["content"]
     inter, sent = _inter()
-    await LolCog.defis_historique.callback(cog, inter)
+    await cog.defis_historique(inter)
     assert "Historique" in sent["embed"].title and sent["embed"].fields
 
 
@@ -794,3 +794,40 @@ def test_live_templates_tolerate_missing_variables_winner(client_factory, monkey
         mac = c.app.state.jinja.get_template("lol/public_macros.html").module
         assert "data-tip" not in str(mac.av({"icon": None, "letter": "A", "name": "Ahri"}))
         assert 'tabindex="0"' in str(mac.av({"icon": None, "letter": "A", "name": "Ahri", "tip": "c1"}))
+
+
+@pytest.mark.asyncio
+async def test_lol_profil_buttons_unlinked_and_linked(lol):
+    from unittest.mock import AsyncMock, MagicMock
+    from discordiabot.modules.lol.cog import LolCog
+    from discordiabot.modules.lol.views import LolAccountsView, LolExtrasView, LolProfileView
+
+    cog = LolCog(lol)
+    # Unlinked owner -> helpful embed with LolProfileView containing "Mes comptes Riot" button
+    resp1 = SimpleNamespace(send_message=AsyncMock(), defer=AsyncMock(), is_done=MagicMock(return_value=True))
+    user1 = SimpleNamespace(id=9999, name="NewPlayer", display_name="NewPlayer", mention="<@9999>",
+                            display_avatar=SimpleNamespace(url="https://cdn.example/a.png"))
+    inter1 = SimpleNamespace(guild=SimpleNamespace(id=1), user=user1, response=resp1,
+                             followup=SimpleNamespace(send=AsyncMock()))
+    await cog.profil.callback(cog, inter1, None, None, None)
+    kw1 = inter1.followup.send.await_args.kwargs
+    assert isinstance(kw1["view"], LolProfileView)
+    acc_btn = next(c for c in kw1["view"].children if getattr(c, "custom_id", "") == "lolp:accounts")
+    acc_inter = SimpleNamespace(user=user1, response=SimpleNamespace(send_message=AsyncMock()))
+    await acc_btn.callback(acc_inter)
+    assert isinstance(acc_inter.response.send_message.await_args.kwargs["view"], LolAccountsView)
+
+    # Linked player -> LolProfileView with Analyse, Badges, Exploits, Defis & Actus
+    await _linked(lol)
+    resp2 = SimpleNamespace(send_message=AsyncMock(), defer=AsyncMock(), is_done=MagicMock(return_value=True))
+    user2 = SimpleNamespace(id=111, name="Keen", display_name="Keen", mention="<@111>",
+                            display_avatar=SimpleNamespace(url="https://cdn.example/b.png"))
+    inter2 = SimpleNamespace(guild=SimpleNamespace(id=1), user=user2, response=resp2,
+                             followup=SimpleNamespace(send=AsyncMock()))
+    await cog.profil.callback(cog, inter2, None, None, None)
+    kw2 = inter2.followup.send.await_args.kwargs
+    assert isinstance(kw2["view"], LolProfileView)
+    ext_btn = next(c for c in kw2["view"].children if getattr(c, "custom_id", "") == "lolp:extras")
+    ext_inter = SimpleNamespace(user=user2, response=SimpleNamespace(send_message=AsyncMock()))
+    await ext_btn.callback(ext_inter)
+    assert isinstance(ext_inter.response.send_message.await_args.kwargs["view"], LolExtrasView)

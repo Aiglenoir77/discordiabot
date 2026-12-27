@@ -151,6 +151,7 @@ def items(core: "Core", allowed: set[str], enabled: set[str], user: dict[str, An
     out: list[dict[str, str]] = [
         _entry(_("Accueil"), _("Tableau de bord"), "/", "home", "", "accueil home résumé tâches à traiter"),
         _entry(_("Extensions"), _("Administration"), "/extensions", "puzzle", "", "modules activer désactiver"),
+        _entry(_("Nouveautés et changelog"), _("Plateforme"), "/changelog", "tag", "", "changelog versions mises a jour nouveautes semver"),
     ]
     admin = _("Administration")
     if is_mgr or "moderation" in allowed:

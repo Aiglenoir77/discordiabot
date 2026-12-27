@@ -49,9 +49,6 @@ msgstr[1] "%(n)s birthdays announced."
 msgid "%(n)s annonce(s), %(errors)s avec erreur : %(first)s"
 msgstr "%(n)s announcement(s), %(errors)s with an error: %(first)s"
 
-msgid "(Modération) Enregistrer l'anniversaire d'un membre"
-msgstr "(Moderation) Save a member's birthday"
-
 msgid "1er"
 msgstr "1st"
 
@@ -85,9 +82,6 @@ msgstr "Birthday not found."
 msgid "Anniversaires"
 msgstr "Birthdays"
 
-msgid "Anniversaires des membres"
-msgstr "Member birthdays"
-
 msgid "Annonce"
 msgstr "Announcement"
 
@@ -109,9 +103,6 @@ msgstr "Cancel"
 msgid "Année (facultatif)"
 msgstr "Year (optional)"
 
-msgid "Année de naissance (facultatif)"
-msgstr "Birth year (optional)"
-
 msgid "Attribué pour la journée puis retiré le lendemain. Il doit être placé sous le rôle du bot."
 msgstr "Given for the day, then removed the next day. It must be placed below the bot's role."
 
@@ -121,8 +112,8 @@ msgstr "None"
 msgid "Aucun anniversaire enregistré"
 msgstr "No birthday saved"
 
-msgid "Aucun anniversaire enregistré pour l'instant : `/anniversaire définir` pour ajouter le tien !"
-msgstr "No birthday saved yet: use `/birthday set` to add yours!"
+msgid "Aucun anniversaire enregistré pour l'instant : utilise `/profil` pour ajouter le tien !"
+msgstr "No birthdays saved yet: use `/profile` to add yours!"
 
 msgid "Aucun anniversaire à annoncer aujourd'hui (ou déjà annoncé)."
 msgstr "No birthday to announce today (or already announced)."
@@ -167,9 +158,6 @@ msgstr "Invalid colour (format #RRGGBB)."
 msgid "Date"
 msgstr "Date"
 
-msgid "Effacer ta date d'anniversaire"
-msgstr "Delete your birthday"
-
 msgid "Embed festif"
 msgstr "Festive embed"
 
@@ -178,9 +166,6 @@ msgstr "Save the birthday"
 
 msgid "Enregistrer les réglages"
 msgstr "Save settings"
-
-msgid "Enregistrer ta date d'anniversaire"
-msgstr "Save your birthday"
 
 msgid "Enregistrés"
 msgstr "Saved"
@@ -212,9 +197,6 @@ msgstr "Invalid channel id."
 msgid "Jour"
 msgstr "Day"
 
-msgid "Jour (1 à 31)"
-msgstr "Day (1 to 31)"
-
 msgid "Jour et mois doivent être des nombres."
 msgstr "Day and month must be numbers."
 
@@ -245,9 +227,6 @@ msgstr "The Birthdays module is disabled."
 msgid "Le mois doit être compris entre 1 et 12."
 msgstr "The month must be between 1 and 12."
 
-msgid "Les 10 prochains anniversaires du serveur"
-msgstr "The server's next 10 birthdays"
-
 msgid "Les annonces envoyées apparaîtront ici, avec le rôle du jour attribué."
 msgstr "Sent announcements will appear here, with the day role that was given."
 
@@ -266,12 +245,6 @@ msgstr "DM: %(error)s"
 
 msgid "Membre"
 msgstr "Member"
-
-msgid "Membre (toi par défaut)"
-msgstr "Member (you by default)"
-
-msgid "Membre concerné"
-msgstr "Member concerned"
 
 msgid "Message"
 msgstr "Message"
@@ -353,8 +326,8 @@ msgstr "Embed title"
 msgid "Titre et couleur de l'encadré."
 msgstr "Title and colour of the box."
 
-msgid "Tu n'as pas encore enregistré ton anniversaire : utilise `/anniversaire définir`."
-msgstr "You haven't saved your birthday yet: use `/birthday set`."
+msgid "Tu n'as pas encore enregistré ton anniversaire : utilise `/profil` pour l'ajouter."
+msgstr "You haven't saved your birthday yet: use `/profile` to add it."
 
 msgid "Tu n'avais pas enregistré d'anniversaire."
 msgstr "You hadn't saved a birthday."
@@ -365,23 +338,11 @@ msgstr "Used if no member is chosen."
 msgid "Variables :"
 msgstr "Variables:"
 
-msgid "Voir la date d'anniversaire d'un membre"
-msgstr "See a member's birthday"
-
 msgid "a quitté le serveur"
 msgstr "left the server"
 
-msgid "admin-définir"
-msgstr "admin-set"
-
-msgid "anniversaire"
-msgstr "birthday"
-
 msgid "annoncé"
 msgstr "announced"
-
-msgid "année"
-msgstr "year"
 
 msgid "août"
 msgstr "August"
@@ -410,9 +371,6 @@ msgstr "tomorrow"
 msgid "décembre"
 msgstr "December"
 
-msgid "définir"
-msgstr "set"
-
 msgid "erreur"
 msgstr "error"
 
@@ -426,9 +384,6 @@ msgstr "February"
 msgid "janvier"
 msgstr "January"
 
-msgid "jour"
-msgstr "day"
-
 msgid "juillet"
 msgstr "July"
 
@@ -441,18 +396,12 @@ msgstr "May"
 msgid "mars"
 msgstr "March"
 
-msgid "membre"
-msgstr "member"
-
 msgid "mention du membre (@pseudo)"
 msgstr "member mention (@name)"
 
 #, python-format
 msgid "message : %(error)s"
 msgstr "message: %(error)s"
-
-msgid "mois"
-msgstr "month"
 
 msgid "nom du membre, sans mention"
 msgstr "member name, without a mention"
@@ -468,9 +417,6 @@ msgstr "October"
 
 msgid "permissions insuffisantes"
 msgstr "insufficient permissions"
-
-msgid "prochains"
-msgstr "upcoming"
 
 msgid "retiré"
 msgstr "removed"
@@ -488,14 +434,8 @@ msgstr "announcement channel not found"
 msgid "septembre"
 msgstr "September"
 
-msgid "supprimer"
-msgstr "delete"
-
 msgid "un membre"
 msgstr "a member"
-
-msgid "voir"
-msgstr "view"
 
 msgid "Âge"
 msgstr "Age"

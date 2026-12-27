@@ -289,9 +289,6 @@ msgstr "Settings"
 msgid "Réglages enregistrés."
 msgstr "Settings saved."
 
-msgid "Résumé de l'activité du serveur sur les 7 derniers jours."
-msgstr "Summary of server activity over the last 7 days."
-
 #, python-format
 msgid "Rétention invalide : entre %(min)s et %(max)s jours."
 msgstr "Invalid retention: between %(min)s and %(max)s days."

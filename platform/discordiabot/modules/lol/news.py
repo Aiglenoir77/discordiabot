@@ -1084,7 +1084,7 @@ class NewsMixin:
         if not w:
             raise NewsError(_("Ce week-end Clash est introuvable."))
         if not await self.repo.get(user_id):
-            raise NewsError(_("Lie d'abord ton compte avec `/lol lier Nom#TAG`."))
+            raise NewsError(_("Lie d'abord ton compte Riot depuis `/lol profil`."))
         cfg = await self.get_config()
         req, sugg, ping = await self.create_duo(user_id, role, f"{w['name']} · <t:{int(w['start_ts'])}:f>", "clash")
         channel = await self._channel(cfg.get("duo_channel"))

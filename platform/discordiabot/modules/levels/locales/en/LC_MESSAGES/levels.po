@@ -97,20 +97,11 @@ msgstr "Dashboard address as seen by members"
 msgid "Adresse https d'une image ; elle remplace le dégradé et est assombrie pour rester lisible."
 msgstr "https address of an image; it replaces the gradient and is darkened to stay readable."
 
-msgid "Affiche la carte de rang d'un membre."
-msgstr "Show a member's rank card."
-
-msgid "Affiche le top 10 des membres les plus actifs."
-msgstr "Show the top 10 most active members."
-
 msgid "Afficher le nombre de messages"
 msgstr "Show the message count"
 
 msgid "Afficher le rang"
 msgstr "Show the rank"
-
-msgid "Ajoute, retire ou définit l'XP d'un membre."
-msgstr "Add, remove or set a member's XP."
 
 msgid "Ajouter"
 msgstr "Add"
@@ -386,17 +377,11 @@ msgstr "Bots do not earn XP."
 msgid "Membre"
 msgstr "Member"
 
-msgid "Membre concerné"
-msgstr "Member concerned"
-
 msgid "Membre introuvable dans le classement."
 msgstr "Member not found in the leaderboard."
 
 msgid "Membre ou opération invalide."
 msgstr "Invalid member or operation."
-
-msgid "Membre à afficher (toi par défaut)"
-msgstr "Member to show (you by default)"
 
 msgid "Membres classés"
 msgstr "Ranked members"
@@ -472,9 +457,6 @@ msgstr "Ocean"
 
 msgid "Opération"
 msgstr "Operation"
-
-msgid "Opération à effectuer"
-msgstr "Operation to perform"
 
 msgid "Ouvrir le classement"
 msgstr "Open the leaderboard"
@@ -718,9 +700,6 @@ msgstr "Danger zone"
 msgid "[Voir sur le site](%(url)s)"
 msgstr "[View on the website](%(url)s)"
 
-msgid "action"
-msgstr "action"
-
 msgid "ajouter"
 msgstr "add"
 
@@ -745,12 +724,6 @@ msgstr "%(n)s min ago"
 
 msgid "introuvable"
 msgstr "not found"
-
-msgid "membre"
-msgstr "member"
-
-msgid "quantité"
-msgstr "amount"
 
 msgid "retirer"
 msgstr "remove"

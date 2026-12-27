@@ -1,0 +1,113 @@
+{% extends "lol/public_base.html" %}
+{% block title %}{{ _('Nouveautés du site et de la plateforme') }}{% endblock %}
+{% block head %}<style>
+  .nw-stack { display: grid; gap: 16px; }
+  .nw-card { display: grid; gap: 14px; }
+  .nw-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .nw-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .nw-title h2 { margin: 0; font-size: 19px; color: #fff; letter-spacing: -.01em; }
+  .nw-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--hx-line); background: rgba(23, 35, 53, .85); color: var(--hx-text); }
+  .nw-badge.major { border-color: rgba(200, 170, 110, .6); background: rgba(200, 170, 110, .18); color: var(--hx-gold-hi); }
+  .nw-badge.minor { border-color: rgba(79, 168, 255, .55); background: rgba(79, 168, 255, .15); color: #9fd0ff; }
+  .nw-badge.patch { border-color: rgba(47, 196, 122, .5); background: rgba(47, 196, 122, .14); color: #84e8b4; }
+  .nw-date { font-size: 12.5px; color: var(--hx-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nw-sum { margin: 0; color: var(--hx-text); font-size: 14px; line-height: 1.55; }
+  .nw-grp h3 { margin: 0 0 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--hx-gold); }
+  .nw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .nw-list li { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(33, 48, 73, .85); }
+  .nw-ih { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; }
+  .nw-ih strong { color: #fff; font-weight: 700; }
+  .nw-scope { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(135, 147, 168, .16); color: var(--hx-gold-hi); }
+  .nw-id { margin: 0; font-size: 13px; color: var(--hx-muted); line-height: 1.5; }
+  .nw-rail { display: grid; gap: 14px; }
+  .nw-rail h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--hx-gold); }
+  .nw-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 640px) { .nw-title h2 { font-size: 17px; } }
+</style>{% endblock %}
+{% set rail_left_title = _('Filtres et versions') %}
+{% block top %}
+<header class="lx-head" style="--ha: rgba(200,170,110,.18)">
+  <div class="lx-head-in">
+    <div>
+      <span class="lx-kick lx-in" style="--i:0"><span class="ic ic-spark" aria-hidden="true"></span>{{ _('Journal des versions') }}</span>
+      <h1 class="lx-in" style="--i:1"><em>{{ _('Nouveautés') }}</em> {{ _('du site et du bot') }}</h1>
+      <p class="lx-lede lx-in" style="--i:2">{{ _('Suivi détaillé des versions majeures, mineures et sous-mineures publiées pour les joueurs et la communauté.') }}</p>
+    </div>
+    <div class="lx-hero-tiles">
+      <div class="lx-tile lx-in" style="--i:3;--c:var(--hx-gold)"><span class="ic ic-star" aria-hidden="true"></span><b class="num">v{{ cl.latest }}</b><span>{{ _('Version publiée') }}</span></div>
+      <div class="lx-tile lx-in" style="--i:4;--c:var(--hx-blue)"><span class="ic ic-shield" aria-hidden="true"></span><b class="num">{{ cl.releases|length }}</b><span>{{ ngettext('version affichée', 'versions affichées', cl.releases|length) }}</span></div>
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block rail_left %}
+<div class="nw-rail">
+  <section class="lx-rc">
+    <h2>{{ _('Affichage') }}</h2>
+    <div class="lx-chips">
+      <a class="lx-c" href="{{ base }}/nouveautes?vue=lol{% if kind %}&amp;type={{ kind }}{% endif %}" {% if vue != 'all' %}aria-current="true"{% endif %}>{{ _('LoL et site public') }}</a>
+      <a class="lx-c" href="{{ base }}/nouveautes?vue=all{% if kind %}&amp;type={{ kind }}{% endif %}" {% if vue == 'all' %}aria-current="true"{% endif %}>{{ _('Toutes les notes') }}</a>
+    </div>
+  </section>
+  <section class="lx-rc">
+    <h2>{{ _('Type de version') }}</h2>
+    <div class="lx-chips">
+      <a class="lx-c" href="{{ base }}/nouveautes?vue={{ vue }}" {% if not kind %}aria-current="true"{% endif %}>{{ _('Toutes') }}</a>
+      {% for k, lbl in cl.kinds %}
+      <a class="lx-c" href="{{ base }}/nouveautes?vue={{ vue }}&amp;type={{ k }}" {% if kind == k %}aria-current="true"{% endif %}>{{ lbl }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% if cl.releases %}
+  <section class="lx-rc">
+    <h2>{{ _('Versions') }}</h2>
+    <div class="nw-jump">
+      {% for r in cl.releases %}
+      <a class="lx-c" href="#{{ r.anchor }}">v{{ r.version }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+{% if cl.releases %}
+<div class="nw-stack">
+  {% for r in cl.releases %}
+  <article class="ui-card nw-card" id="{{ r.anchor }}">
+    <div class="nw-head">
+      <div class="nw-title">
+        <h2>v{{ r.version }} · {{ r.title }}</h2>
+        <span class="nw-badge {{ r.kind }}">{{ r.kind_label }}</span>
+      </div>
+      <span class="nw-date">{{ r.date }}</span>
+    </div>
+    <p class="nw-sum">{{ r.summary }}</p>
+    {% for g in r.groups %}
+    <div class="nw-grp">
+      <h3>{{ g.label }}</h3>
+      <ul class="nw-list">
+        {% for item in g.entries %}
+        <li>
+          <div class="nw-ih">
+            <span class="nw-scope">{{ item.scope_label }}</span>
+            <strong>{{ item.label }}</strong>
+          </div>
+          <p class="nw-id">{{ item.detail }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="lx-empty">
+  <p>{{ _('Aucune version ne correspond à ce filtre.') }}</p>
+  <a class="lx-btn ghost" href="{{ base }}/nouveautes?vue=all">{{ _('Voir toutes les notes') }}</a>
+</div>
+{% endif %}
+{% endblock %}

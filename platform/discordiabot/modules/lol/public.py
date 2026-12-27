@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, Any
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import FileResponse, RedirectResponse, Response
 
+from discordiabot import changelog
 from discordiabot.web.deps import render
 
 from discordiabot.i18n import _, current_locale, lazy_gettext
@@ -1066,6 +1067,20 @@ def build_public_router(module: "LolModule") -> APIRouter:
     async def patch(request: Request):
         site = await Site(module).load()
         return page(request, site, "lol/public_patch.html", "patch", pt=await _patch(site))
+
+    @router.get("/nouveautes")
+    async def nouveautes(request: Request, vue: str = "lol", type: str = ""):
+        site = await Site(module).load()
+        kind = type if type in changelog.KINDS else None
+        mode = "all" if vue == "all" else "lol"
+        cl = changelog.releases_view(current_locale(), kind=kind, public_lol_only=(mode != "all"))
+        desc = _("Nouveautés et historique des versions majeures, mineures et sous-mineures du site et du bot.")
+        return page(request, site, "lol/public_nouveautes.html", "nouveautes", og={"description": desc},
+                    cl=cl, vue=mode, kind=kind or "")
+
+    @router.get("/changelog")
+    async def changelog_redirect():
+        return RedirectResponse(f"{BASE}/nouveautes", status_code=302)
 
     @router.get("/clash")
     async def clash(request: Request):

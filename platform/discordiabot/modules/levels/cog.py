@@ -108,10 +108,6 @@ class LevelsCog(commands.Cog, name="Niveaux"):  # i18n: ok (nom interne)
         return await asyncio.to_thread(render_rank_card, data, theme, background)
 
     # --- commandes ---------------------------------------------------------------------------
-    @app_commands.command(name="rank", description=locale_str("Affiche la carte de rang d'un membre."))
-    @app_commands.describe(membre=locale_str("Membre à afficher (toi par défaut)"))
-    @app_commands.rename(membre=locale_str("membre"))
-    @app_commands.guild_only()
     async def rank(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -125,8 +121,6 @@ class LevelsCog(commands.Cog, name="Niveaux"):  # i18n: ok (nom interne)
             png = await self.build_card(member)
         await interaction.followup.send(file=discord.File(io.BytesIO(png), filename="rang.png"))
 
-    @app_commands.command(name="leaderboard", description=locale_str("Affiche le top 10 des membres les plus actifs."))
-    @app_commands.guild_only()
     async def leaderboard(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -150,14 +144,6 @@ class LevelsCog(commands.Cog, name="Niveaux"):  # i18n: ok (nom interne)
         await self._reply(interaction, embed=embed, ephemeral=False,
                           allowed_mentions=discord.AllowedMentions.none())
 
-    @app_commands.command(name="xp", description=locale_str("Ajoute, retire ou définit l'XP d'un membre."))
-    @app_commands.describe(action=locale_str("Opération à effectuer"), membre=locale_str("Membre concerné"),
-                           quantite=locale_str("Quantité d'XP"))
-    @app_commands.rename(action=locale_str("action"), membre=locale_str("membre"),
-                         quantite=locale_str("quantité"))
-    @app_commands.choices(action=XP_ACTIONS)
-    @app_commands.default_permissions(manage_guild=True)
-    @app_commands.guild_only()
     async def xp(self, interaction: discord.Interaction, action: app_commands.Choice[str],
                  membre: discord.Member, quantite: app_commands.Range[int, 0, XP_MAX]) -> None:
         if not await self._guard(interaction):

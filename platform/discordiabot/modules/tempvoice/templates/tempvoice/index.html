@@ -37,7 +37,7 @@
 <div data-tab-panel="hubs">
   <section class="card">
     <h2>{{ _('Hubs') }}</h2>
-    <p class="muted"><small>{{ _('Un <strong>hub</strong> est un salon vocal (ex. « %(name)s »). Quand un membre le rejoint, le bot crée un vocal temporaire, l\'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via un panneau de boutons ou les commandes <code>/voice</code>. Le salon est supprimé quand il est vide ; le bot ne supprime que les salons temporaires qu\'il a lui-même créés.', name=default_hub_name) }}</small></p>
+    <p class="muted"><small>{{ _('Un <strong>hub</strong> est un salon vocal (ex. « %(name)s »). Quand un membre le rejoint, le bot crée un vocal temporaire, l\'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via le panneau de boutons publié dans le salon. Le salon est supprimé quand il est vide ; le bot ne supprime que les salons temporaires qu\'il a lui-même créés.', name=default_hub_name) }}</small></p>
     {% for h in hubs %}
     <div class="card tv-hub">
       <form method="post" action="/modules/tempvoice/hubs/{{ h.id }}" class="stack">

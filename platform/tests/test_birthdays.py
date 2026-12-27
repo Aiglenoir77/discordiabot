@@ -266,61 +266,61 @@ async def test_commands(core):
     user.guild_permissions = SimpleNamespace(manage_guild=False)
 
     inter = interaction(user)
-    await cog.definir.callback(cog, inter, 15, MARS, 1990)
+    await cog.definir(inter, 15, MARS, 1990)
     assert "désactivé" in last(inter)[0]
 
     await core.db.set_module_enabled("birthdays", True)
     inter = interaction(user)
-    await cog.definir.callback(cog, inter, 31, app_commands.Choice(name="avril", value=4), None)
+    await cog.definir(inter, 31, app_commands.Choice(name="avril", value=4), None)
     text, kw = last(inter)
     assert text.startswith("❌") and kw["ephemeral"]
     inter = interaction(user)
-    await cog.definir.callback(cog, inter, 15, MARS, 2020)
+    await cog.definir(inter, 15, MARS, 2020)
     assert "année" in last(inter)[0]
     inter = interaction(user)
-    await cog.definir.callback(cog, inter, 15, MARS, 1990)
+    await cog.definir(inter, 15, MARS, 1990)
     text, kw = last(inter)
     assert "15 mars 1990" in text and kw["ephemeral"]
     row = await m.repo.get(10)
     assert (row["day"], row["month"], row["year"], row["username"]) == (15, 3, 1990, "Ray")
 
     inter = interaction(user)
-    await cog.voir.callback(cog, inter, None)
+    await cog.voir(inter, None)
     text, _ = last(inter)
     assert "15 mars" in text and "ans)" in text
     await m.update_config(show_age=False)
     inter = interaction(user)
-    await cog.voir.callback(cog, inter, None)
+    await cog.voir(inter, None)
     assert "ans)" not in last(inter)[0]
 
     other = FakeMember(20, "Autre")
     inter = interaction(user)
-    await cog.voir.callback(cog, inter, other)
+    await cog.voir(inter, other)
     assert "n'a pas enregistré" in last(inter)[0]
 
     # admin-définir : permission requise
     inter = interaction(user)
-    await cog.admin_definir.callback(cog, inter, other, 1, MARS, None)
+    await cog.admin_definir(inter, other, 1, MARS, None)
     assert "Gérer le serveur" in last(inter)[0]
     assert await m.repo.get(20) is None
     user.guild_permissions = SimpleNamespace(manage_guild=True)
     inter = interaction(user)
-    await cog.admin_definir.callback(cog, inter, other, 1, MARS, None)
+    await cog.admin_definir(inter, other, 1, MARS, None)
     assert "1er mars" in last(inter)[0]
     assert (await m.repo.get(20))["month"] == 3
     core.emit_log.assert_awaited()
 
     guild = SimpleNamespace(get_member=lambda uid: user if uid == 10 else None)
     inter = interaction(user, guild)
-    await cog.prochains.callback(cog, inter)
+    await cog.prochains(inter)
     text, _ = last(inter)
     assert "<@10>" in text and "<@20>" not in text  # membre absent filtré
 
     inter = interaction(user)
-    await cog.supprimer.callback(cog, inter)
+    await cog.supprimer(inter)
     assert "effacée" in last(inter)[0] and last(inter)[1]["ephemeral"]
     inter = interaction(user)
-    await cog.supprimer.callback(cog, inter)
+    await cog.supprimer(inter)
     assert "n'avais pas" in last(inter)[0]
 
 

@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: tempvoice 1.1.0\n"
+"Project-Id-Version: tempvoice 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -123,16 +123,10 @@ msgstr ""
 msgid "Délai entre deux créations par membre (s)"
 msgstr ""
 
-msgid "Déverrouiller ton salon"
-msgstr ""
-
 msgid "Enregistrer le hub"
 msgstr ""
 
 msgid "Enregistrer les réglages"
-msgstr ""
-
-msgid "Expulser un membre de ton salon"
 msgstr ""
 
 #, python-format
@@ -150,9 +144,6 @@ msgid "Fermer le salon"
 msgstr ""
 
 msgid "Garde-fous contre la multiplication des salons."
-msgstr ""
-
-msgid "Gérer ton salon vocal temporaire"
 msgstr ""
 
 msgid "Hub créé : rejoignez-le pour créer un vocal temporaire."
@@ -229,9 +220,6 @@ msgstr ""
 msgid "Limite modifiée par %(user)s"
 msgstr ""
 
-msgid "Limiter le nombre de places (0 = illimité)"
-msgstr ""
-
 msgid "Limites"
 msgstr ""
 
@@ -253,19 +241,10 @@ msgstr ""
 msgid "Nombre de places (0 = illimité, max 99)"
 msgstr ""
 
-msgid "Nombre de places, de 0 (illimité) à 99"
-msgstr ""
-
 msgid "Nouveau nom"
 msgstr ""
 
-msgid "Nouveau nom du salon"
-msgstr ""
-
 msgid "Nouveau propriétaire"
-msgstr ""
-
-msgid "Nouveau propriétaire (présent dans le salon)"
 msgstr ""
 
 #, python-format
@@ -297,7 +276,6 @@ msgid ""
 "🔒 verrouiller · 👁️ masquer · ✏️ renommer · 👥 limite de places\n"
 "👢 expulser · 👑 transférer la propriété · 🎙️ réclamer (si le propriétaire est parti)\n"
 "\n"
-"Commandes équivalentes : `/voice rename|limit|lock|unlock|kick|transfer|claim`.\n"
 "Le salon est supprimé automatiquement dès qu'il est vide."
 msgstr ""
 
@@ -319,14 +297,8 @@ msgstr ""
 msgid "Renommer le salon"
 msgstr ""
 
-msgid "Renommer ton salon vocal temporaire"
-msgstr ""
-
 #, python-format
 msgid "Renommé par %(user)s"
-msgstr ""
-
-msgid "Réclamer le salon si son propriétaire est parti"
 msgstr ""
 
 msgid "Réglages"
@@ -398,9 +370,6 @@ msgstr ""
 msgid "Transférer la propriété au membre présent le plus ancien quand le propriétaire part"
 msgstr ""
 
-msgid "Transférer la propriété de ton salon"
-msgstr ""
-
 msgid "Tu es déjà propriétaire de ce salon."
 msgstr ""
 
@@ -416,15 +385,12 @@ msgstr ""
 #, python-format
 msgid ""
 "Un <strong>hub</strong> est un salon vocal (ex. « %(name)s »). Quand un membre le rejoint, le bot crée un "
-"vocal temporaire, l'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via un"
-" panneau de boutons ou les commandes <code>/voice</code>. Le salon est supprimé quand il est vide ; le bot "
-"ne supprime que les salons temporaires qu'il a lui-même créés."
+"vocal temporaire, l'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via le"
+" panneau de boutons publié dans le salon. Le salon est supprimé quand il est vide ; le bot ne supprime que "
+"les salons temporaires qu'il a lui-même créés."
 msgstr ""
 
 msgid "Une erreur est survenue."
-msgstr ""
-
-msgid "Verrouiller ton salon (plus personne ne peut entrer)"
 msgstr ""
 
 msgid "Vocal temporaire"
@@ -467,14 +433,8 @@ msgstr ""
 msgid "membre"
 msgstr ""
 
-msgid "nom"
-msgstr ""
-
 #, python-format
 msgid "n° %(n)s"
-msgstr ""
-
-msgid "places"
 msgstr ""
 
 msgid "salon vide"

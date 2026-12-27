@@ -148,11 +148,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
                         count=count, label=label, dm=self._dm_note(dm_sent))
 
     # --- commandes -------------------------------------------------------------------------
-    @app_commands.command(name="warn", description=locale_str("Avertir un membre"))
-    @app_commands.rename(membre=locale_str("membre"), raison=locale_str("raison"))
-    @app_commands.describe(membre=locale_str("Membre à avertir"), raison=locale_str("Raison de l'avertissement"))
-    @app_commands.default_permissions(moderate_members=True)
-    @app_commands.guild_only()
     @_localized
     async def warn(self, interaction: discord.Interaction, membre: discord.Member,
                    raison: app_commands.Range[str, 1, REASON_MAX]) -> None:
@@ -173,12 +168,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
                                          member=membre.mention, id=iid, count=count,
                                          dm=self._dm_note(dm_sent)) + extra)
 
-    @app_commands.command(name="timeout", description=locale_str("Exclure temporairement un membre (28 jours max)"))
-    @app_commands.rename(membre=locale_str("membre"), duree=locale_str("durée"), raison=locale_str("raison"))
-    @app_commands.describe(membre=locale_str("Membre à exclure"), duree=locale_str("Durée : 10m, 2h, 1d, 1w, 1h30m…"),
-                           raison=locale_str("Raison de l'exclusion"))
-    @app_commands.default_permissions(moderate_members=True)
-    @app_commands.guild_only()
     @_localized
     async def timeout(self, interaction: discord.Interaction, membre: discord.Member, duree: str,
                       raison: app_commands.Range[str, 1, REASON_MAX] | None = None) -> None:
@@ -204,11 +193,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
                                          member=membre.mention, duration=logic.format_duration(seconds), id=iid,
                                          dm=self._dm_note(dm_sent)))
 
-    @app_commands.command(name="untimeout", description=locale_str("Lever l'exclusion temporaire d'un membre"))
-    @app_commands.rename(membre=locale_str("membre"), raison=locale_str("raison"))
-    @app_commands.describe(membre=locale_str("Membre concerné"), raison=locale_str("Raison"))
-    @app_commands.default_permissions(moderate_members=True)
-    @app_commands.guild_only()
     @_localized
     async def untimeout(self, interaction: discord.Interaction, membre: discord.Member,
                         raison: app_commands.Range[str, 1, REASON_MAX] | None = None) -> None:
@@ -229,11 +213,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
                         reason=raison, infraction_id=iid)
         await self._reply(interaction, _("🔊 L'exclusion de %(member)s est levée.", member=membre.mention))
 
-    @app_commands.command(name="kick", description=locale_str("Expulser un membre du serveur"))
-    @app_commands.rename(membre=locale_str("membre"), raison=locale_str("raison"))
-    @app_commands.describe(membre=locale_str("Membre à expulser"), raison=locale_str("Raison de l'expulsion"))
-    @app_commands.default_permissions(kick_members=True)
-    @app_commands.guild_only()
     @_localized
     async def kick(self, interaction: discord.Interaction, membre: discord.Member,
                    raison: app_commands.Range[str, 1, REASON_MAX] | None = None) -> None:
@@ -252,12 +231,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
                         reason=raison, infraction_id=iid)
         await self._reply(interaction, _("👢 %(member)s a été expulsé (n° %(id)s)%(dm)s.", member=membre, id=iid, dm=self._dm_note(dm_sent)))
 
-    @app_commands.command(name="ban", description=locale_str("Bannir un utilisateur du serveur"))
-    @app_commands.rename(membre=locale_str("membre"), raison=locale_str("raison"), jours=locale_str("supprimer_messages"))
-    @app_commands.describe(membre=locale_str("Utilisateur à bannir (membre ou non)"), raison=locale_str("Raison du bannissement"),
-                           jours=locale_str("Supprimer ses messages des N derniers jours (0 à 7)"))
-    @app_commands.default_permissions(ban_members=True)
-    @app_commands.guild_only()
     @_localized
     async def ban(self, interaction: discord.Interaction, membre: discord.User,
                   raison: app_commands.Range[str, 1, REASON_MAX] | None = None,
@@ -285,11 +258,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
                         reason=raison, infraction_id=iid, extra=extra)
         await self._reply(interaction, _("🔨 %(member)s a été banni (n° %(id)s)%(dm)s.", member=membre, id=iid, dm=self._dm_note(dm_sent)))
 
-    @app_commands.command(name="unban", description=locale_str("Révoquer le bannissement d'un utilisateur"))
-    @app_commands.rename(user_id=locale_str("identifiant"), raison=locale_str("raison"))
-    @app_commands.describe(user_id=locale_str("Identifiant Discord de l'utilisateur banni"), raison=locale_str("Raison"))
-    @app_commands.default_permissions(ban_members=True)
-    @app_commands.guild_only()
     @_localized
     async def unban(self, interaction: discord.Interaction, user_id: str,
                     raison: app_commands.Range[str, 1, REASON_MAX] | None = None) -> None:
@@ -317,12 +285,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
                         reason=raison, infraction_id=iid)
         await self._reply(interaction, _("✅ %(user)s n'est plus banni.", user=user))
 
-    @app_commands.command(name="clear", description=locale_str("Supprimer des messages récents (moins de 14 jours)"))
-    @app_commands.rename(nombre=locale_str("nombre"), membre=locale_str("membre"))
-    @app_commands.describe(nombre=locale_str("Nombre de messages à supprimer (1 à 100)"),
-                           membre=locale_str("Ne supprimer que les messages de ce membre"))
-    @app_commands.default_permissions(manage_messages=True)
-    @app_commands.guild_only()
     @_localized
     async def clear(self, interaction: discord.Interaction, nombre: app_commands.Range[int, 1, 100],
                     membre: discord.Member | None = None) -> None:
@@ -359,11 +321,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
         await self._reply(interaction, _("🧹 %(n)s message(s) supprimé(s).", n=len(deleted))
                           + ("" if len(deleted) else " " + _("(Les messages de plus de 14 jours ne sont pas concernés.)")))
 
-    @app_commands.command(name="infractions", description=locale_str("Afficher l'historique de modération d'un membre"))
-    @app_commands.rename(membre=locale_str("membre"))
-    @app_commands.describe(membre=locale_str("Membre concerné"))
-    @app_commands.default_permissions(moderate_members=True)
-    @app_commands.guild_only()
     @_localized
     async def infractions(self, interaction: discord.Interaction, membre: discord.User) -> None:
         if not await self._guard(interaction):
@@ -395,11 +352,6 @@ class ModerationCog(commands.Cog, name="Modération"):  # i18n: ok
             embed.set_footer(text=_("15 entrées les plus récentes ; historique complet sur le tableau de bord."))
         await self._reply(interaction, None, embed=embed)
 
-    @app_commands.command(name="slowmode", description=locale_str("Régler le mode lent du salon (0 pour le désactiver)"))
-    @app_commands.rename(secondes=locale_str("secondes"))
-    @app_commands.describe(secondes=locale_str("Délai entre deux messages, en secondes (0 à 21600)"))
-    @app_commands.default_permissions(manage_channels=True)
-    @app_commands.guild_only()
     @_localized
     async def slowmode(self, interaction: discord.Interaction,
                        secondes: app_commands.Range[int, 0, logic.MAX_SLOWMODE_SECONDS]) -> None:

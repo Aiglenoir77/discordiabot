@@ -13,10 +13,7 @@ TRIGGER_TYPES = {"prefix": lazy_gettext("Préfixe"), "slash": lazy_gettext("Slas
 RESPONSE_TYPES = {"text": lazy_gettext("Texte"), "embed": lazy_gettext("Embed")}
 
 #: commandes du bot déjà prises (modération, niveaux…) : interdites comme noms
-RESERVED_NAMES = frozenset({
-    "warn", "timeout", "untimeout", "kick", "ban", "unban", "clear", "infractions", "slowmode",
-    "rank", "leaderboard", "xp",
-})
+RESERVED_NAMES = frozenset({"lol", "eco", "profil"})
 
 #: limite Discord de commandes slash (chat input) par serveur
 SLASH_LIMIT = 100

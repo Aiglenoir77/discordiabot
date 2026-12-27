@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: giveaways 1.1.0\n"
+"Project-Id-Version: giveaways 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -59,9 +59,6 @@ msgstr ""
 msgid "Annuler le tirage"
 msgstr ""
 
-msgid "Annuler un giveaway en cours (sans tirage)"
-msgstr ""
-
 #, python-format
 msgid "Annuler « %(prize)s » sans tirage ?"
 msgstr ""
@@ -109,9 +106,6 @@ msgstr ""
 msgid "Ce que les membres peuvent gagner, et où le giveaway est publié."
 msgstr ""
 
-msgid "Ce qui est à gagner"
-msgstr ""
-
 msgid "Chance approx."
 msgstr ""
 
@@ -156,9 +150,6 @@ msgid "Durée"
 msgstr ""
 
 msgid "Durée trop courte : minimum 1 minute."
-msgstr ""
-
-msgid "Durée, ex. 1h30m, 2d, 1w"
 msgstr ""
 
 msgid "En cours"
@@ -209,9 +200,6 @@ msgid "Giveaway « %(prize)s » lancé."
 msgstr ""
 
 msgid "Giveaways"
-msgstr ""
-
-msgid "Gérer les giveaways"
 msgstr ""
 
 #, python-format
@@ -288,9 +276,6 @@ msgstr ""
 msgid "Les membres participent avec le bouton du message publié sur Discord."
 msgstr ""
 
-msgid "Lister les giveaways en cours"
-msgstr ""
-
 msgid "Membre"
 msgstr ""
 
@@ -310,9 +295,6 @@ msgstr ""
 msgid "Nombre de gagnants à tirer"
 msgstr ""
 
-msgid "Nombre de nouveaux gagnants"
-msgstr ""
-
 msgid "Nouveau giveaway"
 msgstr ""
 
@@ -325,12 +307,6 @@ msgid "Nouveau tirage pour « %(prize)s » : %(winners)s."
 msgstr ""
 
 msgid "Nouveaux gagnants"
-msgstr ""
-
-msgid "Numéro du giveaway"
-msgstr ""
-
-msgid "Numéro du giveaway (voir /giveaway list)"
 msgstr ""
 
 msgid "On ne peut relancer le tirage que d'un giveaway terminé."
@@ -383,9 +359,6 @@ msgstr ""
 msgid "Réservées à la permission « Gérer le serveur »."
 msgstr ""
 
-msgid "Rôle nécessaire pour participer"
-msgstr ""
-
 msgid "Rôle requis"
 msgstr ""
 
@@ -403,9 +376,6 @@ msgid "Salon"
 msgstr ""
 
 msgid "Salon *"
-msgstr ""
-
-msgid "Salon de publication (par défaut : ici)"
 msgstr ""
 
 msgid "Salon introuvable : annonce impossible."
@@ -439,9 +409,6 @@ msgstr ""
 msgid "Terminer maintenant et tirer les gagnants ?"
 msgstr ""
 
-msgid "Terminer un giveaway maintenant et tirer les gagnants"
-msgstr ""
-
 #, python-format
 msgid "Terminer « %(prize)s » maintenant et tirer les gagnants ?"
 msgstr ""
@@ -450,9 +417,6 @@ msgid "Terminé"
 msgstr ""
 
 msgid "Tirer de nouveaux gagnants ?"
-msgstr ""
-
-msgid "Tirer de nouveaux gagnants pour un giveaway terminé"
 msgstr ""
 
 msgid "Tirer les gagnants"
@@ -483,35 +447,11 @@ msgstr ""
 msgid "[message](%(url)s)"
 msgstr ""
 
-msgid "cancel"
-msgstr ""
-
-msgid "durée"
-msgstr ""
-
-msgid "end"
-msgstr ""
-
 #, python-format
 msgid "erreur Discord %(status)s : %(text)s"
 msgstr ""
 
 msgid "gagnant"
-msgstr ""
-
-msgid "gagnants"
-msgstr ""
-
-msgid "giveaway"
-msgstr ""
-
-msgid "id"
-msgstr ""
-
-msgid "list"
-msgstr ""
-
-msgid "nombre"
 msgstr ""
 
 #, python-format
@@ -521,23 +461,8 @@ msgstr ""
 msgid "permissions insuffisantes dans le salon (voir, envoyer des messages, intégrer des liens)"
 msgstr ""
 
-msgid "prix"
-msgstr ""
-
-msgid "reroll"
-msgstr ""
-
 #, python-format
 msgid "rôle requis %(role)s"
-msgstr ""
-
-msgid "rôle_requis"
-msgstr ""
-
-msgid "salon"
-msgstr ""
-
-msgid "start"
 msgstr ""
 
 msgid "tableau de bord"

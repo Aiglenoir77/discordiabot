@@ -268,21 +268,21 @@ async def test_commands_rotation_patch_clash(lol, monkeypatch):
     await _chal_games(lol, 3, prefix="EUW1_cm")
     net = _net(lol, notes=200)
     inter, sent = _slash_inter()
-    await LolCog.rotation.callback(cog, inter)
+    await cog.rotation(inter)
     assert "Riot" in sent["content"] or "disponible" in sent["content"]  # rien de connu, Riot muet
     lol.fake.add("/lol/platform/v3/champion-rotations", FREE)
     lol.riot.cache.clear()
     inter, sent = _slash_inter()
-    await LolCog.rotation.callback(cog, inter)
+    await cog.rotation(inter)
     assert sent["embed"].title == "🆓 Champions gratuits de la semaine" and sent["ephemeral"] is False
     assert any("Joués par la communauté" in f.name for f in sent["embed"].fields)
     await lol.update_config(patch_version="16.22.1")
     inter, sent = _slash_inter()
-    await LolCog.patch.callback(cog, inter)
+    await cog.patch(inter)
     assert sent["embed"].title == "🛠️ Patch 16.23" and any("Vos champions" in f.name for f in sent["embed"].fields)
     await _clash_setup(lol)
     inter, sent = _slash_inter()
-    await LolCog.clash.callback(cog, inter)
+    await cog.clash(inter)
     assert sent["embed"].title.startswith("🏆 Prochain Clash") and sent["view"] is not None
     assert any(getattr(getattr(c, "item", c), "label", "") == "Je cherche une équipe" for c in sent["view"].children)
 

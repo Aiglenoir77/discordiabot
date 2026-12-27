@@ -38,6 +38,7 @@ nav = [
     { "Écrire un module" = "writing-a-module.md" },
     { "Contribuer" = "contributing.md" },
   ] },
+  { "Nouveautés" = "changelog.md" },
   { "Confidentialité" = "privacy.md" },
 ]
 
