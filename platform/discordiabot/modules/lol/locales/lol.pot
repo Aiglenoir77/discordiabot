@@ -1926,6 +1926,9 @@ msgstr ""
 msgid "Ajouter la clé API Riot"
 msgstr ""
 
+msgid "Alerte statut Riot publiée."
+msgstr ""
+
 msgid "All-in"
 msgstr ""
 
@@ -2000,6 +2003,9 @@ msgid "Ancestral"
 msgstr ""
 
 msgid "Anneau en pointillé : référence (50)"
+msgstr ""
+
+msgid "Annonce Riot"
 msgstr ""
 
 msgid "Annonce coupée"
@@ -2348,6 +2354,12 @@ msgid "Aucun exploit pour l'instant. Le prochain pentakill est peut-être pour c
 msgstr ""
 
 msgid "Aucun exploit sur la période."
+msgstr ""
+
+msgid "Aucun incident ni maintenance Riot en cours."
+msgstr ""
+
+msgid "Aucun incident signalé · contrôle toutes les 5 min"
 msgstr ""
 
 msgid "Aucun indicateur disponible : le défi apparaîtra quand des données seront en cache."
@@ -5035,6 +5047,9 @@ msgstr ""
 msgid "Incident majeur"
 msgstr ""
 
+msgid "Incidents et maintenances Riot"
+msgstr ""
+
 msgid "Inclure objets spéciaux"
 msgstr ""
 
@@ -7540,6 +7555,9 @@ msgstr ""
 msgid "Plateforme utilisée pour les nouvelles liaisons et les recherches par Riot ID."
 msgstr ""
 
+msgid "Plateformes"
+msgstr ""
+
 msgid "Platine"
 msgstr ""
 
@@ -7977,6 +7995,9 @@ msgstr ""
 
 #, python-format
 msgid "Publication impossible : %(error_text)s"
+msgstr ""
+
+msgid "Publie les nouveaux incidents ou maintenances sur Discord avec le lien officiel Riot"
 msgstr ""
 
 msgid "Publier maintenant"
@@ -8796,6 +8817,9 @@ msgid "Salon des annonces de la ligue"
 msgstr ""
 
 msgid "Salon des demandes de duo"
+msgstr ""
+
+msgid "Salon des incidents Riot (vide : salon des actus)"
 msgstr ""
 
 msgid "Salon des parties en cours (vide : salon des annonces)"
@@ -10223,6 +10247,10 @@ msgstr ""
 
 #, python-format
 msgid "[Lire les notes officielles](%(url)s)"
+msgstr ""
+
+#, python-format
+msgid "[Voir l'annonce officielle Riot](%(url)s)"
 msgstr ""
 
 msgctxt "mesures"
@@ -12160,7 +12188,16 @@ msgstr ""
 msgid "Équipes équilibrées"
 msgstr ""
 
+msgid "État Riot"
+msgstr ""
+
 msgid "État de l'extension"
+msgstr ""
+
+msgid "État des serveurs Riot"
+msgstr ""
+
+msgid "État des serveurs Riot indisponible."
 msgstr ""
 
 msgid "Étiquette"

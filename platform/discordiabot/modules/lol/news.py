@@ -18,13 +18,15 @@ from zoneinfo import ZoneInfo
 import discord
 
 from . import evenings, logic
+from . import status as riot_status
 from .clock import NAME as TZ
 from discordiabot.instance import instance_id
-from discordiabot.i18n import _, lazy_gettext, localize_number
+from discordiabot.i18n import _, current_locale, lazy_gettext, localize_number
 
 log = logging.getLogger("discordiabot.lol")
 
 NEWS_CHANNEL = instance_id("LOL_NEWS_CHANNEL")
+STATUS_CHANNEL = instance_id("LOL_STATUS_CHANNEL")
 DDRAGON = "https://ddragon.leagueoflegends.com"
 NOTES_URL = "https://www.leagueoflegends.com/fr-fr/news/game-updates/patch-{x}-{y}-notes/"
 PATCH_LIST_URL = "https://www.leagueoflegends.com/fr-fr/news/tags/patch-notes/"
@@ -36,6 +38,9 @@ NEWS_DEFAULTS: dict[str, Any] = {
     "clash_enabled": True,
     "rotation_hour": 10,
     "patch_version": "",
+    "status_alerts_enabled": False,
+    "status_channel": STATUS_CHANNEL,
+    "status_initialized": False,
 }
 
 NEWS_SCHEMA = """
@@ -87,6 +92,7 @@ CREATE TABLE IF NOT EXISTS lol_clash_teams (
 
 #: intervalles (secondes)
 PATCH_EVERY = 1800.0
+STATUS_EVERY = 300.0
 CLASH_TOURNAMENTS_EVERY = 6 * 3600.0
 CLASH_TEAMS_EVERY = 2 * 3600.0
 CLASH_TEAMS_WINDOW = 3 * 86400.0
@@ -101,7 +107,7 @@ COLOR_PATCH = 0x0AC8B9
 COLOR_CLASH = 0xE0A030
 FOOTER = "League of Legends · DiscordiaBot"
 
-KINDS = {"rotation": lazy_gettext("Rotation gratuite"), "patch": lazy_gettext("Notes de patch"), "clash": "Clash"}
+KINDS = {"rotation": lazy_gettext("Rotation gratuite"), "patch": lazy_gettext("Notes de patch"), "clash": "Clash", "status": lazy_gettext("État des serveurs Riot")}
 
 
 class NewsError(Exception):
@@ -587,6 +593,10 @@ class NewsMixin:
     def news_channel_id(cfg: dict[str, Any]) -> str:
         return str(cfg.get("news_channel") or NEWS_CHANNEL)
 
+    @staticmethod
+    def status_channel_id(cfg: dict[str, Any]) -> str:
+        return str(cfg.get("status_channel") or STATUS_CHANNEL or cfg.get("news_channel") or NEWS_CHANNEL)
+
     async def news_claim(self, key: str, kind: str, now: float) -> bool:
         """Anti-doublon persistant : True une seule fois par clé."""
         conn = self.core.db.conn
@@ -668,13 +678,57 @@ class NewsMixin:
             cfg = await self.get_config()
         except Exception:  # noqa: BLE001
             return done
-        for name, fn in (("rotation", self.rotation_tick), ("patch", self.patch_tick), ("clash", self.clash_tick)):
+        for name, fn in (("rotation", self.rotation_tick), ("patch", self.patch_tick), ("clash", self.clash_tick), ("status", self.status_tick)):
             try:
                 done[name] = await fn(now, cfg)
             except Exception as exc:  # noqa: BLE001 — jamais d'erreur visible
                 log.warning("lol : actus %s (%s : %s)", name, exc.__class__.__name__, exc)
                 done[name] = None
         return done
+
+    # -- état des serveurs Riot ----------------------------------------------------------------------------
+    async def _fetch_status_raw(self, plat: str, *, background: bool = True) -> dict[str, Any] | None:
+        raw = await self.riot.platform_status_cached(plat, background=background, fresh=True)
+        if isinstance(raw, dict):
+            riot_status.loader(self).cache[plat] = (logic.now_ts(), raw)
+            return raw
+        return None
+
+    async def status_tick(self, now: float, cfg: dict[str, Any]) -> str:
+        """Contrôle l'état Riot (toutes les 5 min si activé). Premier passage : mémorise l'existant en silence."""
+        if not cfg.get("status_alerts_enabled", False):
+            return "off"
+        st = self._news_state()
+        if st.get("status", 0) > now:
+            return "wait"
+        st["status"] = now + STATUS_EVERY
+        plat = logic.normalize_platform(cfg.get("platform"))
+        try:
+            raw = await self._fetch_status_raw(plat, background=True)
+        except Exception:  # noqa: BLE001
+            return "unavailable"
+        if raw is None:
+            return "unavailable"
+        lang = current_locale()
+        notices = riot_status.extract_notices(raw, lang, plat, limit=None)
+        if not cfg.get("status_initialized", False):
+            for n in notices:
+                await self.news_claim(n["key"], "status", now)
+            await self.update_config(status_initialized=True)
+            return "init"
+        ch_id = self.status_channel_id(cfg)
+        sent = 0
+        for n in notices:
+            if not await self.news_claim(n["key"], "status", now):
+                continue
+            try:
+                await self._send(cfg, channel_id=ch_id, embed=riot_status.status_embed(n, plat, lang))
+                sent += 1
+            except Exception as exc:  # noqa: BLE001
+                log.info("lol : alerte statut non publiée (%s)", exc.__class__.__name__)
+                await self.news_release(n["key"])
+                return "failed"
+        return "announced" if sent else "same"
 
     # -- rotation ------------------------------------------------------------------------------------------
     async def fetch_rotation(self, cfg: dict[str, Any], *, fresh: bool = False,
@@ -1126,6 +1180,18 @@ class NewsMixin:
             e, view = await self.clash_message(cfg, ws[0], "info")
             await self._news_send(cfg, e, view)
             return _("Clash « %(name)s » publié.", name=ws[0]['name'])
+        if kind == "status":
+            plat = logic.normalize_platform(cfg.get("platform"))
+            lang = current_locale()
+            try:
+                raw = await self._fetch_status_raw(plat, background=False)
+            except Exception as exc:  # noqa: BLE001
+                raise NewsError(_("État des serveurs Riot indisponible.")) from exc
+            notices = riot_status.extract_notices(raw, lang, plat, limit=1)
+            if not notices:
+                raise NewsError(_("Aucun incident ni maintenance Riot en cours."))
+            await self._send(cfg, channel_id=self.status_channel_id(cfg), embed=riot_status.status_embed(notices[0], plat, lang))
+            return _("Alerte statut Riot publiée.")
         raise NewsError(_("Type d'actu inconnu."))
 
     # -- données du tableau de bord ------------------------------------------------------------------------------
@@ -1146,7 +1212,12 @@ class NewsMixin:
                                              (w["start_ts"] - 3600, _("rappel 1 h avant le premier match"))) if t > now]
             nxt_clash = {"name": w["name"], "start": when(w["start_ts"], tz), "reg": when(w["reg_ts"], tz),
                          "next": f"{when(cands[0][0], tz)} ({cands[0][1]})" if cands else _("tournoi en cours ou terminé")}
+        plat = logic.normalize_platform(cfg.get("platform"))
+        lang = current_locale()
+        status_notices = riot_status.loader(self).notices(plat, lang, spawn=False)
         return {"cfg": {k: cfg.get(k) for k in NEWS_DEFAULTS}, "channel": self.news_channel_id(cfg),
+                "status_channel": self.status_channel_id(cfg), "status_url": riot_status.status_url(plat, lang),
+                "status_notices": status_notices,
                 "rotation": {"week": rw["key"], "published": published, "next": when(nxt, tz)},
                 "patch": ({"version": patch["version"], "short": patch["short"], "url": patch["url"],
                            "announced": bool(patch["announced_at"])} if patch else None),

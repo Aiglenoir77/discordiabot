@@ -60,14 +60,22 @@ def test_public_home_shows_status_banner_and_apex_cutoffs(client_factory, monkey
         mod = c.core.modules["lol"]
         lol_status.loader(mod).cache["euw1"] = (
             logic.now_ts(),
-            {"incidents": [{"incident_severity": "warning", "titles": [{"locale": "fr_FR", "content": "Latence EUW"}]}]},
+            {"incidents": [{
+                "id": 13987,
+                "incident_severity": "warning",
+                "platforms": ["macos"],
+                "titles": [{"locale": "fr_FR", "content": "Latence EUW"}],
+                "updates": [{"translations": [{"locale": "fr_FR", "content": "Correctif en cours sur Mac."}]}],
+            }]},
         )
         lol_ranks.apex_loader(mod).cache["euw1"] = (logic.now_ts(), {"gm": 310, "chall": 780})
 
         home = c.get("/public/lol")
         assert home.status_code == 200
         t = html.unescape(home.text)
-        assert "Latence EUW" in t and "GM 310 LP" in t and "Challenger 780 LP" in t
+        assert "Latence EUW" in t and "(macOS)" in t and "Correctif en cours sur Mac." in t
+        assert "https://status.riotgames.com/lol?region=euw1&locale=fr_FR" in t and "Annonce Riot" in t
+        assert "GM 310 LP" in t and "Challenger 780 LP" in t
 
         # Seeded Diamond II 40 LP player -> 160 LP from Master
         pl = c.get("/public/lol/joueur/exampleplayer-euw")
@@ -175,3 +183,85 @@ def test_compact_full_v5_pings_breakdown_and_arena_fields(client_factory, monkey
         assert r.status_code == 200
         assert "Pings par type (7 au total)" in html.unescape(r.text)
         assert "Ennemi manquant" in html.unescape(r.text)
+async def test_status_url_platforms_detail_and_discord_alerts(lol):
+    raw_old = {
+        "incidents": [{
+            "id": 13987,
+            "incident_severity": "critical",
+            "platforms": ["macos"],
+            "titles": [{"locale": "fr_FR", "content": "Problèmes de gameplay"}],
+            "updates": [{"translations": [{"locale": "fr_FR", "content": "Problème identifié sur macOS."}]}],
+        }],
+        "maintenances": [],
+    }
+    raw_new = {
+        "incidents": [
+            raw_old["incidents"][0],
+            {
+                "id": 14002,
+                "incident_severity": "critical",
+                "platforms": ["windows", "macos"],
+                "titles": [{"locale": "fr_FR", "content": "Files classées indisponibles"}],
+                "updates": [{"translations": [{"locale": "fr_FR", "content": "Maintenance d'urgence."}]}],
+            },
+        ],
+        "maintenances": [],
+    }
+
+    assert lol_status.status_url("euw1", "fr") == "https://status.riotgames.com/lol?region=euw1&locale=fr_FR"
+    assert lol_status.status_url("na1", "en") == "https://status.riotgames.com/lol?region=na1&locale=en_US"
+
+    notices = lol_status.extract_notices(raw_old, "fr", "euw1")
+    assert notices[0]["platforms"] == "macOS"
+    assert notices[0]["detail"] == "Problème identifié sur macOS."
+    assert notices[0]["key"] == "status:incident:13987"
+    emb = lol_status.status_embed(notices[0], "euw1", "fr")
+    assert "Incident majeur" in emb.title and notices[0]["url"] in emb.description
+    assert any(f.value == "macOS" for f in emb.fields)
+
+    # Désactivé par défaut
+    assert (await lol.news_run(NOW))["status"] == "off"
+
+    # Activation + salon dédié (ex. lol-discussion) : 1er passage silencieux sur l'historique existant
+    await lol.update_config(status_alerts_enabled=True, status_channel="555123")
+    lol.fake.add("status/v4/platform-data", raw_old)
+    assert (await lol.news_run(NOW))["status"] == "init"
+    assert lol.channel_out.sent == []
+
+    # En attente avant 5 min
+    assert (await lol.news_run(NOW + 60))["status"] == "wait"
+
+    # Nouvel incident arrivé : une seule annonce vers status_channel avec lien Riot
+    lol.fake.add("status/v4/platform-data", raw_new)
+    assert (await lol.news_run(NOW + 310))["status"] == "announced"
+    assert len(lol.channel_out.sent) == 1
+    emb_sent = lol.channel_out.sent[0]
+    assert "Files classées indisponibles" in emb_sent.title
+    assert "https://status.riotgames.com/lol?region=euw1&locale=fr_FR" in emb_sent.description
+    assert lol.status_channel_id(await lol.get_config()) == "555123"
+
+    # Pas de doublon au cycle suivant
+    assert (await lol.news_run(NOW + 650))["status"] == "same"
+    assert len(lol.channel_out.sent) == 1
+
+    # Publication manuelle de test depuis l'admin
+    msg = await lol.publish_now("status", NOW + 700)
+    assert "publiée" in msg and len(lol.channel_out.sent) == 2
+def test_status_web_tracking_and_admin_dashboard(client_factory, monkeypatch):
+    monkeypatch.delenv("RIOT_API_KEY", raising=False)
+    with client_factory(["lol"]) as c:
+        dash = c.get("/modules/lol")
+        assert dash.status_code == 200
+        assert 'name="status_alerts_enabled"' in dash.text and 'name="status_channel"' in dash.text
+        assert "/modules/lol/news/publish/status" in dash.text
+        r = c.post(
+            "/modules/lol/tracking",
+            data={"news_form": "1", "status_alerts_enabled": "on", "status_channel": "555123"},
+            follow_redirects=True,
+        )
+        assert "Suivi et annonces enregistrés" in r.text
+        mod = c.core.modules["lol"]
+        cfg = c.portal.call(mod.get_config)
+        assert cfg["status_alerts_enabled"] is True and cfg["status_channel"] == "555123"
+        bad = c.post("/modules/lol/tracking", data={"news_form": "1", "status_channel": "abc"}, follow_redirects=True)
+        assert "Salon invalide" in bad.text

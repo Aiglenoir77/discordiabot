@@ -328,15 +328,18 @@ def build_router(module: "LolModule") -> APIRouter:
         changes: dict[str, Any] = {}
         if "member_interval_seconds" in form:
             changes["member_interval_seconds"] = _interval_seconds(form)
-        if "news_form" in form:  # actus : rotation, patch, Clash
+        if "news_form" in form:  # actus : rotation, patch, Clash, alertes statut Riot
             from .news import NEWS_CHANNEL
             news_channel = str(form.get("news_channel") or "").strip()
-            if news_channel and not news_channel.isdigit():
+            status_channel = str(form.get("status_channel") or "").strip()
+            if (news_channel and not news_channel.isdigit()) or (status_channel and not status_channel.isdigit()):
                 flash(request, _("Salon invalide."), "error")
                 return redirect(BASE + "#suivi")
             changes.update(
                 news_channel=news_channel or NEWS_CHANNEL, rotation_enabled=form_bool(form, "rotation_enabled"),
                 patch_enabled=form_bool(form, "patch_enabled"), clash_enabled=form_bool(form, "clash_enabled"),
+                status_alerts_enabled=form_bool(form, "status_alerts_enabled"),
+                status_channel=status_channel,
                 rotation_hour=max(0, min(form_int(form, "rotation_hour", 10) or 0, 23)))
         sync_roles = False
         if "roles_form" in form:  # rôles de rang
