@@ -710,6 +710,10 @@ msgid "%(n)s Pièces"
 msgstr ""
 
 #, python-format
+msgid "%(n)s associé(s) automatiquement."
+msgstr ""
+
+#, python-format
 msgid "%(n)s d'un membre sans compte LoL lié"
 msgstr ""
 
@@ -2179,6 +2183,9 @@ msgid "Assiduité"
 msgstr ""
 
 msgid "Associer"
+msgstr ""
+
+msgid "Associer automatiquement un clip quand une seule partie correspond (date du fichier ou du message)"
 msgstr ""
 
 msgid "Associer un rôle à chaque palier"
@@ -12620,6 +12627,10 @@ msgid "🎖️ Nouveau badge · %(name)s"
 msgid_plural "🎖️ Nouveaux badges · %(name)s"
 msgstr[0] ""
 msgstr[1] ""
+
+#, python-format
+msgid "🎬 **Clip importé et associé automatiquement** à **%(label)s** (`%(match_id)s`)."
+msgstr ""
 
 msgid "🎬 **Clip récupéré** — aucune partie récente trouvée pour l'associer pour le moment."
 msgstr ""

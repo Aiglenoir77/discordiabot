@@ -345,6 +345,7 @@ def build_router(module: "LolModule") -> APIRouter:
                 clips_enabled=form_bool(form, "clips_enabled"),
                 clips_channel=clips_channel,
                 clips_max_mb=clamp_clips_max_mb(form.get("clips_max_mb")),
+                clips_auto_attach=form_bool(form, "clips_auto_attach"),
                 rotation_hour=max(0, min(form_int(form, "rotation_hour", 10) or 0, 23)))
         sync_roles = False
         if "roles_form" in form:  # rôles de rang
@@ -787,7 +788,7 @@ def build_router(module: "LolModule") -> APIRouter:
         await core.db.audit(
             "lol_clip",
             f"import {res['imported']}/{res['scanned']}"
-            f" (trop_gros={res['too_large']}, non_lies={res['unlinked']}, deja={res['already_saved']}, echecs={res['failed']})",
+            f" (auto={res.get('auto_attached', 0)}, trop_gros={res['too_large']}, non_lies={res['unlinked']}, deja={res['already_saved']}, echecs={res['failed']})",
         )
         flash(request, msg, level)
         return redirect(BASE + "#clips-admin")

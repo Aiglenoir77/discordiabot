@@ -264,6 +264,9 @@ async def migrate(db) -> None:
         await db.execute("ALTER TABLE lol_ai_coach ADD COLUMN removed INTEGER NOT NULL DEFAULT 0")
     if ai_cols and "regens" not in ai_cols:
         await db.execute("ALTER TABLE lol_ai_coach ADD COLUMN regens INTEGER NOT NULL DEFAULT 0")
+    clip_cols = await columns("lol_clips")
+    if clip_cols and "recorded_at" not in clip_cols:
+        await db.execute("ALTER TABLE lol_clips ADD COLUMN recorded_at REAL")
     await db.executescript(
         "CREATE INDEX IF NOT EXISTS lol_seen_puuid ON lol_matches_seen(puuid);\n"
         "CREATE INDEX IF NOT EXISTS lol_seen_user ON lol_matches_seen(user_id);\n"

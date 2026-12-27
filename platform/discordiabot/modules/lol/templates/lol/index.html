@@ -293,6 +293,7 @@
           {{ ui.channel_select("status_channel", text_channels, cfg.status_channel, _('Salon des incidents Riot (vide : salon des actus)')) }}
           {{ ui.channel_select("clips_channel", text_channels, cfg.clips_channel, _('Salon des clips Discord (ex. #lol-discussion)')) }}
           {{ ui.input("clips_max_mb", cfg.clips_max_mb, _('Taille maximale par clip (Mo, 5 à 250)'), type="number") }}
+          {{ ui.checkbox("clips_auto_attach", cfg.get("clips_auto_attach", True), _('Associer automatiquement un clip quand une seule partie correspond (date du fichier ou du message)')) }}
         </div>
       </div>
       <div class="section">

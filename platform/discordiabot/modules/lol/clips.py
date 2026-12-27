@@ -10,8 +10,10 @@ import logging
 import os
 import re
 from collections.abc import Iterable
+from datetime import datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import discord
 
@@ -19,7 +21,7 @@ from discordiabot.config import ROOT
 from discordiabot.i18n import _, localize_number
 from discordiabot.instance import instance_id
 
-from . import logic
+from . import clock, logic
 
 log = logging.getLogger("discordiabot.lol")
 
@@ -33,6 +35,7 @@ CLIPS_DEFAULTS: dict[str, Any] = {
     "clips_enabled": False,
     "clips_channel": CLIPS_CHANNEL,
     "clips_max_mb": CLIPS_DEFAULT_MB,
+    "clips_auto_attach": True,
 }
 
 CLIPS_SCHEMA = """
@@ -49,6 +52,7 @@ CREATE TABLE IF NOT EXISTS lol_clips (
     mime        TEXT NOT NULL DEFAULT 'video/mp4',
     size_bytes  INTEGER NOT NULL DEFAULT 0,
     created_at  REAL NOT NULL,
+    recorded_at REAL,
     status      TEXT NOT NULL DEFAULT 'pending'
 );
 CREATE INDEX IF NOT EXISTS idx_lol_clips_match ON lol_clips(match_id, created_at DESC);
@@ -72,6 +76,49 @@ _HMS_RE = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d):([0-5]\d)(?!\d)")
 _MS_RE = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?!\d)")
 _M_WORD_RE = re.compile(r"(?<!\d)(\d{1,2})\s*m(?:in)?\s*([0-5]\d)?\s*s?(?!\w)", re.I)
 MAX_CLIPS_PER_MSG = 3
+AUTO_MATCH_BEFORE_S = 60
+AUTO_MATCH_AFTER_S = 20 * 60
+
+_FILENAME_TS_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"(?<!\d)(20\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])[-_ T]+([01]\d|2[0-3])[-_.:h]?([0-5]\d)[-_.:m]?([0-5]\d)(?!\d)", re.I), "ymd"),
+    (re.compile(r"(?<!\d)(0[1-9]|[12]\d|3[01])[-_.](0[1-9]|1[0-2])[-_.](20\d{2})[-_ T]+([01]\d|2[0-3])[-_.:h]?([0-5]\d)[-_.:m]?([0-5]\d)(?!\d)", re.I), "dmy"),
+    (re.compile(r"(?<!\d)(0[1-9]|[12]\d|3[01])(0[1-9]|1[0-2])(20\d{2})[-_ T]([01]\d|2[0-3])([0-5]\d)([0-5]\d)(?!\d)"), "dmy"),
+)
+
+
+def _resolve_tz(tz: ZoneInfo | str | None) -> ZoneInfo:
+    if isinstance(tz, ZoneInfo):
+        return tz
+    if isinstance(tz, str) and tz.strip():
+        try:
+            return ZoneInfo(tz.strip())
+        except Exception:  # noqa: BLE001
+            return clock.TZ
+    return clock.TZ
+
+
+def parse_clip_filename_ts(filename: str, *, tz: ZoneInfo | str | None = None,
+                           max_ts: float | None = None) -> float | None:
+    """Extrait une date/heure locale depuis le nom du fichier vidéo (ex. ``Clip_-_26122026_194325.mp4``)."""
+    stem = Path(str(filename or "").strip()).stem
+    if not stem:
+        return None
+    zone = _resolve_tz(tz)
+    for rx, order in _FILENAME_TS_PATTERNS:
+        m = rx.search(stem)
+        if not m:
+            continue
+        g = [int(x) for x in m.groups()]
+        year, month, day = (g[0], g[1], g[2]) if order == "ymd" else (g[2], g[1], g[0])
+        hour, minute, second = g[3], g[4], g[5]
+        try:
+            ts = datetime(year, month, day, hour, minute, second, tzinfo=zone).timestamp()
+        except ValueError:
+            continue
+        if max_ts is not None and ts > float(max_ts) + 300.0:
+            continue
+        return ts
+    return None
 
 
 class ClipTooLarge(Exception):
@@ -126,6 +173,8 @@ def format_import_summary(res: dict[str, int]) -> tuple[str, str]:
         imported=res.get("imported", 0),
         scanned=res.get("scanned", 0),
     )
+    if auto := int(res.get("auto_attached") or 0):
+        base = f"{base} " + _("%(n)s associé(s) automatiquement.", n=auto)
     reasons: list[str] = []
     if n := int(res.get("too_large") or 0):
         reasons.append(_("%(n)s trop volumineux (max %(max_mb)s Mo)", n=n, max_mb=res.get("max_mb", CLIPS_DEFAULT_MB)))
@@ -272,17 +321,21 @@ class ClipsMixin:
     def _clip_max_bytes(self, cfg: dict[str, Any]) -> int:
         return clamp_clips_max_mb(cfg.get("clips_max_mb")) * 1024 * 1024
 
+    def _clip_tz(self) -> ZoneInfo:
+        settings = getattr(self.core, "settings", None)
+        return _resolve_tz(getattr(settings, "timezone", None))
+
     async def clip_create(self, *, guild_id: Any, channel_id: Any, message_key: str, user_id: Any,
                           ext: str, mime: str, size_bytes: int, title: str, t_sec: int | None,
-                          now: float | None = None) -> dict[str, Any]:
+                          now: float | None = None, recorded_at: float | None = None) -> dict[str, Any]:
         ts = now if now is not None else logic.now_ts()
         db = self.core.db
         tmp_name = f"pending-{message_key}.{ext}"
         await db.execute(
             "INSERT INTO lol_clips(guild_id, channel_id, message_id, user_id, match_id, t_sec, title, "
-            "filename, mime, size_bytes, created_at, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            "filename, mime, size_bytes, created_at, recorded_at, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (str(guild_id or ""), str(channel_id), str(message_key), str(user_id), None, t_sec,
-             title[:120], tmp_name, mime, int(size_bytes), ts, "pending"))
+             title[:120], tmp_name, mime, int(size_bytes), ts, recorded_at, "pending"))
         row = await db.fetchone("SELECT * FROM lol_clips WHERE message_id = ?", (str(message_key),))
         clip_id = int(row["id"])
         final_name = f"{clip_id}.{ext}"
@@ -337,7 +390,7 @@ class ClipsMixin:
 
     async def user_recent_games(self, user_id: Any, limit: int = 5, *, now: float | None = None,
                                 before_ts: float | None = None) -> list[dict[str, Any]]:
-        """Dernières parties terminées d'un membre (tous ses comptes liés), pour associer un clip."""
+        """Dernières parties d'un membre autour de ``before_ts`` (ou les plus récentes), pour associer un clip."""
         ts = now if now is not None else logic.now_ts()
         accs = await self.repo.accounts(user_id)
         puuids = {a["puuid"] for a in accs if a.get("puuid")}
@@ -350,14 +403,14 @@ class ClipsMixin:
                 "SELECT DISTINCT s.match_id, s.puuid, m.data, m.game_end FROM lol_matches_seen s "
                 "JOIN lol_matches m ON m.match_id = s.match_id "
                 "WHERE s.user_id = ? AND m.game_end <= ? ORDER BY m.game_end DESC LIMIT ?",
-                (str(user_id), float(before_ts) + 300.0, cap))
+                (str(user_id), float(before_ts) + 7200.0, max(cap, 20)))
         if not rows:
             rows = await self.core.db.fetchall(
                 "SELECT DISTINCT s.match_id, s.puuid, m.data, m.game_end FROM lol_matches_seen s "
                 "JOIN lol_matches m ON m.match_id = s.match_id "
                 "WHERE s.user_id = ? ORDER BY m.game_end DESC LIMIT ?",
                 (str(user_id), cap))
-        out: list[dict[str, Any]] = []
+        parsed_games: list[dict[str, Any]] = []
         seen_mids: set[str] = set()
         for r in rows:
             mid = r["match_id"]
@@ -371,11 +424,13 @@ class ClipsMixin:
             if not summary:
                 continue
             seen_mids.add(mid)
+            end_ts = float(summary["end_ts"])
+            start_ts = end_ts - int(summary.get("duration") or 0)
             champ = self.dd.champion_name(summary["champion_id"], summary["champion"])
             res = _("Remake") if summary["remake"] else (_("Victoire") if summary["win"] else _("Défaite"))
-            ago = logic.ago(summary["end_ts"], ts)
+            ago = logic.ago(end_ts, ts)
             kda = f"{summary['kills']}/{summary['deaths']}/{summary['assists']}"
-            out.append({
+            parsed_games.append({
                 "match_id": mid,
                 "champion": champ,
                 "result": res,
@@ -383,11 +438,51 @@ class ClipsMixin:
                 "kda": kda,
                 "ago": ago,
                 "queue": summary["queue"],
+                "start_ts": start_ts,
+                "end_ts": end_ts,
                 "label": f"{champ} · {res} ({kda}) · {ago}",
             })
-            if len(out) >= limit:
-                break
-        return out
+        if before_ts is not None:
+            ref = float(before_ts)
+            eligible = [g for g in parsed_games if g["start_ts"] <= ref + 300.0]
+            if eligible:
+                eligible.sort(
+                    key=lambda g: (
+                        0 if (g["start_ts"] - AUTO_MATCH_BEFORE_S) <= ref <= (g["end_ts"] + 300.0) else 1,
+                        -g["end_ts"],
+                    )
+                )
+                return eligible[:limit]
+        return parsed_games[:limit]
+
+    async def find_matching_game(self, user_id: Any, ref_ts: float, *,
+                                 now: float | None = None) -> dict[str, Any] | None:
+        """Renvoie la partie unique correspondant à ``ref_ts`` (pendant la partie ou dans les 20 min suivantes)."""
+        games = await self.user_recent_games(user_id, limit=8, now=now or ref_ts, before_ts=ref_ts)
+        in_game = [g for g in games if (g["start_ts"] - AUTO_MATCH_BEFORE_S) <= ref_ts <= (g["end_ts"] + 120.0)]
+        if len(in_game) == 1:
+            return in_game[0]
+        if len(in_game) > 1:
+            return None
+        recent_after = [
+            g for g in games if (g["start_ts"] - AUTO_MATCH_BEFORE_S) <= ref_ts <= (g["end_ts"] + AUTO_MATCH_AFTER_S)
+        ]
+        return recent_after[0] if len(recent_after) == 1 else None
+
+    async def auto_attach_pending_clips(self, user_id: Any, *, now: float | None = None) -> int:
+        """Tente d'associer les clips en attente d'un membre dès qu'une nouvelle partie est enregistrée."""
+        rows = await self.core.db.fetchall(
+            "SELECT id, created_at, recorded_at FROM lol_clips WHERE user_id = ? AND status = 'pending' AND match_id IS NULL",
+            (str(user_id),),
+        )
+        attached = 0
+        for r in rows:
+            ref_ts = float(r["recorded_at"] if r["recorded_at"] is not None else r["created_at"])
+            match = await self.find_matching_game(user_id, ref_ts, now=now)
+            if match:
+                await self.clip_attach(int(r["id"]), match["match_id"])
+                attached += 1
+        return attached
 
     async def match_clips(self, match_id: str, *, hidden_uids: set[str] | None = None,
                           site: Any = None, now: float | None = None) -> list[dict[str, Any]]:
@@ -457,7 +552,8 @@ class ClipsMixin:
         for r in rows:
             fn = str(r["filename"] or "")
             created = float(r["created_at"])
-            games = await self.user_recent_games(r["user_id"], limit=8, now=ts, before_ts=created)
+            ref_ts = float(r["recorded_at"]) if r.get("recorded_at") is not None else created
+            games = await self.user_recent_games(r["user_id"], limit=8, now=ts, before_ts=ref_ts)
             out.append({
                 "id": int(r["id"]),
                 "match_id": r["match_id"],
@@ -497,7 +593,9 @@ class ClipsMixin:
         if not cfg.get("clips_enabled", False):
             return 0
         target_chan = str(cfg.get("clips_channel") or "").strip()
-        if not target_chan or str(getattr(getattr(message, "channel", None), "id", "")) != target_chan:
+        ch = getattr(message, "channel", None)
+        ch_ids = {str(getattr(ch, "id", "")), str(getattr(ch, "parent_id", "") or "")}
+        if not target_chan or target_chan not in ch_ids:
             return 0
         accounts = await self.repo.accounts(author.id)
         if not accounts:
@@ -507,9 +605,10 @@ class ClipsMixin:
             return 0
         max_bytes = self._clip_max_bytes(cfg)
         max_mb = max_bytes // (1024 * 1024)
+        auto_attach = bool(cfg.get("clips_auto_attach", True))
         msg_ts = _message_timestamp(message)
+        tz = self._clip_tz()
         title, t_sec = parse_clip_note(_message_note_text(message))
-        recent = await self.user_recent_games(author.id, limit=5, now=msg_ts, before_ts=msg_ts) if reply else []
         saved = 0
         folder = self.clips_folder()
         for idx, att in enumerate(atts[:MAX_CLIPS_PER_MSG]):
@@ -527,9 +626,12 @@ class ClipsMixin:
                 log.info("lol : clip ignoré sur message %s (%.1f Mo > limite %s Mo)",
                          getattr(message, "id", "?"), declared / (1024 * 1024), max_mb)
                 continue
+            rec_ts = parse_clip_filename_ts(getattr(att, "filename", ""), tz=tz, max_ts=msg_ts)
+            ref_ts = rec_ts if rec_ts is not None else msg_ts
             clip = await self.clip_create(
                 guild_id=message.guild.id, channel_id=message.channel.id, message_key=msg_key,
-                user_id=author.id, ext=ext, mime=mime, size_bytes=0, title=title, t_sec=t_sec, now=msg_ts)
+                user_id=author.id, ext=ext, mime=mime, size_bytes=0, title=title, t_sec=t_sec,
+                now=msg_ts, recorded_at=rec_ts)
             dest = folder / clip["filename"]
             try:
                 size = await download_attachment(att, dest, max_bytes)
@@ -545,16 +647,33 @@ class ClipsMixin:
                 await self.clip_delete(int(clip["id"]))
                 continue
             await self.core.db.execute("UPDATE lol_clips SET size_bytes = ? WHERE id = ?", (size, int(clip["id"])))
+            matched = await self.find_matching_game(author.id, ref_ts, now=msg_ts) if auto_attach else None
+            if matched:
+                await self.clip_attach(int(clip["id"]), matched["match_id"])
+                _bump("auto_attached")
             saved += 1
             _bump("imported")
             if not reply:
                 continue
             from .views import ClipPickView
-            view = ClipPickView(self, int(clip["id"]), str(author.id), recent)
-            if recent:
-                text = _("🎬 **Clip récupéré** — à quelle partie l'associer pour les temps forts ?")
+            recent = await self.user_recent_games(author.id, limit=5, now=msg_ts, before_ts=ref_ts)
+            if matched:
+                url = await self.clip_match_url(matched["match_id"], cfg)
+                view = ClipPickView(
+                    self, int(clip["id"]), str(author.id), recent,
+                    attached_match=matched["match_id"], match_url=url,
+                )
+                text = _(
+                    "🎬 **Clip importé et associé automatiquement** à **%(label)s** (`%(match_id)s`).",
+                    label=matched["label"],
+                    match_id=matched["match_id"],
+                )
             else:
-                text = _("🎬 **Clip récupéré** — aucune partie récente trouvée pour l'associer pour le moment.")
+                view = ClipPickView(self, int(clip["id"]), str(author.id), recent)
+                if recent:
+                    text = _("🎬 **Clip récupéré** — à quelle partie l'associer pour les temps forts ?")
+                else:
+                    text = _("🎬 **Clip récupéré** — aucune partie récente trouvée pour l'associer pour le moment.")
             if title:
                 text += f"\n> {title}"
             if t_sec is not None:
@@ -587,7 +706,7 @@ class ClipsMixin:
         if channel is None:
             raise ValueError(_("Salon Discord introuvable."))
         scanned = 0
-        stats = {"imported": 0, "too_large": 0, "unlinked": 0, "already_saved": 0, "failed": 0}
+        stats = {"imported": 0, "auto_attached": 0, "too_large": 0, "unlinked": 0, "already_saved": 0, "failed": 0}
         if msg_id is not None:
             msg = await channel.fetch_message(msg_id)
             scanned = 1

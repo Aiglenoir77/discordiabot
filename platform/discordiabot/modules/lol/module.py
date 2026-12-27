@@ -1381,8 +1381,9 @@ class LolModule(ClipsMixin, WeeklyRecapMixin, EveningMixin, BackfillMixin, Repai
                     await self.record_silently(match, row, cfg, now)
             return 0
         seen = await self.repo.seen(uid, ids, puuid=puuid)
+        new_ids = logic.new_match_ids(ids, seen)
         posted, ranked_played = 0, False
-        for mid in logic.new_match_ids(ids, seen):
+        for mid in new_ids:
             await self.repo.mark_seen(uid, [mid], now, puuid=puuid)  # marqué vu avant l'envoi : jamais republié
             match = await self.get_match(mid, platform, background=True)
             if not match:
@@ -1401,6 +1402,11 @@ class LolModule(ClipsMixin, WeeklyRecapMixin, EveningMixin, BackfillMixin, Repai
             elif cfg.get("feats_enabled", True) and logic.is_recent(match, now):
                 await self.post_feats(match, cfg, now)
             await self.finish_live(match)
+        if new_ids and cfg.get("clips_enabled") and cfg.get("clips_auto_attach", True):
+            try:
+                await self.auto_attach_pending_clips(uid, now=now)
+            except Exception:  # noqa: BLE001
+                log.exception("lol : association auto des clips")
         rank_old = not row.get("rank_updated_at") or now - float(row["rank_updated_at"]) > 86400
         if puuid in self._rank_fresh:  # déjà rafraîchi pour la variation de LP du récap
             self._rank_fresh.discard(puuid)
