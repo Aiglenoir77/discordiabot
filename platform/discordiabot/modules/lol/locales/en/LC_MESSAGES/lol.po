@@ -9262,8 +9262,8 @@ msgstr "Players table, horizontal scroll"
 msgid "Tableau des scores (texte)"
 msgstr "Scores table (text)"
 
-msgid "Taille maximale par clip (Mo, 5 à 100)"
-msgstr "Max size per clip (MB, 5 to 100)"
+msgid "Taille maximale par clip (Mo, 5 à 250)"
+msgstr "Max size per clip (MB, 5 to 250)"
 
 msgid "Tank"
 msgstr "Tank"
@@ -12364,3 +12364,25 @@ msgstr "🤝 <@%(user_id)s> and <@%(partner_id)s> are duoing, have fun!"
 msgid "🤝 Notifs duo"
 msgstr "🤝 Duo notifs"
 
+#, python-format
+msgid "%(n)s d'un membre sans compte LoL lié"
+msgstr "%(n)s from a member without a linked LoL account"
+
+#, python-format
+msgid "%(n)s déjà importé(s)"
+msgstr "%(n)s already imported"
+
+#, python-format
+msgid "%(n)s en échec de téléchargement"
+msgstr "%(n)s failed to download"
+
+#, python-format
+msgid "%(n)s trop volumineux (max %(max_mb)s Mo)"
+msgstr "%(n)s too large (max %(max_mb)s MB)"
+
+msgid "Collez le lien du message Discord (Copier le lien du message), pas le lien direct du fichier."
+msgstr "Paste the Discord message link (Copy Message Link), not the direct file link."
+
+#, python-format
+msgid "Motifs ignorés : %(reasons)s."
+msgstr "Skipped reasons: %(reasons)s."

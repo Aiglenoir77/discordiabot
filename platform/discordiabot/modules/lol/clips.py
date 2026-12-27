@@ -25,10 +25,14 @@ log = logging.getLogger("discordiabot.lol")
 
 CLIPS_CHANNEL = instance_id("LOL_CLIPS_CHANNEL")
 
+CLIPS_MIN_MB = 5
+CLIPS_DEFAULT_MB = 100
+CLIPS_MAX_MB_LIMIT = 250
+
 CLIPS_DEFAULTS: dict[str, Any] = {
     "clips_enabled": False,
     "clips_channel": CLIPS_CHANNEL,
-    "clips_max_mb": 50,
+    "clips_max_mb": CLIPS_DEFAULT_MB,
 }
 
 CLIPS_SCHEMA = """
@@ -103,6 +107,41 @@ _MSG_URL_RE = re.compile(
 )
 
 
+_ATTACHMENT_URL_RE = re.compile(r"discordapp\.(?:com|net)/attachments/", re.I)
+
+
+def clamp_clips_max_mb(value: Any) -> int:
+    """Borne la taille maximale autorisée par clip entre 5 et 250 Mo."""
+    try:
+        mb = int(value) if value is not None and str(value).strip() != "" else CLIPS_DEFAULT_MB
+    except (TypeError, ValueError):
+        mb = CLIPS_DEFAULT_MB
+    return max(CLIPS_MIN_MB, min(mb, CLIPS_MAX_MB_LIMIT))
+
+
+def format_import_summary(res: dict[str, int]) -> tuple[str, str]:
+    """Formate le bilan d'import pour le tableau de bord et renvoie ``(message, kind)``."""
+    base = _(
+        "%(imported)s clip(s) importé(s) sur %(scanned)s message(s) analysé(s).",
+        imported=res.get("imported", 0),
+        scanned=res.get("scanned", 0),
+    )
+    reasons: list[str] = []
+    if n := int(res.get("too_large") or 0):
+        reasons.append(_("%(n)s trop volumineux (max %(max_mb)s Mo)", n=n, max_mb=res.get("max_mb", CLIPS_DEFAULT_MB)))
+    if n := int(res.get("unlinked") or 0):
+        reasons.append(_("%(n)s d'un membre sans compte LoL lié", n=n))
+    if n := int(res.get("already_saved") or 0):
+        reasons.append(_("%(n)s déjà importé(s)", n=n))
+    if n := int(res.get("failed") or 0):
+        reasons.append(_("%(n)s en échec de téléchargement", n=n))
+    if not reasons:
+        return base, "ok"
+    detail = _("Motifs ignorés : %(reasons)s.", reasons=", ".join(reasons))
+    level = "error" if res.get("imported", 0) == 0 and (res.get("too_large") or res.get("unlinked") or res.get("failed")) else "ok"
+    return f"{base} {detail}", level
+
+
 def parse_message_ref(raw: str, expected_channel_id: str = "") -> int | None:
     """Extrait un identifiant de message Discord depuis un ID brut ou une URL ``discord.com/channels/...``."""
     val = str(raw or "").strip()
@@ -110,6 +149,8 @@ def parse_message_ref(raw: str, expected_channel_id: str = "") -> int | None:
         return None
     if val.isdigit() and 15 <= len(val) <= 22:
         return int(val)
+    if _ATTACHMENT_URL_RE.search(val):
+        raise ValueError(_("Collez le lien du message Discord (Copier le lien du message), pas le lien direct du fichier."))
     m = _MSG_URL_RE.match(val)
     if not m:
         raise ValueError(_("Lien ou identifiant de message Discord invalide."))
@@ -229,8 +270,7 @@ class ClipsMixin:
         return clips_dir(getattr(self, "CLIPS_DIR", None))
 
     def _clip_max_bytes(self, cfg: dict[str, Any]) -> int:
-        mb = max(5, min(int(cfg.get("clips_max_mb") or 50), 100))
-        return mb * 1024 * 1024
+        return clamp_clips_max_mb(cfg.get("clips_max_mb")) * 1024 * 1024
 
     async def clip_create(self, *, guild_id: Any, channel_id: Any, message_key: str, user_id: Any,
                           ext: str, mime: str, size_bytes: int, title: str, t_sec: int | None,
@@ -439,8 +479,12 @@ class ClipsMixin:
         base = clean_public_url(c.get("public_url"))
         return f"{base}/public/lol/partie/{match_id}#clips" if base else None
 
-    async def handle_clip_message(self, message: Any, *, reply: bool = True) -> int:
-        """Capture les clips vidéo postés dans le salon configuré et propose de les associer à une partie."""
+    async def _ingest_clip_message(self, message: Any, *, reply: bool = True,
+                                     stats: dict[str, int] | None = None) -> int:
+        def _bump(key: str) -> None:
+            if stats is not None:
+                stats[key] = stats.get(key, 0) + 1
+
         author = getattr(message, "author", None)
         if author is None or getattr(author, "bot", False) or getattr(message, "guild", None) is None:
             return 0
@@ -457,8 +501,12 @@ class ClipsMixin:
             return 0
         accounts = await self.repo.accounts(author.id)
         if not accounts:
+            _bump("unlinked")
+            log.info("lol : clip ignoré sur message %s (membre %s sans compte LoL lié)",
+                     getattr(message, "id", "?"), author.id)
             return 0
         max_bytes = self._clip_max_bytes(cfg)
+        max_mb = max_bytes // (1024 * 1024)
         msg_ts = _message_timestamp(message)
         title, t_sec = parse_clip_note(_message_note_text(message))
         recent = await self.user_recent_games(author.id, limit=5, now=msg_ts, before_ts=msg_ts) if reply else []
@@ -471,6 +519,13 @@ class ClipsMixin:
             ext, mime = parsed
             msg_key = f"{message.id}" if idx == 0 else f"{message.id}:{idx}"
             if await self.core.db.fetchone("SELECT 1 AS x FROM lol_clips WHERE message_id = ?", (msg_key,)):
+                _bump("already_saved")
+                continue
+            declared = int(getattr(att, "size", 0) or 0)
+            if declared > max_bytes:
+                _bump("too_large")
+                log.info("lol : clip ignoré sur message %s (%.1f Mo > limite %s Mo)",
+                         getattr(message, "id", "?"), declared / (1024 * 1024), max_mb)
                 continue
             clip = await self.clip_create(
                 guild_id=message.guild.id, channel_id=message.channel.id, message_key=msg_key,
@@ -479,14 +534,19 @@ class ClipsMixin:
             try:
                 size = await download_attachment(att, dest, max_bytes)
             except ClipTooLarge:
+                _bump("too_large")
+                log.info("lol : clip ignoré sur message %s (taille > limite %s Mo)",
+                         getattr(message, "id", "?"), max_mb)
                 await self.clip_delete(int(clip["id"]))
                 continue
             except Exception as exc:  # noqa: BLE001
+                _bump("failed")
                 log.warning("lol : téléchargement clip %s impossible (%s)", clip["id"], exc.__class__.__name__)
                 await self.clip_delete(int(clip["id"]))
                 continue
             await self.core.db.execute("UPDATE lol_clips SET size_bytes = ? WHERE id = ?", (size, int(clip["id"])))
             saved += 1
+            _bump("imported")
             if not reply:
                 continue
             from .views import ClipPickView
@@ -504,6 +564,10 @@ class ClipsMixin:
             except Exception as exc:  # noqa: BLE001
                 log.info("lol : réponse clip non envoyée (%s)", exc.__class__.__name__)
         return saved
+
+    async def handle_clip_message(self, message: Any, *, reply: bool = True) -> int:
+        """Capture les clips vidéo postés dans le salon configuré et propose de les associer à une partie."""
+        return await self._ingest_clip_message(message, reply=reply)
 
     async def import_clips_history(self, *, limit: int = 100, message_ref: str = "") -> dict[str, int]:
         """Importe en silence les clips déjà postés dans le salon configuré (sans poster sur Discord)."""
@@ -523,14 +587,14 @@ class ClipsMixin:
         if channel is None:
             raise ValueError(_("Salon Discord introuvable."))
         scanned = 0
-        imported = 0
+        stats = {"imported": 0, "too_large": 0, "unlinked": 0, "already_saved": 0, "failed": 0}
         if msg_id is not None:
             msg = await channel.fetch_message(msg_id)
             scanned = 1
-            imported += await self.handle_clip_message(msg, reply=False)
+            await self._ingest_clip_message(msg, reply=False, stats=stats)
         else:
             cap = max(1, min(int(limit), 200))
             async for msg in channel.history(limit=cap):
                 scanned += 1
-                imported += await self.handle_clip_message(msg, reply=False)
-        return {"scanned": scanned, "imported": imported}
+                await self._ingest_clip_message(msg, reply=False, stats=stats)
+        return {"scanned": scanned, "max_mb": clamp_clips_max_mb(cfg.get("clips_max_mb")), **stats}

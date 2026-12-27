@@ -11,6 +11,7 @@ from discordiabot.web.auth import _safe_next
 from discordiabot.web.deps import flash, form_bool, form_int, redirect, render
 
 from . import elo, logic, ollama
+from .clips import clamp_clips_max_mb, format_import_summary
 from .module import MAX_INTERVAL_SECONDS, MIN_INTERVAL_SECONDS
 from .challenges import ChallengeError
 from .module import clean_public_url, error_text
@@ -343,7 +344,7 @@ def build_router(module: "LolModule") -> APIRouter:
                 status_channel=status_channel,
                 clips_enabled=form_bool(form, "clips_enabled"),
                 clips_channel=clips_channel,
-                clips_max_mb=max(5, min(form_int(form, "clips_max_mb", 50) or 50, 100)),
+                clips_max_mb=clamp_clips_max_mb(form.get("clips_max_mb")),
                 rotation_hour=max(0, min(form_int(form, "rotation_hour", 10) or 0, 23)))
         sync_roles = False
         if "roles_form" in form:  # rôles de rang
@@ -782,9 +783,13 @@ def build_router(module: "LolModule") -> APIRouter:
         except Exception as exc:  # noqa: BLE001
             flash(request, _("Import impossible : %(error_text)s", error_text=error_text(exc)), "error")
             return redirect(BASE + "#clips-admin")
-        await core.db.audit("lol_clip", f"import {res['imported']}/{res['scanned']}")
-        flash(request, _("%(imported)s clip(s) importé(s) sur %(scanned)s message(s) analysé(s).",
-                         imported=res["imported"], scanned=res["scanned"]))
+        msg, level = format_import_summary(res)
+        await core.db.audit(
+            "lol_clip",
+            f"import {res['imported']}/{res['scanned']}"
+            f" (trop_gros={res['too_large']}, non_lies={res['unlinked']}, deja={res['already_saved']}, echecs={res['failed']})",
+        )
+        flash(request, msg, level)
         return redirect(BASE + "#clips-admin")
 
     @router.post("/clips/{clip_id}/attach")
