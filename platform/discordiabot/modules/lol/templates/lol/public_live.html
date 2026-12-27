@@ -135,6 +135,9 @@
 <section class="lx-rc"><h2>{{ _('Aller plus loin') }}</h2><div class="lx-chips"><a class="lx-c" href="{{ base }}">{{ _('Classement') }}</a><a class="lx-c" href="{{ base }}/champions">{{ _('Champions') }}</a><a class="lx-c" href="{{ base }}/ligue">{{ _('Ligue') }}</a></div></section>
 {% endblock %}
 {% block content %}
+{% if riot_notices is defined and riot_notices %}
+{% for n in riot_notices %}<div class="lx-status {{ n.severity }}" role="status"><span class="lx-status-b"><i aria-hidden="true"></i>{{ n.label }}</span><span>{{ n.title }}</span></div>{% endfor %}
+{% endif %}
 <div id="live-box" class="lv-box lv-first" data-url="{{ base }}/live/fragment" aria-live="polite">{% include "lol/public_live_fragment.html" %}</div>
 {% include "lol/public_tipscript.html" %}
 <script>

@@ -232,7 +232,11 @@ def build(site: Any, data: dict[str, Any], by_puuid: dict[str, Any], hidden: set
             "_obj": _i(p, "damageDealtToObjectives") + OBJ_BONUS * takedowns, "win": bool(p.get("win")),
             "score": None, "mvp": False, "boulet": False,
             # statistiques fines : jamais pour un joueur masqué (membre ou compte)
-            "hidden": p.get("puuid") in hidden, "fine": None if p.get("puuid") in hidden else fine.game_stats(p, minutes)}
+            "hidden": p.get("puuid") in hidden, "fine": None if p.get("puuid") in hidden else fine.game_stats(p, minutes),
+            "pings_detail": [] if p.get("puuid") in hidden or not full else fine.pings_breakdown(p.get("pg")),
+            "pings_total": 0 if p.get("puuid") in hidden or not isinstance(p.get("pg"), dict) else sum(p.get("pg").values()),
+            "placement": _i(p, "subteamPlacement") or _i(p, "placement"),
+            "augments": [int(p[f"playerAugment{i}"]) for i in range(1, 5) if _i(p, f"playerAugment{i}") > 0]}
         rows_all.append(row)
 
     # score de performance et badges
@@ -317,6 +321,10 @@ def build(site: Any, data: dict[str, Any], by_puuid: dict[str, Any], hidden: set
     except Exception:  # noqa: BLE001
         fv = {"available": False}
     fv["pending"] = full and not fv.get("available")
+    sel_pid = (fv.get("sel") or {}).get("pid") if fv.get("available") else None
+    sel_player = next((r for r in rows_all if r["pid"] == sel_pid), None) if sel_pid else None
+    fv["pings"] = sel_player["pings_detail"] if sel_player else []
+    fv["pings_total"] = sel_player["pings_total"] if sel_player else 0
     view["fines"] = fv
     me = next((r for r in rows_all if r["member"]), None) or (view["mvp"] or (rows_all[0] if rows_all else None))
     view["me"] = me

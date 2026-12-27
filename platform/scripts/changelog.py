@@ -19,8 +19,8 @@ def targets() -> dict[Path, str]:
     return {
         REPO / "CHANGELOG.md": changelog.render_github_markdown("fr", raw),
         REPO / "CHANGELOG.en.md": changelog.render_github_markdown("en", raw),
-        REPO / "docs-site" / "fr" / "changelog.md": changelog.render_docs_markdown("fr", raw),
-        REPO / "docs-site" / "en" / "changelog.md": changelog.render_docs_markdown("en", raw),
+        REPO / "docs-site" / "src" / "content" / "docs" / "changelog.md": changelog.render_docs_markdown("fr", raw),
+        REPO / "docs-site" / "src" / "content" / "docs" / "en" / "changelog.md": changelog.render_docs_markdown("en", raw),
     }
 
 

@@ -291,3 +291,19 @@ def test_is_https_fallback_hote_public_seulement_via_proxy_de_confiance():
     assert not is_https(scope("192.168.1.5", "lol.exemple.fr"), trusted, "lol.exemple.fr")  # pas un proxy de confiance
     assert not is_https(scope("10.0.0.2", "lol.exemple.fr", [(b"x-forwarded-proto", b"http")]), trusted, "lol.exemple.fr")
     assert not is_https(scope("10.0.0.2", "lol.exemple.fr"), trusted, "")
+
+
+def test_static_cache_control_and_gzip(tmp_path):
+    with make_client(tmp_path, login=False) as c:
+        r_css = c.get("/static/style.css?v=11", headers={"Accept-Encoding": "gzip"})
+        assert r_css.status_code == 200
+        assert "immutable" in r_css.headers.get("cache-control", "")
+        assert r_css.headers.get("content-encoding") == "gzip"
+
+        r_font = c.get("/static/fonts/InterVariable.woff2")
+        assert r_font.status_code == 200
+        assert "immutable" in r_font.headers.get("cache-control", "")
+
+        r_plain = c.get("/static/fluid.js")
+        assert r_plain.status_code == 200
+        assert r_plain.headers.get("cache-control") == "public, max-age=86400"

@@ -1,6 +1,6 @@
 """Captures d'écran du site de documentation : démo hors-ligne + serveur Discord FICTIF en mémoire.
 
-    PYTHONPATH=. python scripts/docs_screenshots.py --lang fr --out ../docs-site/fr/assets/screens [--only stats,levels]
+    PYTHONPATH=. python scripts/docs_screenshots.py --lang fr --out ../docs-site/public/screens/fr [--only stats,levels]
 
 Outil de documentation uniquement (demande ``playwright`` et ``pillow``, absents de requirements.txt). Rien n'est lu dans
 ``platform/data/``, aucun jeton n'est utilisé, aucune requête ne sort : le processus et le navigateur

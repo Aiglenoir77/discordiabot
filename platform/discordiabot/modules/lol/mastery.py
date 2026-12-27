@@ -1,9 +1,9 @@
 """Maîtrise des champions d'un compte : chargement en TÂCHE DE FOND, plafonné, avec cache long en base.
 
-La lecture d'une page ne fait JAMAIS d'appel Riot : elle lit ``lol_mastery`` et, si la ligne manque ou a plus de
-``MAX_AGE`` secondes, programme un chargement en fond (``riot.top_mastery`` avec ``background=True`` : il passe par le
-limiteur de débit, réserve comprise). Plafond horaire ``mastery_loads_per_hour`` (défaut 12), un essai par compte au plus
-toutes les ``RETRY_AFTER`` secondes, jamais pour un compte ou un membre masqué.
+La lecture d'une page ne fait JAMAIS d'appel Riot : elle lit lol_mastery et, si la ligne manque ou a plus de
+MAX_AGE secondes, programme un chargement en fond (riot.all_masteries avec background=True : il passe par
+le limiteur de débit, réserve comprise). Plafond horaire mastery_loads_per_hour (défaut 12), un essai par compte au
+plus toutes les RETRY_AFTER secondes, jamais pour un compte ou un membre masqué.
 """
 from __future__ import annotations
 
@@ -20,10 +20,11 @@ if TYPE_CHECKING:
 MAX_AGE = 6 * 3600.0
 RETRY_AFTER = 900.0
 COUNT = 5
+FULL_COUNT = 20
 
 
-def compact(rows: Any) -> list[dict[str, Any]]:
-    """Réduit la réponse Riot aux champs utiles (identifiant de champion, niveau, points, dernière partie en secondes)."""
+def compact(rows: Any, limit: int = COUNT) -> list[dict[str, Any]]:
+    """Réduit la réponse Riot aux champs utiles (champion, niveau, points, dernière partie, progression)."""
     out = []
     for r in rows if isinstance(rows, list) else []:
         if not isinstance(r, dict):
@@ -34,9 +35,38 @@ def compact(rows: Any) -> list[dict[str, Any]]:
         except (KeyError, TypeError, ValueError):
             continue
         if cid > 0:
-            out.append({"cid": cid, "lvl": lvl, "pts": pts, "last": last})
+            item: dict[str, Any] = {"cid": cid, "lvl": lvl, "pts": pts, "last": last}
+            nxt = r.get("championPointsUntilNextLevel")
+            if isinstance(nxt, (int, float)) and not isinstance(nxt, bool) and int(nxt) > 0:
+                item["next"] = int(nxt)
+            tok = r.get("tokensEarned")
+            if isinstance(tok, (int, float)) and not isinstance(tok, bool) and int(tok) > 0:
+                item["tok"] = int(tok)
+            out.append(item)
     out.sort(key=lambda x: -x["pts"])
-    return out[:COUNT]
+    return out[:max(1, int(limit))]
+
+
+def summarize(rows: Any) -> dict[str, int]:
+    """Score total de maîtrise, points cumulés et nombre de champions joués depuis la liste complète."""
+    score = total_pts = champs = m7 = 0
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict):
+            continue
+        try:
+            cid = int(r["championId"])
+            lvl = int(r.get("championLevel") or 0)
+            pts = int(r.get("championPoints") or 0)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if cid <= 0:
+            continue
+        champs += 1
+        score += max(0, lvl)
+        total_pts += max(0, pts)
+        if lvl >= 7:
+            m7 += 1
+    return {"score": score, "total_pts": total_pts, "total_champs": champs, "master_plus": m7}
 
 
 def is_stale(fetched_at: float | None, now: float) -> bool:
@@ -86,13 +116,13 @@ class MasteryLoader:
             self.tried[puuid] = now
             self.attempts.append(now)
             try:
-                rows = await m.riot.top_mastery(puuid, logic.normalize_platform(acc.get("platform") or ""), COUNT,
-                                                background=True, fresh=True)
+                rows = await m.riot.all_masteries(puuid, logic.normalize_platform(acc.get("platform") or ""),
+                                                  background=True, fresh=True)
             except RiotError as exc:
                 return "nokey" if exc.__class__.__name__ in ("KeyMissing", "KeyRejected") else "error"
             except Exception:  # réseau, etc. : la page reste sans maîtrise
                 return "error"
-            await repo.save_mastery(puuid, compact(rows), logic.now_ts())
+            await repo.save_mastery(puuid, compact(rows, limit=FULL_COUNT), logic.now_ts(), meta=summarize(rows))
             return "ok"
 
     def spawn(self, puuid: str) -> None:

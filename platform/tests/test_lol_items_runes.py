@@ -202,3 +202,28 @@ def test_public_items_and_runes_pages_and_privacy(client_factory, monkeypatch):
         c.portal.call(lambda: mod.update_config(public_url="https://lol.example.org"))
         sm = c.get("/public/lol/sitemap.xml")
         assert sm.status_code == 200 and "/public/lol/objets" in sm.text and "/public/lol/runes" in sm.text
+
+
+def test_items_tips_json_and_external_public_css(client_factory):
+    with client_factory(["lol"]) as c:
+        mod = c.core.modules["lol"]
+        _seed_items_runes_env(mod)
+
+        page = c.get("/public/lol/objets", headers={"Accept-Encoding": "gzip"})
+        assert page.status_code == 200
+        assert page.headers.get("content-encoding") == "gzip"
+        assert "/public/lol/static/public.css" in page.text
+        assert "/static/style.css" not in page.text
+        assert 'data-src="/public/lol/objets/tips.json' in page.text
+        assert 'data-k="i3031"' not in page.text
+
+        css = c.get("/public/lol/static/public.css?v=1", headers={"Accept-Encoding": "gzip"})
+        assert css.status_code == 200
+        assert "immutable" in css.headers.get("cache-control", "")
+        assert "Cinzel.woff2" in css.text
+
+        tips_r = c.get("/public/lol/objets/tips.json", headers={"Accept-Encoding": "gzip"})
+        assert tips_r.status_code == 200
+        data = tips_r.json()
+        assert "i3031" in data and "Lame d'infini" in html.unescape(data["i3031"])
+        assert "<script" not in data["i3031"]

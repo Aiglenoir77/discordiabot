@@ -23,7 +23,7 @@ RETRY_AFTER = 600.0
 #: version du stockage compact : 2 = dégâts détaillés, runes, objectifs étendus ; 3 = bannissements d'équipe ;
 #: 4 = statistiques fines (``ch`` = liste blanche de ``challenges``, temps passé mort, plus longue vie)
 #: (les parties d'une version antérieure sont rechargées une seule fois, en fond)
-FULL_VERSION = 4
+FULL_VERSION = 5
 FULL_KEYS = logic.PARTICIPANT_KEYS + (
     "totalDamageTaken", "damageDealtToObjectives", "wardsPlaced", "wardsKilled",
     "firstTowerKill", "turretKills", "inhibitorKills", "totalHeal", "timeCCingOthers", "visionWardsBoughtInGame",
@@ -32,7 +32,9 @@ FULL_KEYS = logic.PARTICIPANT_KEYS + (
     "damageSelfMitigated", "damageDealtToTurrets", "damageDealtToBuildings", "totalHealsOnTeammates",
     "totalDamageShieldedOnTeammates", "totalTimeCCDealt", "goldSpent", "detectorWardsPlaced", "turretTakedowns",
     "inhibitorTakedowns", "dragonKills", "baronKills", "objectivesStolen", "largestMultiKill", "killingSprees",
-    "firstTowerAssist", "firstBloodAssist", "timePlayed", "totalDamageDealt") + fine.BASE_EXTRA
+    "firstTowerAssist", "firstBloodAssist", "timePlayed", "totalDamageDealt",
+    "playerAugment1", "playerAugment2", "playerAugment3", "playerAugment4",
+    "playerSubteamId", "subteamPlacement") + fine.BASE_EXTRA
 OBJECTIVES = ("baron", "dragon", "riftHerald", "tower", "inhibitor", "horde", "atakhan", "champion")
 
 
@@ -68,6 +70,9 @@ def compact_full(raw: dict[str, Any]) -> dict[str, Any]:
         ch = fine.compact_challenges(p)
         if ch is not None:  # absent : partie sans ``challenges`` (aucune statistique fine inventée)
             row["ch"] = ch
+        pg = fine.compact_pings(p)
+        if pg:
+            row["pg"] = pg
         parts.append(row)
     data["info"]["participants"] = parts
     teams = []

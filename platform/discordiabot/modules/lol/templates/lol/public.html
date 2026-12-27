@@ -104,6 +104,9 @@
 </style>{% endblock %}
 {% set rail_left_title = _('Classement du serveur') %}{% set rail_right_title = _('Progressions, exploits et champions') %}
 {% block top %}{% set top = ranked[0] if ranked else none %}
+{% if riot_notices is defined and riot_notices %}
+{% for n in riot_notices %}<div class="lx-status {{ n.severity }}" role="status"><span class="lx-status-b"><i aria-hidden="true"></i>{{ n.label }}</span><span>{{ n.title }}</span></div>{% endfor %}
+{% endif %}
 <header class="hm-hero">
   {% if hero %}<img class="bg" src="{{ hero }}" alt="" fetchpriority="high">{% endif %}
   <div class="hm-in">
@@ -143,6 +146,7 @@
 {% block rail_left %}
 <section class="lx-rc" id="classement" aria-labelledby="h-lb">
   <h2 id="h-lb">{{ _('Classement') }} <span class="sub">{{ _('%(ranked)s classé%(s)s', ranked=ranked|length, s='s' if ranked|length > 1) }}</span></h2>
+{% if apex_cutoffs is defined and (apex_cutoffs.gm is defined or apex_cutoffs.chall is defined) %}<p class="muted" style="margin:0 0 10px;font-size:12px">{{ _('Seuils :') }}{% if apex_cutoffs.gm is defined %} {{ _('GM %(lp)s LP', lp=apex_cutoffs.gm) }}{% endif %}{% if apex_cutoffs.gm is defined and apex_cutoffs.chall is defined %} · {% endif %}{% if apex_cutoffs.chall is defined %} {{ _('Challenger %(lp)s LP', lp=apex_cutoffs.chall) }}{% endif %}</p>{% endif %}
   {% if ranked %}
   <ol class="lb">
     {% for r in ranked %}

@@ -374,11 +374,20 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
         Lève LinkError / RiotIdError / RiotError. Renvoie la ligne du compte lié."""
         game_name, tag = logic.parse_riot_id(riot_id)
         cfg = await self.get_config()
+        explicit_platform = bool(platform and str(platform).strip())
         platform = logic.normalize_platform(platform or cfg.get("platform"))
         account = await self.riot.account_by_riot_id(game_name, tag, platform)
         if not account or not account.get("puuid"):
             raise LinkError(_("Riot ID introuvable : « %(game_name)s#%(tag)s ». Vérifie l'orthographe et le tag.", game_name=game_name, tag=tag))
         puuid = account["puuid"]
+        if not explicit_platform:
+            try:
+                shard = await self.riot.active_shard(puuid, platform)
+                detected = str((shard or {}).get("activeShard") or "").strip().lower()
+                if detected in logic.PLATFORMS:
+                    platform = detected
+            except RiotError:
+                pass
         other = await self.repo.by_puuid(puuid)
         if other and other["user_id"] != str(user_id):
             raise LinkError(_("Ce compte Riot est déjà lié à un autre membre du serveur."))

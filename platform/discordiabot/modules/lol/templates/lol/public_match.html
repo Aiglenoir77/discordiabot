@@ -505,6 +505,10 @@ step()})()</script>{% endif %}{% endif %}
     </details>
     {% endfor %}
   </div>
+  {% if f.pings %}
+  <div class="ui-card alt fn-ex" style="margin-top:14px"><h3>{{ _('Pings par type (%(n)s au total)', n=f.pings_total) }}</h3>
+    <ul>{% for pg in f.pings %}<li><b>{{ pg.label }}</b><span class="ui-tag">{{ pg.n }}</span></li>{% endfor %}</ul></div>
+  {% endif %}
   <script>if(window.matchMedia&&matchMedia("(max-width:860px)").matches)document.querySelectorAll("#fines details.fn-g:not([data-first])").forEach(function(d){d.removeAttribute("open")})</script>
   <p class="ui-note fn-note">{{ _('Mesures fournies par Riot (objet « challenges »). Les barres comparent le joueur à son adversaire direct et à la moyenne de la partie ; un écart décrit ce qui s\'est passé, il n\'en donne pas la cause. Les joueurs masqués sont exclus de la moyenne. Vert : meilleur que l\'adversaire direct ; rouge : moins bon (quand « plus » est mieux).') }}</p>
   {% elif f.pending %}

@@ -181,7 +181,7 @@
       <span class="st" role="status" aria-live="polite"></span>
     </div>
     <div class="pf-st">
-      <div class="pf-rk">{{ m.emblem(tier_class, solo.tier, solo.label, 'lgz') }}<span><b>{{ solo.label }}</b>{% if solo.tier %}<small><span class="lp num">{{ solo.lp or 0 }} LP</span> {{ _('· solo/duo') }}</small>{% else %}<small>{{ _('solo/duo') }}</small>{% endif %}{% if solo.winrate is not none %}<small class="num">{{ solo.record }}</small>{% endif %}</span></div>
+      <div class="pf-rk">{{ m.emblem(tier_class, solo.tier, solo.label, 'lgz') }}<span><b>{{ solo.label }}</b>{% if solo.tier %}<small><span class="lp num">{{ solo.lp or 0 }} LP</span> {{ _('· solo/duo') }}</small>{% else %}<small>{{ _('solo/duo') }}</small>{% endif %}{% if solo.winrate is not none %}<small class="num">{{ solo.record }}</small>{% endif %}{% if solo.apex %}<small class="num">{% if solo.apex.reached %}{{ _('Seuil %(tier)s atteint', tier=solo.apex.target) }}{% else %}{{ _('À %(lp)s LP du %(tier)s', lp=solo.apex.lp_needed, tier=solo.apex.target) }}{% endif %}</small>{% endif %}</span></div>
       {% if wr is not none %}<div class="pf-wr">{{ m.ring(wr|round(0)|int, "72px") }}<span class="rec"><b>{{ _('Winrate') }}</b>{{ _('de la saison') if solo.winrate is not none else _('sur %(n)s parties', n=recent.games) }}</span></div>{% endif %}
       <div class="pf-fm">{% if recent_form %}<span class="k">{{ _('Forme récente') }}</span>{{ m.pas(recent_form[-10:]) }}{% endif %}{% if flex.tier %}<span class="pfact pf-fx">{{ _('Flex : %(label)s · %(lp)s LP', label=flex.label, lp=flex.lp or 0) }}</span>{% endif %}</div>
     </div>

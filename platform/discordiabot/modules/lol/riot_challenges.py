@@ -110,6 +110,25 @@ def compact_configs(raw: Any) -> dict[str, Any]:
     return out
 
 
+def compact_percentiles(raw: Any) -> dict[str, dict[str, float]]:
+    """Réduit /lol/challenges/v1/challenges/percentiles en {cid: {TIER: pct}}."""
+    out: dict[str, dict[str, float]] = {}
+    if not isinstance(raw, dict):
+        return out
+    for cid, tiers in raw.items():
+        if not isinstance(tiers, dict) or not str(cid).isdigit():
+            continue
+        row: dict[str, float] = {}
+        for t in TIERS[1:]:
+            if t in tiers:
+                p = _pct_top(tiers[t])
+                if p is not None:
+                    row[t] = p
+        if row:
+            out[str(cid)] = row
+    return out
+
+
 def compact_player(raw: Any) -> dict[str, Any]:
     """Réduit ``/lol/challenges/v1/player-data/{puuid}`` (jamais de ``puuid`` conservé)."""
     if not isinstance(raw, dict):
@@ -265,7 +284,7 @@ def view_model(cached_player: dict[str, Any] | None, cached_configs: dict[str, A
             "next_label": TIER_LABELS.get(nxt, nxt) if nxt else None,
             "next_val_txt": _fmt_val(nxt_val) if nxt_val is not None else None,
             "prog": prog,
-            "pct": it.get("pct"),
+            "pct": it.get("pct") if it.get("pct") is not None else (cfg.get("pcts") or {}).get(lv),
             "pos": it.get("pos"),
             "when": logic.ago(it["ts"], now) if it.get("ts") and now else None,
         }
@@ -352,7 +371,16 @@ class RiotChallengesLoader:
                 if not cfg_row or is_stale(cfg_row["fetched_at"], now, CONFIG_MAX_AGE):
                     raw_cfg = await m.riot.challenge_configs(plat, background=True, fresh=True)
                     if raw_cfg:
-                        await repo.save_riot_challenge_configs(plat, compact_configs(raw_cfg), now)
+                        cfgs = compact_configs(raw_cfg)
+                        try:
+                            pct_raw = await m.riot.challenge_percentiles(plat, background=True, fresh=True)
+                            pcts = compact_percentiles(pct_raw)
+                            for k, pv in pcts.items():
+                                if k in cfgs:
+                                    cfgs[k]["pcts"] = pv
+                        except RiotError:
+                            pass
+                        await repo.save_riot_challenge_configs(plat, cfgs, now)
                 raw_p = await m.riot.player_challenges(puuid, plat, background=True, fresh=True)
             except RiotError as exc:
                 return "nokey" if exc.__class__.__name__ in ("KeyMissing", "KeyRejected") else "error"
