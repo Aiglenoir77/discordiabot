@@ -81,6 +81,8 @@ def test_parse_clip_note_and_attachment():
     ) == 123456789012345678
     with pytest.raises(ValueError):
         parse_message_ref("https://discord.com/channels/800000000000002000/555999/123456789012345678", "555001")
+    with pytest.raises(ValueError, match="Copier le lien du message"):
+        parse_message_ref("https://media.discordapp.net/attachments/555001/999/clip.mp4", "555001")
     with pytest.raises(ValueError):
         parse_message_ref("not-a-valid-ref", "555001")
 
@@ -430,7 +432,7 @@ def test_clip_history_import_snapshots_and_admin_attach(tmp_path: Path, monkeypa
                 message_ref=f"https://discord.com/channels/800000000000002000/555001/{max(all_msgs)}"
             )
         )
-        assert res_one == {"scanned": 1, "imported": 1}
+        assert res_one["scanned"] == 1 and res_one["imported"] == 1
         assert reply_hist.calls == []
 
         # Import de l'historique via la route admin (bot connecté)
@@ -451,3 +453,101 @@ def test_clip_history_import_snapshots_and_admin_attach(tmp_path: Path, monkeypa
         r_page = tc.get(f"/public/lol/partie/{match_id}")
         assert r_page.status_code == 200
         assert "Clip transféré 12:10" in r_page.text
+
+
+def test_clip_size_limit_clamp_and_import_feedback(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("DISCORDIABOT_CLIPS_DIR", str(tmp_path / "clips"))
+    from discordiabot.modules.lol.clips import clamp_clips_max_mb
+
+    assert clamp_clips_max_mb(None) == 100
+    assert clamp_clips_max_mb("2") == 5
+    assert clamp_clips_max_mb("200") == 200
+    assert clamp_clips_max_mb("999") == 250
+
+    with _make_client(tmp_path, names=["lol"]) as tc:
+        lol = tc.core.modules["lol"]
+        uid = "420004"
+
+        async def _seed():
+            await tc.core.db.set_module_enabled("lol", True)
+            await lol.repo.upsert(uid, puuid="puuid-fb", game_name="Fb", tag_line="EUW", platform="euw1", linked_at=1000.0, display_name="Fb")
+
+        tc.portal.call(_seed)
+
+        r_cfg = tc.post(
+            "/modules/lol/tracking",
+            data={
+                "news_form": "1",
+                "news_channel": "555000",
+                "clips_enabled": "1",
+                "clips_channel": "555001",
+                "clips_max_mb": "200",
+            },
+            follow_redirects=False,
+        )
+        assert r_cfg.status_code == 303
+        cfg = tc.portal.call(lol.get_config)
+        assert cfg["clips_max_mb"] == 200
+
+        tc.portal.call(lambda: lol.update_config(clips_max_mb=5))
+        big_att = SimpleNamespace(
+            filename="heavy.mp4",
+            content_type="video/mp4",
+            size=75 * 1024 * 1024,
+            flags=SimpleNamespace(clip=True),
+            read=_FakeAttachment("heavy.mp4", "video/mp4", b"x").read,
+        )
+        msg_big = SimpleNamespace(
+            id=9301,
+            author=SimpleNamespace(id=int(uid), bot=False),
+            guild=SimpleNamespace(id=800000000000002000),
+            channel=SimpleNamespace(id=555001),
+            content="Gros clip",
+            attachments=[big_att],
+            created_at=datetime.fromtimestamp(1798361000.0, tz=timezone.utc),
+            reply=_FakeReply(),
+        )
+        msg_unlinked = SimpleNamespace(
+            id=9302,
+            author=SimpleNamespace(id=999888, bot=False),
+            guild=SimpleNamespace(id=800000000000002000),
+            channel=SimpleNamespace(id=555001),
+            content="Sans compte",
+            attachments=[_FakeAttachment("nolink.mp4", "video/mp4", b"0000ftypmp42")],
+            created_at=datetime.fromtimestamp(1798361010.0, tz=timezone.utc),
+            reply=_FakeReply(),
+        )
+        fake_chan = _FakeChannel(555001, [msg_big, msg_unlinked])
+
+        class _FakeBot:
+            def is_ready(self):
+                return True
+
+            def get_guild(self, gid: int):
+                return None
+
+            def get_channel(self, cid: int):
+                return fake_chan if cid == 555001 else None
+
+            async def fetch_channel(self, cid: int):
+                return fake_chan if cid == 555001 else None
+
+        tc.core.bot = _FakeBot()
+        res = tc.portal.call(lambda: lol.import_clips_history())
+        assert res == {
+            "scanned": 2,
+            "max_mb": 5,
+            "imported": 0,
+            "too_large": 1,
+            "unlinked": 1,
+            "already_saved": 0,
+            "failed": 0,
+        }
+        # Aucun ID gaspillé dans lol_clips lors du rejet avant téléchargement
+        cnt = tc.portal.call(lambda: tc.core.db.fetchone("SELECT COUNT(*) AS n FROM lol_clips"))
+        assert cnt["n"] == 0
+
+        r_imp = tc.post("/modules/lol/clips/import", data={"message_ref": ""}, follow_redirects=True)
+        assert r_imp.status_code == 200
+        assert "trop volumineux (max 5 Mo)" in r_imp.text
+        assert "sans compte LoL lié" in r_imp.text

@@ -710,6 +710,10 @@ msgid "%(n)s Pièces"
 msgstr ""
 
 #, python-format
+msgid "%(n)s d'un membre sans compte LoL lié"
+msgstr ""
+
+#, python-format
 msgid ""
 "%(n)s dernier%(v)s texte%(v)s : %(clean)s sans correction, %(removed)s phrase%(v_2)s retirée%(v_2)s, "
 "%(regens)s régénération%(v_3)s"
@@ -717,6 +721,14 @@ msgstr ""
 
 #, python-format
 msgid "%(n)s dernière%(v)s partie%(v)s"
+msgstr ""
+
+#, python-format
+msgid "%(n)s déjà importé(s)"
+msgstr ""
+
+#, python-format
+msgid "%(n)s en échec de téléchargement"
 msgstr ""
 
 #, python-format
@@ -795,6 +807,10 @@ msgid "%(n)s soirée"
 msgid_plural "%(n)s soirées"
 msgstr[0] ""
 msgstr[1] ""
+
+#, python-format
+msgid "%(n)s trop volumineux (max %(max_mb)s Mo)"
+msgstr ""
 
 #, python-format
 msgid "%(n)s · meilleure série %(b)s · en cours %(c)s"
@@ -3653,6 +3669,9 @@ msgstr ""
 
 #, python-format
 msgid "Collection et défis Riot de %(name)s"
+msgstr ""
+
+msgid "Collez le lien du message Discord (Copier le lien du message), pas le lien direct du fichier."
 msgstr ""
 
 msgid "Combat"
@@ -6589,6 +6608,10 @@ msgid "Morts par minute"
 msgstr ""
 
 msgid "Morts par partie"
+msgstr ""
+
+#, python-format
+msgid "Motifs ignorés : %(reasons)s."
 msgstr ""
 
 msgid "Mourir 15 fois ou plus dans une partie (et rester positif)"
@@ -9567,7 +9590,7 @@ msgstr ""
 msgid "Tableau des scores (texte)"
 msgstr ""
 
-msgid "Taille maximale par clip (Mo, 5 à 100)"
+msgid "Taille maximale par clip (Mo, 5 à 250)"
 msgstr ""
 
 msgid "Tank"
