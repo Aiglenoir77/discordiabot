@@ -369,7 +369,7 @@ async def test_command_exploits(lol):
     inter = SimpleNamespace(response=Resp(), guild=SimpleNamespace(name="Example Guild"))
     cog = LolCog.__new__(LolCog)
     cog.module, cog.core = lol, lol.core
-    await LolCog.exploits.callback(cog, inter, None)
+    await cog.exploits(inter, None)
     assert "Pentakill : 1" in sent["embed"].fields[0].value and sent["ephemeral"] is False
 
 

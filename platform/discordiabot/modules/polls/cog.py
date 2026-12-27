@@ -28,8 +28,6 @@ def can_create(member: discord.abc.User, allow_everyone: bool) -> bool:
 
 
 class PollsCog(commands.Cog, name="Sondages"):
-    sondage = app_commands.Group(name=app_commands.locale_str("sondage"),
-                                 description=app_commands.locale_str("Créer et gérer des sondages"), guild_only=True)
 
     def __init__(self, module: "PollsModule"):
         self.module = module
@@ -53,23 +51,6 @@ class PollsCog(commands.Cog, name="Sondages"):
     async def _on_error(self, error: BaseException) -> None:
         log.error("polls : boucle arrêtée", exc_info=error)
 
-    @sondage.command(name=app_commands.locale_str("créer"),
-                     description=app_commands.locale_str("Créer un sondage à boutons dans ce salon"))
-    @app_commands.describe(
-        question=app_commands.locale_str("La question posée"),
-        options=app_commands.locale_str(
-            "Options séparées par « | », emoji en tête facultatif (ex. 🍕 Pizza | 🍔 Burger)"),
-        duree=app_commands.locale_str("Durée avant clôture automatique (ex. 1h, 2d) ; vide = sans fin"),
-        multiple=app_commands.locale_str("Autoriser plusieurs choix"),
-        anonyme=app_commands.locale_str("Masquer qui a voté (sur le tableau de bord)"),
-        resultats_direct=app_commands.locale_str("Afficher les résultats pendant le vote (sinon seulement à la fin)"),
-        role_requis=app_commands.locale_str("Rôle nécessaire pour voter"),
-    )
-    @app_commands.rename(question=app_commands.locale_str("question"), options=app_commands.locale_str("options"),
-                         duree=app_commands.locale_str("durée"), multiple=app_commands.locale_str("multiple"),
-                         anonyme=app_commands.locale_str("anonyme"),
-                         resultats_direct=app_commands.locale_str("résultats_en_direct"),
-                         role_requis=app_commands.locale_str("rôle_requis"))
     async def creer(self, interaction: discord.Interaction, question: app_commands.Range[str, 1, 256], options: str,
                     duree: str | None = None, multiple: bool = False, anonyme: bool = True,
                     resultats_direct: bool = True, role_requis: discord.Role | None = None) -> None:
@@ -109,10 +90,6 @@ class PollsCog(commands.Cog, name="Sondages"):
             return
         await interaction.followup.send(_("✅ Sondage **#%(id)s** publié.", id=poll["id"]), ephemeral=True)
 
-    @sondage.command(name=app_commands.locale_str("terminer"),
-                     description=app_commands.locale_str("Clôturer un sondage maintenant"))
-    @app_commands.describe(id=app_commands.locale_str("Numéro du sondage (en bas du message)"))
-    @app_commands.rename(id=app_commands.locale_str("id"))
     async def terminer(self, interaction: discord.Interaction, id: int) -> None:
         with self.module.member_locale(interaction):
             await self._terminer(interaction, id)

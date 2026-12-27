@@ -15,7 +15,7 @@ WORKDIR /app/platform
 COPY platform/requirements.txt ./
 RUN pip install -r requirements.txt
 COPY platform/ ./
-COPY LICENSE THIRD_PARTY_NOTICES.md /app/
+COPY LICENSE THIRD_PARTY_NOTICES.md CHANGELOG.md CHANGELOG.en.md /app/
 
 USER discordia
 VOLUME /data

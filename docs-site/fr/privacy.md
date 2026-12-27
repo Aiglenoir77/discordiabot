@@ -9,20 +9,20 @@
 | Niveaux | identifiant Discord, pseudo, nombre de messages, XP, minutes vocales | tant que le module est utilisé |
 | Économie | identifiant, pseudo, solde, transactions, achats, parties | tant que le module est utilisé |
 | Statistiques | identifiant, compteurs de messages et de vocal par jour | réglable, de 7 à 3650 jours |
-| League of Legends | identifiant, comptes Riot liés, rangs, parties suivies, badges ; pour chaque partie, les 10 joueurs | tant que le module est utilisé ; `/lol delier` retire un compte |
+| League of Legends | identifiant, comptes Riot liés, rangs, parties suivies, badges ; pour chaque partie, les 10 joueurs | tant que le module est utilisé ; bouton *Délier* dans `/lol profil` |
 | Modération | identifiant, pseudo, sanction, modérateur, motif | conservées, pour les besoins de la modération |
 | AutoMod | identifiant, pseudo, extrait du message | 90 jours |
 | Journal | identifiant, contenu des messages modifiés ou supprimés, vocal, rôles | 30 jours par défaut |
 | Tickets | identifiant, pseudo, transcription des échanges | conservés, comme dossier de support |
-| Anniversaires | identifiant, pseudo, jour et mois, année facultative | jusqu'à `/anniversaire supprimer` |
-| Sondages, giveaways, sessions, règlement | identifiant, votes, participations, inscriptions, acceptation du règlement | tant que le module est utilisé, ou jusqu'à `/donnees effacer` |
+| Anniversaires | identifiant, pseudo, jour et mois, année facultative | jusqu'à suppression depuis `/profil` |
+| Sondages, giveaways, sessions, règlement | identifiant, votes, participations, inscriptions, acceptation du règlement | tant que le module est utilisé, ou jusqu'à effacement depuis `/profil` |
 | Tableau de bord | journal des actions, accès par rôle ou membre | 365 jours par défaut |
 | Connexions au tableau de bord | adresse IP, date, résultat ; identifiant et pseudo avec Discord | 30 jours |
 
 ## Droits des membres
 
-- `/donnees exporter` envoie un fichier JSON avec les données du membre dans tous les modules. Les identifiants techniques des comptes Riot n'y figurent pas.
-- `/donnees effacer` les efface après confirmation. Restent conservés les sanctions, les tickets, les connexions au tableau de bord (30 jours au plus), les mises de paris internes et les parties des autres joueurs.
+- Depuis `/profil` → **Mes données** → **Exporter (JSON)**, le bot envoie un fichier JSON avec les données du membre dans tous les modules. Les identifiants techniques des comptes Riot n'y figurent pas.
+- Depuis `/profil` → **Mes données** → **Effacer mes données**, le bot les efface après confirmation. Restent conservés les sanctions, les tickets, les connexions au tableau de bord (30 jours au plus), les mises de paris internes et les parties des autres joueurs.
 - Avec `PURGE_ON_LEAVE=1`, l'effacement est automatique quand un membre quitte le serveur.
 
 ## Si vous administrez le bot

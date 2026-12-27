@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: polls 1.1.0\n"
+"Project-Id-Version: polls 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -48,9 +48,6 @@ msgid_plural "%(n)s votes"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Afficher les résultats pendant le vote (sinon seulement à la fin)"
-msgstr ""
-
 msgid "Anonyme"
 msgstr ""
 
@@ -58,9 +55,6 @@ msgid "Aucun sondage pour l'instant"
 msgstr ""
 
 msgid "Aucun vote"
-msgstr ""
-
-msgid "Autoriser plusieurs choix"
 msgstr ""
 
 msgid "Ce sondage est déjà terminé."
@@ -90,9 +84,6 @@ msgstr ""
 msgid "Clôturer le sondage"
 msgstr ""
 
-msgid "Clôturer un sondage maintenant"
-msgstr ""
-
 #, python-format
 msgid "Clôturer « %(q)s » maintenant ?"
 msgstr ""
@@ -100,13 +91,7 @@ msgstr ""
 msgid "Commande /sondage"
 msgstr ""
 
-msgid "Créer et gérer des sondages"
-msgstr ""
-
 msgid "Créer un sondage"
-msgstr ""
-
-msgid "Créer un sondage à boutons dans ce salon"
 msgstr ""
 
 msgid "Créé par"
@@ -119,9 +104,6 @@ msgid "Durée"
 msgstr ""
 
 msgid "Durée (facultative)"
-msgstr ""
-
-msgid "Durée avant clôture automatique (ex. 1h, 2d) ; vide = sans fin"
 msgstr ""
 
 msgid "En cours"
@@ -154,9 +136,6 @@ msgstr ""
 msgid "La question est obligatoire."
 msgstr ""
 
-msgid "La question posée"
-msgstr ""
-
 msgid "Le bot est hors ligne : impossible de publier le sondage."
 msgstr ""
 
@@ -172,13 +151,7 @@ msgstr ""
 msgid "Les sondages sont momentanément désactivés. Réessaie plus tard."
 msgstr ""
 
-msgid "Masquer qui a voté (sur le tableau de bord)"
-msgstr ""
-
 msgid "Nouveau sondage"
-msgstr ""
-
-msgid "Numéro du sondage (en bas du message)"
 msgstr ""
 
 #, python-format
@@ -201,9 +174,6 @@ msgid "Options"
 msgstr ""
 
 msgid "Options * (une par ligne, de 2 à 10)"
-msgstr ""
-
-msgid "Options séparées par « | », emoji en tête facultatif (ex. 🍕 Pizza | 🍔 Burger)"
 msgstr ""
 
 msgid "Personne n'a voté."
@@ -251,9 +221,6 @@ msgid "Résultat : 🏆 %(winners)s (%(voters)s)."
 msgstr ""
 
 msgid "Résultats visibles en direct"
-msgstr ""
-
-msgid "Rôle nécessaire pour voter"
 msgstr ""
 
 msgid "Rôle requis invalide."
@@ -362,12 +329,6 @@ msgstr ""
 msgid "anonyme"
 msgstr ""
 
-msgid "créer"
-msgstr ""
-
-msgid "durée"
-msgstr ""
-
 msgid "en tête"
 msgstr ""
 
@@ -383,22 +344,13 @@ msgstr ""
 msgid "fin prévue le %(date)s"
 msgstr ""
 
-msgid "id"
-msgstr ""
-
 msgid "multiple"
-msgstr ""
-
-msgid "options"
 msgstr ""
 
 msgid "permissions insuffisantes dans le salon (voir, envoyer des messages, intégrer des liens)"
 msgstr ""
 
 msgid "public"
-msgstr ""
-
-msgid "question"
 msgstr ""
 
 msgid "requis"
@@ -410,22 +362,10 @@ msgstr ""
 msgid "résultats à la fin"
 msgstr ""
 
-msgid "résultats_en_direct"
-msgstr ""
-
 msgid "rôle requis"
 msgstr ""
 
-msgid "rôle_requis"
-msgstr ""
-
-msgid "sondage"
-msgstr ""
-
 msgid "tableau de bord"
-msgstr ""
-
-msgid "terminer"
 msgstr ""
 
 #, python-format

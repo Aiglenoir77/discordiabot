@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from discordiabot import i18n
+from discordiabot import changelog, i18n
 from discordiabot.i18n import _
 from discordiabot.web import auth, icons
 from discordiabot.web.deps import flash, form_bool, redirect, render, require_login, require_manager
@@ -274,6 +274,21 @@ def build_public_router(core: "Core") -> APIRouter:
     @router.get("/public/community", include_in_schema=False)
     async def community_alias():
         return RedirectResponse("/public", status_code=302)
+
+    @router.get("/public/nouveautes", include_in_schema=False)
+    async def community_changelog(request: Request):
+        cfg = await get_config(core)
+        if not cfg["enabled"]:
+            return HTMLResponse(
+                f"<!doctype html><meta charset=utf-8><title>{_('Introuvable')}</title><p>{_('Page publique désactivée.')}</p>",
+                status_code=404,
+            )
+        data = changelog.releases_view(i18n.current_locale())
+        return render(request, "community_public_changelog.html", cfg=cfg, guild_name=core.community_name, cl=data)
+
+    @router.get("/public/changelog", include_in_schema=False)
+    async def community_changelog_alias():
+        return RedirectResponse("/public/nouveautes", status_code=302)
 
     return router
 

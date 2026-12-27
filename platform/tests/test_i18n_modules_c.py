@@ -74,22 +74,17 @@ def test_embed_de_log_en_anglais():
 
 
 def test_commandes_slash_moderation(core):
-    cog = core.modules["moderation"].cog()
-    cmds = {c.name: c for c in cog.get_app_commands()}
-    assert {"warn", "timeout", "untimeout", "kick", "ban", "unban", "clear", "infractions", "slowmode"} <= set(cmds)
-    assert [str(p.display_name) for p in cmds["timeout"].parameters] == ["membre", "durée", "raison"]
+    assert core.modules["moderation"].cog() is None
     tr = i18n.make_command_translator()
     ctx = app_commands.TranslationContext
     loc = app_commands.TranslationContextLocation
-    i18n.register_domain("moderation", Path(__file__).resolve().parents[1] / "discordiabot" / "modules" / "moderation" / "locales")
+    i18n.register_domain("lol", Path(__file__).resolve().parents[1] / "discordiabot" / "modules" / "lol" / "locales")
 
     async def t(text, kind):
         return await tr.translate(app_commands.locale_str(text), discord.Locale.american_english,
                                   ctx(location=getattr(loc, kind), data=None))
 
-    assert asyncio.run(t("durée", "parameter_name")) == "duration"
-    assert asyncio.run(t("supprimer_messages", "parameter_name")) == "delete_messages"
-    assert asyncio.run(t("Avertir un membre", "command_description")) == "Warn a member"
+    assert asyncio.run(t("Résumé de la semaine de la communauté (bilan, MVP, progressions, soirée)", "command_description")) == "Community week summary (highlights, MVP, progress, evening)"
 
 
 @pytest.mark.parametrize("path,fr_marker,en_marker", [
@@ -132,8 +127,8 @@ def test_customcmds_validation_et_durees():
     fr = cc_logic.validate_command(base)
     assert fr and fr[0].startswith("Nom invalide")
     with i18n.using("en"):
-        en = cc_logic.validate_command({**base, "name": "warn"})
-        assert en == ['The name “warn” is already used by a bot command.']
+        en = cc_logic.validate_command({**base, "name": "lol"})
+        assert en == ['The name “lol” is already used by a bot command.']
         assert cc_logic.format_seconds(90) == "1 min 30 s" and cc_logic.format_seconds(3700) == "1 h 01 min"
         assert str(cc_logic.TRIGGER_TYPES["both"]) == "Prefix + slash"
         assert str(cc_logic.VARIABLES["user"]) == "author mention"

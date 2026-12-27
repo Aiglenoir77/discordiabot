@@ -108,17 +108,11 @@ msgstr "Cancel this session? Signed-up members will be notified by DM."
 msgid "Annuler la session"
 msgstr "Cancel the session"
 
-msgid "Annuler une session (organisateur ou modérateur)"
-msgstr "Cancel a session (organizer or moderator)"
-
 msgid "Annulée"
 msgstr "Cancelled"
 
 msgid "Annulée le"
 msgstr "Cancelled on"
-
-msgid "Arrêter aussi les prochaines occurrences (hebdo)"
-msgstr "Also stop the next occurrences (weekly)"
 
 msgid "Arrêter aussi les semaines suivantes"
 msgstr "Also stop the following weeks"
@@ -132,8 +126,8 @@ msgstr "No past sessions"
 msgid "Aucune session prévue"
 msgstr "No sessions scheduled"
 
-msgid "Aucune session prévue. Lance-toi avec `/session créer`."
-msgstr "No sessions scheduled. Get started with `/session create`."
+msgid "Aucune session prévue pour le moment."
+msgstr "No upcoming sessions right now."
 
 msgid "Bordure de l'annonce"
 msgstr "Announcement border"
@@ -236,9 +230,6 @@ msgstr "Estimated duration between 15 min and 12 h."
 msgid "Durée estimée par défaut"
 msgstr "Default estimated duration"
 
-msgid "Durée estimée, ex. 2h ou 1h30"
-msgstr "Estimated duration, e.g. 2h or 1h30"
-
 msgid "Durée non comprise (ex. 2h, 1h30, 45 min)."
 msgstr "Duration not understood (e.g. 2h, 1h30, 45 min)."
 
@@ -250,9 +241,6 @@ msgstr "Start"
 
 msgid "Démarrage"
 msgstr "Start"
-
-msgid "Détails (mode, rang, niveau…)"
-msgstr "Details (mode, rank, level…)"
 
 msgid "En cours"
 msgstr "Running"
@@ -275,9 +263,6 @@ msgstr "E.g. 2h, 1h30, 45 min. The session is then marked as finished."
 
 msgid "Ex. ce soir 21h, demain 20:30, 05/12 21h, samedi 21h, dans 2h."
 msgstr "E.g. ce soir 21h, demain 20:30, 05/12 21h, samedi 21h, dans 2h."
-
-msgid "Ex. ce soir 21h, demain 20:30, samedi 21h, dans 2h, tous les vendredis 21h"
-msgstr "E.g. ce soir 21h, demain 20:30, samedi 21h, dans 2h, tous les vendredis 21h"
 
 msgid "Ex. samedi 21h, demain 20:30, dans 2h."
 msgstr "E.g. samedi 21h, demain 20:30, dans 2h."
@@ -339,9 +324,6 @@ msgstr "I'm coming"
 
 msgid "Jeu"
 msgstr "Game"
-
-msgid "Jeu (liste ou texte libre)"
-msgstr "Game (list or free text)"
 
 msgid "Jeu *"
 msgstr "Game *"
@@ -419,9 +401,6 @@ msgstr "Signed-up members are notified by private message."
 msgid "Les membres planifient avec"
 msgstr "Members schedule with"
 
-msgid "Les prochaines sessions de jeu"
-msgstr "Upcoming game sessions"
-
 msgid "Les sessions de jeu sont momentanément désactivées."
 msgstr "Game sessions are temporarily disabled."
 
@@ -434,9 +413,6 @@ msgstr "Waitlist"
 #, python-format
 msgid "Membre …%(id)s"
 msgstr "Member …%(id)s"
-
-msgid "Mes prochaines sessions"
-msgstr "My upcoming sessions"
 
 msgid "Mode, rang, niveau attendu, micro obligatoire…"
 msgstr "Mode, rank, expected level, mic required…"
@@ -466,9 +442,6 @@ msgstr "Game name too long (80 characters maximum)."
 #, python-format
 msgid "Nombre de places entre %(min)s et %(max)s."
 msgstr "Number of spots between %(min)s and %(max)s."
-
-msgid "Nombre de places, organisateur compris"
-msgstr "Number of spots, organizer included"
 
 msgid "Nouvelle date"
 msgstr "New date"
@@ -526,9 +499,6 @@ msgstr "Default number of spots"
 
 msgid "Planifier des parties : annonce à inscription, liste d'attente, rappels, vocal et événement automatiques."
 msgstr "Schedule games: sign-up announcement, waitlist, reminders, and automatic voice channel and event."
-
-msgid "Planifier une session de jeu"
-msgstr "Schedule a game session"
 
 msgid "Prochaines sessions"
 msgstr "Upcoming sessions"
@@ -682,17 +652,11 @@ msgstr "Session not found."
 msgid "Session « %(game)s » publiée pour le %(date)s."
 msgstr "Session “%(game)s” published for %(date)s."
 
-msgid "Session à annuler"
-msgstr "Session to cancel"
-
 msgid "Sessions"
 msgstr "Sessions"
 
 msgid "Sessions de jeu"
 msgstr "Game sessions"
-
-msgid "Sessions de jeu planifiées"
-msgstr "Scheduled game sessions"
 
 msgid "Seule une session prévue ou en cours peut être republiée."
 msgstr "Only a scheduled or in-progress session can be reposted."
@@ -761,9 +725,6 @@ msgstr "[announcement](%(link)s)"
 msgid "annonce non publiée"
 msgstr "announcement not published"
 
-msgid "annuler"
-msgstr "cancel"
-
 msgid "annulée"
 msgstr "cancelled"
 
@@ -775,9 +736,6 @@ msgctxt "session : mois abrégé"
 msgid "avr."
 msgstr "Apr"
 
-msgid "créer"
-msgstr "create"
-
 msgid "créé par le module, supprimé quand il se vide"
 msgstr "created by the module, deleted when it empties"
 
@@ -788,15 +746,9 @@ msgstr "in %(n)s min"
 msgid "dans 1 h"
 msgstr "in 1 h"
 
-msgid "description"
-msgstr "description"
-
 msgctxt "session : jour abrégé"
 msgid "dim."
 msgstr "Sun"
-
-msgid "durée"
-msgstr "duration"
 
 msgid "durée estimée écoulée"
 msgstr "estimated duration elapsed"
@@ -832,9 +784,6 @@ msgctxt "session : mois abrégé"
 msgid "janv."
 msgstr "Jan"
 
-msgid "jeu"
-msgstr "game"
-
 msgctxt "session : jour abrégé"
 msgid "jeu."
 msgstr "Thu"
@@ -846,9 +795,6 @@ msgstr "Jul"
 msgctxt "session : mois abrégé"
 msgid "juin"
 msgstr "Jun"
-
-msgid "liste"
-msgstr "list"
 
 msgctxt "session : jour abrégé"
 msgid "lun."
@@ -869,9 +815,6 @@ msgstr "Mar"
 msgctxt "session : jour abrégé"
 msgid "mer."
 msgstr "Wed"
-
-msgid "moi"
-msgstr "me"
 
 msgctxt "session : mois abrégé"
 msgid "nov."
@@ -894,15 +837,6 @@ msgstr "opened under the announcement"
 msgid "permissions insuffisantes (voir le salon, envoyer des messages, intégrer des liens)"
 msgstr "insufficient permissions (view the channel, send messages, embed links)"
 
-msgid "places"
-msgstr "seats"
-
-msgid "quand"
-msgstr "when"
-
-msgid "rôle"
-msgstr "role"
-
 msgctxt "session : jour abrégé"
 msgid "sam."
 msgstr "Sat"
@@ -914,17 +848,11 @@ msgctxt "session : mois abrégé"
 msgid "sept."
 msgstr "Sep"
 
-msgid "session"
-msgstr "session"
-
 msgid "sur Discord, ou depuis cette page."
 msgstr "on Discord, or from this page."
 
 msgid "synchronisé avec l'onglet Événements"
 msgstr "synced with the Events tab"
-
-msgid "série"
-msgstr "series"
 
 msgid "tableau de bord"
 msgstr "dashboard"

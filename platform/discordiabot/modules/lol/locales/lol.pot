@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: lol 1.1.0\n"
+"Project-Id-Version: lol 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -37,7 +37,7 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"Compte n° %(n)s ajouté : `/lol principal` pour le rendre principal."
+"Compte n° %(n)s ajouté : tu peux le passer en principal depuis `/lol profil`."
 msgstr ""
 
 #, python-format
@@ -1806,6 +1806,9 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
+msgid "Action réservée à ton propre profil."
+msgstr ""
+
 msgid "Actions du profil"
 msgstr ""
 
@@ -1822,9 +1825,6 @@ msgid "Activer le coach IA"
 msgstr ""
 
 msgid "Activer les paris"
-msgstr ""
-
-msgid "Activer ou couper les récaps automatiques de tes parties"
 msgstr ""
 
 msgid "Activité"
@@ -1863,9 +1863,6 @@ msgid "Actuelle (%(cur_year)s)"
 msgstr ""
 
 msgid "Additionner exploits, badges, séries et progression sur tous les comptes"
-msgstr ""
-
-msgid "Administrateurs : recharger l'historique des parties enregistrées"
 msgstr ""
 
 msgid "Adresse du serveur Ollama"
@@ -2299,10 +2296,15 @@ msgstr ""
 msgid "Aucun changement de statistiques détecté."
 msgstr ""
 
-msgid "Aucun compte Riot lié (`/lol lier Nom#TAG`)."
+msgid "Aucun compte Riot lié (ouvre `/lol profil` pour en ajouter un)."
 msgstr ""
 
 msgid "Aucun compte Riot lié : utilise /lol lier Nom#TAG."
+msgstr ""
+
+msgid ""
+"Aucun compte Riot n'est encore lié à ton profil.\n"
+"Clique sur **🔗 Mes comptes Riot** pour lier ton `Nom#TAG`."
 msgstr ""
 
 msgid "Aucun compte Riot n'est lié à ton profil."
@@ -2629,6 +2631,9 @@ msgstr ""
 msgid "Aucune soirée sur cette période"
 msgstr ""
 
+msgid "Aucune version ne correspond à ce filtre."
+msgstr ""
+
 #, python-format
 msgid "Aujourd'hui %(from_txt)s → objectif %(to_txt)s"
 msgstr ""
@@ -2774,9 +2779,6 @@ msgid "Badges (%(badges)s)"
 msgstr ""
 
 msgid "Badges et exploits"
-msgstr ""
-
-msgid "Badges et succès d'un membre"
 msgstr ""
 
 msgid "Badges obtenus"
@@ -3220,9 +3222,6 @@ msgstr ""
 msgid "Champions gratuits de"
 msgstr ""
 
-msgid "Champions gratuits de la semaine"
-msgstr ""
-
 msgid "Champions joués"
 msgstr ""
 
@@ -3376,7 +3375,7 @@ msgstr ""
 msgid "Choisir les champions à comparer"
 msgstr ""
 
-msgid "Choisir ton compte Riot principal"
+msgid "Choisir tes postes préférés (1 ou 2)…"
 msgstr ""
 
 msgid "Choisir un joueur"
@@ -3392,6 +3391,9 @@ msgid "Choisir une compétence"
 msgstr ""
 
 msgid "Choisis un membre (ou saisis son identifiant Discord)."
+msgstr ""
+
+msgid "Choisis une section League of Legends :"
 msgstr ""
 
 msgid "Choisissez deux champions pour les comparer."
@@ -3442,9 +3444,6 @@ msgstr ""
 
 #, python-format
 msgid "Classement League of Legends · %(guild_name)s"
-msgstr ""
-
-msgid "Classement de la ligue interne et tes stats"
 msgstr ""
 
 #, python-format
@@ -3723,9 +3722,6 @@ msgstr ""
 msgid "Comptes Riot de %(who)s"
 msgstr ""
 
-msgid "Comptes Riot liés d'un membre, rangs et compte principal"
-msgstr ""
-
 msgid ""
 "Comptes Riot liés, profils et parties, récaps automatiques, rangs, classement du serveur et équilibreur "
 "d'équipes 5v5."
@@ -3938,17 +3934,11 @@ msgstr ""
 msgid "Dernier patch : %(short)s"
 msgstr ""
 
-msgid "Dernier patch : notes officielles et résumé des changements"
-msgstr ""
-
 #, python-format
 msgid "Dernier relevé : %(rank)s"
 msgstr ""
 
 msgid "Derniers exploits"
-msgstr ""
-
-msgid "Derniers exploits et compteurs (pentas, parties parfaites…)"
 msgstr ""
 
 msgid "Derniers matchs"
@@ -4203,6 +4193,9 @@ msgstr ""
 msgid "Défi pour progresser · %(metric)s"
 msgstr ""
 
+msgid "Définir comme compte principal…"
+msgstr ""
+
 msgid "Définir comme principal"
 msgstr ""
 
@@ -4224,16 +4217,10 @@ msgstr ""
 msgid "Défis de la semaine"
 msgstr ""
 
-msgid "Défis de la semaine et ta progression"
-msgstr ""
-
 msgid "Défis de la semaine relancés."
 msgstr ""
 
 msgid "Défis de la semaine tirés."
-msgstr ""
-
-msgid "Défis des semaines passées et séries de semaines complétées"
 msgstr ""
 
 msgid "Défis en cours"
@@ -4322,6 +4309,9 @@ msgstr ""
 
 #, python-format
 msgid "Délier tous les comptes de %(name)s ?"
+msgstr ""
+
+msgid "Délier un compte…"
 msgstr ""
 
 #, python-format
@@ -4449,9 +4439,6 @@ msgid "Enregistrer"
 msgstr ""
 
 msgid "Enregistrer le résultat"
-msgstr ""
-
-msgid "Enregistrer le résultat d'une partie de ligue interne"
 msgstr ""
 
 msgid "Enregistrer les options des comptes"
@@ -4666,6 +4653,9 @@ msgstr ""
 msgid "Filtres des soirées"
 msgstr ""
 
+msgid "Filtres et versions"
+msgstr ""
+
 msgid "Fin de partie"
 msgstr ""
 
@@ -4808,6 +4798,9 @@ msgid "Gratuits cette semaine"
 msgstr ""
 
 msgid "Grille"
+msgstr ""
+
+msgid "Gère tes comptes Riot liés et tes préférences :"
 msgstr ""
 
 msgid "Génération en arrière-plan, sans quitter la page."
@@ -5021,9 +5014,6 @@ msgstr ""
 msgid "Indique un salon vocal occupé ou une liste de membres (mentions)."
 msgstr ""
 
-msgid "Indiquer tes postes préférés (pour l'équilibreur d'équipes)"
-msgstr ""
-
 msgid "Indisponible"
 msgstr ""
 
@@ -5198,6 +5188,9 @@ msgid "Jour %(v)s"
 msgstr ""
 
 msgid "Jour de la semaine et heure"
+msgstr ""
+
+msgid "Journal des versions"
 msgstr ""
 
 msgid "Journal des événements"
@@ -5534,9 +5527,6 @@ msgid ""
 msgstr ""
 
 msgid "Le compte principal sert pour le rôle de rang et le classement."
-msgstr ""
-
-msgid "Le compte à retirer (facultatif si tu n'en as qu'un)"
 msgstr ""
 
 #, python-format
@@ -5926,7 +5916,13 @@ msgstr ""
 msgid "Liaison impossible : %(error_text)s"
 msgstr ""
 
-msgid "Lie d'abord ton compte avec `/lol lier Nom#TAG`."
+msgid "Lie d'abord ton compte Riot depuis `/lol profil`."
+msgstr ""
+
+msgid "Lie d'abord ton compte Riot."
+msgstr ""
+
+msgid "Lie d'abord un compte Riot."
 msgstr ""
 
 msgid "Lien copié."
@@ -5942,9 +5938,6 @@ msgid "Lier un autre compte"
 msgstr ""
 
 msgid "Lier un compte"
-msgstr ""
-
-msgid "Lier un compte Riot (Nom#TAG) à ton profil Discord (jusqu'à 5)"
 msgstr ""
 
 msgid "Lier un membre"
@@ -5983,9 +5976,6 @@ msgid "Ligue interne : classement Elo et parties personnalisées de la communaut
 msgstr ""
 
 msgid "Ligue interne : nouveau champion"
-msgstr ""
-
-msgid "Ligue interne : parties personnalisées 5v5"
 msgstr ""
 
 #, python-format
@@ -6031,10 +6021,7 @@ msgstr ""
 msgid "Liste en cours de mise à jour"
 msgstr ""
 
-msgid "LoL : analyse de jeu d'un membre (radar, style, point fort, image et lien)"
-msgstr ""
-
-msgid "LoL : résumé de la semaine de la communauté (bilan, MVP, progressions, soirée)"
+msgid "LoL et site public"
 msgstr ""
 
 msgid "Longueur maximale (jetons)"
@@ -6113,9 +6100,6 @@ msgid "Mardi"
 msgstr ""
 
 msgid "Masquer du site public"
-msgstr ""
-
-msgid "Masquer ou réafficher ton profil (ou un compte) sur le site public"
 msgstr ""
 
 msgid "Masqué du site public"
@@ -6269,9 +6253,6 @@ msgstr ""
 msgid "Membre"
 msgstr ""
 
-msgid "Membre (toi par défaut)"
-msgstr ""
-
 msgid "Membre de nouveau visible sur le site public."
 msgstr ""
 
@@ -6282,9 +6263,6 @@ msgid "Membre introuvable."
 msgstr ""
 
 msgid "Membre lié (toi par défaut)"
-msgstr ""
-
-msgid "Membre lié (tout le serveur par défaut)"
 msgstr ""
 
 msgid "Membres liés"
@@ -6405,9 +6383,6 @@ msgid "Modèle de secours"
 msgstr ""
 
 msgid "Modèle principal"
-msgstr ""
-
-msgid "Modérateurs : importer les dernières parties absentes (sans annonce)"
 msgstr ""
 
 msgid "Moins"
@@ -6593,9 +6568,6 @@ msgstr ""
 msgid "Nombre de comptes par membre, compte utilisé pour le rang et le classement"
 msgstr ""
 
-msgid "Nombre de dernières parties analysées"
-msgstr ""
-
 #, python-format
 msgid "Nombre de joueurs impair (%(n)s) : ajoute ou retire un joueur pour des équipes égales."
 msgstr ""
@@ -6684,6 +6656,15 @@ msgstr ""
 msgid "Nouveau week-end, rappels et équipes des membres"
 msgstr ""
 
+msgid "Nouveautés"
+msgstr ""
+
+msgid "Nouveautés du site et de la plateforme"
+msgstr ""
+
+msgid "Nouveautés et historique des versions majeures, mineures et sous-mineures du site et du bot."
+msgstr ""
+
 msgid "Nouveaux :"
 msgstr ""
 
@@ -6714,9 +6695,6 @@ msgid "Noyau d'objets (3 objets)"
 msgstr ""
 
 msgid "Nuit"
-msgstr ""
-
-msgid "Numéro de la partie (ta dernière partie en attente par défaut)"
 msgstr ""
 
 msgid "Nuée"
@@ -7152,9 +7130,6 @@ msgid ""
 msgstr ""
 
 msgid "Parties jouées"
-msgstr ""
-
-msgid "Parties par compte (100 par défaut, 200 au maximum)"
 msgstr ""
 
 msgid "Parties par jour"
@@ -7732,19 +7707,13 @@ msgstr ""
 msgid "Poste le plus joué : %(label)s (%(games)s parties, %(winrate)s %% de victoires)."
 msgstr ""
 
-msgid "Poste principal"
-msgstr ""
-
-msgid "Poste secondaire"
-msgstr ""
-
 msgid "Postes et files"
 msgstr ""
 
 msgid "Postes joués"
 msgstr ""
 
-msgid "Pour la solo/duo, lie un compte classé avec `/lol lier Nom#TAG`."
+msgid "Pour la solo/duo, lie un compte classé depuis `/lol profil`."
 msgstr ""
 
 msgid "Pour le fun"
@@ -7865,9 +7834,6 @@ msgstr ""
 msgid "Prochain rappel : %(next)s"
 msgstr ""
 
-msgid "Prochain week-end Clash et équipes de la communauté"
-msgstr ""
-
 msgid "Prochaines actus"
 msgstr ""
 
@@ -7876,6 +7842,9 @@ msgid "Prochains week-ends et équipes des membres de %(guild_name)s (fuseau %(t
 msgstr ""
 
 msgid "Profil"
+msgstr ""
+
+msgid "Profil League of Legends"
 msgstr ""
 
 msgid "Profil League of Legends d'un membre ou d'un Riot ID"
@@ -7962,9 +7931,6 @@ msgid "Publication impossible : %(error_text)s"
 msgstr ""
 
 msgid "Publier maintenant"
-msgstr ""
-
-msgid "Publier un récap à la fin de chacune de tes parties"
 msgstr ""
 
 msgid "Puissance"
@@ -8127,9 +8093,6 @@ msgstr ""
 msgid "Recettes, caractéristiques et taux de victoire observés sur %(games)s parties de la communauté."
 msgstr ""
 
-msgid "Recevoir les mentions de recherche de duo"
-msgstr ""
-
 msgid "Rechargement de l'historique lancé : aucune annonce ne sera publiée."
 msgstr ""
 
@@ -8268,9 +8231,6 @@ msgstr ""
 msgid "Retirer champion et comparaison"
 msgstr ""
 
-msgid "Retirer un de tes comptes Riot liés"
-msgstr ""
-
 msgid "Retour au classement"
 msgstr ""
 
@@ -8312,6 +8272,9 @@ msgid "Rien à traiter pour le moment."
 msgstr ""
 
 msgid "Riot ID"
+msgstr ""
+
+msgid "Riot ID (Nom#TAG)"
 msgstr ""
 
 msgid "Riot ID incomplet : écris-le sous la forme Nom#TAG (ex. Caps#EUW)."
@@ -8665,6 +8628,9 @@ msgid "Résumé communauté"
 msgstr ""
 
 msgid "Résumé de la partie"
+msgstr ""
+
+msgid "Résumé de la semaine de la communauté (bilan, MVP, progressions, soirée)"
 msgstr ""
 
 #, python-format
@@ -9258,9 +9224,6 @@ msgstr ""
 msgid "Stats clés"
 msgstr ""
 
-msgid "Stats d'un autre membre (toi par défaut)"
-msgstr ""
-
 msgid "Stats fines"
 msgstr ""
 
@@ -9284,6 +9247,9 @@ msgid "Suivante"
 msgstr ""
 
 msgid "Suivi des parties"
+msgstr ""
+
+msgid "Suivi détaillé des versions majeures, mineures et sous-mineures publiées pour les joueurs et la communauté."
 msgstr ""
 
 msgid "Suivi en pause"
@@ -9467,9 +9433,6 @@ msgstr ""
 msgid "Tireur"
 msgstr ""
 
-msgid "Ton Riot ID, par exemple Caps#EUW"
-msgstr ""
-
 msgid "Ton poste"
 msgstr ""
 
@@ -9596,6 +9559,9 @@ msgstr ""
 msgid "Toutes les files"
 msgstr ""
 
+msgid "Toutes les notes"
+msgstr ""
+
 msgid "Toutes les ressources"
 msgstr ""
 
@@ -9640,13 +9606,16 @@ msgstr ""
 msgid "Tu as déjà parié sur cette partie."
 msgstr ""
 
-msgid "Tu as plusieurs comptes : indique lequel retirer (voir `/lol comptes`)."
+msgid "Tu as plusieurs comptes : choisis lequel retirer depuis `/lol profil`."
 msgstr ""
 
 msgid "Tu joues dans cette partie : impossible de parier dessus."
 msgstr ""
 
 msgid "Type d'actu inconnu."
+msgstr ""
+
+msgid "Type de version"
 msgstr ""
 
 msgid "Types de dragons indisponibles pour cette partie."
@@ -9692,9 +9661,6 @@ msgid ""
 " n'utilise que les chiffres de cette page ; rien n'est envoyé hors du serveur de la communauté."
 msgstr ""
 
-msgid "Un de tes comptes liés"
-msgstr ""
-
 msgid "Un joueur face à son adversaire direct"
 msgstr ""
 
@@ -9722,12 +9688,6 @@ msgstr ""
 msgid ""
 "Un récap par partie, un seul si plusieurs membres jouaient ensemble. Chacun peut couper les siens (/lol "
 "notifications)."
-msgstr ""
-
-msgid "Un seul compte (tout ton profil si vide)"
-msgstr ""
-
-msgid "Un seul membre (tous par défaut)"
 msgstr ""
 
 #, python-format
@@ -9833,9 +9793,15 @@ msgstr ""
 msgid "Vendredi"
 msgstr ""
 
+msgid "Version publiée"
+msgstr ""
+
 msgid ""
 "Version réduite de la partie : les objectifs, runes et statistiques détaillées ne sont pas encore "
 "disponibles."
+msgstr ""
+
+msgid "Versions"
 msgstr ""
 
 msgid "Vert : plus favorable, rouge : moins favorable."
@@ -10038,6 +10004,9 @@ msgid "Voir tous les champions"
 msgstr ""
 
 msgid "Voir tous les joueurs"
+msgstr ""
+
+msgid "Voir toutes les notes"
 msgstr ""
 
 msgid "Vol d'un monstre épique"
@@ -10598,6 +10567,9 @@ msgstr ""
 
 #, python-format
 msgid "du %(first_date)s au %(last_date)s (solo/duo)"
+msgstr ""
+
+msgid "du site et du bot"
 msgstr ""
 
 msgid "duel"
@@ -11656,6 +11628,11 @@ msgstr ""
 msgid "vendredi"
 msgstr ""
 
+msgid "version affichée"
+msgid_plural "versions affichées"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "victoire"
 msgid_plural "victoires"
 msgstr[0] ""
@@ -11755,7 +11732,7 @@ msgid "« %(name)s » ne figure pas dans les faits"
 msgstr ""
 
 #, python-format
-msgid "« %(name)s#%(tag)s » n'est pas un de tes comptes liés (voir `/lol comptes`)."
+msgid "« %(name)s#%(tag)s » n'est pas un de tes comptes liés (voir `/lol profil`)."
 msgstr ""
 
 #, python-format
@@ -12081,9 +12058,6 @@ msgstr ""
 msgid "Équipe bleue favorite (au-dessus de 50 %%)"
 msgstr ""
 
-msgid "Équipe gagnante (ou annuler la partie)"
-msgstr ""
-
 msgid "Équipe qui l'obtient"
 msgstr ""
 
@@ -12130,9 +12104,6 @@ msgstr ""
 msgid "Étiquette enregistrée."
 msgstr ""
 
-msgid "Étiquette facultative du compte, par exemple smurf"
-msgstr ""
-
 msgid "Évolution"
 msgstr ""
 
@@ -12168,9 +12139,6 @@ msgid "Événement précédent"
 msgstr ""
 
 msgid "Événement suivant"
-msgstr ""
-
-msgid "Être mentionné quand une demande de duo te correspond"
 msgstr ""
 
 #, python-format
@@ -12232,6 +12200,9 @@ msgstr ""
 msgid "⚔️ Champions modifiés (%(len)s)"
 msgstr ""
 
+msgid "⚔️ Clash"
+msgstr ""
+
 msgid "⚔️ Clé API Riot refusée"
 msgstr ""
 
@@ -12271,7 +12242,7 @@ msgstr ""
 #, python-format
 msgid ""
 "✅ Compte **%(format_riot_id)s** lié (niveau %(v)s, solo : %(rank)s).%(extra)s\n"
-"Les récaps de tes parties sont **actifs** par défaut ; pour les couper : `/lol notifications activer:False`."
+"Les récaps de tes parties sont **actifs** par défaut ; modifiables depuis `/lol profil`."
 msgstr ""
 
 msgid "✅ Demande publiée"
@@ -12336,6 +12307,9 @@ msgstr ""
 msgid "❌ Salon de recherche de duo introuvable."
 msgstr ""
 
+msgid "➕ Lier un compte"
+msgstr ""
+
 #, python-format
 msgid "⭐ Vos champions (%(len)s)"
 msgstr ""
@@ -12377,6 +12351,12 @@ msgid_plural "🎯 Défis complétés · %(name)s"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "🎯 Défis"
+msgstr ""
+
+msgid "🎯 Défis & Actus"
+msgstr ""
+
 #, python-format
 msgid "🎯 Défis de la semaine · %(who)s"
 msgstr ""
@@ -12391,8 +12371,14 @@ msgstr ""
 msgid "🏁 Récap des défis · semaine du %(label)s"
 msgstr ""
 
+msgid "🏅 Badges"
+msgstr ""
+
 #, python-format
 msgid "🏆 <@%(user_id)s> cherche une équipe pour le **Clash** (poste : %(get)s)"
+msgstr ""
+
+msgid "🏆 Ligue interne"
 msgstr ""
 
 #, python-format
@@ -12409,8 +12395,14 @@ msgstr ""
 msgid "🏆 Séries de semaines complétées"
 msgstr ""
 
+msgid "👁️ Visibilité site"
+msgstr ""
+
 #, python-format
 msgid "👑 Ligue interne · saison %(label)s terminée"
+msgstr ""
+
+msgid "💥 Exploits"
 msgstr ""
 
 msgid "💰 Paris"
@@ -12418,6 +12410,9 @@ msgstr ""
 
 #, python-format
 msgid "💸 %(lost)s pari%(v)s perdu%(v)s"
+msgstr ""
+
+msgid "📅 Historique défis"
 msgstr ""
 
 #, python-format
@@ -12428,8 +12423,29 @@ msgstr ""
 msgid "📉 %(name)s redescend en %(label)s"
 msgstr ""
 
+msgid "📊 Analyse"
+msgstr ""
+
+msgid "📋 Mes comptes"
+msgstr ""
+
+msgid "📰 Patch"
+msgstr ""
+
+msgid "🔄 Rotation"
+msgstr ""
+
 #, python-format
 msgid "🔎 Pas encore inscrits (%(len)s)"
+msgstr ""
+
+msgid "🔔 Notifs récap"
+msgstr ""
+
+msgid "🔗 Lier un compte Riot"
+msgstr ""
+
+msgid "🔗 Mes comptes Riot"
 msgstr ""
 
 msgid "🔮 Chances de victoire (estimation)"
@@ -12456,5 +12472,8 @@ msgstr ""
 
 #, python-format
 msgid "🤝 <@%(user_id)s> et <@%(partner_id)s> partent en duo, bon jeu !"
+msgstr ""
+
+msgid "🤝 Notifs duo"
 msgstr ""
 

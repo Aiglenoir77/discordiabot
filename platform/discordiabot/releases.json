@@ -1,0 +1,363 @@
+{
+  "repository": "https://github.com/Aiglenoir77/discordiabot",
+  "docs_url": "https://aiglenoir77.github.io/discordiabot/",
+  "unreleased": {
+    "summary": {
+      "fr": "",
+      "en": ""
+    },
+    "entries": []
+  },
+  "releases": [
+    {
+      "version": "1.3.0",
+      "kind": "minor",
+      "date": "2026-12-26",
+      "title": {
+        "fr": "Menu Discord allégé à 3 commandes joueur",
+        "en": "Streamlined Discord menu with 3 player commands"
+      },
+      "summary": {
+        "fr": "Simplification radicale du menu `/` dans Discord avec uniquement `/lol`, `/eco` et `/profil`, pilotés par boutons interactifs ; l'administration et les fonctions de salon passent par le tableau de bord web et les panneaux de boutons.",
+        "en": "Streamlined Discord `/` menu down to 3 player-first commands (`/lol`, `/eco`, `/profile`) powered by interactive buttons; server moderation and channel management run from the web dashboard and in-channel button panels."
+      },
+      "entries": [
+        {
+          "category": "changed",
+          "scope": "bot",
+          "public_lol": true,
+          "label": {
+            "fr": "Menu Discord réduit à 3 commandes joueur (/lol, /eco, /profil)",
+            "en": "Discord menu reduced to 3 player commands (/lol, /eco, /profile)"
+          },
+          "detail": {
+            "fr": "Regroupement des niveaux, anniversaires et droits RGPD dans /profil, du portefeuille, de la boutique et des mini-jeux dans /eco, et simplification de /lol à 7 sous-commandes joueur avec boutons sur /lol profil.",
+            "en": "Consolidated levels, birthdays, and GDPR privacy tools into /profile, wallet, shop, and mini-games into /eco, and simplified /lol to 7 player subcommands with interactive buttons on /lol profil."
+          }
+        },
+        {
+          "category": "changed",
+          "scope": "platform",
+          "public_lol": false,
+          "label": {
+            "fr": "Administration et fonctions de salon sur le tableau de bord et les panneaux",
+            "en": "Administration and channel tools moved to the dashboard and button panels"
+          },
+          "detail": {
+            "fr": "Retrait des commandes slash d'administration, de modération, de musique, de sessions, de sondages, de tickets et de vocaux temporaires, désormais pilotés via le tableau de bord web et les boutons publiés dans les salons.",
+            "en": "Removed moderation, admin, music, sessions, polls, tickets, and temp-voice slash commands in favor of the web dashboard and published in-channel button panels."
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "kind": "minor",
+      "date": "2026-12-26",
+      "title": {
+        "fr": "Journal des versions unifié et accessible partout",
+        "en": "Unified versioned changelog across the app and sites"
+      },
+      "summary": {
+        "fr": "Suivi des versions majeure, mineure et sous-mineure depuis une source unique, lisible sur GitHub, dans le tableau de bord, sur le site public LoL et dans la documentation.",
+        "en": "Structured major, minor, and patch release tracking from a single source, readable on GitHub, the web dashboard, the public LoL site, and the docs site."
+      },
+      "entries": [
+        {
+          "category": "added",
+          "scope": "platform",
+          "public_lol": false,
+          "label": {
+            "fr": "Page Nouveautés dans le tableau de bord (/changelog)",
+            "en": "Dashboard Changelog page (/changelog)"
+          },
+          "detail": {
+            "fr": "Historique complet classé par version majeure, mineure et sous-mineure avec filtres par type et par domaine, lien discret depuis le pied de menu et accès via la recherche rapide (Ctrl+K).",
+            "en": "Full release history organized by major, minor, and patch version with type and scope filters, footer link, and quick search access (Ctrl+K)."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "platform",
+          "public_lol": true,
+          "label": {
+            "fr": "Page publique des nouveautés communautaires (/public/nouveautes)",
+            "en": "Public community changelog page (/public/nouveautes)"
+          },
+          "detail": {
+            "fr": "Lorsque la page publique de la communauté est activée, les visiteurs peuvent consulter les dernières évolutions directement depuis le pied de page.",
+            "en": "When the public community page is enabled, visitors can browse recent updates directly from the footer."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "lol",
+          "public_lol": true,
+          "label": {
+            "fr": "Page Nouveautés sur le site public LoL (/public/lol/nouveautes)",
+            "en": "What's New page on the public LoL site (/public/lol/nouveautes)"
+          },
+          "detail": {
+            "fr": "Journal dédié aux joueurs au thème Hextech avec accès rapide par version, filtre entre nouveautés joueur et notes complètes, lien en pied de page et indexation sitemap.xml.",
+            "en": "Player-focused Hextech changelog with quick version jumps, toggle between player highlights and full release notes, footer link, and sitemap.xml indexing."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "infra",
+          "public_lol": false,
+          "label": {
+            "fr": "Source unique bilingue et documentation Zensical",
+            "en": "Bilingual single source and Zensical documentation"
+          },
+          "detail": {
+            "fr": "Génération contrôlée de CHANGELOG.md (fr), CHANGELOG.en.md (en) et des pages Nouveautés du site de documentation depuis platform/discordiabot/releases.json.",
+            "en": "Checked generation of CHANGELOG.md (fr), CHANGELOG.en.md (en), and documentation changelog pages from platform/discordiabot/releases.json."
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.1.2",
+      "kind": "patch",
+      "date": "2026-12-26",
+      "title": {
+        "fr": "Correction du panneau de filtres des objets LoL",
+        "en": "LoL Items filter rail styling fix"
+      },
+      "summary": {
+        "fr": "Alignement visuel du menu latéral gauche de /public/lol/objets sur le reste du site public Hextech.",
+        "en": "Visual alignment of the left filter sidebar on /public/lol/objets with the rest of the Hextech public site."
+      },
+      "entries": [
+        {
+          "category": "fixed",
+          "scope": "lol",
+          "public_lol": true,
+          "label": {
+            "fr": "Menu de filtres sur /public/lol/objets",
+            "en": "Filter sidebar on /public/lol/objets"
+          },
+          "detail": {
+            "fr": "Remplacement de la classe obsolète lx-chip par lx-c, encapsulation dans la carte latérale .lx-rc avec compteur du catalogue et amélioration du focus clavier et de la cible tactile mobile.",
+            "en": "Replaced obsolete lx-chip class with lx-c, wrapped filters in the .lx-rc card with catalog counter, and improved keyboard focus and mobile touch targets."
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "kind": "patch",
+      "date": "2026-12-24",
+      "title": {
+        "fr": "Page Membres, renommage du paquet et sécurité CI",
+        "en": "Members page, package rename, and CI security"
+      },
+      "summary": {
+        "fr": "Ajout de l'annuaire d'administration des membres, renommage du paquet Python en discordiabot et mise à jour des dépendances.",
+        "en": "Added the admin members directory, renamed the Python package to discordiabot, and updated dependencies."
+      },
+      "entries": [
+        {
+          "category": "added",
+          "scope": "platform",
+          "public_lol": false,
+          "label": {
+            "fr": "Annuaire et gestion des membres (/members)",
+            "en": "Members directory and moderation (/members)"
+          },
+          "detail": {
+            "fr": "Liste complète avec recherche, filtres, expulsion et bannissement sécurisés respectant la hiérarchie des rôles, et option PRESENCE_INTENT=1 pour afficher le statut en ligne.",
+            "en": "Full member list with search, filters, role-hierarchy-safe kick/ban actions, and optional PRESENCE_INTENT=1 for online presence status."
+          }
+        },
+        {
+          "category": "changed",
+          "scope": "infra",
+          "public_lol": false,
+          "label": {
+            "fr": "Renommage du paquet Python vers discordiabot",
+            "en": "Python package renamed to discordiabot"
+          },
+          "detail": {
+            "fr": "Unification des imports, scripts, Docker, CI et documentation sous le nom discordiabot tout en conservant le repli rétrocompatible pour les anciennes variables et bases existantes.",
+            "en": "Unified imports, scripts, Docker, CI, and docs under discordiabot while preserving backwards-compatible fallbacks for legacy env vars and databases."
+          }
+        },
+        {
+          "category": "security",
+          "scope": "infra",
+          "public_lol": false,
+          "label": {
+            "fr": "Dépendances et chaîne CI",
+            "en": "Dependencies and CI pipeline"
+          },
+          "detail": {
+            "fr": "Mise à jour de discord.py, Babel, packaging et des actions GitHub v7, avec blocage de davey >= 0.2.0 pour compatibilité et suivi documenté de pip-audit.",
+            "en": "Updated discord.py, Babel, packaging, and GitHub Actions v7, pinned davey < 0.2.0 for compatibility, and documented pip-audit tracking."
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "kind": "minor",
+      "date": "2026-12-23",
+      "title": {
+        "fr": "Tableau de bord 1.1, vitrine publique, Objets/Runes et Replay",
+        "en": "Dashboard 1.1, public community, Items/Runes, and Replay"
+      },
+      "summary": {
+        "fr": "Évolution majeure de l'ergonomie du tableau de bord, ouverture de la page publique communauté et enrichissement complet du portail League of Legends.",
+        "en": "Major dashboard ergonomics upgrade, public community showcase, and major League of Legends portal additions."
+      },
+      "entries": [
+        {
+          "category": "added",
+          "scope": "platform",
+          "public_lol": false,
+          "label": {
+            "fr": "Nouvel accueil, recherche rapide (Ctrl+K) et mode démo complet",
+            "en": "Redesigned home, quick search (Ctrl+K), and full demo mode"
+          },
+          "detail": {
+            "fr": "Points à traiter, agenda sur 7 jours, accès rapide aux modules via Ctrl+K, contrat des modules 1.1.0 et serveur fictif complet via python -m discordiabot.demo.",
+            "en": "Action items, 7-day schedule, quick navigation via Ctrl+K, module contract 1.1.0, and complete offline demo via python -m discordiabot.demo."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "platform",
+          "public_lol": true,
+          "label": {
+            "fr": "Page publique de la communauté (/public)",
+            "en": "Public community showcase (/public)"
+          },
+          "detail": {
+            "fr": "Vitrine optionnelle (désactivée par défaut, réglable dans /community) présentant sessions, giveaways, classements et liens publics sans exposer de données privées.",
+            "en": "Optional showcase (off by default, configured in /community) sharing sessions, giveaways, leaderboards, and public links without exposing private data."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "lol",
+          "public_lol": true,
+          "label": {
+            "fr": "Catalogues publics Objets et Runes",
+            "en": "Public Items and Runes catalogs"
+          },
+          "detail": {
+            "fr": "Pages /public/lol/objets et /public/lol/runes avec filtres, recettes, arbres à 4 paliers et statistiques calculées sur les parties de la communauté.",
+            "en": "/public/lol/objets and /public/lol/runes pages with filters, build trees, 4-tier rune trees, and community match statistics."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "lol",
+          "public_lol": true,
+          "label": {
+            "fr": "Collection et défis Riot par joueur",
+            "en": "Player Collection and Riot Challenges"
+          },
+          "detail": {
+            "fr": "Onglet /collection sur les fiches joueur regroupant les défis Riot (lol-challenges-v1), paliers et maîtrise des champions chargés en tâche de fond.",
+            "en": "/collection tab on player profiles displaying Riot Challenges (lol-challenges-v1), tiers, and champion mastery loaded in the background."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "lol",
+          "public_lol": true,
+          "label": {
+            "fr": "Coach IA interactif et Replay amélioré",
+            "en": "Interactive AI Coach and enhanced Match Replay"
+          },
+          "detail": {
+            "fr": "Questions libres sur la page Analyse (« Demandez à vos statistiques ») protégées par aiguard, et replay enrichi d'icônes d'objectifs, plaques de tourelles, raccourcis combats et extraits ?t=.",
+            "en": "Free-form stats Q&A on the Analysis page guarded by aiguard, plus match replay with objective icons, turret plates, teamfight shortcuts, and shareable ?t= clips."
+          }
+        },
+        {
+          "category": "changed",
+          "scope": "platform",
+          "public_lol": false,
+          "label": {
+            "fr": "Administration allégée et documentation refondue",
+            "en": "Streamlined admin pages and redesigned docs site"
+          },
+          "detail": {
+            "fr": "Fiche dédiée par membre LoL (/modules/lol/member/{id}), vouvoiement harmonisé, navigation cohérente et refonte visuelle complète du site de documentation fr/en.",
+            "en": "Dedicated LoL member management page (/modules/lol/member/{id}), unified navigation, and full visual redesign of the bilingual fr/en documentation site."
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "kind": "major",
+      "date": "2026-12-22",
+      "title": {
+        "fr": "Première version open source de DiscordiaBot (AGPL-3.0)",
+        "en": "Initial open source release of DiscordiaBot (AGPL-3.0)"
+      },
+      "summary": {
+        "fr": "Publication du socle communautaire complet (21 modules, tableau de bord bilingue, portail League of Legends, conformité RGPD, Docker et documentation).",
+        "en": "Public release of the full community platform (21 modules, bilingual dashboard, League of Legends portal, GDPR tools, Docker, and documentation)."
+      },
+      "entries": [
+        {
+          "category": "added",
+          "scope": "bot",
+          "public_lol": false,
+          "label": {
+            "fr": "21 modules communautaires intégrés",
+            "en": "21 built-in community modules"
+          },
+          "detail": {
+            "fr": "Modération, AutoMod, règlement, bienvenue, journaux, niveaux XP, économie, menus de rôles, commandes personnalisées, messages programmés, salons vocaux temporaires, alertes, sondages, giveaways, anniversaires, statistiques, tickets, sessions, musique, embeds et LoL.",
+            "en": "Moderation, AutoMod, rules, welcome, logs, levels/XP, economy, role menus, custom commands, scheduler, temporary voice, alerts, polls, giveaways, birthdays, stats, tickets, sessions, music, embeds, and LoL."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "lol",
+          "public_lol": true,
+          "label": {
+            "fr": "Portail public et suivi League of Legends",
+            "en": "League of Legends tracking and public portal"
+          },
+          "detail": {
+            "fr": "Suivi en direct, prédictions, ligue interne, badges, soirées, résumé de semaine, fiches joueurs (radar, analyse, saison), fiches champions (compétences, calculateur, comparateur) et aperçus Open Graph.",
+            "en": "Live tracking, predictions, internal league, badges, game nights, weekly recaps, player profiles (radar, analysis, season), champion guides (abilities, stat calculator, comparator), and Open Graph previews."
+          }
+        },
+        {
+          "category": "added",
+          "scope": "platform",
+          "public_lol": false,
+          "label": {
+            "fr": "Assistant /setup, i18n fr/en et modules externes",
+            "en": "/setup wizard, fr/en i18n, and external modules"
+          },
+          "detail": {
+            "fr": "Première configuration guidée en 5 étapes, traduction complète français/anglais, suivi des connexions (/logins), sélection de rôles/salons par étiquettes et API stable pour modules tiers.",
+            "en": "5-step initial setup wizard, full French/English translations, login auditing (/logins), tag-based role/channel pickers, and stable external module API."
+          }
+        },
+        {
+          "category": "security",
+          "scope": "infra",
+          "public_lol": false,
+          "label": {
+            "fr": "RGPD, sécurité réseau, Docker et CI",
+            "en": "GDPR, network security, Docker, and CI"
+          },
+          "detail": {
+            "fr": "Commandes /donnees exporter|effacer, protection CSRF/SSRF, gitleaks, sauvegardes automatisées, image Docker multi-architecture GHCR et export public sans données privées.",
+            "en": "/donnees export|erase commands, CSRF/SSRF protection, gitleaks, automated backups, multi-arch GHCR Docker image, and sanitized public repository export."
+          }
+        }
+      ]
+    }
+  ]
+}

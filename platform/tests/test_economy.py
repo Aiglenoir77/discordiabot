@@ -786,3 +786,42 @@ def test_web_save_unchanged(client_factory):
         assert quiz["questions"][0]["q"] == "Nouvelle question ?" and quiz["reward"] == 77
         c.post("/modules/economy/quiz", data=form_data(c.get("/modules/economy").text, "/modules/economy/quiz"))
         assert c.portal.call(module.get_config)["quiz"] == {**before["quiz"], "reward": 77}
+
+
+@pytest.mark.asyncio
+async def test_eco_hub_command_and_views(eco):
+    from discordiabot.modules.economy.cog import EconomyCog
+    from discordiabot.modules.economy.views import EcoHubView, MiniGamesView, _BetModal
+
+    cog = EconomyCog(eco)
+    resp = SimpleNamespace(send_message=AsyncMock(), send_modal=AsyncMock(), is_done=MagicMock(return_value=False))
+    user = member(55, name="Player")
+    inter = SimpleNamespace(guild=SimpleNamespace(id=1), user=user, locale="fr", response=resp,
+                            followup=SimpleNamespace(send=AsyncMock()), channel=channel())
+
+    await cog.eco.callback(cog, inter, None)
+    kw = resp.send_message.await_args.kwargs
+    assert "Portefeuille" in kw["embed"].title
+    assert isinstance(kw["view"], EcoHubView)
+
+    daily_inter = SimpleNamespace(guild=inter.guild, user=user, locale="fr",
+                                  response=SimpleNamespace(send_message=AsyncMock(), is_done=MagicMock(return_value=False)),
+                                  followup=SimpleNamespace(send=AsyncMock()), channel=inter.channel)
+    await kw["view"].daily_btn.callback(daily_inter)
+    assert "🎁" in daily_inter.response.send_message.await_args.args[0]
+
+    games_inter = SimpleNamespace(guild=inter.guild, user=user, locale="fr",
+                                  response=SimpleNamespace(send_message=AsyncMock(), is_done=MagicMock(return_value=False)),
+                                  followup=SimpleNamespace(send=AsyncMock()), channel=inter.channel)
+    await kw["view"].games_btn.callback(games_inter)
+    mview = games_inter.response.send_message.await_args.kwargs["view"]
+    assert isinstance(mview, MiniGamesView)
+
+    await fund(eco, 55, 1000)
+    modal = _BetModal(cog, "dice", "🎲 Dés")
+    modal.bet_input._value = "10"
+    bet_inter = SimpleNamespace(guild=inter.guild, user=user, locale="fr",
+                                response=SimpleNamespace(send_message=AsyncMock(), is_done=MagicMock(return_value=False)),
+                                followup=SimpleNamespace(send=AsyncMock()), channel=inter.channel)
+    await modal.on_submit(bet_inter)
+    assert "Dés" in bet_inter.response.send_message.await_args.kwargs["embed"].title

@@ -28,8 +28,6 @@ def _value(choice: Any) -> int:
 
 
 class BirthdaysCog(commands.Cog, name="Anniversaires"):
-    group = app_commands.Group(name=app_commands.locale_str("anniversaire"),
-                               description=app_commands.locale_str("Anniversaires des membres"), guild_only=True)
 
     def __init__(self, module: "BirthdaysModule"):
         self.module = module
@@ -89,21 +87,12 @@ class BirthdaysCog(commands.Cog, name="Anniversaires"):
             await self.core.emit_log(embed, "birthdays")
 
     # --- commandes -----------------------------------------------------------------------------
-    @group.command(name=app_commands.locale_str("définir"),
-                   description=app_commands.locale_str("Enregistrer ta date d'anniversaire"))
-    @app_commands.describe(jour=app_commands.locale_str("Jour (1 à 31)"), mois=app_commands.locale_str("Mois"),
-                           annee=app_commands.locale_str("Année de naissance (facultatif)"))
-    @app_commands.rename(jour=app_commands.locale_str("jour"), mois=app_commands.locale_str("mois"),
-                         annee=app_commands.locale_str("année"))
-    @app_commands.choices(mois=MONTH_CHOICES)
     async def definir(self, interaction: discord.Interaction, jour: app_commands.Range[int, 1, 31],
                       mois: app_commands.Choice[int], annee: app_commands.Range[int, 1900, 2100] | None = None) -> None:
         if not await self._guard(interaction):
             return
         await self._save(interaction, interaction.user, jour, mois, annee, own=True)
 
-    @group.command(name=app_commands.locale_str("supprimer"),
-                   description=app_commands.locale_str("Effacer ta date d'anniversaire"))
     async def supprimer(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -113,10 +102,6 @@ class BirthdaysCog(commands.Cog, name="Anniversaires"):
                     else _("Tu n'avais pas enregistré d'anniversaire."))
         await interaction.response.send_message(text, ephemeral=True)
 
-    @group.command(name=app_commands.locale_str("voir"),
-                   description=app_commands.locale_str("Voir la date d'anniversaire d'un membre"))
-    @app_commands.describe(membre=app_commands.locale_str("Membre (toi par défaut)"))
-    @app_commands.rename(membre=app_commands.locale_str("membre"))
     async def voir(self, interaction: discord.Interaction, membre: discord.Member | None = None) -> None:
         if not await self._guard(interaction):
             return
@@ -125,7 +110,7 @@ class BirthdaysCog(commands.Cog, name="Anniversaires"):
         bday = await self.module.repo.get(target.id)
         if not bday:
             with self.module.member_locale(interaction):
-                text = (_("Tu n'as pas encore enregistré ton anniversaire : utilise `/anniversaire définir`.") if own
+                text = (_("Tu n'as pas encore enregistré ton anniversaire : utilise `/profil` pour l'ajouter.") if own
                         else _("%(member)s n'a pas enregistré son anniversaire.", member=target.mention))
             await interaction.response.send_message(text, ephemeral=True, allowed_mentions=NO_PING)
             return
@@ -141,8 +126,6 @@ class BirthdaysCog(commands.Cog, name="Anniversaires"):
             text += _(" — %(when)s.", when=logic.days_text(nxt["days_until"]))
         await interaction.response.send_message(text, allowed_mentions=NO_PING)
 
-    @group.command(name=app_commands.locale_str("prochains"),
-                   description=app_commands.locale_str("Les 10 prochains anniversaires du serveur"))
     async def prochains(self, interaction: discord.Interaction) -> None:
         if not await self._guard(interaction):
             return
@@ -153,7 +136,7 @@ class BirthdaysCog(commands.Cog, name="Anniversaires"):
         items = logic.upcoming(rows, self.module.today(), 10)
         if not items:
             with self.module.member_locale(interaction):
-                text = _("Aucun anniversaire enregistré pour l'instant : `/anniversaire définir` pour ajouter le tien !")
+                text = _("Aucun anniversaire enregistré pour l'instant : utilise `/profil` pour ajouter le tien !")
             await interaction.response.send_message(text)
             return
         cfg = await self.module.get_config()
@@ -168,14 +151,6 @@ class BirthdaysCog(commands.Cog, name="Anniversaires"):
                                   color=logic.parse_color(cfg.get("embed_color")))
         await interaction.response.send_message(embed=embed, allowed_mentions=NO_PING)
 
-    @group.command(name=app_commands.locale_str("admin-définir"),
-                   description=app_commands.locale_str("(Modération) Enregistrer l'anniversaire d'un membre"))
-    @app_commands.describe(membre=app_commands.locale_str("Membre concerné"),
-                           jour=app_commands.locale_str("Jour (1 à 31)"), mois=app_commands.locale_str("Mois"),
-                           annee=app_commands.locale_str("Année de naissance (facultatif)"))
-    @app_commands.rename(membre=app_commands.locale_str("membre"), jour=app_commands.locale_str("jour"),
-                         mois=app_commands.locale_str("mois"), annee=app_commands.locale_str("année"))
-    @app_commands.choices(mois=MONTH_CHOICES)
     async def admin_definir(self, interaction: discord.Interaction, membre: discord.Member,
                             jour: app_commands.Range[int, 1, 31], mois: app_commands.Choice[int],
                             annee: app_commands.Range[int, 1900, 2100] | None = None) -> None:

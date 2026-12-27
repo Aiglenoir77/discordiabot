@@ -57,9 +57,6 @@ msgid_plural "%(n)s votes"
 msgstr[0] "%(n)s vote"
 msgstr[1] "%(n)s votes"
 
-msgid "Afficher les résultats pendant le vote (sinon seulement à la fin)"
-msgstr "Show results during the vote (otherwise only at the end)"
-
 msgid "Anonyme"
 msgstr "Anonymous"
 
@@ -68,9 +65,6 @@ msgstr "No polls yet"
 
 msgid "Aucun vote"
 msgstr "No votes"
-
-msgid "Autoriser plusieurs choix"
-msgstr "Allow multiple choices"
 
 msgid "Ce sondage est déjà terminé."
 msgstr "This poll has already ended."
@@ -99,9 +93,6 @@ msgstr "Close this poll now?"
 msgid "Clôturer le sondage"
 msgstr "Close the poll"
 
-msgid "Clôturer un sondage maintenant"
-msgstr "Close a poll now"
-
 #, python-format
 msgid "Clôturer « %(q)s » maintenant ?"
 msgstr "Close “%(q)s” now?"
@@ -109,14 +100,8 @@ msgstr "Close “%(q)s” now?"
 msgid "Commande /sondage"
 msgstr "/poll command"
 
-msgid "Créer et gérer des sondages"
-msgstr "Create and manage polls"
-
 msgid "Créer un sondage"
 msgstr "Create a poll"
-
-msgid "Créer un sondage à boutons dans ce salon"
-msgstr "Create a button poll in this channel"
 
 msgid "Créé par"
 msgstr "Created by"
@@ -129,9 +114,6 @@ msgstr "Duration"
 
 msgid "Durée (facultative)"
 msgstr "Duration (optional)"
-
-msgid "Durée avant clôture automatique (ex. 1h, 2d) ; vide = sans fin"
-msgstr "Time before automatic closing (e.g. 1h, 2d); empty = no end"
 
 msgid "En cours"
 msgstr "Running"
@@ -163,9 +145,6 @@ msgstr "The question is longer than %(max)s characters."
 msgid "La question est obligatoire."
 msgstr "The question is required."
 
-msgid "La question posée"
-msgstr "The question to ask"
-
 msgid "Le bot est hors ligne : impossible de publier le sondage."
 msgstr "The bot is offline: the poll cannot be published."
 
@@ -181,14 +160,8 @@ msgstr "The poll was not published:"
 msgid "Les sondages sont momentanément désactivés. Réessaie plus tard."
 msgstr "Polls are temporarily disabled. Try again later."
 
-msgid "Masquer qui a voté (sur le tableau de bord)"
-msgstr "Hide who voted (on the dashboard)"
-
 msgid "Nouveau sondage"
 msgstr "New poll"
-
-msgid "Numéro du sondage (en bas du message)"
-msgstr "Poll number (at the bottom of the message)"
 
 #, python-format
 msgid "Option %(i)s : en double."
@@ -211,9 +184,6 @@ msgstr "Options"
 
 msgid "Options * (une par ligne, de 2 à 10)"
 msgstr "Options * (one per line, 2 to 10)"
-
-msgid "Options séparées par « | », emoji en tête facultatif (ex. 🍕 Pizza | 🍔 Burger)"
-msgstr "Options separated by “|”, optional leading emoji (e.g. 🍕 Pizza | 🍔 Burger)"
 
 msgid "Personne n'a voté."
 msgstr "Nobody voted."
@@ -261,9 +231,6 @@ msgstr "Result: 🏆 %(winners)s (%(voters)s)."
 
 msgid "Résultats visibles en direct"
 msgstr "Live results visible"
-
-msgid "Rôle nécessaire pour voter"
-msgstr "Role required to vote"
 
 msgid "Rôle requis invalide."
 msgstr "Invalid required role."
@@ -371,12 +338,6 @@ msgstr "Votes"
 msgid "anonyme"
 msgstr "anonymous"
 
-msgid "créer"
-msgstr "create"
-
-msgid "durée"
-msgstr "duration"
-
 msgid "en tête"
 msgstr "leading"
 
@@ -392,23 +353,14 @@ msgstr "ends %(date)s"
 msgid "fin prévue le %(date)s"
 msgstr "ends %(date)s (scheduled)"
 
-msgid "id"
-msgstr "id"
-
 msgid "multiple"
 msgstr "multiple"
-
-msgid "options"
-msgstr "options"
 
 msgid "permissions insuffisantes dans le salon (voir, envoyer des messages, intégrer des liens)"
 msgstr "missing permissions in the channel (view, send messages, embed links)"
 
 msgid "public"
 msgstr "public"
-
-msgid "question"
-msgstr "question"
 
 msgid "requis"
 msgstr "required"
@@ -419,23 +371,11 @@ msgstr "live results"
 msgid "résultats à la fin"
 msgstr "results at the end"
 
-msgid "résultats_en_direct"
-msgstr "live_results"
-
 msgid "rôle requis"
 msgstr "required role"
 
-msgid "rôle_requis"
-msgstr "required_role"
-
-msgid "sondage"
-msgstr "poll"
-
 msgid "tableau de bord"
 msgstr "dashboard"
-
-msgid "terminer"
-msgstr "end"
 
 #, python-format
 msgid "terminé le %(date)s"

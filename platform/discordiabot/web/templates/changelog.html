@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ _("Nouveautés") }} · {{ brand_name }}{% endblock %}
+{% block content %}
+<style>
+  .cl-bars { display: grid; gap: 10px; margin-bottom: 18px; }
+  .cl-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .cl-pills-lbl { font-size: var(--fs-caption); color: var(--muted-foreground); margin-right: 4px; font-variation-settings: var(--w-semibold); }
+  .cl-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: var(--radius-pill);
+    font-size: var(--fs-caption); text-decoration: none; color: var(--muted-foreground); background: var(--surface-2);
+    border: 1px solid var(--border); transition: background-color var(--fast) var(--ease-fast), color var(--fast) var(--ease-fast); }
+  .cl-pill:hover { color: var(--foreground); background: var(--hover); }
+  .cl-pill[aria-current="true"] { color: var(--foreground); background: var(--active); border-color: color-mix(in srgb, var(--fluid-accent) 45%, var(--border)); font-variation-settings: var(--w-semibold); }
+  .cl-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .cl-jump a { font-size: var(--fs-caption); text-decoration: none; color: var(--muted-foreground); padding: 3px 9px; border-radius: 6px; background: var(--surface-1); border: 1px solid var(--border); }
+  .cl-jump a:hover { color: var(--foreground); border-color: var(--border-strong); }
+  .cl-rel { display: grid; gap: 14px; }
+  .cl-rel-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .cl-rel-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cl-rel-title h2 { margin: 0; font-size: var(--fs-title); letter-spacing: -0.01em; }
+  .cl-date { font-size: var(--fs-caption); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .cl-summary { margin: 0; color: var(--muted-foreground); }
+  .cl-groups { display: grid; gap: 12px; }
+  .cl-group h3 { margin: 0 0 8px; font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); }
+  .cl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .cl-list li { display: grid; gap: 3px; padding: 9px 12px; border-radius: var(--radius); background: var(--surface-1); border: 1px solid var(--border); }
+  .cl-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--fs-body); }
+  .cl-item-head strong { font-variation-settings: var(--w-semibold); }
+  .cl-item-detail { margin: 0; font-size: var(--fs-caption); color: var(--muted-foreground); line-height: 1.5; }
+</style>
+
+{% call ui.page_header("tag", _("Journal des versions"), _("Historique détaillé des versions majeures, mineures et sous-mineures.")) %}
+  <span class="badge accent">v{{ app_version }}</span>
+  {% if cl.repository %}
+  <a class="btn ghost small" href="{{ cl.repository }}/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">{{ _("Voir sur GitHub") }}</a>
+  {% endif %}
+{% endcall %}
+
+<div class="cl-bars">
+  <nav class="cl-pills" aria-label="{{ _('Filtrer par type de version') }}">
+    <span class="cl-pills-lbl">{{ _("Type :") }}</span>
+    <a class="cl-pill" href="/changelog{% if scope %}?domaine={{ scope }}{% endif %}" {% if not kind %}aria-current="true"{% endif %}>{{ _("Toutes") }}</a>
+    {% for k, lbl in cl.kinds %}
+    <a class="cl-pill" href="/changelog?type={{ k }}{% if scope %}&amp;domaine={{ scope }}{% endif %}" {% if kind == k %}aria-current="true"{% endif %}>{{ lbl }}</a>
+    {% endfor %}
+  </nav>
+  <nav class="cl-pills" aria-label="{{ _('Filtrer par domaine') }}">
+    <span class="cl-pills-lbl">{{ _("Domaine :") }}</span>
+    <a class="cl-pill" href="/changelog{% if kind %}?type={{ kind }}{% endif %}" {% if not scope %}aria-current="true"{% endif %}>{{ _("Tous") }}</a>
+    {% for s, lbl in cl.scopes %}
+    <a class="cl-pill" href="/changelog?domaine={{ s }}{% if kind %}&amp;type={{ kind }}{% endif %}" {% if scope == s %}aria-current="true"{% endif %}>{{ lbl }}</a>
+    {% endfor %}
+  </nav>
+</div>
+
+{% if cl.releases %}
+<nav class="cl-jump" aria-label="{{ _('Accès rapide par version') }}">
+  {% for r in cl.releases %}
+  <a href="#{{ r.anchor }}">v{{ r.version }} · {{ r.kind_label }}</a>
+  {% endfor %}
+</nav>
+
+<div class="stack">
+  {% for r in cl.releases %}
+  <section class="card cl-rel" id="{{ r.anchor }}">
+    <div class="cl-rel-head">
+      <div class="cl-rel-title">
+        <h2>v{{ r.version }} · {{ r.title }}</h2>
+        <span class="badge {{ 'accent' if r.kind == 'major' else ('info' if r.kind == 'minor' else 'ok') }}">{{ r.kind_label }}</span>
+        {% if r.version == app_version %}<span class="badge">{{ _("Installée") }}</span>{% endif %}
+      </div>
+      <span class="cl-date">{{ r.date }}</span>
+    </div>
+    <p class="cl-summary">{{ r.summary }}</p>
+    <div class="cl-groups">
+      {% for g in r.groups %}
+      <div class="cl-group">
+        <h3>{{ g.label }}</h3>
+        <ul class="cl-list">
+          {% for item in g.entries %}
+          <li>
+            <div class="cl-item-head">
+              <span class="badge">{{ item.scope_label }}</span>
+              <strong>{{ item.label }}</strong>
+            </div>
+            <p class="cl-item-detail">{{ item.detail }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">
+  <div class="empty">
+    <div class="empty-icon">{{ icon('tag') }}</div>
+    <p>{{ _("Aucune version ne correspond à ces filtres.") }}</p>
+    <a class="btn small" href="/changelog">{{ _("Réinitialiser les filtres") }}</a>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

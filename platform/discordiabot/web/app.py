@@ -15,7 +15,8 @@ from fastapi.staticfiles import StaticFiles
 from jinja2 import ChoiceLoader, Environment, FileSystemLoader, select_autoescape
 from starlette.middleware.sessions import SessionMiddleware
 
-from discordiabot import home as home_page, i18n
+import discordiabot
+from discordiabot import changelog, home as home_page, i18n
 from discordiabot.core import Core
 from discordiabot.i18n import _
 from discordiabot.web import auth, community, icons, logins, members, nav, search, security, setup
@@ -75,6 +76,7 @@ def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
     env.globals["module_icon"] = icons.module_icon
     env.globals["brand_name"] = settings.brand_name
     env.globals["source_url"] = settings.source_url
+    env.globals["app_version"] = discordiabot.__version__
     app.state.jinja = env
     app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
 
@@ -268,6 +270,13 @@ def _mount_dashboard(app: FastAPI, core: Core, limiter: security.Limiter) -> Non
             search.items(core, request.state.allowed, request.state.enabled, request.state.user),
             headers={"Cache-Control": "no-store"},
         )
+
+    @app.get("/changelog", dependencies=[Depends(require_login)])
+    async def changelog_page(request: Request, type: str = "", domaine: str = ""):
+        kind = type if type in changelog.KINDS else None
+        scope = domaine if domaine in changelog.SCOPES else None
+        data = changelog.releases_view(i18n.current_locale(), kind=kind, scope=scope)
+        return render(request, "changelog.html", cl=data, kind=kind or "", scope=scope or "")
 
     @app.get("/extensions", dependencies=[Depends(require_login)])
     async def extensions(request: Request, groupe: str = ""):

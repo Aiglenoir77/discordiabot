@@ -421,10 +421,10 @@ async def test_import_start_background_and_command(lol):
     cog._guard = guard
     cog._reply = lambda i, content=None, **kw: _collect(sent, content)
     lol.can_manage = lambda u: False
-    await LolCog.importer.callback(cog, SimpleNamespace(user=SimpleNamespace(id=1)), None, 100)
+    await cog.importer(SimpleNamespace(user=SimpleNamespace(id=1)), None, 100)
     assert sent[-1] == "Réservé aux modérateurs."
     lol.can_manage = lambda u: True
-    await LolCog.importer.callback(cog, SimpleNamespace(user=SimpleNamespace(id=1)), SimpleNamespace(id=111), 9999)
+    await cog.importer(SimpleNamespace(user=SimpleNamespace(id=1)), SimpleNamespace(id=111), 9999)
     assert "200 partie(s) par compte" in sent[-1] and "Aucune annonce" in sent[-1]
     await lol._import_task
 

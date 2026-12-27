@@ -378,18 +378,7 @@ async def test_voice_tick(core):
 # --- cog ------------------------------------------------------------------------------------
 def test_cog_commands_declared(core):
     cog = core.modules["levels"].cog()
-    cmds = {c.name: c for c in cog.get_app_commands()}
-    assert set(cmds) == {"rank", "leaderboard", "xp"}
-    assert cmds["xp"].default_permissions.manage_guild
-    assert all(c.guild_only for c in cmds.values())
-    assert cmds["xp"].get_parameter("quantite").display_name == "quantité"
-    import discord
-    from discord import app_commands
-
-    tree = app_commands.CommandTree(discord.Client(intents=discord.Intents.none()))
-    for c in cmds.values():
-        payload = c.to_dict(tree)
-        assert payload["name"] == c.name and payload["description"]
+    assert cog.get_app_commands() == []
 
 
 def _interaction(user):
@@ -412,31 +401,31 @@ async def test_rank_and_xp_commands(core):
     target = _member(uid=2, guild=_guild())
 
     inter = _interaction(admin)
-    await cog.rank.callback(cog, inter, None)
+    await cog.rank(inter, None)
     assert "désactivé" in inter.response.send_message.await_args.args[0]
 
     await core.db.set_module_enabled("levels", True)
     choice = app_commands.Choice(name="ajouter", value="ajouter")
     inter = _interaction(admin)
-    await cog.xp.callback(cog, inter, choice, target, 300)
+    await cog.xp(inter, choice, target, 300)
     assert (await module.repo.get(2))["xp"] == 300
     assert "300" in inter.response.send_message.await_args.args[0]
     inter = _interaction(admin)
-    await cog.xp.callback(cog, inter, app_commands.Choice(name="retirer", value="retirer"), target, 50)
+    await cog.xp(inter, app_commands.Choice(name="retirer", value="retirer"), target, 50)
     assert (await module.repo.get(2))["xp"] == 250
     inter = _interaction(admin)
-    await cog.xp.callback(cog, inter, app_commands.Choice(name="définir", value="definir"), target, 1000)
+    await cog.xp(inter, app_commands.Choice(name="définir", value="definir"), target, 1000)
     assert (await module.repo.get(2))["level"] == level_from_total_xp(1000)[0]
 
     inter = _interaction(admin)
-    await cog.rank.callback(cog, inter, target)
+    await cog.rank(inter, target)
     f = inter.followup.send.await_args.kwargs["file"]
     assert f.filename == "rang.png"
     _png_ok(f.fp.read())
 
     inter = _interaction(admin)
     await module.update_config(public_url="http://10.0.0.1:8790/")
-    await cog.leaderboard.callback(cog, inter)
+    await cog.leaderboard(inter)
     embed = inter.response.send_message.await_args.kwargs["embed"]
     assert "<@2>" in embed.description and embed.url == "http://10.0.0.1:8790/public/levels"
 

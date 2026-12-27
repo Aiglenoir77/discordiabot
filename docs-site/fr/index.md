@@ -28,7 +28,7 @@ hide:
 
 <ul class="dx-facts">
   <li><strong>21</strong> modules activables un par un</li>
-  <li><strong>96</strong> commandes slash, sous-commandes comprises</li>
+  <li><strong>3</strong> commandes slash joueurs (<code>/lol</code>, <code>/eco</code>, <code>/profil</code>) et panneaux à boutons</li>
   <li><strong>2</strong> langues, français et anglais</li>
   <li><strong>1</strong> base SQLite unique sur votre machine</li>
 </ul>

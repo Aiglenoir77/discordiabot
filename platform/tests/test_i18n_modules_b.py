@@ -84,14 +84,10 @@ def test_commandes_slash_traduites():
         return await tr.translate(app_commands.locale_str(text), discord.Locale.american_english,
                                   ctx(location=getattr(loc, kind), data=None))
 
-    from discordiabot.modules import giveaways, polls  # noqa: F401
-    for name in ("polls", "giveaways"):
-        mod = __import__(f"discordiabot.modules.{name}", fromlist=["x"])
-        i18n.register_domain(name, Path(mod.__file__).parent / "locales")
-    assert asyncio.run(t("sondage", "command_name")) == "poll"
-    assert asyncio.run(t("créer", "command_name")) == "create"
-    assert asyncio.run(t("rôle_requis", "parameter_name")) == "required_role"
-    assert asyncio.run(t("Gérer les giveaways", "command_description")) == "Manage giveaways"
+    from discordiabot.modules import economy  # noqa: F401
+    i18n.register_domain("economy", Path(economy.__file__).parent / "locales")
+    assert asyncio.run(t("Ton portefeuille, récompenses, boutique et mini-jeux", "command_description")) == "Your wallet, rewards, shop, and mini-games"
+    assert asyncio.run(t("Membre à afficher (toi par défaut)", "parameter_description")) == "Member to show (you by default)"
 
 
 @pytest.mark.parametrize("path,fr_marker,en_marker", [

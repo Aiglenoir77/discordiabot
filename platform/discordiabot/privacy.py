@@ -1,4 +1,4 @@
-"""Droits des membres (RGPD) : commande ``/donnees`` pour exporter ou effacer ses données dans tous les modules."""
+"""Droits des membres (RGPD) : purge au départ et helpers d'export/effacement pour ``/profil``."""
 from __future__ import annotations
 
 import io
@@ -7,7 +7,6 @@ import logging
 from typing import TYPE_CHECKING
 
 import discord
-from discord import app_commands
 from discord.ext import commands
 
 from discordiabot import i18n
@@ -20,7 +19,7 @@ log = logging.getLogger("discordiabot.privacy")
 
 
 class ConfirmErase(discord.ui.View):
-    """Bouton de confirmation de l'effacement, réservé au membre qui a lancé la commande."""
+    """Bouton de confirmation de l'effacement, réservé au membre qui a lancé l'action."""
 
     def __init__(self, core: "Core", user_id: int, locale: str | None):
         super().__init__(timeout=60)
@@ -46,11 +45,28 @@ class ConfirmErase(discord.ui.View):
         await interaction.response.edit_message(content=text, view=None)
 
 
-class PrivacyCog(commands.Cog, name="Données personnelles"):
-    group = app_commands.Group(name=app_commands.locale_str("donnees"),
-                               description=app_commands.locale_str("Tes données personnelles sur ce serveur"),
-                               guild_only=True)
+async def send_export(core: "Core", interaction: discord.Interaction, locale: str | None) -> None:
+    """Envoie en message éphémère le fichier JSON des données du membre."""
+    await interaction.response.defer(ephemeral=True)
+    data = await core.export_member(interaction.user.id)
+    payload = json.dumps({"user_id": str(interaction.user.id), "modules": data}, ensure_ascii=False, indent=2,
+                         default=str)
+    with i18n.using(locale):
+        text = _("📦 Voici les données que ce serveur conserve sur toi (les parties des autres joueurs n'y figurent pas).")
+    await interaction.followup.send(text, ephemeral=True,
+                                    file=discord.File(io.BytesIO(payload.encode("utf-8")), filename="mes-donnees.json"))
 
+
+async def send_erase_prompt(core: "Core", interaction: discord.Interaction, locale: str | None) -> None:
+    """Demande confirmation avant d'effacer les données personnelles du membre."""
+    with i18n.using(locale):
+        text = _("⚠️ Cela efface définitivement tes niveaux, ta monnaie, tes comptes LoL liés, tes anniversaires, "
+                 "etc. Les sanctions de modération sont conservées. Confirmer ?")
+    await interaction.response.send_message(text, view=ConfirmErase(core, interaction.user.id, locale),
+                                            ephemeral=True)
+
+
+class PrivacyCog(commands.Cog, name="Données personnelles"):
     def __init__(self, core: "Core"):
         self.core = core
 
@@ -61,28 +77,3 @@ class PrivacyCog(commands.Cog, name="Données personnelles"):
             return
         report = await self.core.erase_member(member.id)
         log.info("purge au départ : %s lignes effacées", sum(sum(t.values()) for t in report.values()))
-
-    def _locale(self, interaction: discord.Interaction) -> str | None:
-        return i18n.locale_from_discord(str(getattr(interaction, "locale", "") or "")) or self.core.locale
-
-    @group.command(name=app_commands.locale_str("exporter"),
-                   description=app_commands.locale_str("Recevoir une copie de tes données (fichier JSON)"))
-    async def export(self, interaction: discord.Interaction) -> None:
-        await interaction.response.defer(ephemeral=True)
-        data = await self.core.export_member(interaction.user.id)
-        payload = json.dumps({"user_id": str(interaction.user.id), "modules": data}, ensure_ascii=False, indent=2,
-                             default=str)
-        with i18n.using(self._locale(interaction)):
-            text = _("📦 Voici les données que ce serveur conserve sur toi (les parties des autres joueurs n'y figurent pas).")
-        await interaction.followup.send(text, ephemeral=True,
-                                        file=discord.File(io.BytesIO(payload.encode("utf-8")), filename="mes-donnees.json"))
-
-    @group.command(name=app_commands.locale_str("effacer"),
-                   description=app_commands.locale_str("Effacer tes données personnelles (niveaux, économie, LoL…)"))
-    async def erase(self, interaction: discord.Interaction) -> None:
-        locale = self._locale(interaction)
-        with i18n.using(locale):
-            text = _("⚠️ Cela efface définitivement tes niveaux, ta monnaie, tes comptes LoL liés, tes anniversaires, "
-                     "etc. Les sanctions de modération sont conservées. Confirmer ?")
-        await interaction.response.send_message(text, view=ConfirmErase(self.core, interaction.user.id, locale),
-                                                ephemeral=True)

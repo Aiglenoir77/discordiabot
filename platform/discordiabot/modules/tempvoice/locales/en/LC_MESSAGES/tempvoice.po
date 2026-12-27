@@ -125,17 +125,11 @@ msgstr "Delay before an empty channel is deleted, and creation limit."
 msgid "Délai entre deux créations par membre (s)"
 msgstr "Delay between two creations per member (s)"
 
-msgid "Déverrouiller ton salon"
-msgstr "Unlock your channel"
-
 msgid "Enregistrer le hub"
 msgstr "Save the hub"
 
 msgid "Enregistrer les réglages"
 msgstr "Save settings"
-
-msgid "Expulser un membre de ton salon"
-msgstr "Kick a member from your channel"
 
 #, python-format
 msgid "Expulsé du vocal temporaire par %(user)s"
@@ -153,9 +147,6 @@ msgstr "Close the channel"
 
 msgid "Garde-fous contre la multiplication des salons."
 msgstr "Safeguards against channel proliferation."
-
-msgid "Gérer ton salon vocal temporaire"
-msgstr "Manage your temporary voice channel"
 
 msgid "Hub créé : rejoignez-le pour créer un vocal temporaire."
 msgstr "Hub created: join it to create a temporary voice channel."
@@ -231,9 +222,6 @@ msgstr "Seat limit"
 msgid "Limite modifiée par %(user)s"
 msgstr "Limit changed by %(user)s"
 
-msgid "Limiter le nombre de places (0 = illimité)"
-msgstr "Limit the number of seats (0 = unlimited)"
-
 msgid "Limites"
 msgstr "Limits"
 
@@ -255,20 +243,11 @@ msgstr "Invalid name."
 msgid "Nombre de places (0 = illimité, max 99)"
 msgstr "Number of seats (0 = unlimited, max 99)"
 
-msgid "Nombre de places, de 0 (illimité) à 99"
-msgstr "Number of seats, from 0 (unlimited) to 99"
-
 msgid "Nouveau nom"
 msgstr "New name"
 
-msgid "Nouveau nom du salon"
-msgstr "New channel name"
-
 msgid "Nouveau propriétaire"
 msgstr "New owner"
-
-msgid "Nouveau propriétaire (présent dans le salon)"
-msgstr "New owner (present in the channel)"
 
 #, python-format
 msgid "Patiente encore %(secs)s s avant de créer un nouveau salon."
@@ -299,16 +278,14 @@ msgid ""
 "🔒 verrouiller · 👁️ masquer · ✏️ renommer · 👥 limite de places\n"
 "👢 expulser · 👑 transférer la propriété · 🎙️ réclamer (si le propriétaire est parti)\n"
 "\n"
-"Commandes équivalentes : `/voice rename|limit|lock|unlock|kick|transfer|claim`.\n"
 "Le salon est supprimé automatiquement dès qu'il est vide."
 msgstr ""
 "Owner: %(owner)s\n"
 "\n"
-"🔒 lock · 👁️ hide · ✏️ rename · 👥 seat limit\n"
-"👢 kick · 👑 transfer ownership · 🎙️ claim (if the owner has left)\n"
+"🔒 lock · 👁️ hide · ✏️ rename · 👥 user limit\n"
+"👢 kick · 👑 transfer ownership · 🎙️ claim (if the owner left)\n"
 "\n"
-"Equivalent commands: `/voice rename|limit|lock|unlock|kick|transfer|claim`.\n"
-"The channel is deleted automatically as soon as it is empty."
+"The channel is deleted automatically once empty."
 
 msgid "Propriété et panneau"
 msgstr "Ownership and panel"
@@ -328,15 +305,9 @@ msgstr "Join the channel to claim it."
 msgid "Renommer le salon"
 msgstr "Rename the channel"
 
-msgid "Renommer ton salon vocal temporaire"
-msgstr "Rename your temporary voice channel"
-
 #, python-format
 msgid "Renommé par %(user)s"
 msgstr "Renamed by %(user)s"
-
-msgid "Réclamer le salon si son propriétaire est parti"
-msgstr "Claim the channel if its owner has left"
 
 msgid "Réglages"
 msgstr "Settings"
@@ -407,9 +378,6 @@ msgstr "Turns an existing voice channel into a hub."
 msgid "Transférer la propriété au membre présent le plus ancien quand le propriétaire part"
 msgstr "Transfer ownership to the longest-present member when the owner leaves"
 
-msgid "Transférer la propriété de ton salon"
-msgstr "Transfer ownership of your channel"
-
 msgid "Tu es déjà propriétaire de ce salon."
 msgstr "You already own this channel."
 
@@ -425,20 +393,17 @@ msgstr "You already own a temporary voice channel."
 #, python-format
 msgid ""
 "Un <strong>hub</strong> est un salon vocal (ex. « %(name)s »). Quand un membre le rejoint, le bot crée un "
-"vocal temporaire, l'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via un"
-" panneau de boutons ou les commandes <code>/voice</code>. Le salon est supprimé quand il est vide ; le bot "
-"ne supprime que les salons temporaires qu'il a lui-même créés."
+"vocal temporaire, l'y déplace et lui en donne la gestion (renommer, limiter, verrouiller, expulser…) via le"
+" panneau de boutons publié dans le salon. Le salon est supprimé quand il est vide ; le bot ne supprime que "
+"les salons temporaires qu'il a lui-même créés."
 msgstr ""
 "A <strong>hub</strong> is a voice channel (e.g. “%(name)s”). When a member joins it, the bot creates a "
-"temporary voice channel, moves them in and gives them control of it (rename, limit, lock, kick…) through a "
-"button panel or the <code>/voice</code> commands. The channel is deleted when it is empty; the bot only "
-"deletes temporary channels it created itself."
+"temporary voice channel, moves them in and lets them manage it (rename, limit, lock, kick…) via the button "
+"panel posted in the channel. The channel is deleted when empty; the bot only deletes temporary channels it "
+"created itself."
 
 msgid "Une erreur est survenue."
 msgstr "An error occurred."
-
-msgid "Verrouiller ton salon (plus personne ne peut entrer)"
-msgstr "Lock your channel (nobody else can enter)"
 
 msgid "Vocal temporaire"
 msgstr "Temporary voice channel"
@@ -480,15 +445,9 @@ msgstr "closed from the dashboard"
 msgid "membre"
 msgstr "member"
 
-msgid "nom"
-msgstr "name"
-
 #, python-format
 msgid "n° %(n)s"
 msgstr "No. %(n)s"
-
-msgid "places"
-msgstr "seats"
 
 msgid "salon vide"
 msgstr "empty channel"

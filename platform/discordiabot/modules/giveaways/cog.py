@@ -20,11 +20,6 @@ log = logging.getLogger("discordiabot.giveaways")
 
 
 class GiveawaysCog(commands.Cog, name="Giveaways"):
-    giveaway = app_commands.Group(
-        name=app_commands.locale_str("giveaway"), description=app_commands.locale_str("Gérer les giveaways"),
-        guild_only=True,
-        default_permissions=discord.Permissions(manage_guild=True),
-    )
 
     def __init__(self, module: "GiveawaysModule"):
         self.module = module
@@ -56,12 +51,6 @@ class GiveawaysCog(commands.Cog, name="Giveaways"):
             return False
         return True
 
-    @giveaway.command(name=app_commands.locale_str("start"), description=app_commands.locale_str("Lancer un giveaway"))
-    @app_commands.describe(prix=app_commands.locale_str("Ce qui est à gagner"), duree=app_commands.locale_str("Durée, ex. 1h30m, 2d, 1w"),
-                           gagnants=app_commands.locale_str("Nombre de gagnants"), salon=app_commands.locale_str("Salon de publication (par défaut : ici)"),
-                           role_requis=app_commands.locale_str("Rôle nécessaire pour participer"))
-    @app_commands.rename(prix=app_commands.locale_str("prix"), duree=app_commands.locale_str("durée"), gagnants=app_commands.locale_str("gagnants"), salon=app_commands.locale_str("salon"),
-                         role_requis=app_commands.locale_str("rôle_requis"))
     async def start(self, interaction: discord.Interaction, prix: app_commands.Range[str, 1, 200], duree: str,
                     gagnants: app_commands.Range[int, 1, logic.MAX_WINNERS] = 1,
                     salon: discord.TextChannel | None = None, role_requis: discord.Role | None = None) -> None:
@@ -94,9 +83,6 @@ class GiveawaysCog(commands.Cog, name="Giveaways"):
               "Conditions avancées (niveau, âge du compte, rôles bonus) : depuis le tableau de bord.",
               id=gw["id"], channel=gw["channel_id"], ts=logic.unix(gw["ends_at_utc"])), ephemeral=True)
 
-    @giveaway.command(name=app_commands.locale_str("end"), description=app_commands.locale_str("Terminer un giveaway maintenant et tirer les gagnants"))
-    @app_commands.describe(id=app_commands.locale_str("Numéro du giveaway (voir /giveaway list)"))
-    @app_commands.rename(id=app_commands.locale_str("id"))
     async def end(self, interaction: discord.Interaction, id: int) -> None:
         with self.module.member_locale(interaction):
             if not await self._guard(interaction):
@@ -105,9 +91,6 @@ class GiveawaysCog(commands.Cog, name="Giveaways"):
             ok, text = await self.module.end(id)
             await interaction.followup.send(("✅ " if ok else "❌ ") + text, ephemeral=True)
 
-    @giveaway.command(name=app_commands.locale_str("reroll"), description=app_commands.locale_str("Tirer de nouveaux gagnants pour un giveaway terminé"))
-    @app_commands.describe(id=app_commands.locale_str("Numéro du giveaway"), nombre=app_commands.locale_str("Nombre de nouveaux gagnants"))
-    @app_commands.rename(id=app_commands.locale_str("id"), nombre=app_commands.locale_str("nombre"))
     async def reroll(self, interaction: discord.Interaction, id: int,
                      nombre: app_commands.Range[int, 1, logic.MAX_WINNERS] = 1) -> None:
         with self.module.member_locale(interaction):
@@ -118,9 +101,6 @@ class GiveawaysCog(commands.Cog, name="Giveaways"):
             await interaction.followup.send(("✅ " if ok else "❌ ") + text, ephemeral=True,
                                             allowed_mentions=discord.AllowedMentions.none())
 
-    @giveaway.command(name=app_commands.locale_str("cancel"), description=app_commands.locale_str("Annuler un giveaway en cours (sans tirage)"))
-    @app_commands.describe(id=app_commands.locale_str("Numéro du giveaway"))
-    @app_commands.rename(id=app_commands.locale_str("id"))
     async def cancel(self, interaction: discord.Interaction, id: int) -> None:
         with self.module.member_locale(interaction):
             if not await self._guard(interaction):
@@ -129,7 +109,6 @@ class GiveawaysCog(commands.Cog, name="Giveaways"):
             ok, text = await self.module.cancel(id)
             await interaction.followup.send(("✅ " if ok else "❌ ") + text, ephemeral=True)
 
-    @giveaway.command(name=app_commands.locale_str("list"), description=app_commands.locale_str("Lister les giveaways en cours"))
     async def list_(self, interaction: discord.Interaction) -> None:
         with self.module.member_locale(interaction):
             await self._list(interaction)

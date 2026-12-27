@@ -180,15 +180,6 @@ msgstr ""
 msgid "Adresse du flux"
 msgstr "Stream address"
 
-msgid "Adresse http(s) du flux ou de la liste de lecture"
-msgstr "http(s) address of the stream or the playlist"
-
-msgid "Afficher la file d'attente"
-msgstr "Show the queue"
-
-msgid "Afficher la radio en cours avec ses commandes"
-msgstr "Show the current radio with its controls"
-
 msgid "Afficher le titre en cours (métadonnées ICY du flux)"
 msgstr "Show the current track (ICY metadata of the stream)"
 
@@ -228,9 +219,6 @@ msgstr "Could not stop playback."
 msgid "Arrêter la lecture"
 msgstr "Stop playback"
 
-msgid "Arrêter la radio et libérer le salon vocal"
-msgstr "Stop the radio and free the voice channel"
-
 msgid "Arrêtée"
 msgstr "Stopped"
 
@@ -258,8 +246,8 @@ msgstr "Nothing is playing."
 msgid "Aucune liste de lecture pour l'instant."
 msgstr "No playlist yet."
 
-msgid "Aucune radio en cours. Lance-en une avec `/radio jouer`."
-msgstr "No radio is playing. Start one with `/radio play`."
+msgid "Aucune radio en cours. Choisis une station ci-dessous ou depuis le tableau de bord."
+msgstr "No radio playing. Pick a station below or from the dashboard."
 
 msgid "Aucune station"
 msgstr "No station"
@@ -458,12 +446,6 @@ msgstr "Play the link"
 msgid "Jouer un lien"
 msgstr "Play a link"
 
-msgid "Jouer un lien de flux audio (Icecast, MP3, m3u, pls…)"
-msgstr "Play an audio stream link (Icecast, MP3, m3u, pls…)"
-
-msgid "Jouer un titre ou une liste de la bibliothèque (ajout à la file)"
-msgstr "Play a track or a playlist from the library (added to the queue)"
-
 msgid "L'adresse du flux doit commencer par http:// ou https://."
 msgstr "The stream address must start with http:// or https://."
 
@@ -483,8 +465,8 @@ msgstr "The Opus audio library (libopus) is not installed on the machine: music 
 msgid "La file d'attente est pleine (%(max)s titres)."
 msgstr "The queue is full (%(max)s tracks)."
 
-msgid "La file d'attente est vide. Ajoute des titres avec `/musique jouer`."
-msgstr "The queue is empty. Add tracks with `/music play`."
+msgid "La file d'attente est vide. Ajoute des titres depuis le tableau de bord."
+msgstr "The queue is empty. Add tracks from the dashboard."
 
 msgid "La file d'attente ne concerne que la bibliothèque (une radio est en cours)."
 msgstr "The queue only applies to the library (a radio is playing)."
@@ -508,9 +490,6 @@ msgstr "Start the radio"
 
 msgid "Lancer une radio"
 msgstr "Start a radio"
-
-msgid "Lancer une radio dans ton salon vocal"
-msgstr "Start a radio in your voice channel"
 
 msgid "Lancez une radio ou un lien ci-dessous, ou un titre depuis l'onglet Bibliothèque."
 msgstr "Start a radio or a link below, or a track from the Library tab."
@@ -624,9 +603,6 @@ msgstr "Playlist deleted: %(name)s (the tracks stay in the library)."
 msgid "Liste vide : ajoutez des titres via « Modifier les infos » dans la liste des titres."
 msgstr "Empty playlist: add tracks via “Edit info” in the track list."
 
-msgid "Lister les stations disponibles"
-msgstr "List the available stations"
-
 msgid "Listes de lecture"
 msgstr "Playlists"
 
@@ -639,14 +615,8 @@ msgstr "Logo (optional)"
 msgid "Mettre en pause"
 msgstr "Pause"
 
-msgid "Mettre la lecture en pause"
-msgstr "Pause playback"
-
 msgid "Mode 24/7"
 msgstr "24/7 mode"
-
-msgid "Mode de répétition (vide : mode suivant)"
-msgstr "Repeat mode (empty: next mode)"
 
 msgid "Mode de répétition inconnu."
 msgstr "Unknown repeat mode."
@@ -676,9 +646,6 @@ msgstr "Music & radio"
 msgid "Mélanger la file"
 msgstr "Shuffle the queue"
 
-msgid "Mélanger les titres à venir"
-msgstr "Shuffle the upcoming tracks"
-
 msgid "Nom"
 msgstr "Name"
 
@@ -697,9 +664,6 @@ msgstr "Name of the new playlist"
 msgid "Nom invalide ou liste introuvable."
 msgstr "Invalid name or playlist not found."
 
-msgid "Nom ou catégorie de la station"
-msgstr "Station name or category"
-
 msgid "Nouveau nom"
 msgstr "New name"
 
@@ -715,9 +679,6 @@ msgstr ""
 
 msgid "Passer au suivant"
 msgstr "Skip to next"
-
-msgid "Passer au titre suivant"
-msgstr "Skip to the next track"
 
 msgid "Permission refusée : le bot doit pouvoir rejoindre et parler dans ce salon."
 msgstr "Permission denied: the bot must be able to join and speak in this channel."
@@ -807,17 +768,11 @@ msgstr "Settings saved."
 msgid "Réglages enregistrés. Choisissez un salon pour activer le mode 24/7."
 msgstr "Settings saved. Pick a channel to enable 24/7 mode."
 
-msgid "Régler le volume de la radio (0 à 150)"
-msgstr "Set the radio volume (0 to 150)"
-
 msgid "Répéter la file"
 msgstr "Repeat the queue"
 
 msgid "Répéter le titre"
 msgstr "Repeat the track"
-
-msgid "Répéter le titre, la file, ou rien"
-msgstr "Repeat the track, the queue, or nothing"
 
 msgid "Répétition"
 msgstr "Repeat"
@@ -978,9 +933,6 @@ msgstr "Next track: %(label)s."
 msgid "Titre supprimé : %(title)s."
 msgstr "Track deleted: %(title)s."
 
-msgid "Titre, artiste ou liste de lecture"
-msgstr "Title, artist or playlist"
-
 msgid "Titre, artiste, album, durée et pochette sont lus dans les fichiers"
 msgstr "Title, artist, album, duration and cover art are read from the files"
 
@@ -1019,9 +971,6 @@ msgstr "Volume (0 to 150 %%)"
 msgid "Volume de départ et délai avant que le bot quitte un salon vide."
 msgstr "Starting volume and delay before the bot leaves an empty channel."
 
-msgid "Volume en pourcentage, de 0 à 150"
-msgstr "Volume as a percentage, from 0 to 150"
-
 #, python-format
 msgid "Volume par défaut (%%)"
 msgstr "Default volume (%%)"
@@ -1035,9 +984,6 @@ msgstr "invalid address"
 
 msgid "arrêtée depuis le tableau de bord"
 msgstr "stopped from the dashboard"
-
-msgid "boucle"
-msgstr "loop"
 
 msgid "déconnecté du salon vocal"
 msgstr "disconnected from the voice channel"
@@ -1056,9 +1002,6 @@ msgstr "network error: %(err)s"
 msgid "ffmpeg n'est pas installé sur la machine : la musique ne peut pas être jouée."
 msgstr "ffmpeg is not installed on the machine: music cannot be played."
 
-msgid "file"
-msgstr "queue"
-
 msgid "fin de la file d'attente"
 msgstr "end of the queue"
 
@@ -1071,12 +1014,6 @@ msgstr "https://example.com/live.mp3"
 msgid "inconnu"
 msgstr "unknown"
 
-msgid "info"
-msgstr "info"
-
-msgid "jouer"
-msgstr "play"
-
 #, python-format
 msgid "la liste « %(name)s »"
 msgstr "the playlist “%(name)s”"
@@ -1088,29 +1025,8 @@ msgstr "the server answered HTTP %(status)s"
 msgid "le tableau de bord"
 msgstr "the dashboard"
 
-msgid "lien"
-msgstr "link"
-
-msgid "liste"
-msgstr "list"
-
-msgid "melanger"
-msgstr "shuffle"
-
-msgid "mode"
-msgstr "mode"
-
 msgid "moins d'une minute"
 msgstr "less than a minute"
-
-msgid "musique"
-msgstr "music"
-
-msgid "niveau"
-msgstr "level"
-
-msgid "pause"
-msgstr "pause"
 
 msgid "personne"
 msgstr "nobody"
@@ -1118,14 +1034,8 @@ msgstr "nobody"
 msgid "plusieurs titres illisibles"
 msgstr "several unreadable tracks"
 
-msgid "radio"
-msgstr "radio"
-
 msgid "relance du flux impossible"
 msgstr "could not restart the stream"
-
-msgid "reprendre"
-msgstr "resume"
 
 #, python-format
 msgid "salon vide depuis %(n)s min"
@@ -1134,20 +1044,8 @@ msgstr "channel empty for %(n)s min"
 msgid "sans extension"
 msgstr "no extension"
 
-msgid "station"
-msgstr "station"
-
-msgid "stop"
-msgstr "stop"
-
-msgid "suivant"
-msgstr "next"
-
 msgid "tableau de bord"
 msgstr "dashboard"
-
-msgid "titre"
-msgstr "title"
 
 #, python-format
 msgid "type inattendu (%(type)s)"
@@ -1155,12 +1053,6 @@ msgstr "unexpected type (%(type)s)"
 
 msgid "type inconnu"
 msgstr "unknown type"
-
-msgid "url"
-msgstr "url"
-
-msgid "volume"
-msgstr "volume"
 
 #, python-brace-format
 msgid "{n} fichier sélectionné : cliquez sur « Envoyer les fichiers »"
@@ -1172,14 +1064,8 @@ msgstr[1] "{n} files selected: click “Upload files”"
 msgid "À suivre (%(n)s)"
 msgstr "Up next (%(n)s)"
 
-msgid "Écouter la bibliothèque musicale du serveur"
-msgstr "Listen to the server's music library"
-
 msgid "Écouter le titre"
 msgstr "Listen to the track"
-
-msgid "Écouter une radio dans ton salon vocal"
-msgstr "Listen to a radio in your voice channel"
 
 msgid "État"
 msgstr "Status"

@@ -135,7 +135,7 @@ def build_controls_view(stations: list[dict[str, Any]], mode: str = "radio") -> 
 def now_playing_embed(state: dict[str, Any]) -> discord.Embed:
     if not state.get("playing"):
         return discord.Embed(title=_("🎵 Radio"),
-                             description=_("Aucune radio en cours. Lance-en une avec `/radio jouer`."),
+                             description=_("Aucune radio en cours. Choisis une station ci-dessous ou depuis le tableau de bord."),
                              color=discord.Color.dark_grey())
     embed = discord.Embed(title=f"🎵 {state['station']}", color=discord.Color.from_rgb(0x6B, 0x97, 0xFF))
     if state.get("title"):
@@ -171,7 +171,7 @@ def queue_embed(state: dict[str, Any]) -> discord.Embed:
     items = queue.get("items") or []
     embed = discord.Embed(title=_("📜 File d'attente"), color=discord.Color.from_rgb(0x6B, 0x97, 0xFF))
     if not items:
-        embed.description = _("La file d'attente est vide. Ajoute des titres avec `/musique jouer`.")
+        embed.description = _("La file d'attente est vide. Ajoute des titres depuis le tableau de bord.")
         return embed
     lines = []
     for i in items[:20]:

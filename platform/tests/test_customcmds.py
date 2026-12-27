@@ -104,13 +104,13 @@ def test_is_valid_name(name, ok):
 
 def test_validate_conflicts():
     assert logic.validate_command(cmd_data()) == []
-    errs = logic.validate_command(cmd_data(name="warn"))
+    errs = logic.validate_command(cmd_data(name="lol"))
     assert errs and "commande du bot" in errs[0]
     errs = logic.validate_command(cmd_data(name="ping"), bot_commands={"ping"})
     assert errs and "commande du bot" in errs[0]
     errs = logic.validate_command(cmd_data(name="info"), taken_names={"info"})
     assert errs and "autre commande" in errs[0]
-    errs = logic.validate_command(cmd_data(aliases=["rank", "regles", "ok", "Pas bon"]), taken_names={"ok"})
+    errs = logic.validate_command(cmd_data(aliases=["profil", "regles", "ok", "Pas bon"]), taken_names={"ok"})
     assert len(errs) == 4
 
 
@@ -344,7 +344,7 @@ def test_web_pages_and_crud(client_factory):
 
         r = c.post("/modules/customcmds/save", data={**FORM, "name": "Autre", "aliases": "rules"})
         assert r.status_code == 400 and "déjà utilisé" in r.text
-        r = c.post("/modules/customcmds/save", data={**FORM, "name": "kick", "aliases": ""})
+        r = c.post("/modules/customcmds/save", data={**FORM, "name": "eco", "aliases": ""})
         assert r.status_code == 400 and "commande du bot" in r.text
         r = c.post("/modules/customcmds/save", data={**FORM, "name": "mauvais nom", "aliases": ""})
         assert r.status_code == 400 and "Nom invalide" in r.text

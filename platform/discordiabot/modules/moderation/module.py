@@ -54,9 +54,7 @@ class ModerationModule(Module):
 
     # --- points d'extension -----------------------------------------------------------
     def cog(self) -> commands.Cog | None:
-        from .cog import ModerationCog
-
-        return ModerationCog(self)
+        return None
 
     def router(self) -> APIRouter | None:
         from .web import build_router

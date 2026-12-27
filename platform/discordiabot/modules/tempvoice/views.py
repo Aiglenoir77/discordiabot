@@ -85,7 +85,6 @@ def panel_embed(owner_mention: str) -> discord.Embed:
             "Propriétaire : %(owner)s\n\n"
             "🔒 verrouiller · 👁️ masquer · ✏️ renommer · 👥 limite de places\n"
             "👢 expulser · 👑 transférer la propriété · 🎙️ réclamer (si le propriétaire est parti)\n\n"
-            "Commandes équivalentes : `/voice rename|limit|lock|unlock|kick|transfer|claim`.\n"
             "Le salon est supprimé automatiquement dès qu'il est vide.", owner=owner_mention),
         color=discord.Color.blurple(),
     )

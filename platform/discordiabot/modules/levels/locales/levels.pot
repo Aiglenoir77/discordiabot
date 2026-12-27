@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: levels 1.1.0\n"
+"Project-Id-Version: levels 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -95,19 +95,10 @@ msgstr ""
 msgid "Adresse https d'une image ; elle remplace le dégradé et est assombrie pour rester lisible."
 msgstr ""
 
-msgid "Affiche la carte de rang d'un membre."
-msgstr ""
-
-msgid "Affiche le top 10 des membres les plus actifs."
-msgstr ""
-
 msgid "Afficher le nombre de messages"
 msgstr ""
 
 msgid "Afficher le rang"
-msgstr ""
-
-msgid "Ajoute, retire ou définit l'XP d'un membre."
 msgstr ""
 
 msgid "Ajouter"
@@ -380,16 +371,10 @@ msgstr ""
 msgid "Membre"
 msgstr ""
 
-msgid "Membre concerné"
-msgstr ""
-
 msgid "Membre introuvable dans le classement."
 msgstr ""
 
 msgid "Membre ou opération invalide."
-msgstr ""
-
-msgid "Membre à afficher (toi par défaut)"
 msgstr ""
 
 msgid "Membres classés"
@@ -465,9 +450,6 @@ msgid "Océan"
 msgstr ""
 
 msgid "Opération"
-msgstr ""
-
-msgid "Opération à effectuer"
 msgstr ""
 
 msgid "Ouvrir le classement"
@@ -710,9 +692,6 @@ msgstr ""
 msgid "[Voir sur le site](%(url)s)"
 msgstr ""
 
-msgid "action"
-msgstr ""
-
 msgid "ajouter"
 msgstr ""
 
@@ -736,12 +715,6 @@ msgid "il y a %(n)s min"
 msgstr ""
 
 msgid "introuvable"
-msgstr ""
-
-msgid "membre"
-msgstr ""
-
-msgid "quantité"
 msgstr ""
 
 msgid "retirer"

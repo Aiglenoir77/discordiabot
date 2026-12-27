@@ -291,3 +291,196 @@ def quiz_view(day: str, question: dict[str, Any]) -> discord.ui.View:
 
 
 DYNAMIC_ITEMS = (ShopSelect, BlackjackButton, DuelButton, QuizButton)
+
+
+# --- panneau interactif /eco ---------------------------------------------------------------
+class _BetModal(discord.ui.Modal):
+    """Formulaire rapide de mise pour les mini-jeux /eco."""
+
+    def __init__(self, cog: Any, kind: str, title_text: str, *, with_choice: bool = False,
+                 target: discord.Member | None = None):
+        super().__init__(title=title_text)
+        self.cog = cog
+        self.kind = kind
+        self.target = target
+        self.with_choice = with_choice
+        self.bet_input = discord.ui.TextInput(label=_("Mise"), placeholder="50", max_length=10)
+        self.add_item(self.bet_input)
+        if with_choice:
+            self.choice_input = discord.ui.TextInput(label=_("Choix (pile ou face)"), placeholder="pile", max_length=10)
+            self.add_item(self.choice_input)
+
+    async def on_submit(self, interaction: discord.Interaction) -> None:
+        with self.cog.module.member_locale(interaction):
+            try:
+                amount = int(str(self.bet_input.value).strip())
+            except ValueError:
+                await reply(interaction, _("❌ Entre un montant entier valide."))
+                return
+            if amount < 1 or amount > logic.MAX_AMOUNT:
+                await reply(interaction, _("❌ La mise doit être comprise entre 1 et %(m)s.", m=logic.MAX_AMOUNT))
+                return
+        if self.kind == "coinflip":
+            raw = str(self.choice_input.value).strip().lower()
+            choice = "face" if raw in {"face", "tails", "f", "t"} else ("pile" if raw in {"pile", "heads", "p", "h"} else "")
+            if not choice:
+                with self.cog.module.member_locale(interaction):
+                    await reply(interaction, _("❌ Indique « pile » ou « face »."))
+                return
+            await self.cog.pile_ou_face(interaction, amount, choice)
+        elif self.kind == "dice":
+            await self.cog.des(interaction, amount)
+        elif self.kind == "slots":
+            await self.cog.machine_a_sous(interaction, amount)
+        elif self.kind == "blackjack":
+            await self.cog.blackjack(interaction, amount)
+        elif self.kind == "duel" and self.target is not None:
+            await self.cog.duel(interaction, self.target, amount)
+
+
+class _PayModal(discord.ui.Modal):
+    """Formulaire pour envoyer des pièces à un membre choisi."""
+
+    def __init__(self, cog: Any, target: discord.Member):
+        super().__init__(title=_("💸 Envoyer à %(name)s", name=getattr(target, "display_name", None) or str(target))[:45])
+        self.cog = cog
+        self.target = target
+        self.amount_input = discord.ui.TextInput(label=_("Montant à envoyer"), placeholder="100", max_length=10)
+        self.add_item(self.amount_input)
+
+    async def on_submit(self, interaction: discord.Interaction) -> None:
+        with self.cog.module.member_locale(interaction):
+            try:
+                amount = int(str(self.amount_input.value).strip())
+            except ValueError:
+                await reply(interaction, _("❌ Entre un montant entier valide."))
+                return
+            if amount < 1 or amount > logic.MAX_AMOUNT:
+                await reply(interaction, _("❌ Le montant doit être compris entre 1 et %(m)s.", m=logic.MAX_AMOUNT))
+                return
+        await self.cog.payer(interaction, self.target, amount)
+
+
+class _MemberPickView(discord.ui.View):
+    """Sélection d'un membre pour un paiement ou un duel."""
+
+    def __init__(self, cog: Any, owner_id: int, mode: str):
+        super().__init__(timeout=120)
+        self.cog = cog
+        self.owner_id = owner_id
+        self.mode = mode
+        placeholder = _("Choisis le destinataire") if mode == "pay" else _("Choisis ton adversaire")
+        sel = discord.ui.UserSelect(placeholder=placeholder, min_values=1, max_values=1)
+        sel.callback = self._picked
+        self.add_item(sel)
+        self._select = sel
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        return interaction.user.id == self.owner_id
+
+    async def _picked(self, interaction: discord.Interaction) -> None:
+        target = self._select.values[0]
+        if self.mode == "pay":
+            await interaction.response.send_modal(_PayModal(self.cog, target))
+        else:
+            with self.cog.module.member_locale(interaction):
+                title = _("⚔️ Duel")
+            await interaction.response.send_modal(_BetModal(self.cog, "duel", title, target=target))
+
+
+class MiniGamesView(discord.ui.View):
+    """Sous-menu des mini-jeux accessible depuis /eco."""
+
+    def __init__(self, cog: Any, owner_id: int):
+        super().__init__(timeout=180)
+        self.cog = cog
+        self.owner_id = owner_id
+        self.quiz_btn.label = _("❓ Défi du jour")
+        self.coin_btn.label = _("🪙 Pile ou face")
+        self.dice_btn.label = _("🎲 Dés")
+        self.slots_btn.label = _("🎰 Machine à sous")
+        self.bj_btn.label = _("🃏 Blackjack")
+        self.duel_btn.label = _("⚔️ Duel")
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        return interaction.user.id == self.owner_id
+
+    @discord.ui.button(style=discord.ButtonStyle.primary, row=0)
+    async def quiz_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.defi_du_jour(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def coin_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        with self.cog.module.member_locale(interaction):
+            await interaction.response.send_modal(_BetModal(self.cog, "coinflip", _("🪙 Pile ou face"), with_choice=True))
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def dice_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        with self.cog.module.member_locale(interaction):
+            await interaction.response.send_modal(_BetModal(self.cog, "dice", _("🎲 Dés")))
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def slots_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        with self.cog.module.member_locale(interaction):
+            await interaction.response.send_modal(_BetModal(self.cog, "slots", _("🎰 Machine à sous")))
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def bj_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        with self.cog.module.member_locale(interaction):
+            await interaction.response.send_modal(_BetModal(self.cog, "blackjack", _("🃏 Blackjack")))
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def duel_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        with self.cog.module.member_locale(interaction):
+            await reply(interaction, _("Choisis un membre à défier en duel :"),
+                        view=_MemberPickView(self.cog, self.owner_id, "duel"))
+
+
+class EcoHubView(discord.ui.View):
+    """Panneau de boutons principal attaché à /eco."""
+
+    def __init__(self, cog: Any, owner_id: int):
+        super().__init__(timeout=300)
+        self.cog = cog
+        self.owner_id = owner_id
+        self.daily_btn.label = _("🎁 Daily")
+        self.work_btn.label = _("💼 Travailler")
+        self.shop_btn.label = _("🛒 Boutique")
+        self.inv_btn.label = _("🎒 Inventaire")
+        self.top_btn.label = _("🏆 Classement")
+        self.pay_btn.label = _("💸 Payer")
+        self.games_btn.label = _("🎲 Mini-jeux")
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        return interaction.user.id == self.owner_id
+
+    @discord.ui.button(style=discord.ButtonStyle.success, row=0)
+    async def daily_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.daily(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.primary, row=0)
+    async def work_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.work(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def shop_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.boutique(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def inv_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.inventaire(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def top_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.classement(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def pay_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        with self.cog.module.member_locale(interaction):
+            await reply(interaction, _("Choisis le destinataire du virement :"),
+                        view=_MemberPickView(self.cog, self.owner_id, "pay"))
+
+    @discord.ui.button(style=discord.ButtonStyle.primary, row=1)
+    async def games_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        with self.cog.module.member_locale(interaction):
+            await reply(interaction, _("Choisis un mini-jeu :"), view=MiniGamesView(self.cog, self.owner_id))

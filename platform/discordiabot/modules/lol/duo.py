@@ -92,7 +92,7 @@ class DuoMixin:
             raise DuoError(_("Poste inconnu."))
         queue = queue if queue in QUEUES else "solo"
         if queue == "solo" and not (await self.repo.get(user_id) or {}).get("solo_tier"):
-            raise DuoError(_("Pour la solo/duo, lie un compte classé avec `/lol lier Nom#TAG`."))
+            raise DuoError(_("Pour la solo/duo, lie un compte classé depuis `/lol profil`."))
         rid = await self.core.db.execute(
             "INSERT INTO lol_duo_requests(user_id, role, slot, queue, created_at, expires_at) VALUES (?,?,?,?,?,?)",
             (str(user_id), role, (slot or "")[:80], queue, now, now + DUO_TTL))

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 
 import discord
 
-from . import embeds
+from . import embeds, logic
 from discordiabot.i18n import _, lazy_gettext, localize_number
 
 if TYPE_CHECKING:
@@ -311,7 +311,7 @@ class ClashLftButton(discord.ui.DynamicItem[discord.ui.Button], template=CLASH_T
         if module is None:
             return
         if not await module.repo.get(interaction.user.id):
-            await interaction.response.send_message(_("Lie d'abord ton compte avec `/lol lier Nom#TAG`."), ephemeral=True)
+            await interaction.response.send_message(_("Lie d'abord ton compte Riot depuis `/lol profil`."), ephemeral=True)
             return
         await interaction.response.send_message(_("Quel poste cherches-tu pour le Clash ?"),
                                                 view=ClashRoleView(module, self.weekend_id), ephemeral=True)
@@ -338,3 +338,213 @@ class ClashRoleView(discord.ui.View):
             await interaction.response.edit_message(content=f"❌ {error_text(exc)}", view=None)
             return
         await interaction.response.edit_message(content=_("✅ Demande publiée") + (f" : {url}" if url else "."), view=None)
+
+
+# --- panneaux interactifs /lol profil --------------------------------------------------------
+class _LinkAccountModal(discord.ui.Modal):
+    """Formulaire pour lier un compte Riot (Nom#TAG)."""
+
+    def __init__(self, cog: Any):
+        super().__init__(title=_("🔗 Lier un compte Riot"))
+        self.cog = cog
+        self.riot_input = discord.ui.TextInput(label=_("Riot ID (Nom#TAG)"), placeholder="Caps#EUW", max_length=40)
+        self.label_input = discord.ui.TextInput(label=_("Étiquette (facultatif)"), placeholder="smurf",
+                                                required=False, max_length=24)
+        self.add_item(self.riot_input)
+        self.add_item(self.label_input)
+
+    async def on_submit(self, interaction: discord.Interaction) -> None:
+        etq = str(self.label_input.value or "").strip() or None
+        await self.cog.lier(interaction, str(self.riot_input.value).strip(), etq)
+
+
+class _AccountActionSelect(discord.ui.Select):
+    """Menu déroulant pour choisir un compte lié (principal ou délier)."""
+
+    def __init__(self, cog: Any, rows: list[dict[str, Any]], mode: str):
+        self.cog = cog
+        self.mode = mode
+        options = [
+            discord.SelectOption(
+                label=logic.format_riot_id(r["game_name"], r["tag_line"])[:100],
+                value=logic.format_riot_id(r["game_name"], r["tag_line"])[:100],
+                description=(_("Compte principal") if r.get("is_main") else (r.get("account_label") or None)),
+            )
+            for r in rows[:25]
+        ]
+        placeholder = _("Définir comme compte principal…") if mode == "main" else _("Délier un compte…")
+        super().__init__(placeholder=placeholder, min_values=1, max_values=1, options=options)
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        rid = self.values[0]
+        if self.mode == "main":
+            await self.cog.principal(interaction, rid)
+        else:
+            await self.cog.delier(interaction, rid)
+
+
+class _RolesSelect(discord.ui.Select):
+    """Choix de 1 à 2 postes préférés pour l'équilibreur d'équipes."""
+
+    def __init__(self, cog: Any):
+        self.cog = cog
+        options = [discord.SelectOption(label=str(logic.POSITIONS[r]), value=r) for r in logic.ROLES]
+        super().__init__(placeholder=_("Choisir tes postes préférés (1 ou 2)…"),
+                         min_values=1, max_values=2, options=options)
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        roles = list(self.values)
+        if not await self.cog.module.set_roles_pref(interaction.user.id, roles):
+            await interaction.response.send_message(_("Lie d'abord ton compte Riot."), ephemeral=True)
+            return
+        txt = ", ".join(logic.position_name(r) for r in dict.fromkeys(roles))
+        await interaction.response.send_message(_("✅ Postes préférés : %(txt)s.", txt=txt), ephemeral=True)
+
+
+class LolAccountsView(discord.ui.View):
+    """Gestion complète des comptes Riot et préférences personnelles via boutons."""
+
+    def __init__(self, cog: Any, owner_id: int, rows: list[dict[str, Any]]):
+        super().__init__(timeout=180)
+        self.cog = cog
+        self.owner_id = owner_id
+        self.link_btn.label = _("➕ Lier un compte")
+        self.list_btn.label = _("📋 Mes comptes")
+        self.priv_btn.label = _("👁️ Visibilité site")
+        self.recap_btn.label = _("🔔 Notifs récap")
+        self.duo_btn.label = _("🤝 Notifs duo")
+        if len(rows) > 1:
+            self.add_item(_AccountActionSelect(cog, rows, "main"))
+        if rows:
+            self.add_item(_AccountActionSelect(cog, rows, "unlink"))
+            self.add_item(_RolesSelect(cog))
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        return interaction.user.id == self.owner_id
+
+    @discord.ui.button(style=discord.ButtonStyle.success, row=0)
+    async def link_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await interaction.response.send_modal(_LinkAccountModal(self.cog))
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def list_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.comptes(interaction, None)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def priv_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.prive(interaction, None)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def recap_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        rows = await self.cog.module.repo.accounts(interaction.user.id)
+        if not rows:
+            await interaction.response.send_message(_("Lie d'abord un compte Riot."), ephemeral=True)
+            return
+        cur = all(bool(r.get("notify", True)) for r in rows)
+        await self.cog.notifications(interaction, not cur)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def duo_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        rows = await self.cog.module.repo.accounts(interaction.user.id)
+        if not rows:
+            await interaction.response.send_message(_("Lie d'abord un compte Riot."), ephemeral=True)
+            return
+        cur = any(bool(r.get("duo_notify")) for r in rows)
+        await self.cog.duo_notifs(interaction, not cur)
+
+
+class LolExtrasView(discord.ui.View):
+    """Panneau secondaire Défis, Ligue et Actus LoL depuis /lol profil."""
+
+    def __init__(self, cog: Any, member: Any):
+        super().__init__(timeout=180)
+        self.cog = cog
+        self.member = member
+        self.defis_btn.label = _("🎯 Défis")
+        self.hist_btn.label = _("📅 Historique défis")
+        self.ligue_btn.label = _("🏆 Ligue interne")
+        self.patch_btn.label = _("📰 Patch")
+        self.rot_btn.label = _("🔄 Rotation")
+        self.clash_btn.label = _("⚔️ Clash")
+
+    @discord.ui.button(style=discord.ButtonStyle.primary, row=0)
+    async def defis_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.defis(interaction, self.member)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def hist_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.defis_historique(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=0)
+    async def ligue_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.ligue(interaction, self.member)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def patch_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.patch(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def rot_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.rotation(interaction)
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, row=1)
+    async def clash_btn(self, interaction: discord.Interaction, button: discord.ui.Button) -> None:
+        await self.cog.clash(interaction)
+
+
+class LolProfileView(discord.ui.View):
+    """Boutons attachés à /lol profil."""
+
+    def __init__(self, cog: Any, *, member: Any, owner_id: int, url: str | None, linked: bool):
+        super().__init__(timeout=300)
+        self.cog = cog
+        self.member = member
+        self.owner_id = owner_id
+        if url:
+            self.add_item(discord.ui.Button(label=_("Voir la fiche"), url=url))
+        if linked and member is not None:
+            b_ana = discord.ui.Button(label=_("📊 Analyse"), style=discord.ButtonStyle.primary, custom_id="lolp:ana")
+            b_ana.callback = self._on_analyse
+            self.add_item(b_ana)
+
+            b_badges = discord.ui.Button(label=_("🏅 Badges"), style=discord.ButtonStyle.secondary, custom_id="lolp:badges")
+            b_badges.callback = self._on_badges
+            self.add_item(b_badges)
+
+            b_exp = discord.ui.Button(label=_("💥 Exploits"), style=discord.ButtonStyle.secondary, custom_id="lolp:exp")
+            b_exp.callback = self._on_exploits
+            self.add_item(b_exp)
+
+            b_ext = discord.ui.Button(label=_("🎯 Défis & Actus"), style=discord.ButtonStyle.secondary,
+                                      custom_id="lolp:extras")
+            b_ext.callback = self._on_extras
+            self.add_item(b_ext)
+        if owner_id:
+            b_acc = discord.ui.Button(label=_("🔗 Mes comptes Riot"), style=discord.ButtonStyle.secondary,
+                                      custom_id="lolp:accounts")
+            b_acc.callback = self._on_accounts
+            self.add_item(b_acc)
+
+    async def _on_analyse(self, interaction: discord.Interaction) -> None:
+        await self.cog.analyse(interaction, self.member)
+
+    async def _on_badges(self, interaction: discord.Interaction) -> None:
+        await self.cog.badges(interaction, self.member)
+
+    async def _on_exploits(self, interaction: discord.Interaction) -> None:
+        await self.cog.exploits(interaction, self.member)
+
+    async def _on_extras(self, interaction: discord.Interaction) -> None:
+        await interaction.response.send_message(_("Choisis une section League of Legends :"),
+                                                view=LolExtrasView(self.cog, self.member), ephemeral=True)
+
+    async def _on_accounts(self, interaction: discord.Interaction) -> None:
+        if interaction.user.id != self.owner_id:
+            await interaction.response.send_message(_("Action réservée à ton propre profil."), ephemeral=True)
+            return
+        rows = await self.cog.module.repo.accounts(interaction.user.id)
+        await interaction.response.send_message(
+            _("Gère tes comptes Riot liés et tes préférences :"),
+            view=LolAccountsView(self.cog, self.owner_id, rows),
+            ephemeral=True,
+        )

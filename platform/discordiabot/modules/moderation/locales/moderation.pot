@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: moderation 1.1.0\n"
+"Project-Id-Version: moderation 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -94,9 +94,6 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-msgid "Afficher l'historique de modération d'un membre"
-msgstr ""
-
 msgid "Ajouter l'entrée"
 msgstr ""
 
@@ -133,9 +130,6 @@ msgstr ""
 msgid "Automatique"
 msgstr ""
 
-msgid "Avertir un membre"
-msgstr ""
-
 msgid "Avertissement"
 msgstr ""
 
@@ -149,9 +143,6 @@ msgid "Avertissements encore actifs, et prochaine sanction automatique."
 msgstr ""
 
 msgid "Avertissements, exclusions, expulsions, bannissements, historique et sanctions automatiques."
-msgstr ""
-
-msgid "Bannir un utilisateur du serveur"
 msgstr ""
 
 msgid "Bannissement"
@@ -201,9 +192,6 @@ msgstr ""
 msgid "Durée (exclusion)"
 msgstr ""
 
-msgid "Durée : 10m, 2h, 1d, 1w, 1h30m…"
-msgstr ""
-
 #, python-format
 msgid "Durée invalide : « %(text)s ». %(examples)s"
 msgstr ""
@@ -217,9 +205,6 @@ msgid "Durée vide. %(examples)s"
 msgstr ""
 
 msgid "Débannissement"
-msgstr ""
-
-msgid "Délai entre deux messages, en secondes (0 à 21600)"
 msgstr ""
 
 msgid "Effacer les filtres"
@@ -246,16 +231,10 @@ msgid_plural "Et %(n)s autres membres."
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Exclure temporairement un membre (28 jours max)"
-msgstr ""
-
 msgid "Exclusion temporaire"
 msgstr ""
 
 msgid "Exemples : 10m, 2h, 1d, 1w, 1h30m."
-msgstr ""
-
-msgid "Expulser un membre du serveur"
 msgstr ""
 
 msgid "Expulsion"
@@ -272,9 +251,6 @@ msgstr ""
 
 #, python-format
 msgid "Historique de %(member)s"
-msgstr ""
-
-msgid "Identifiant Discord de l'utilisateur banni"
 msgstr ""
 
 msgid "Identifiant Discord du membre"
@@ -334,9 +310,6 @@ msgstr ""
 msgid "Les sanctions prises sur Discord ou ajoutées ici apparaîtront dans cet historique."
 msgstr ""
 
-msgid "Lever l'exclusion temporaire d'un membre"
-msgstr ""
-
 msgid "MP envoyé."
 msgstr ""
 
@@ -347,18 +320,6 @@ msgid "Membre"
 msgstr ""
 
 msgid "Membre (id ou nom)"
-msgstr ""
-
-msgid "Membre concerné"
-msgstr ""
-
-msgid "Membre à avertir"
-msgstr ""
-
-msgid "Membre à exclure"
-msgstr ""
-
-msgid "Membre à expulser"
 msgstr ""
 
 msgid "Membres avertis"
@@ -385,9 +346,6 @@ msgstr ""
 msgid "Ne plus compter cette entrée"
 msgstr ""
 
-msgid "Ne supprimer que les messages de ce membre"
-msgstr ""
-
 msgid "Nettoyage de messages"
 msgstr ""
 
@@ -395,9 +353,6 @@ msgid "Nom (facultatif)"
 msgstr ""
 
 msgid "Nombre d'avertissements"
-msgstr ""
-
-msgid "Nombre de messages à supprimer (1 à 100)"
 msgstr ""
 
 msgid "Note"
@@ -447,34 +402,16 @@ msgstr ""
 msgid "Raison / contenu"
 msgstr ""
 
-msgid "Raison de l'avertissement"
-msgstr ""
-
-msgid "Raison de l'exclusion"
-msgstr ""
-
-msgid "Raison de l'expulsion"
-msgstr ""
-
-msgid "Raison du bannissement"
-msgstr ""
-
 msgid "Réglages"
 msgstr ""
 
 msgid "Réglages de modération enregistrés."
 msgstr ""
 
-msgid "Régler le mode lent du salon (0 pour le désactiver)"
-msgstr ""
-
 msgid "Réinitialisez les filtres pour revoir tout l'historique."
 msgstr ""
 
 msgid "Révoquer"
-msgstr ""
-
-msgid "Révoquer le bannissement d'un utilisateur"
 msgstr ""
 
 msgid "Révoqué"
@@ -502,12 +439,6 @@ msgstr ""
 
 #, python-format
 msgid "Suppression interrompue : %(error)s"
-msgstr ""
-
-msgid "Supprimer des messages récents (moins de 14 jours)"
-msgstr ""
-
-msgid "Supprimer ses messages des N derniers jours (0 à 7)"
 msgstr ""
 
 msgid "Tableau de bord"
@@ -542,13 +473,7 @@ msgstr ""
 msgid "Unité inconnue : « %(unit)s ». %(examples)s"
 msgstr ""
 
-msgid "Utilisateur à bannir (membre ou non)"
-msgstr ""
-
 msgid "Voir les avertissements"
-msgstr ""
-
-msgid "durée"
 msgstr ""
 
 msgid "désactivé"
@@ -557,26 +482,8 @@ msgstr ""
 msgid "ex. 1h, 1d, 1h30m"
 msgstr ""
 
-msgid "identifiant"
-msgstr ""
-
-msgid "membre"
-msgstr ""
-
-msgid "nombre"
-msgstr ""
-
 #, python-format
 msgid "n° %(id)s"
-msgstr ""
-
-msgid "raison"
-msgstr ""
-
-msgid "secondes"
-msgstr ""
-
-msgid "supprimer_messages"
 msgstr ""
 
 #, python-format

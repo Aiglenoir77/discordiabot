@@ -93,8 +93,6 @@ class StatsCog(commands.Cog, name="Statistiques"):  # i18n: ok (nom interne)
             await self.core.bot.wait_until_ready()
 
     # --- commande -----------------------------------------------------------------------------------
-    @app_commands.command(name="stats", description=locale_str("Résumé de l'activité du serveur sur les 7 derniers jours."))
-    @app_commands.guild_only()
     async def stats(self, interaction: discord.Interaction) -> None:
         with self.module.member_locale(interaction):
             if interaction.guild is None:

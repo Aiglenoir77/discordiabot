@@ -9,20 +9,20 @@
 | Levels | Discord ID, username, message count, XP, voice minutes | while the module is in use |
 | Economy | ID, username, balance, transactions, purchases, games | while the module is in use |
 | Statistics | ID, daily message and voice counters | adjustable, from 7 to 3650 days |
-| League of Legends | ID, linked Riot accounts, ranks, followed games, badges; for each game, its 10 players | while the module is in use; `/lol delier` removes an account |
+| League of Legends | ID, linked Riot accounts, ranks, followed games, badges; for each game, its 10 players | while the module is in use; *Unlink* in `/lol profil` |
 | Moderation | ID, username, sanction, moderator, reason | kept, for moderation purposes |
 | AutoMod | ID, username, message excerpt | 90 days |
 | Log | ID, content of edited or deleted messages, voice, roles | 30 days by default |
 | Tickets | ID, username, conversation transcript | kept, as a support record |
-| Birthdays | ID, username, day and month, optional year | until `/birthday delete` |
-| Polls, giveaways, sessions, rules | ID, votes, entries, sign-ups, acceptance of the rules | while the module is in use, or until `/data erase` |
+| Birthdays | ID, username, day and month, optional year | until deleted from `/profile` |
+| Polls, giveaways, sessions, rules | ID, votes, entries, sign-ups, acceptance of the rules | while the module is in use, or until erased from `/profile` |
 | Dashboard | action log, access by role or member | 365 days by default |
 | Dashboard sign-ins | IP address, date, result; ID and username with Discord | 30 days |
 
 ## Members' rights
 
-- `/data export` sends a JSON file with the member's data across all modules. Technical identifiers of Riot accounts are not included.
-- `/data erase` erases it after confirmation. Sanctions, tickets, dashboard sign-ins (30 days at most), internal bet stakes and other players' games are kept.
+- From `/profile` → **My data** → **Export (JSON)**, the bot sends a JSON file with the member's data across all modules. Technical identifiers of Riot accounts are not included.
+- From `/profile` → **My data** → **Erase my data**, the bot erases them after confirmation. Sanctions, tickets, dashboard sign-ins (30 days at most), internal bet stakes and other players' games are kept.
 - With `PURGE_ON_LEAVE=1`, data is erased automatically when a member leaves the server.
 
 ## If you run the bot

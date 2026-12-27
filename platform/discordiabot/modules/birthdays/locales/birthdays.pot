@@ -2,7 +2,7 @@
 # Les msgids sont le texte français du code.
 msgid ""
 msgstr ""
-"Project-Id-Version: birthdays 1.1.0\n"
+"Project-Id-Version: birthdays 1.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Aiglenoir77/discordiabot/issues\n"
 "POT-Creation-Date: 2026-01-01 00:00+0000\n"
 "PO-Revision-Date: 2026-01-01 00:00+0000\n"
@@ -47,9 +47,6 @@ msgstr[1] ""
 msgid "%(n)s annonce(s), %(errors)s avec erreur : %(first)s"
 msgstr ""
 
-msgid "(Modération) Enregistrer l'anniversaire d'un membre"
-msgstr ""
-
 msgid "1er"
 msgstr ""
 
@@ -83,9 +80,6 @@ msgstr ""
 msgid "Anniversaires"
 msgstr ""
 
-msgid "Anniversaires des membres"
-msgstr ""
-
 msgid "Annonce"
 msgstr ""
 
@@ -107,9 +101,6 @@ msgstr ""
 msgid "Année (facultatif)"
 msgstr ""
 
-msgid "Année de naissance (facultatif)"
-msgstr ""
-
 msgid "Attribué pour la journée puis retiré le lendemain. Il doit être placé sous le rôle du bot."
 msgstr ""
 
@@ -119,7 +110,7 @@ msgstr ""
 msgid "Aucun anniversaire enregistré"
 msgstr ""
 
-msgid "Aucun anniversaire enregistré pour l'instant : `/anniversaire définir` pour ajouter le tien !"
+msgid "Aucun anniversaire enregistré pour l'instant : utilise `/profil` pour ajouter le tien !"
 msgstr ""
 
 msgid "Aucun anniversaire à annoncer aujourd'hui (ou déjà annoncé)."
@@ -162,9 +153,6 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-msgid "Effacer ta date d'anniversaire"
-msgstr ""
-
 msgid "Embed festif"
 msgstr ""
 
@@ -172,9 +160,6 @@ msgid "Enregistrer l'anniversaire"
 msgstr ""
 
 msgid "Enregistrer les réglages"
-msgstr ""
-
-msgid "Enregistrer ta date d'anniversaire"
 msgstr ""
 
 msgid "Enregistrés"
@@ -207,9 +192,6 @@ msgstr ""
 msgid "Jour"
 msgstr ""
 
-msgid "Jour (1 à 31)"
-msgstr ""
-
 msgid "Jour et mois doivent être des nombres."
 msgstr ""
 
@@ -240,9 +222,6 @@ msgstr ""
 msgid "Le mois doit être compris entre 1 et 12."
 msgstr ""
 
-msgid "Les 10 prochains anniversaires du serveur"
-msgstr ""
-
 msgid "Les annonces envoyées apparaîtront ici, avec le rôle du jour attribué."
 msgstr ""
 
@@ -260,12 +239,6 @@ msgid "MP : %(error)s"
 msgstr ""
 
 msgid "Membre"
-msgstr ""
-
-msgid "Membre (toi par défaut)"
-msgstr ""
-
-msgid "Membre concerné"
 msgstr ""
 
 msgid "Message"
@@ -348,7 +321,7 @@ msgstr ""
 msgid "Titre et couleur de l'encadré."
 msgstr ""
 
-msgid "Tu n'as pas encore enregistré ton anniversaire : utilise `/anniversaire définir`."
+msgid "Tu n'as pas encore enregistré ton anniversaire : utilise `/profil` pour l'ajouter."
 msgstr ""
 
 msgid "Tu n'avais pas enregistré d'anniversaire."
@@ -360,22 +333,10 @@ msgstr ""
 msgid "Variables :"
 msgstr ""
 
-msgid "Voir la date d'anniversaire d'un membre"
-msgstr ""
-
 msgid "a quitté le serveur"
 msgstr ""
 
-msgid "admin-définir"
-msgstr ""
-
-msgid "anniversaire"
-msgstr ""
-
 msgid "annoncé"
-msgstr ""
-
-msgid "année"
 msgstr ""
 
 msgid "août"
@@ -405,9 +366,6 @@ msgstr ""
 msgid "décembre"
 msgstr ""
 
-msgid "définir"
-msgstr ""
-
 msgid "erreur"
 msgstr ""
 
@@ -419,9 +377,6 @@ msgid "février"
 msgstr ""
 
 msgid "janvier"
-msgstr ""
-
-msgid "jour"
 msgstr ""
 
 msgid "juillet"
@@ -436,17 +391,11 @@ msgstr ""
 msgid "mars"
 msgstr ""
 
-msgid "membre"
-msgstr ""
-
 msgid "mention du membre (@pseudo)"
 msgstr ""
 
 #, python-format
 msgid "message : %(error)s"
-msgstr ""
-
-msgid "mois"
 msgstr ""
 
 msgid "nom du membre, sans mention"
@@ -462,9 +411,6 @@ msgid "octobre"
 msgstr ""
 
 msgid "permissions insuffisantes"
-msgstr ""
-
-msgid "prochains"
 msgstr ""
 
 msgid "retiré"
@@ -483,13 +429,7 @@ msgstr ""
 msgid "septembre"
 msgstr ""
 
-msgid "supprimer"
-msgstr ""
-
 msgid "un membre"
-msgstr ""
-
-msgid "voir"
 msgstr ""
 
 msgid "Âge"
