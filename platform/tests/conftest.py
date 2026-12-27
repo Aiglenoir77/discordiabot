@@ -9,6 +9,7 @@ from pathlib import Path
 # Les tests ne doivent JAMAIS écrire dans data/ddragon (images et caches de production) : dossier temporaire,
 # défini avant l'import des modules (le chemin est lu à l'import).
 os.environ.setdefault("DISCORDIABOT_DDRAGON_DIR", tempfile.mkdtemp(prefix="discordiabot-ddragon-test-"))
+os.environ.setdefault("DISCORDIABOT_CLIPS_DIR", tempfile.mkdtemp(prefix="discordiabot-clips-test-"))
 
 import pytest
 import pytest_asyncio

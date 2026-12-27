@@ -548,3 +548,98 @@ class LolProfileView(discord.ui.View):
             view=LolAccountsView(self.cog, self.owner_id, rows),
             ephemeral=True,
         )
+
+
+CLIP_ATTACH_TEMPLATE = r"rbot:lolclip:attach:(?P<clip>\d+):(?P<match>[A-Za-z0-9_]+)"
+CLIP_IGNORE_TEMPLATE = r"rbot:lolclip:ignore:(?P<clip>\d+)"
+
+
+async def _attach_clip_interaction(interaction: discord.Interaction, module: "LolModule", clip_id: int, match_id: str) -> None:
+    clip = await module.clip_get(clip_id)
+    if not clip or clip.get("status") == "ignored":
+        await interaction.response.send_message(_("Ce clip n'est plus disponible."), ephemeral=True)
+        return
+    if not module.can_manage(interaction.user, clip["user_id"]):
+        await interaction.response.send_message(_("Seul l'auteur du clip ou un modérateur peut le classer."), ephemeral=True)
+        return
+    await module.clip_attach(clip_id, match_id)
+    url = await module.clip_match_url(match_id)
+    msg = _("✅ Clip ajouté aux **temps forts** de la partie `%(match_id)s`.", match_id=match_id)
+    view = link_view([(_("Voir les temps forts"), url)]) if url else None
+    await interaction.response.edit_message(content=msg, view=view)
+
+
+class ClipAttachButton(discord.ui.DynamicItem[discord.ui.Button], template=CLIP_ATTACH_TEMPLATE):
+    """Bouton persistant : associe un clip Discord à la dernière partie jouée."""
+
+    def __init__(self, clip_id: int, match_id: str, label: str | None = None):
+        lbl = (label or _("Associer à la dernière partie"))[:80]
+        super().__init__(discord.ui.Button(
+            label=lbl, emoji="🎬", style=discord.ButtonStyle.success,
+            custom_id=f"rbot:lolclip:attach:{int(clip_id)}:{match_id}"))
+        self.clip_id = int(clip_id)
+        self.match_id = str(match_id)
+
+    @classmethod
+    async def from_custom_id(cls, interaction: discord.Interaction, item: discord.ui.Button, match):
+        return cls(int(match["clip"]), str(match["match"]), label=getattr(item, "label", None))
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        module = _lol(interaction)
+        if module is None:
+            return
+        await _attach_clip_interaction(interaction, module, self.clip_id, self.match_id)
+
+
+class ClipIgnoreButton(discord.ui.DynamicItem[discord.ui.Button], template=CLIP_IGNORE_TEMPLATE):
+    """Bouton persistant : ignore un clip Discord et supprime le fichier local."""
+
+    def __init__(self, clip_id: int):
+        super().__init__(discord.ui.Button(
+            label=_("Ignorer"), emoji="🗑️", style=discord.ButtonStyle.secondary,
+            custom_id=f"rbot:lolclip:ignore:{int(clip_id)}"))
+        self.clip_id = int(clip_id)
+
+    @classmethod
+    async def from_custom_id(cls, interaction: discord.Interaction, item: discord.ui.Button, match):
+        return cls(int(match["clip"]))
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        module = _lol(interaction)
+        if module is None:
+            return
+        clip = await module.clip_get(self.clip_id)
+        if not clip:
+            await interaction.response.send_message(_("Ce clip n'est plus disponible."), ephemeral=True)
+            return
+        if not module.can_manage(interaction.user, clip["user_id"]):
+            await interaction.response.send_message(_("Seul l'auteur du clip ou un modérateur peut le retirer."), ephemeral=True)
+            return
+        await module.clip_discard(self.clip_id)
+        await interaction.response.edit_message(content=_("🗑️ Clip ignoré et retiré."), view=None)
+
+
+class ClipMatchSelect(discord.ui.Select):
+    def __init__(self, module: "LolModule", clip_id: int, games: list[dict[str, Any]]):
+        opts = [discord.SelectOption(label=g["label"][:100], value=g["match_id"][:100], description=g["queue"][:100])
+                for g in games[:5]]
+        super().__init__(placeholder=_("Choisir une autre partie récente…")[:150], min_values=1, max_values=1, options=opts)
+        self.module = module
+        self.clip_id = int(clip_id)
+
+    async def callback(self, interaction: discord.Interaction) -> None:
+        await _attach_clip_interaction(interaction, self.module, self.clip_id, self.values[0])
+
+
+class ClipPickView(discord.ui.View):
+    """Vue d'association d'un clip Discord aux temps forts d'une partie."""
+
+    def __init__(self, module: "LolModule", clip_id: int, author_id: str, games: list[dict[str, Any]]):
+        super().__init__(timeout=1800)
+        if games:
+            g0 = games[0]
+            lbl = f"{g0['champion']} · {g0['result']} ({g0['ago']})"
+            self.add_item(ClipAttachButton(clip_id, g0["match_id"], label=lbl))
+        if len(games) > 1:
+            self.add_item(ClipMatchSelect(module, clip_id, games))
+        self.add_item(ClipIgnoreButton(clip_id))

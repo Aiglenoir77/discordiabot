@@ -28,6 +28,7 @@ from .ligue import LEAGUE_DEFAULTS, LeagueError, LeagueMixin
 from .eveningpost import EveningMixin
 from .weeklypost import WeeklyRecapMixin
 from .backfill import DEFAULTS as BACKFILL_DEFAULTS, BackfillMixin
+from .clips import CLIPS_DEFAULTS, CLIPS_SCHEMA, ClipsMixin
 from .news import NEWS_DEFAULTS, NEWS_SCHEMA, NewsMixin
 from .repo import SCHEMA, Repo
 from .coach import AI_SCHEMA
@@ -158,7 +159,7 @@ def _avatar(member: Any) -> str | None:
     return str(url) if url else None
 
 
-class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, NewsMixin, ChallengesMixin, BetsMixin, DuoMixin, LeagueMixin, Module):
+class LolModule(ClipsMixin, WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, NewsMixin, ChallengesMixin, BetsMixin, DuoMixin, LeagueMixin, Module):
     name = "lol"
     bot_permissions = ("manage_roles",)
     group = "Jeux"  # i18n: ok
@@ -167,7 +168,7 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
     member_data = {t: ("user_id",) for t in (
         "lol_accounts", "lol_matches_seen", "lol_rank_history", "lol_feats", "lol_privacy", "lol_badges", "lol_bets",
         "lol_challenge_progress", "lol_challenge_claims", "lol_duo_requests", "lol_duo_prefs", "lol_clash_teams",
-        "lol_custom_players", "lol_custom_base", "lol_slug_alias")}
+        "lol_custom_players", "lol_custom_base", "lol_slug_alias", "lol_clips")}
     #: les mises restent (comptabilité des paris, sans identité Riot) ; les parties des adversaires ne sont pas touchées
     member_keep = ("lol_bets",)
     csp_img_hosts = ("https://ddragon.leagueoflegends.com",)
@@ -222,9 +223,10 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
         **DUO_DEFAULTS,
         **CHALLENGE_DEFAULTS,
         **NEWS_DEFAULTS,
+        **CLIPS_DEFAULTS,
         **AI_DEFAULTS,
     }
-    schema = SCHEMA + BETS_SCHEMA + DUO_SCHEMA + CHALLENGE_SCHEMA + NEWS_SCHEMA + AI_SCHEMA
+    schema = SCHEMA + BETS_SCHEMA + DUO_SCHEMA + CHALLENGE_SCHEMA + NEWS_SCHEMA + CLIPS_SCHEMA + AI_SCHEMA
     #: cache disque Data Dragon (remplaçable dans les tests)
     DDRAGON_DIR = Path(os.environ.get("DISCORDIABOT_DDRAGON_DIR") or os.environ.get("RBOT_DDRAGON_DIR") or (ROOT / "data" / "ddragon"))
 
@@ -239,6 +241,7 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
                 n += await db.execute_count(f"DELETE FROM {table} WHERE puuid = ?", (puuid,))
             if n:
                 done[table] = n
+        await self.erase_member_clips(user_id)
         return {**done, **await super().erase_member(user_id)}
 
     def __init__(self, core):
@@ -307,9 +310,10 @@ class LolModule(WeeklyRecapMixin, EveningMixin, BackfillMixin, RepairMixin, News
 
     async def on_ready(self) -> None:
         if not getattr(self, "_items_registered", False) and self.core.bot is not None:
-            from .views import BetButton, ClashLftButton, DuoAcceptButton, DuoVoiceButton, LeagueResultButton
+            from .views import (BetButton, ClashLftButton, ClipAttachButton, ClipIgnoreButton, DuoAcceptButton,
+                                DuoVoiceButton, LeagueResultButton)
             self.core.bot.add_dynamic_items(LeagueResultButton, BetButton, DuoAcceptButton, DuoVoiceButton,
-                                            ClashLftButton)
+                                            ClashLftButton, ClipAttachButton, ClipIgnoreButton)
             self._items_registered = True
         asyncio.get_running_loop().create_task(self.preload_images())
         asyncio.get_running_loop().create_task(self.check_key_change(startup=True))

@@ -65,6 +65,7 @@ class Site:
         self.cfg = await m.get_config()
         self.profiles = bool(self.cfg.get("public_profiles", True))
         hidden_users = await m.repo.hidden_ids()
+        self.hidden_ids = hidden_users
         hidden_accounts = await m.repo.hidden_puuids()
         everyone = await m.repo.all()
         #: comptes masqués (membre masqué ou compte masqué) : n'apparaissent nulle part
@@ -477,6 +478,7 @@ def _feed(site: Site, page: int) -> tuple[list[dict[str, Any]], int]:
         g["members"] = [_member_line(site, x) for x in grp["members"]]
         g["kind"] = grp["kind"]
         g["badge"] = {"allies": _("Partie entre amis"), "duel": _("Duel entre amis")}.get(grp["kind"])
+        g["match_id"] = lead["match_id"]
         g["url"] = f"{BASE}/partie/{lead['match_id']}"
         out.append(g)
     return out, pages
@@ -896,6 +898,9 @@ def build_public_router(module: "LolModule") -> APIRouter:
         site.use_bank = True  # infobulles de champions (aucun appel réseau : cache disque Data Dragon)
         num = int(p) if p.isdigit() and len(p) < 6 else 1
         feed, feed_pages = _feed(site, num)
+        clip_counts = await module.match_clip_counts([g.get("match_id") for g in feed], hidden_uids=site.hidden_ids)
+        for g in feed:
+            g["clips"] = clip_counts.get(g.get("match_id") or "", 0)
         ranked, unranked = _leaderboard(site)
         champs = _champions(site, site.games)
         hero = site.art("splash", champs[0]) if champs else None
@@ -2067,6 +2072,7 @@ def build_public_router(module: "LolModule") -> APIRouter:
         if ctx is None:
             return page(request, site, "lol/public_404.html", "", status_code=404)
         data, platform, by_puuid, hidden = ctx
+        clips_list = await module.match_clips(match_id, hidden_uids=site.hidden_ids, site=site)
         ld, tl_ld = detail.loader(module), detail.timeline_loader(module)
         full = bool(data.get("full"))
         poll = detail.parse_poll(r) > 0  # interrogation du rafraîchissement automatique : jamais de nouveau chargement
@@ -2094,6 +2100,10 @@ def build_public_router(module: "LolModule") -> APIRouter:
         except Exception:  # noqa: BLE001 — les rangs ne doivent jamais casser la page
             cached = {}
         view = matchview.build(site, data, by_puuid, hidden, timeline, sel, f"{BASE}/partie/{match_id}", cached)
+        view["clips"] = clips_list
+        if clips_list:
+            tabs = list(view.get("tabs") or [("vue", _("Vue d'ensemble"))])
+            view["tabs"] = tabs[:1] + [("clips", _("Temps forts"))] + tabs[1:]
         mt = og.match_text(site, match_id)
         if view.get("replay"):  # fond de carte local (repli : fond dessiné), progression du rattrapage des positions
             view["replay"]["map"] = site.icon("map", "map11")
@@ -2226,6 +2236,21 @@ def build_public_router(module: "LolModule") -> APIRouter:
         if path is None or ext != assets.KINDS[kind]:
             return Response(status_code=404)
         return FileResponse(path, media_type=assets.MEDIA[ext], headers={"Cache-Control": "public, max-age=86400"})
+
+    @router.get("/clips/{filename}")
+    async def match_clip_file(filename: str):
+        from .clips import clip_file_path
+        row = await module.clip_by_filename(filename)
+        if not row or row.get("status") != "attached":
+            return Response(status_code=404)
+        hidden_uids = await module.repo.hidden_ids()
+        if str(row["user_id"]) in hidden_uids:
+            return Response(status_code=404)
+        path = clip_file_path(filename, module.clips_folder())
+        if path is None:
+            return Response(status_code=404)
+        return FileResponse(path, media_type=str(row.get("mime") or "video/mp4"),
+                            headers={"Cache-Control": "public, max-age=86400"})
 
     @router.get("/static/{filename}")
     async def static(request: Request, filename: str):
