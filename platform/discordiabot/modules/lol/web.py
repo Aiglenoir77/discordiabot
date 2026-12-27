@@ -154,7 +154,7 @@ async def _context(module: "LolModule", **extra: Any) -> dict[str, Any]:
         text_channels=core.text_channels(), voice_channels=voice,
         roles=core.roles(), role_map=role_map, tiers=[(t, logic.tier_name(t)) for t in logic.TIERS],
         interval=await module.effective_interval(cfg), interval_s=round(await module.effective_interval(cfg) * 60), members=_guild_members(module), connected=core.connected,
-        dd_version=module.dd.version, league=await _league(module, now), positions={k: logic.position_name(k) for k in logic.POSITIONS}, challenges=await module.challenges_dashboard(now), news=await module.news_dashboard(now), backfill=await module.backfill_dashboard(), last_tick_error=module.last_tick_error, pred_line=pred_line, ai_line=ai_line, weekly_line=await _weekly_line(module, cfg, now),
+        dd_version=module.dd.version, league=await _league(module, now), positions={k: logic.position_name(k) for k in logic.POSITIONS}, challenges=await module.challenges_dashboard(now), news=await module.news_dashboard(now), clips=await module.recent_clips(20, now=now), backfill=await module.backfill_dashboard(), last_tick_error=module.last_tick_error, pred_line=pred_line, ai_line=ai_line, weekly_line=await _weekly_line(module, cfg, now),
         **{"balance": None, **extra},
     )
 
@@ -332,7 +332,8 @@ def build_router(module: "LolModule") -> APIRouter:
             from .news import NEWS_CHANNEL
             news_channel = str(form.get("news_channel") or "").strip()
             status_channel = str(form.get("status_channel") or "").strip()
-            if (news_channel and not news_channel.isdigit()) or (status_channel and not status_channel.isdigit()):
+            clips_channel = str(form.get("clips_channel") or "").strip()
+            if (news_channel and not news_channel.isdigit()) or (status_channel and not status_channel.isdigit()) or (clips_channel and not clips_channel.isdigit()):
                 flash(request, _("Salon invalide."), "error")
                 return redirect(BASE + "#suivi")
             changes.update(
@@ -340,6 +341,9 @@ def build_router(module: "LolModule") -> APIRouter:
                 patch_enabled=form_bool(form, "patch_enabled"), clash_enabled=form_bool(form, "clash_enabled"),
                 status_alerts_enabled=form_bool(form, "status_alerts_enabled"),
                 status_channel=status_channel,
+                clips_enabled=form_bool(form, "clips_enabled"),
+                clips_channel=clips_channel,
+                clips_max_mb=max(5, min(form_int(form, "clips_max_mb", 50) or 50, 100)),
                 rotation_hour=max(0, min(form_int(form, "rotation_hour", 10) or 0, 23)))
         sync_roles = False
         if "roles_form" in form:  # rôles de rang
@@ -766,6 +770,15 @@ def build_router(module: "LolModule") -> APIRouter:
         return await _draw(request, True)
 
     # --- actus : rotation, patch, Clash ---------------------------------------------------------------------
+    @router.post("/clips/{clip_id}/delete")
+    async def delete_clip(request: Request, clip_id: int):
+        if await module.clip_delete(clip_id):
+            await core.db.audit("lol_clip", f"suppression #{clip_id}")
+            flash(request, _("Clip supprimé."))
+        else:
+            flash(request, _("Clip introuvable."), "error")
+        return redirect(BASE + "#suivi")
+
     @router.post("/news/publish/{kind}")
     async def news_publish(request: Request, kind: str):
         from .news import KINDS, NewsError

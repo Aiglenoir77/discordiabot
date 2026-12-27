@@ -527,6 +527,10 @@ msgid "%(k)s/%(d)s/%(a)s sans mourir une seule fois"
 msgstr ""
 
 #, python-format
+msgid "%(kb)s Ko"
+msgstr ""
+
+#, python-format
 msgid "%(kda_txt)s KDA"
 msgstr ""
 
@@ -664,6 +668,10 @@ msgstr ""
 
 #, python-format
 msgid "%(matches)s récent%(s)s"
+msgstr ""
+
+#, python-format
+msgid "%(mb)s Mo"
 msgstr ""
 
 #, python-format
@@ -903,6 +911,18 @@ msgstr ""
 #, python-format
 msgid "%(names)s et %(n)s autre"
 msgid_plural "%(names)s et %(n)s autres"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s clip"
+msgid_plural "%(num)s clips"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(num)s clip Discord associé à cette partie"
+msgid_plural "%(num)s clips Discord associés à cette partie"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -2141,6 +2161,9 @@ msgstr ""
 msgid "Associer un rôle à chaque palier"
 msgstr ""
 
+msgid "Associer à la dernière partie"
+msgstr ""
+
 msgid "Atakhan abattu."
 msgstr ""
 
@@ -2307,6 +2330,9 @@ msgid "Aucun changement de statistiques détecté dans Data Dragon."
 msgstr ""
 
 msgid "Aucun changement de statistiques détecté."
+msgstr ""
+
+msgid "Aucun clip enregistré pour le moment."
 msgstr ""
 
 msgid "Aucun compte Riot lié (ouvre `/lol profil` pour en ajouter un)."
@@ -3103,6 +3129,9 @@ msgstr ""
 msgid "Catégories"
 msgstr ""
 
+msgid "Ce clip n'est plus disponible."
+msgstr ""
+
 msgid "Ce compte Riot est déjà lié à un autre membre du serveur."
 msgstr ""
 
@@ -3413,6 +3442,9 @@ msgstr ""
 msgid "Choisir une apparence"
 msgstr ""
 
+msgid "Choisir une autre partie récente…"
+msgstr ""
+
 msgid "Choisir une compétence"
 msgstr ""
 
@@ -3521,6 +3553,25 @@ msgid "Classée solo/duo · %(int)s LP"
 msgstr ""
 
 msgid "Classée solo/duo · /lol lier pour apparaître"
+msgstr ""
+
+#, python-format
+msgid "Clip de %(name)s"
+msgstr ""
+
+msgid "Clip introuvable."
+msgstr ""
+
+msgid "Clip sans titre"
+msgstr ""
+
+msgid "Clip supprimé."
+msgstr ""
+
+msgid "Clips Discord dans les temps forts"
+msgstr ""
+
+msgid "Clips Discord récents"
 msgstr ""
 
 msgid "Clé API Riot"
@@ -4437,6 +4488,9 @@ msgstr ""
 msgid "En 10 secondes"
 msgstr ""
 
+msgid "En attente d'association"
+msgstr ""
+
 msgid "En attente de validation"
 msgstr ""
 
@@ -4571,6 +4625,9 @@ msgid "Expérience du joueur et de son adversaire direct"
 msgstr ""
 
 msgid "Extrait copié."
+msgstr ""
+
+msgid "Extraits vidéo partagés par les joueurs depuis Discord pour cette partie."
 msgstr ""
 
 #, python-format
@@ -4920,6 +4977,9 @@ msgid "Identique pour tous les champions"
 msgstr ""
 
 msgid "Identité"
+msgstr ""
+
+msgid "Ignorer"
 msgstr ""
 
 #, python-format
@@ -8298,6 +8358,9 @@ msgstr ""
 msgid "Retard de %(LEAD_EDGE)s or ou plus"
 msgstr ""
 
+msgid "Retirer"
+msgstr ""
+
 msgid "Retirer champion et comparaison"
 msgstr ""
 
@@ -8503,6 +8566,11 @@ msgstr ""
 
 #, python-format
 msgid "Récup. %(cooldown)s s · Coût %(cost)s · Portée %(range)s"
+msgstr ""
+
+msgid ""
+"Récupère les vidéos (fonction Clip Discord) postées dans le salon configuré et propose de les associer à "
+"une partie."
 msgstr ""
 
 msgid "Récupération (s)"
@@ -8816,6 +8884,9 @@ msgstr ""
 msgid "Salon des annonces de la ligue"
 msgstr ""
 
+msgid "Salon des clips Discord (ex. #lol-discussion)"
+msgstr ""
+
 msgid "Salon des demandes de duo"
 msgstr ""
 
@@ -9073,6 +9144,12 @@ msgid "Seuil %(tier)s atteint"
 msgstr ""
 
 msgid "Seuils :"
+msgstr ""
+
+msgid "Seul l'auteur du clip ou un modérateur peut le classer."
+msgstr ""
+
+msgid "Seul l'auteur du clip ou un modérateur peut le retirer."
 msgstr ""
 
 msgid "Seul un match enregistré peut être annulé."
@@ -9446,6 +9523,9 @@ msgstr ""
 msgid "Tableau des scores (texte)"
 msgstr ""
 
+msgid "Taille maximale par clip (Mo, 5 à 100)"
+msgstr ""
+
 msgid "Tank"
 msgstr ""
 
@@ -9469,6 +9549,15 @@ msgid "Temps de jeu"
 msgstr ""
 
 msgid "Temps de la partie"
+msgstr ""
+
+msgid "Temps forts"
+msgstr ""
+
+msgid "Temps forts vidéo"
+msgstr ""
+
+msgid "Temps forts · Clips Discord"
 msgstr ""
 
 msgid "Temps passé mort"
@@ -9744,6 +9833,9 @@ msgid ""
 " n'utilise que les chiffres de cette page ; rien n'est envoyé hors du serveur de la communauté."
 msgstr ""
 
+msgid "Un joueur"
+msgstr ""
+
 msgid "Un joueur face à son adversaire direct"
 msgstr ""
 
@@ -9933,6 +10025,9 @@ msgstr ""
 msgid "Victoires observées du favori"
 msgstr ""
 
+msgid "Vidéos récupérées depuis Discord pour les temps forts des parties."
+msgstr ""
+
 msgid "Vision"
 msgstr ""
 
@@ -9993,6 +10088,9 @@ msgid "Voir"
 msgstr ""
 
 msgid "Voir aussi"
+msgstr ""
+
+msgid "Voir dans le replay"
 msgstr ""
 
 msgid "Voir l'analyse"
@@ -10074,6 +10172,9 @@ msgstr ""
 msgid "Voir les champions"
 msgstr ""
 
+msgid "Voir les clips"
+msgstr ""
+
 msgid "Voir les défis"
 msgstr ""
 
@@ -10081,6 +10182,9 @@ msgid "Voir les défis de la semaine"
 msgstr ""
 
 msgid "Voir les parties en direct"
+msgstr ""
+
+msgid "Voir les temps forts"
 msgstr ""
 
 msgid "Voir son analyse"
@@ -12345,6 +12449,10 @@ msgid "✅ **%(format_riot_id)s** est maintenant ton compte principal (rôle de 
 msgstr ""
 
 #, python-format
+msgid "✅ Clip ajouté aux **temps forts** de la partie `%(match_id)s`."
+msgstr ""
+
+#, python-format
 msgid "✅ Compte **%(format_riot_id)s** délié.%(tail)s"
 msgstr ""
 
@@ -12445,6 +12553,12 @@ msgid "🎖️ Nouveau badge · %(name)s"
 msgid_plural "🎖️ Nouveaux badges · %(name)s"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "🎬 **Clip récupéré** — aucune partie récente trouvée pour l'associer pour le moment."
+msgstr ""
+
+msgid "🎬 **Clip récupéré** — à quelle partie l'associer pour les temps forts ?"
+msgstr ""
 
 #, python-format
 msgid "🎮 <@%(user_id)s> cherche un duo en **%(get)s** (poste : %(get_2)s)"
@@ -12558,6 +12672,9 @@ msgid "🔗 Mes comptes Riot"
 msgstr ""
 
 msgid "🔮 Chances de victoire (estimation)"
+msgstr ""
+
+msgid "🗑️ Clip ignoré et retiré."
 msgstr ""
 
 msgid "🚀 Clash : premier match dans 1 h"

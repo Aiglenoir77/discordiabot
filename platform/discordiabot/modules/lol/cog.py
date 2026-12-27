@@ -53,6 +53,13 @@ class LolCog(commands.Cog, name="League of Legends"):
     async def _on_error(self, error: BaseException) -> None:
         log.error("lol : boucle arrêtée", exc_info=error)
 
+    @commands.Cog.listener()
+    async def on_message(self, message: discord.Message) -> None:
+        try:
+            await self.module.handle_clip_message(message)
+        except Exception:  # noqa: BLE001 — jamais d'erreur visible sur le flux chat
+            log.exception("lol : capture clip")
+
     # --- outils -----------------------------------------------------------------------------------
     async def _guard(self, interaction: discord.Interaction) -> bool:
         if not await self.module.is_enabled():

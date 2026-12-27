@@ -244,7 +244,7 @@
       <div class="fcell lx-span-6"><article class="fc feed-card {{ g.state }} lx-in" style="--i:{{ loop.index0 if loop.index0 < 6 else 6 }}"><a href="{{ g.url }}" class="fd-link">
         <span class="fd-head">
           {% if g.kind is not defined or g.kind != 'duel' %}<span class="res">{{ g.result }}</span>{% endif %}
-          {% if g.badge is defined and g.badge %}<span class="fd-badge {{ g.kind if g.kind is defined }}">{{ g.badge }}</span>{% endif %}
+          {% if g.badge is defined and g.badge %}<span class="fd-badge {{ g.kind if g.kind is defined }}">{{ g.badge }}</span>{% endif %}{% if g.clips is defined and g.clips %}<span class="fd-badge">🎬 {{ g.clips }}</span>{% endif %}
           <span>{{ g.queue }}{% if g.duration_text is defined %} · {{ g.duration_text }}{% endif %}</span>
           <span class="when">{{ g.when }}</span>
         </span>

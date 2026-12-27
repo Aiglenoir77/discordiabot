@@ -261,6 +261,7 @@
       {{ ui.toggle_row("patch_enabled", cfg.patch_enabled, _('Nouveaux patchs'), _('Notes et résumé, contrôle toutes les 30 minutes')) }}
       {{ ui.toggle_row("clash_enabled", cfg.clash_enabled, _('Clash'), _('Nouveau week-end, rappels et équipes des membres')) }}
       {{ ui.toggle_row("status_alerts_enabled", cfg.status_alerts_enabled, _('Incidents et maintenances Riot'), _('Publie les nouveaux incidents ou maintenances sur Discord avec le lien officiel Riot')) }}
+{{ ui.toggle_row("clips_enabled", cfg.clips_enabled, _('Clips Discord dans les temps forts'), _('Récupère les vidéos (fonction Clip Discord) postées dans le salon configuré et propose de les associer à une partie.')) }}
     </section>
 
     <section class="card" id="roles">
@@ -290,6 +291,8 @@
           {{ ui.channel_select("live_channel", text_channels, cfg.live_channel, _('Salon des parties en cours (vide : salon des annonces)')) }}
           {{ ui.channel_select("duo_channel", text_channels, cfg.duo_channel, _('Salon des demandes de duo')) }}
           {{ ui.channel_select("status_channel", text_channels, cfg.status_channel, _('Salon des incidents Riot (vide : salon des actus)')) }}
+          {{ ui.channel_select("clips_channel", text_channels, cfg.clips_channel, _('Salon des clips Discord (ex. #lol-discussion)')) }}
+          {{ ui.input("clips_max_mb", cfg.clips_max_mb, _('Taille maximale par clip (Mo, 5 à 100)'), type="number") }}
         </div>
       </div>
       <div class="section">
@@ -333,6 +336,17 @@
       <div class="lol-acts">{% if kind == 'status' %}<a class="btn ghost small" href="{{ news.status_url }}" target="_blank" rel="noopener">{{ _('État Riot') }} ↗</a>{% else %}<a class="btn ghost small" href="/public/lol/{{ kind }}">{{ _('Voir la page') }}</a>{% endif %}
         <form method="post" action="/modules/lol/news/publish/{{ kind }}"><button class="btn small">{{ _('Publier maintenant') }}</button></form></div></div>
     {% endfor %}
+  </section>
+
+  <section class="card" id="clips-admin">
+    <div class="list-head"><div><h2>{{ _('Clips Discord récents') }}</h2><p>{{ _('Vidéos récupérées depuis Discord pour les temps forts des parties.') }}</p></div></div>
+    {% for c in clips %}
+    <div class="set-row">
+      <span class="tx"><b>{{ c.title }}</b>
+        <small>{{ c.author }} · {{ c.size_label }} · {{ c.when }}{% if c.clock %} · {{ c.clock }}{% endif %} · {% if c.status == 'attached' and c.match_id %}<a href="/public/lol/partie/{{ c.match_id }}#clips">{{ c.match_id }}</a>{% else %}{{ _('En attente d\'association') }}{% endif %}</small></span>
+      <form method="post" action="/modules/lol/clips/{{ c.id }}/delete"><button class="btn danger small">{{ _('Retirer') }}</button></form>
+    </div>
+    {% else %}<p class="muted" style="margin:0">{{ _('Aucun clip enregistré pour le moment.') }}</p>{% endfor %}
   </section>
 </div>
 

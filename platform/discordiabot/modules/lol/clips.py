@@ -1,0 +1,439 @@
+"""Capture et stockage local des clips vidéo Discord (fonction Clip) pour les temps forts des parties LoL.
+
+Les vidéos sont téléchargées localement (les liens CDN Discord expirent), bornées en taille, filtrées selon
+``/lol prive`` et effacées sur disque lors de la suppression du membre (RGPD).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+import discord
+
+from discordiabot.config import ROOT
+from discordiabot.i18n import _, localize_number
+from discordiabot.instance import instance_id
+
+from . import logic
+
+log = logging.getLogger("discordiabot.lol")
+
+CLIPS_CHANNEL = instance_id("LOL_CLIPS_CHANNEL")
+
+CLIPS_DEFAULTS: dict[str, Any] = {
+    "clips_enabled": False,
+    "clips_channel": CLIPS_CHANNEL,
+    "clips_max_mb": 50,
+}
+
+CLIPS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS lol_clips (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    guild_id    TEXT NOT NULL DEFAULT '',
+    channel_id  TEXT NOT NULL,
+    message_id  TEXT NOT NULL UNIQUE,
+    user_id     TEXT NOT NULL,
+    match_id    TEXT,
+    t_sec       INTEGER,
+    title       TEXT NOT NULL DEFAULT '',
+    filename    TEXT NOT NULL,
+    mime        TEXT NOT NULL DEFAULT 'video/mp4',
+    size_bytes  INTEGER NOT NULL DEFAULT 0,
+    created_at  REAL NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'pending'
+);
+CREATE INDEX IF NOT EXISTS idx_lol_clips_match ON lol_clips(match_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_lol_clips_user ON lol_clips(user_id, created_at DESC);
+"""
+
+ALLOWED_EXT: dict[str, str] = {
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".mov": "video/quicktime",
+}
+MIME_EXT: dict[str, str] = {
+    "video/mp4": ".mp4",
+    "video/webm": ".webm",
+    "video/quicktime": ".mov",
+}
+CLIP_FILE_RE = re.compile(r"^(?P<id>[0-9]+)\.(?P<ext>mp4|webm|mov)$")
+_MENTION_RE = re.compile(r"<(?:@!?\d+|@&\d+|#\d+|a?:\w+:\d+)>")
+_URL_RE = re.compile(r"https?://\S+")
+_HMS_RE = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d):([0-5]\d)(?!\d)")
+_MS_RE = re.compile(r"(?<!\d)(\d{1,2}):([0-5]\d)(?!\d)")
+_M_WORD_RE = re.compile(r"(?<!\d)(\d{1,2})\s*m(?:in)?\s*([0-5]\d)?\s*s?(?!\w)", re.I)
+MAX_CLIPS_PER_MSG = 3
+
+
+class ClipTooLarge(Exception):
+    """Pièce jointe vidéo dépassant le plafond configuré."""
+
+
+def clips_dir(override: Path | None = None) -> Path:
+    """Dossier de stockage local des clips (isolé dans les tests via DISCORDIABOT_CLIPS_DIR)."""
+    if override is not None:
+        return Path(override)
+    env = os.environ.get("DISCORDIABOT_CLIPS_DIR")
+    return Path(env) if env else (ROOT / "data" / "clips")
+
+
+def is_video_attachment(att: Any) -> tuple[str, str] | None:
+    """Renvoie ``(ext_sans_point, mime)`` si la pièce jointe est une vidéo acceptée, sinon ``None``."""
+    name = str(getattr(att, "filename", "") or "").strip().lower()
+    ctype = str(getattr(att, "content_type", "") or "").split(";", 1)[0].strip().lower()
+    ext = Path(name).suffix
+    if ext in ALLOWED_EXT:
+        mime = ctype if ctype in MIME_EXT else ALLOWED_EXT[ext]
+        return ext.lstrip("."), mime
+    if ctype in MIME_EXT:
+        ext2 = MIME_EXT[ctype]
+        return ext2.lstrip("."), ctype
+    return None
+
+
+def parse_clip_note(content: str) -> tuple[str, int | None]:
+    """Extrait un titre court et un horodatage optionnel (ex. ``14:32`` ou ``14m32``) depuis un message Discord."""
+    raw = str(content or "")
+    t_sec: int | None = None
+    for rx, mode in ((_HMS_RE, "hms"), (_MS_RE, "ms"), (_M_WORD_RE, "m")):
+        m = rx.search(raw)
+        if not m:
+            continue
+        if mode == "hms":
+            val = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+        elif mode == "ms":
+            val = int(m.group(1)) * 60 + int(m.group(2))
+        else:
+            val = int(m.group(1)) * 60 + (int(m.group(2)) if m.group(2) else 0)
+        if 0 <= val < 7200:
+            t_sec = val
+            break
+    cleaned = _MENTION_RE.sub(" ", raw)
+    cleaned = _URL_RE.sub(" ", cleaned)
+    cleaned = " ".join(cleaned.split()).strip(" ·-|")
+    return cleaned[:120], t_sec
+
+
+def clip_file_path(filename: str, base_dir: Path | None = None) -> Path | None:
+    """Chemin sécurisé d'un clip sur disque (ou ``None`` si nom invalide / hors dossier)."""
+    if not CLIP_FILE_RE.match(filename or ""):
+        return None
+    root = clips_dir(base_dir).resolve()
+    path = (root / filename).resolve()
+    if root not in path.parents:
+        return None
+    return path if path.is_file() else None
+
+
+def format_size(size_bytes: int) -> str:
+    mb = max(0, int(size_bytes or 0)) / (1024 * 1024)
+    if mb >= 1.0:
+        return _("%(mb)s Mo", mb=localize_number(f"{mb:.1f}"))
+    kb = max(1, round(max(0, int(size_bytes or 0)) / 1024))
+    return _("%(kb)s Ko", kb=kb)
+
+
+def format_clock(seconds: int | None) -> str:
+    if seconds is None or seconds < 0:
+        return ""
+    s = int(seconds)
+    return f"{s // 60}:{s % 60:02d}"
+
+
+async def download_attachment(att: Any, dest: Path, max_bytes: int) -> int:
+    """Télécharge une pièce jointe Discord vers ``dest`` en respectant ``max_bytes``."""
+    declared = int(getattr(att, "size", 0) or 0)
+    if declared > max_bytes:
+        raise ClipTooLarge(f"declared={declared}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(dest.name + ".part")
+    try:
+        save_fn = getattr(att, "save", None)
+        if callable(save_fn) and getattr(att, "read", None) is None:
+            await save_fn(tmp)
+        else:
+            data = await att.read()
+            if len(data) > max_bytes:
+                raise ClipTooLarge(f"actual={len(data)}")
+            tmp.write_bytes(data)
+        size = tmp.stat().st_size
+        if size <= 0 or size > max_bytes:
+            raise ClipTooLarge(f"disk={size}")
+        tmp.replace(dest)
+        return size
+    except Exception:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
+class ClipsMixin:
+    """Stockage, association et mise en forme des clips vidéo Discord du module LoL."""
+
+    def clips_folder(self) -> Path:
+        return clips_dir(getattr(self, "CLIPS_DIR", None))
+
+    def _clip_max_bytes(self, cfg: dict[str, Any]) -> int:
+        mb = max(5, min(int(cfg.get("clips_max_mb") or 50), 100))
+        return mb * 1024 * 1024
+
+    async def clip_create(self, *, guild_id: Any, channel_id: Any, message_key: str, user_id: Any,
+                          ext: str, mime: str, size_bytes: int, title: str, t_sec: int | None,
+                          now: float | None = None) -> dict[str, Any]:
+        ts = now if now is not None else logic.now_ts()
+        db = self.core.db
+        tmp_name = f"pending-{message_key}.{ext}"
+        await db.execute(
+            "INSERT INTO lol_clips(guild_id, channel_id, message_id, user_id, match_id, t_sec, title, "
+            "filename, mime, size_bytes, created_at, status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            (str(guild_id or ""), str(channel_id), str(message_key), str(user_id), None, t_sec,
+             title[:120], tmp_name, mime, int(size_bytes), ts, "pending"))
+        row = await db.fetchone("SELECT * FROM lol_clips WHERE message_id = ?", (str(message_key),))
+        clip_id = int(row["id"])
+        final_name = f"{clip_id}.{ext}"
+        await db.execute("UPDATE lol_clips SET filename = ? WHERE id = ?", (final_name, clip_id))
+        row["filename"] = final_name
+        return row
+
+    async def clip_get(self, clip_id: int) -> dict[str, Any] | None:
+        return await self.core.db.fetchone("SELECT * FROM lol_clips WHERE id = ?", (int(clip_id),))
+
+    async def clip_by_filename(self, filename: str) -> dict[str, Any] | None:
+        if not CLIP_FILE_RE.match(filename or ""):
+            return None
+        return await self.core.db.fetchone("SELECT * FROM lol_clips WHERE filename = ?", (filename,))
+
+    async def clip_attach(self, clip_id: int, match_id: str) -> dict[str, Any] | None:
+        await self.core.db.execute(
+            "UPDATE lol_clips SET match_id = ?, status = ? WHERE id = ?",
+            (match_id, "attached", int(clip_id)))
+        return await self.clip_get(clip_id)
+
+    async def clip_discard(self, clip_id: int) -> bool:
+        row = await self.clip_get(clip_id)
+        if not row:
+            return False
+        path = clip_file_path(row.get("filename") or "", self.clips_folder())
+        if path is not None:
+            path.unlink(missing_ok=True)
+        await self.core.db.execute(
+            "UPDATE lol_clips SET status = ?, match_id = NULL, size_bytes = 0 WHERE id = ?",
+            ("ignored", int(clip_id)))
+        return True
+
+    async def clip_delete(self, clip_id: int) -> bool:
+        row = await self.clip_get(clip_id)
+        if not row:
+            return False
+        path = clip_file_path(row.get("filename") or "", self.clips_folder())
+        if path is not None:
+            path.unlink(missing_ok=True)
+        await self.core.db.execute("DELETE FROM lol_clips WHERE id = ?", (int(clip_id),))
+        return True
+
+    async def erase_member_clips(self, user_id: Any) -> None:
+        """Supprime les fichiers vidéo sur disque appartenant à ``user_id`` (appelé avant la purge SQLite)."""
+        rows = await self.core.db.fetchall("SELECT filename FROM lol_clips WHERE user_id = ?", (str(user_id),))
+        folder = self.clips_folder()
+        for r in rows:
+            path = clip_file_path(r.get("filename") or "", folder)
+            if path is not None:
+                path.unlink(missing_ok=True)
+
+    async def user_recent_games(self, user_id: Any, limit: int = 5, *, now: float | None = None) -> list[dict[str, Any]]:
+        """Dernières parties terminées d'un membre (tous ses comptes liés), pour associer un clip."""
+        ts = now if now is not None else logic.now_ts()
+        accs = await self.repo.accounts(user_id)
+        puuids = {a["puuid"] for a in accs if a.get("puuid")}
+        if not puuids:
+            return []
+        rows = await self.core.db.fetchall(
+            "SELECT DISTINCT s.match_id, s.puuid, m.data, m.game_end FROM lol_matches_seen s "
+            "JOIN lol_matches m ON m.match_id = s.match_id "
+            "WHERE s.user_id = ? ORDER BY m.game_end DESC LIMIT ?",
+            (str(user_id), max(1, min(int(limit) * 2, 20))))
+        out: list[dict[str, Any]] = []
+        seen_mids: set[str] = set()
+        for r in rows:
+            mid = r["match_id"]
+            if mid in seen_mids:
+                continue
+            try:
+                parsed = json.loads(r["data"])
+                summary = logic.summarize(parsed, r["puuid"])
+            except ValueError:
+                summary = None
+            if not summary:
+                continue
+            seen_mids.add(mid)
+            champ = self.dd.champion_name(summary["champion_id"], summary["champion"])
+            res = _("Remake") if summary["remake"] else (_("Victoire") if summary["win"] else _("Défaite"))
+            ago = logic.ago(summary["end_ts"], ts)
+            kda = f"{summary['kills']}/{summary['deaths']}/{summary['assists']}"
+            out.append({
+                "match_id": mid,
+                "champion": champ,
+                "result": res,
+                "win": bool(summary["win"]),
+                "kda": kda,
+                "ago": ago,
+                "queue": summary["queue"],
+                "label": f"{champ} · {res} ({kda}) · {ago}",
+            })
+            if len(out) >= limit:
+                break
+        return out
+
+    async def match_clips(self, match_id: str, *, hidden_uids: set[str] | None = None,
+                          site: Any = None, now: float | None = None) -> list[dict[str, Any]]:
+        """Clips attachés à une partie (hors membres masqués et fichiers absents)."""
+        rows = await self.core.db.fetchall(
+            "SELECT * FROM lol_clips WHERE match_id = ? AND status = ? "
+            "ORDER BY COALESCE(t_sec, 999999) ASC, created_at ASC",
+            (match_id, "attached"))
+        ts = now if now is not None else (getattr(site, "now", None) or logic.now_ts())
+        hidden = hidden_uids or set()
+        folder = self.clips_folder()
+        out: list[dict[str, Any]] = []
+        for r in rows:
+            uid = str(r["user_id"])
+            if uid in hidden:
+                continue
+            fn = str(r["filename"] or "")
+            if clip_file_path(fn, folder) is None:
+                continue
+            p = site.player(uid) if site is not None else None
+            t_sec = int(r["t_sec"]) if r["t_sec"] is not None else None
+            out.append({
+                "id": int(r["id"]),
+                "filename": fn,
+                "src": f"/public/lol/clips/{fn}",
+                "mime": str(r["mime"] or "video/mp4"),
+                "title": str(r["title"] or ""),
+                "t_sec": t_sec,
+                "clock": format_clock(t_sec),
+                "replay_url": f"/public/lol/partie/{match_id}?t={t_sec}#replay" if t_sec is not None else None,
+                "size_label": format_size(int(r["size_bytes"] or 0)),
+                "when": logic.ago(float(r["created_at"]), ts),
+                "author_name": p["name"] if p else _("Un joueur"),
+                "author_url": p["url"] if p else None,
+            })
+        return out
+
+    async def match_clip_counts(self, match_ids: Iterable[str], *, hidden_uids: set[str] | None = None) -> dict[str, int]:
+        mids = [m for m in match_ids if m]
+        if not mids:
+            return {}
+        marks = ",".join("?" for _ in mids)
+        rows = await self.core.db.fetchall(
+            f"SELECT match_id, user_id, filename FROM lol_clips WHERE status = 'attached' AND match_id IN ({marks})",
+            tuple(mids))
+        hidden = hidden_uids or set()
+        folder = self.clips_folder()
+        counts: dict[str, int] = {}
+        for r in rows:
+            if str(r["user_id"]) in hidden:
+                continue
+            if clip_file_path(str(r["filename"] or ""), folder) is None:
+                continue
+            mid = str(r["match_id"])
+            counts[mid] = counts.get(mid, 0) + 1
+        return counts
+
+    async def recent_clips(self, limit: int = 20, *, now: float | None = None) -> list[dict[str, Any]]:
+        ts = now if now is not None else logic.now_ts()
+        rows = await self.core.db.fetchall(
+            "SELECT c.*, a.display_name, a.game_name FROM lol_clips c "
+            "LEFT JOIN lol_accounts a ON a.user_id = c.user_id AND a.is_main = 1 "
+            "WHERE c.status != 'ignored' ORDER BY c.created_at DESC LIMIT ?",
+            (int(limit),))
+        folder = self.clips_folder()
+        out = []
+        for r in rows:
+            fn = str(r["filename"] or "")
+            out.append({
+                "id": int(r["id"]),
+                "match_id": r["match_id"],
+                "title": r["title"] or _("Clip sans titre"),
+                "clock": format_clock(r["t_sec"]),
+                "status": r["status"],
+                "author": r.get("display_name") or r.get("game_name") or r["user_id"],
+                "size_label": format_size(int(r["size_bytes"] or 0)),
+                "when": logic.ago(float(r["created_at"]), ts),
+                "has_file": clip_file_path(fn, folder) is not None,
+                "src": f"/public/lol/clips/{fn}",
+            })
+        return out
+
+    async def clip_match_url(self, match_id: str, cfg: dict[str, Any] | None = None) -> str | None:
+        c = cfg or await self.get_config()
+        from .module import clean_public_url
+        base = clean_public_url(c.get("public_url"))
+        return f"{base}/public/lol/partie/{match_id}#clips" if base else None
+
+    async def handle_clip_message(self, message: Any) -> int:
+        """Capture les clips vidéo postés dans le salon configuré et propose de les associer à une partie."""
+        author = getattr(message, "author", None)
+        if author is None or getattr(author, "bot", False) or getattr(message, "guild", None) is None:
+            return 0
+        atts = [a for a in (getattr(message, "attachments", None) or ()) if is_video_attachment(a) is not None]
+        if not atts:
+            return 0
+        if not await self.is_enabled():
+            return 0
+        cfg = await self.get_config()
+        if not cfg.get("clips_enabled", False):
+            return 0
+        target_chan = str(cfg.get("clips_channel") or "").strip()
+        if not target_chan or str(getattr(getattr(message, "channel", None), "id", "")) != target_chan:
+            return 0
+        accounts = await self.repo.accounts(author.id)
+        if not accounts:
+            return 0
+        max_bytes = self._clip_max_bytes(cfg)
+        title, t_sec = parse_clip_note(getattr(message, "content", "") or "")
+        recent = await self.user_recent_games(author.id, limit=5)
+        saved = 0
+        folder = self.clips_folder()
+        for idx, att in enumerate(atts[:MAX_CLIPS_PER_MSG]):
+            parsed = is_video_attachment(att)
+            if parsed is None:
+                continue
+            ext, mime = parsed
+            msg_key = f"{message.id}" if idx == 0 else f"{message.id}:{idx}"
+            if await self.core.db.fetchone("SELECT 1 AS x FROM lol_clips WHERE message_id = ?", (msg_key,)):
+                continue
+            clip = await self.clip_create(
+                guild_id=message.guild.id, channel_id=message.channel.id, message_key=msg_key,
+                user_id=author.id, ext=ext, mime=mime, size_bytes=0, title=title, t_sec=t_sec)
+            dest = folder / clip["filename"]
+            try:
+                size = await download_attachment(att, dest, max_bytes)
+            except ClipTooLarge:
+                await self.clip_delete(int(clip["id"]))
+                continue
+            except Exception as exc:  # noqa: BLE001
+                log.warning("lol : téléchargement clip %s impossible (%s)", clip["id"], exc.__class__.__name__)
+                await self.clip_delete(int(clip["id"]))
+                continue
+            await self.core.db.execute("UPDATE lol_clips SET size_bytes = ? WHERE id = ?", (size, int(clip["id"])))
+            saved += 1
+            from .views import ClipPickView
+            view = ClipPickView(self, int(clip["id"]), str(author.id), recent)
+            if recent:
+                text = _("🎬 **Clip récupéré** — à quelle partie l'associer pour les temps forts ?")
+            else:
+                text = _("🎬 **Clip récupéré** — aucune partie récente trouvée pour l'associer pour le moment.")
+            if title:
+                text += f"\n> {title}"
+            if t_sec is not None:
+                text += f" (`{format_clock(t_sec)}`)"
+            try:
+                await message.reply(text, view=view, mention_author=False, allowed_mentions=discord.AllowedMentions.none())
+            except Exception as exc:  # noqa: BLE001
+                log.info("lol : réponse clip non envoyée (%s)", exc.__class__.__name__)
+        return saved
