@@ -339,12 +339,28 @@
   </section>
 
   <section class="card" id="clips-admin">
-    <div class="list-head"><div><h2>{{ _('Clips Discord récents') }}</h2><p>{{ _('Vidéos récupérées depuis Discord pour les temps forts des parties.') }}</p></div></div>
+    <div class="list-head">
+      <div><h2>{{ _('Clips Discord récents') }}</h2><p>{{ _('Vidéos récupérées depuis Discord pour les temps forts des parties.') }}</p></div>
+      <form method="post" action="/modules/lol/clips/import" class="lol-acts">
+        <input class="ctl" name="message_ref" placeholder="{{ _('Lien ou ID de message (facultatif)') }}" autocomplete="off">
+        <button class="btn small">{{ _('Importer l\'historique') }}</button>
+      </form>
+    </div>
     {% for c in clips %}
     <div class="set-row">
       <span class="tx"><b>{{ c.title }}</b>
         <small>{{ c.author }} · {{ c.size_label }} · {{ c.when }}{% if c.clock %} · {{ c.clock }}{% endif %} · {% if c.status == 'attached' and c.match_id %}<a href="/public/lol/partie/{{ c.match_id }}#clips">{{ c.match_id }}</a>{% else %}{{ _('En attente d\'association') }}{% endif %}</small></span>
-      <form method="post" action="/modules/lol/clips/{{ c.id }}/delete"><button class="btn danger small">{{ _('Retirer') }}</button></form>
+      <div class="lol-acts">
+        {% if c.games %}
+        <form method="post" action="/modules/lol/clips/{{ c.id }}/attach" class="lol-acts">
+          <select name="match_id" class="ctl" aria-label="{{ _('Partie à associer') }}">
+            {% for g in c.games %}<option value="{{ g.match_id }}" {{ 'selected' if g.match_id == c.match_id }}>{{ g.label }}</option>{% endfor %}
+          </select>
+          <button class="btn small primary">{{ _('Changer') if c.status == 'attached' else _('Associer') }}</button>
+        </form>
+        {% endif %}
+        <form method="post" action="/modules/lol/clips/{{ c.id }}/delete"><button class="btn danger small">{{ _('Retirer') }}</button></form>
+      </div>
     </div>
     {% else %}<p class="muted" style="margin:0">{{ _('Aucun clip enregistré pour le moment.') }}</p>{% endfor %}
   </section>

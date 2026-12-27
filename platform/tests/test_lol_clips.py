@@ -1,17 +1,18 @@
 """Tests unitaires et d'intégration des clips Discord pour les temps forts LoL."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 from types import SimpleNamespace
 
-import discord
 import pytest
 
 from discordiabot.modules.lol.clips import (
     clip_file_path,
     is_video_attachment,
     parse_clip_note,
+    parse_message_ref,
 )
 from discordiabot.modules.lol.views import ClipAttachButton, ClipIgnoreButton
 from tests.conftest import _make_client
@@ -69,6 +70,19 @@ def test_parse_clip_note_and_attachment():
     assert is_video_attachment(att_webm) == ("webm", "video/webm")
     att_img = SimpleNamespace(filename="screen.png", content_type="image/png")
     assert is_video_attachment(att_img) is None
+    att_flag = SimpleNamespace(filename="clip_no_ext", content_type="", flags=SimpleNamespace(clip=True))
+    assert is_video_attachment(att_flag) == ("mp4", "video/mp4")
+
+    assert parse_message_ref("") is None
+    assert parse_message_ref("123456789012345678", "555001") == 123456789012345678
+    assert parse_message_ref(
+        "https://discord.com/channels/800000000000002000/555001/123456789012345678",
+        "555001",
+    ) == 123456789012345678
+    with pytest.raises(ValueError):
+        parse_message_ref("https://discord.com/channels/800000000000002000/555999/123456789012345678", "555001")
+    with pytest.raises(ValueError):
+        parse_message_ref("not-a-valid-ref", "555001")
 
 
 def test_clip_file_path_rejects_traversal(tmp_path: Path):
@@ -318,3 +332,122 @@ def test_public_match_clips_streaming_privacy_and_admin(tmp_path: Path, monkeypa
         r_del = tc.post(f"/modules/lol/clips/{clip['id']}/delete", follow_redirects=False)
         assert r_del.status_code == 303
         assert tc.get(f"/public/lol/clips/{fn}").status_code == 404
+
+
+class _FakeChannel:
+    def __init__(self, cid: int, messages: list):
+        self.id = cid
+        self._messages = messages
+
+    async def history(self, limit: int = 100):
+        for m in self._messages[:limit]:
+            yield m
+
+    async def fetch_message(self, msg_id: int):
+        for m in self._messages:
+            if m.id == msg_id:
+                return m
+        raise LookupError(msg_id)
+
+
+def test_clip_history_import_snapshots_and_admin_attach(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("DISCORDIABOT_CLIPS_DIR", str(tmp_path / "clips"))
+    with _make_client(tmp_path, names=["lol"]) as tc:
+        lol = tc.core.modules["lol"]
+        uid = "420003"
+        puuid = "puuid-clip-hist"
+        match_id = "EUW1_3001"
+        m = _sample_match(match_id, puuid, champion="Lux", champ_id=99, win=True, end_ts=1798360000)
+
+        async def _seed():
+            await tc.core.db.set_module_enabled("lol", True)
+            await lol.update_config(clips_enabled=True, clips_channel="555001", clips_max_mb=10)
+            await lol.repo.upsert(uid, puuid=puuid, game_name="LuxClip", tag_line="EUW", platform="euw1", linked_at=1000.0, display_name="LuxClip")
+            await tc.core.db.execute(
+                "INSERT INTO lol_matches(match_id, data, queue_id, game_end, fetched_at) VALUES (?,?,?,?,?)",
+                (match_id, json.dumps(m), 420, m["info"]["gameEndTimestamp"] / 1000.0, 1000.0),
+            )
+            await tc.core.db.execute(
+                "INSERT INTO lol_matches_seen(match_id, user_id, seen_at, puuid) VALUES (?,?,?,?)",
+                (match_id, uid, 1000.0, puuid),
+            )
+
+        tc.portal.call(_seed)
+
+        clip_ts = 1798360900.0
+        reply_hist = _FakeReply()
+        msg_snap = SimpleNamespace(
+            id=9201,
+            author=SimpleNamespace(id=int(uid), bot=False),
+            guild=SimpleNamespace(id=800000000000002000),
+            channel=SimpleNamespace(id=555001),
+            content="",
+            attachments=[],
+            message_snapshots=[
+                SimpleNamespace(
+                    content="Clip transféré 12:10",
+                    attachments=[SimpleNamespace(
+                        filename="clip_fwd", content_type="", size=15,
+                        flags=SimpleNamespace(clip=True),
+                        read=_FakeAttachment("clip_fwd", "", b"0000ftypmp42fwd").read,
+                    )],
+                )
+            ],
+            created_at=datetime.fromtimestamp(clip_ts, tz=timezone.utc),
+            reply=reply_hist,
+        )
+        msg_url = SimpleNamespace(
+            id=9202,
+            author=SimpleNamespace(id=int(uid), bot=False),
+            guild=SimpleNamespace(id=800000000000002000),
+            channel=SimpleNamespace(id=555001),
+            content="Snipe ult 08:45",
+            attachments=[_FakeAttachment("ult.mp4", "video/mp4", b"0000ftypmp42ult")],
+            created_at=datetime.fromtimestamp(clip_ts + 60, tz=timezone.utc),
+            reply=reply_hist,
+        )
+        fake_chan = _FakeChannel(555001, [msg_snap])
+        all_msgs = {9201: msg_snap, 9202: msg_url}
+        fake_chan._messages = [msg_snap, msg_url]
+
+        class _FakeBot:
+            def is_ready(self):
+                return True
+
+            def get_guild(self, gid: int):
+                return None
+
+            def get_channel(self, cid: int):
+                return fake_chan if cid == 555001 else None
+
+            async def fetch_channel(self, cid: int):
+                return fake_chan if cid == 555001 else None
+
+        tc.core.bot = _FakeBot()
+        # Import ciblé par URL Discord
+        res_one = tc.portal.call(
+            lambda: lol.import_clips_history(
+                message_ref=f"https://discord.com/channels/800000000000002000/555001/{max(all_msgs)}"
+            )
+        )
+        assert res_one == {"scanned": 1, "imported": 1}
+        assert reply_hist.calls == []
+
+        # Import de l'historique via la route admin (bot connecté)
+        r_imp = tc.post("/modules/lol/clips/import", data={"message_ref": ""}, follow_redirects=False)
+        assert r_imp.status_code == 303
+
+        clips = tc.portal.call(lambda: lol.recent_clips(10))
+        assert len(clips) == 2
+        by_title = {c["title"]: c for c in clips}
+        assert "Clip transféré 12:10" in by_title
+        assert "Snipe ult 08:45" in by_title
+        assert by_title["Clip transféré 12:10"]["games"][0]["match_id"] == match_id
+
+        # Association manuelle depuis l'admin puis visibilité sur la fiche partie
+        cid = by_title["Clip transféré 12:10"]["id"]
+        r_att = tc.post(f"/modules/lol/clips/{cid}/attach", data={"match_id": match_id}, follow_redirects=False)
+        assert r_att.status_code == 303
+        r_page = tc.get(f"/public/lol/partie/{match_id}")
+        assert r_page.status_code == 200
+        assert "Clip transféré 12:10" in r_page.text
