@@ -503,6 +503,10 @@ msgid "%(hour)s h : %(games)s partie%(s)s"
 msgstr ""
 
 #, python-format
+msgid "%(imported)s clip(s) importé(s) sur %(scanned)s message(s) analysé(s)."
+msgstr ""
+
+#, python-format
 msgid "%(int)s %% de victoires sur %(games)s parties"
 msgstr ""
 
@@ -2158,6 +2162,9 @@ msgstr ""
 msgid "Assiduité"
 msgstr ""
 
+msgid "Associer"
+msgstr ""
+
 msgid "Associer un rôle à chaque palier"
 msgstr ""
 
@@ -2483,6 +2490,9 @@ msgid "Aucun rôle associé"
 msgstr ""
 
 msgid "Aucun salon choisi"
+msgstr ""
+
+msgid "Aucun salon configuré pour les clips Discord."
 msgstr ""
 
 msgid "Aucun serveur Ollama valide n'est renseigné dans le tableau de bord."
@@ -3148,6 +3158,9 @@ msgstr ""
 msgid "Ce joueur n'est pas disponible pour la comparaison."
 msgstr ""
 
+msgid "Ce lien pointe vers un autre salon que celui configuré pour les clips."
+msgstr ""
+
 msgid "Ce membre a masqué son profil."
 msgstr ""
 
@@ -3302,6 +3315,9 @@ msgid "Chances de victoire"
 msgstr ""
 
 msgid "Changement de rang"
+msgstr ""
+
+msgid "Changer"
 msgstr ""
 
 msgid "Changer de semaine"
@@ -3553,6 +3569,9 @@ msgid "Classée solo/duo · %(int)s LP"
 msgstr ""
 
 msgid "Classée solo/duo · /lol lier pour apparaître"
+msgstr ""
+
+msgid "Clip associé à la partie."
 msgstr ""
 
 #, python-format
@@ -5079,6 +5098,10 @@ msgstr ""
 msgid "Impact des premiers objectifs"
 msgstr ""
 
+#, python-format
+msgid "Import impossible : %(error_text)s"
+msgstr ""
+
 msgid "Importation de l'historique lancée : aucune annonce ne sera publiée."
 msgstr ""
 
@@ -5443,6 +5466,9 @@ msgstr ""
 msgid "LP nets"
 msgstr ""
 
+msgid "La capture des clips Discord est désactivée."
+msgstr ""
+
 msgid "La chronologie de cette partie n'est pas disponible chez Riot."
 msgstr ""
 
@@ -5667,6 +5693,9 @@ msgid "Le mardi à %(h)s h"
 msgstr ""
 
 msgid "Le module League of Legends est désactivé."
+msgstr ""
+
+msgid "Le module LoL est désactivé."
 msgstr ""
 
 msgid "Le modèle n'a produit aucun texte."
@@ -6031,6 +6060,12 @@ msgid "Lie d'abord un compte Riot."
 msgstr ""
 
 msgid "Lien copié."
+msgstr ""
+
+msgid "Lien ou ID de message (facultatif)"
+msgstr ""
+
+msgid "Lien ou identifiant de message Discord invalide."
 msgstr ""
 
 msgid "Liens"
@@ -7188,6 +7223,9 @@ msgstr ""
 msgid "Partie entre amis · %(outcome)s"
 msgstr ""
 
+msgid "Partie introuvable."
+msgstr ""
+
 #, python-format
 msgid "Partie n° %(id)s · %(when)s"
 msgstr ""
@@ -7207,6 +7245,9 @@ msgstr ""
 
 #, python-format
 msgid "Partie terminée : %(outcome)s"
+msgstr ""
+
+msgid "Partie à associer"
 msgstr ""
 
 msgid "Parties"
@@ -8867,6 +8908,9 @@ msgid "Saisons"
 msgstr ""
 
 msgid "Saisons passées"
+msgstr ""
+
+msgid "Salon Discord introuvable."
 msgstr ""
 
 msgid "Salon de discussion introuvable."

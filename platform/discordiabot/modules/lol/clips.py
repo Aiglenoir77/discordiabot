@@ -93,7 +93,58 @@ def is_video_attachment(att: Any) -> tuple[str, str] | None:
     if ctype in MIME_EXT:
         ext2 = MIME_EXT[ctype]
         return ext2.lstrip("."), ctype
+    if getattr(getattr(att, "flags", None), "clip", False):
+        return "mp4", "video/mp4"
     return None
+
+
+_MSG_URL_RE = re.compile(
+    r"^https?://(?:(?:ptb|canary)\.)?discord(?:app)?\.com/channels/\d+/(\d+)/(\d+)/?$"
+)
+
+
+def parse_message_ref(raw: str, expected_channel_id: str = "") -> int | None:
+    """Extrait un identifiant de message Discord depuis un ID brut ou une URL ``discord.com/channels/...``."""
+    val = str(raw or "").strip()
+    if not val:
+        return None
+    if val.isdigit() and 15 <= len(val) <= 22:
+        return int(val)
+    m = _MSG_URL_RE.match(val)
+    if not m:
+        raise ValueError(_("Lien ou identifiant de message Discord invalide."))
+    chan_id, msg_id = m.group(1), m.group(2)
+    if expected_channel_id and chan_id != expected_channel_id:
+        raise ValueError(_("Ce lien pointe vers un autre salon que celui configuré pour les clips."))
+    return int(msg_id)
+
+
+def _message_video_attachments(message: Any) -> list[Any]:
+    """Pièces jointes vidéo du message ou de ses instantanés transférés (Clip Discord)."""
+    out = [a for a in (getattr(message, "attachments", None) or ()) if is_video_attachment(a) is not None]
+    for snap in getattr(message, "message_snapshots", None) or ():
+        for a in getattr(snap, "attachments", None) or ():
+            if is_video_attachment(a) is not None:
+                out.append(a)
+    return out
+
+
+def _message_note_text(message: Any) -> str:
+    content = str(getattr(message, "content", "") or "").strip()
+    if content:
+        return content
+    for snap in getattr(message, "message_snapshots", None) or ():
+        sc = str(getattr(snap, "content", "") or "").strip()
+        if sc:
+            return sc
+    return ""
+
+
+def _message_timestamp(message: Any) -> float:
+    created = getattr(message, "created_at", None)
+    if created is not None and callable(getattr(created, "timestamp", None)):
+        return float(created.timestamp())
+    return logic.now_ts()
 
 
 def parse_clip_note(content: str) -> tuple[str, int | None]:
@@ -244,18 +295,28 @@ class ClipsMixin:
             if path is not None:
                 path.unlink(missing_ok=True)
 
-    async def user_recent_games(self, user_id: Any, limit: int = 5, *, now: float | None = None) -> list[dict[str, Any]]:
+    async def user_recent_games(self, user_id: Any, limit: int = 5, *, now: float | None = None,
+                                before_ts: float | None = None) -> list[dict[str, Any]]:
         """Dernières parties terminées d'un membre (tous ses comptes liés), pour associer un clip."""
         ts = now if now is not None else logic.now_ts()
         accs = await self.repo.accounts(user_id)
         puuids = {a["puuid"] for a in accs if a.get("puuid")}
         if not puuids:
             return []
-        rows = await self.core.db.fetchall(
-            "SELECT DISTINCT s.match_id, s.puuid, m.data, m.game_end FROM lol_matches_seen s "
-            "JOIN lol_matches m ON m.match_id = s.match_id "
-            "WHERE s.user_id = ? ORDER BY m.game_end DESC LIMIT ?",
-            (str(user_id), max(1, min(int(limit) * 2, 20))))
+        cap = max(1, min(int(limit) * 2, 20))
+        rows: list[dict[str, Any]] = []
+        if before_ts is not None:
+            rows = await self.core.db.fetchall(
+                "SELECT DISTINCT s.match_id, s.puuid, m.data, m.game_end FROM lol_matches_seen s "
+                "JOIN lol_matches m ON m.match_id = s.match_id "
+                "WHERE s.user_id = ? AND m.game_end <= ? ORDER BY m.game_end DESC LIMIT ?",
+                (str(user_id), float(before_ts) + 300.0, cap))
+        if not rows:
+            rows = await self.core.db.fetchall(
+                "SELECT DISTINCT s.match_id, s.puuid, m.data, m.game_end FROM lol_matches_seen s "
+                "JOIN lol_matches m ON m.match_id = s.match_id "
+                "WHERE s.user_id = ? ORDER BY m.game_end DESC LIMIT ?",
+                (str(user_id), cap))
         out: list[dict[str, Any]] = []
         seen_mids: set[str] = set()
         for r in rows:
@@ -355,6 +416,8 @@ class ClipsMixin:
         out = []
         for r in rows:
             fn = str(r["filename"] or "")
+            created = float(r["created_at"])
+            games = await self.user_recent_games(r["user_id"], limit=8, now=ts, before_ts=created)
             out.append({
                 "id": int(r["id"]),
                 "match_id": r["match_id"],
@@ -363,9 +426,10 @@ class ClipsMixin:
                 "status": r["status"],
                 "author": r.get("display_name") or r.get("game_name") or r["user_id"],
                 "size_label": format_size(int(r["size_bytes"] or 0)),
-                "when": logic.ago(float(r["created_at"]), ts),
+                "when": logic.ago(created, ts),
                 "has_file": clip_file_path(fn, folder) is not None,
                 "src": f"/public/lol/clips/{fn}",
+                "games": games,
             })
         return out
 
@@ -375,12 +439,12 @@ class ClipsMixin:
         base = clean_public_url(c.get("public_url"))
         return f"{base}/public/lol/partie/{match_id}#clips" if base else None
 
-    async def handle_clip_message(self, message: Any) -> int:
+    async def handle_clip_message(self, message: Any, *, reply: bool = True) -> int:
         """Capture les clips vidéo postés dans le salon configuré et propose de les associer à une partie."""
         author = getattr(message, "author", None)
         if author is None or getattr(author, "bot", False) or getattr(message, "guild", None) is None:
             return 0
-        atts = [a for a in (getattr(message, "attachments", None) or ()) if is_video_attachment(a) is not None]
+        atts = _message_video_attachments(message)
         if not atts:
             return 0
         if not await self.is_enabled():
@@ -395,8 +459,9 @@ class ClipsMixin:
         if not accounts:
             return 0
         max_bytes = self._clip_max_bytes(cfg)
-        title, t_sec = parse_clip_note(getattr(message, "content", "") or "")
-        recent = await self.user_recent_games(author.id, limit=5)
+        msg_ts = _message_timestamp(message)
+        title, t_sec = parse_clip_note(_message_note_text(message))
+        recent = await self.user_recent_games(author.id, limit=5, now=msg_ts, before_ts=msg_ts) if reply else []
         saved = 0
         folder = self.clips_folder()
         for idx, att in enumerate(atts[:MAX_CLIPS_PER_MSG]):
@@ -409,7 +474,7 @@ class ClipsMixin:
                 continue
             clip = await self.clip_create(
                 guild_id=message.guild.id, channel_id=message.channel.id, message_key=msg_key,
-                user_id=author.id, ext=ext, mime=mime, size_bytes=0, title=title, t_sec=t_sec)
+                user_id=author.id, ext=ext, mime=mime, size_bytes=0, title=title, t_sec=t_sec, now=msg_ts)
             dest = folder / clip["filename"]
             try:
                 size = await download_attachment(att, dest, max_bytes)
@@ -422,6 +487,8 @@ class ClipsMixin:
                 continue
             await self.core.db.execute("UPDATE lol_clips SET size_bytes = ? WHERE id = ?", (size, int(clip["id"])))
             saved += 1
+            if not reply:
+                continue
             from .views import ClipPickView
             view = ClipPickView(self, int(clip["id"]), str(author.id), recent)
             if recent:
@@ -437,3 +504,33 @@ class ClipsMixin:
             except Exception as exc:  # noqa: BLE001
                 log.info("lol : réponse clip non envoyée (%s)", exc.__class__.__name__)
         return saved
+
+    async def import_clips_history(self, *, limit: int = 100, message_ref: str = "") -> dict[str, int]:
+        """Importe en silence les clips déjà postés dans le salon configuré (sans poster sur Discord)."""
+        if not await self.is_enabled():
+            raise ValueError(_("Le module LoL est désactivé."))
+        cfg = await self.get_config()
+        if not cfg.get("clips_enabled", False):
+            raise ValueError(_("La capture des clips Discord est désactivée."))
+        target_chan = str(cfg.get("clips_channel") or "").strip()
+        if not target_chan.isdigit():
+            raise ValueError(_("Aucun salon configuré pour les clips Discord."))
+        msg_id = parse_message_ref(message_ref, target_chan)
+        bot = self.core.bot
+        channel = bot.get_channel(int(target_chan))
+        if channel is None:
+            channel = await bot.fetch_channel(int(target_chan))
+        if channel is None:
+            raise ValueError(_("Salon Discord introuvable."))
+        scanned = 0
+        imported = 0
+        if msg_id is not None:
+            msg = await channel.fetch_message(msg_id)
+            scanned = 1
+            imported += await self.handle_clip_message(msg, reply=False)
+        else:
+            cap = max(1, min(int(limit), 200))
+            async for msg in channel.history(limit=cap):
+                scanned += 1
+                imported += await self.handle_clip_message(msg, reply=False)
+        return {"scanned": scanned, "imported": imported}

@@ -770,6 +770,39 @@ def build_router(module: "LolModule") -> APIRouter:
         return await _draw(request, True)
 
     # --- actus : rotation, patch, Clash ---------------------------------------------------------------------
+    @router.post("/clips/import")
+    async def import_clips(request: Request):
+        if not core.connected:
+            flash(request, _("Le bot n'est pas connecté à Discord."), "error")
+            return redirect(BASE + "#clips-admin")
+        form = await request.form()
+        ref = str(form.get("message_ref") or "").strip()
+        try:
+            res = await module.import_clips_history(message_ref=ref)
+        except Exception as exc:  # noqa: BLE001
+            flash(request, _("Import impossible : %(error_text)s", error_text=error_text(exc)), "error")
+            return redirect(BASE + "#clips-admin")
+        await core.db.audit("lol_clip", f"import {res['imported']}/{res['scanned']}")
+        flash(request, _("%(imported)s clip(s) importé(s) sur %(scanned)s message(s) analysé(s).",
+                         imported=res["imported"], scanned=res["scanned"]))
+        return redirect(BASE + "#clips-admin")
+
+    @router.post("/clips/{clip_id}/attach")
+    async def attach_clip(request: Request, clip_id: int):
+        form = await request.form()
+        match_id = str(form.get("match_id") or "").strip()
+        clip = await module.clip_get(clip_id)
+        if not clip:
+            flash(request, _("Clip introuvable."), "error")
+            return redirect(BASE + "#clips-admin")
+        if not match_id or not await core.db.fetchone("SELECT 1 AS x FROM lol_matches WHERE match_id = ?", (match_id,)):
+            flash(request, _("Partie introuvable."), "error")
+            return redirect(BASE + "#clips-admin")
+        await module.clip_attach(clip_id, match_id)
+        await core.db.audit("lol_clip", f"association #{clip_id} -> {match_id}")
+        flash(request, _("Clip associé à la partie."))
+        return redirect(BASE + "#clips-admin")
+
     @router.post("/clips/{clip_id}/delete")
     async def delete_clip(request: Request, clip_id: int):
         if await module.clip_delete(clip_id):
@@ -777,7 +810,7 @@ def build_router(module: "LolModule") -> APIRouter:
             flash(request, _("Clip supprimé."))
         else:
             flash(request, _("Clip introuvable."), "error")
-        return redirect(BASE + "#suivi")
+        return redirect(BASE + "#clips-admin")
 
     @router.post("/news/publish/{kind}")
     async def news_publish(request: Request, kind: str):
