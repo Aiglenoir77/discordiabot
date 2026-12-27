@@ -634,12 +634,20 @@ class ClipMatchSelect(discord.ui.Select):
 class ClipPickView(discord.ui.View):
     """Vue d'association d'un clip Discord aux temps forts d'une partie."""
 
-    def __init__(self, module: "LolModule", clip_id: int, author_id: str, games: list[dict[str, Any]]):
+    def __init__(self, module: "LolModule", clip_id: int, author_id: str, games: list[dict[str, Any]], *,
+                 attached_match: str | None = None, match_url: str | None = None):
         super().__init__(timeout=1800)
-        if games:
-            g0 = games[0]
-            lbl = f"{g0['champion']} · {g0['result']} ({g0['ago']})"
-            self.add_item(ClipAttachButton(clip_id, g0["match_id"], label=lbl))
-        if len(games) > 1:
-            self.add_item(ClipMatchSelect(module, clip_id, games))
+        if attached_match:
+            if match_url:
+                self.add_item(discord.ui.Button(label=_("Voir les temps forts"), url=match_url))
+            others = [g for g in games if g["match_id"] != attached_match]
+            if others:
+                self.add_item(ClipMatchSelect(module, clip_id, others))
+        else:
+            if games:
+                g0 = games[0]
+                lbl = f"{g0['champion']} · {g0['result']} ({g0['ago']})"
+                self.add_item(ClipAttachButton(clip_id, g0["match_id"], label=lbl))
+            if len(games) > 1:
+                self.add_item(ClipMatchSelect(module, clip_id, games))
         self.add_item(ClipIgnoreButton(clip_id))

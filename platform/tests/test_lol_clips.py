@@ -11,6 +11,7 @@ import pytest
 from discordiabot.modules.lol.clips import (
     clip_file_path,
     is_video_attachment,
+    parse_clip_filename_ts,
     parse_clip_note,
     parse_message_ref,
 )
@@ -538,6 +539,7 @@ def test_clip_size_limit_clamp_and_import_feedback(tmp_path: Path, monkeypatch):
             "scanned": 2,
             "max_mb": 5,
             "imported": 0,
+            "auto_attached": 0,
             "too_large": 1,
             "unlinked": 1,
             "already_saved": 0,
@@ -551,3 +553,151 @@ def test_clip_size_limit_clamp_and_import_feedback(tmp_path: Path, monkeypatch):
         assert r_imp.status_code == 200
         assert "trop volumineux (max 5 Mo)" in r_imp.text
         assert "sans compte LoL lié" in r_imp.text
+
+
+def test_parse_clip_filename_ts():
+    # Format Clip Discord (heure locale Europe/Paris : UTC+1 en hiver)
+    ts_discord = parse_clip_filename_ts("Clip_-_26122026_194325.mp4", tz="Europe/Paris")
+    assert ts_discord == datetime(2026, 12, 26, 18, 43, 25, tzinfo=timezone.utc).timestamp()
+
+    # Formats ISO et ShadowPlay
+    assert parse_clip_filename_ts("2026-12-26_19-43-25.mp4", tz="Europe/Paris") == ts_discord
+    assert parse_clip_filename_ts("League of Legends 2026.12.26 - 19.43.25.02.mp4", tz="Europe/Paris") == ts_discord
+    assert parse_clip_filename_ts("Replay_20261226_194325.webm", tz="Europe/Paris") == ts_discord
+
+    # Rejets : date invalide, identifiant Discord, date future par rapport au message
+    assert parse_clip_filename_ts("Clip_-_31022026_120000.mp4", tz="Europe/Paris") is None
+    assert parse_clip_filename_ts("800000000000009999.mp4", tz="Europe/Paris") is None
+    assert parse_clip_filename_ts("Clip_-_26122026_194325.mp4", tz="Europe/Paris", max_ts=ts_discord - 3600) is None
+
+
+@pytest.mark.asyncio
+async def test_clip_auto_attach_filename_thread_and_deferred(core, tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("DISCORDIABOT_CLIPS_DIR", str(tmp_path / "clips"))
+    lol = core.modules["lol"]
+    await core.db.set_module_enabled("lol", True)
+    await lol.update_config(
+        clips_enabled=True,
+        clips_channel="555001",
+        clips_max_mb=20,
+        clips_auto_attach=True,
+        public_url="https://lol.example.test",
+    )
+
+    uid = "420005"
+    puuid = "puuid-clip-auto"
+    await lol.repo.upsert(uid, puuid=puuid, game_name="Auto", tag_line="EUW", platform="euw1", linked_at=1000.0, display_name="Auto")
+
+    # Partie du 26/12/2026 terminée à 19:43:00 Europe/Paris (18:43:00 UTC)
+    end_dec26 = int(datetime(2026, 12, 26, 18, 43, 0, tzinfo=timezone.utc).timestamp())
+    # Partie plus récente du 27/12/2026 terminée à 15:00:00 UTC
+    end_dec27 = int(datetime(2026, 12, 27, 15, 0, 0, tzinfo=timezone.utc).timestamp())
+    # Partie suivante très récente à 17:00:00 UTC
+    end_dec27_2 = int(datetime(2026, 12, 27, 17, 0, 0, tzinfo=timezone.utc).timestamp())
+
+    m_dec26 = _sample_match("EUW1_DEC26", puuid, champion="MissFortune", champ_id=21, win=True, end_ts=end_dec26)
+    m_dec27 = _sample_match("EUW1_DEC27", puuid, champion="Ahri", champ_id=103, win=False, end_ts=end_dec27)
+    for m in (m_dec26, m_dec27):
+        mid = m["metadata"]["matchId"]
+        await core.db.execute(
+            "INSERT INTO lol_matches(match_id, data, queue_id, game_end, fetched_at) VALUES (?,?,?,?,?)",
+            (mid, json.dumps(m), 420, m["info"]["gameEndTimestamp"] / 1000.0, 1000.0),
+        )
+        await core.db.execute(
+            "INSERT INTO lol_matches_seen(match_id, user_id, seen_at, puuid) VALUES (?,?,?,?)",
+            (mid, uid, 1000.0, puuid),
+        )
+
+    # 1. Clip posté le lendemain (27/12) dans un fil du salon clips, avec la date du 26/12 dans le nom du fichier
+    reply_auto = _FakeReply()
+    msg_filename = SimpleNamespace(
+        id=9501,
+        author=SimpleNamespace(id=int(uid), bot=False),
+        guild=SimpleNamespace(id=800000000000002000),
+        channel=SimpleNamespace(id=555999, parent_id=555001),
+        content="Joli ulti",
+        attachments=[_FakeAttachment("Clip_-_26122026_194325.mp4", "video/mp4", b"0000ftypmp42auto")],
+        created_at=datetime.fromtimestamp(end_dec27 + 600, tz=timezone.utc),
+        reply=reply_auto,
+    )
+    assert await lol.handle_clip_message(msg_filename) == 1
+    row_auto = await core.db.fetchone("SELECT * FROM lol_clips WHERE message_id = ?", ("9501",))
+    assert row_auto["status"] == "attached"
+    assert row_auto["match_id"] == "EUW1_DEC26"
+    assert row_auto["recorded_at"] == pytest.approx(
+        datetime(2026, 12, 26, 18, 43, 25, tzinfo=timezone.utc).timestamp()
+    )
+    assert len(reply_auto.calls) == 1
+    assert "associé automatiquement" in reply_auto.calls[0]["content"]
+    assert "EUW1_DEC26" in reply_auto.calls[0]["content"]
+
+    # 2. Option désactivée -> reste en attente même si une partie correspond
+    await lol.update_config(clips_auto_attach=False)
+    reply_manual = _FakeReply()
+    msg_manual = SimpleNamespace(
+        id=9502,
+        author=SimpleNamespace(id=int(uid), bot=False),
+        guild=SimpleNamespace(id=800000000000002000),
+        channel=SimpleNamespace(id=555001),
+        content="Clip manuel",
+        attachments=[_FakeAttachment("manual.mp4", "video/mp4", b"0000ftypmp42man")],
+        created_at=datetime.fromtimestamp(end_dec27 + 120, tz=timezone.utc),
+        reply=reply_manual,
+    )
+    assert await lol.handle_clip_message(msg_manual) == 1
+    row_manual = await core.db.fetchone("SELECT * FROM lol_clips WHERE message_id = ?", ("9502",))
+    assert row_manual["status"] == "pending"
+    assert row_manual["match_id"] is None
+
+    # 3. Clip posté avant que la partie suivante arrive en base -> associé ensuite via auto_attach_pending_clips
+    await lol.update_config(clips_auto_attach=True)
+    msg_early = SimpleNamespace(
+        id=9503,
+        author=SimpleNamespace(id=int(uid), bot=False),
+        guild=SimpleNamespace(id=800000000000002000),
+        channel=SimpleNamespace(id=555001),
+        content="Posté juste à la fin",
+        attachments=[_FakeAttachment("early.mp4", "video/mp4", b"0000ftypmp42early")],
+        created_at=datetime.fromtimestamp(end_dec27_2 + 90, tz=timezone.utc),
+        reply=_FakeReply(),
+    )
+    assert await lol.handle_clip_message(msg_early) == 1
+    row_early = await core.db.fetchone("SELECT * FROM lol_clips WHERE message_id = ?", ("9503",))
+    assert row_early["status"] == "pending"
+
+    m_dec27_2 = _sample_match("EUW1_DEC27_2", puuid, champion="Jinx", champ_id=222, win=True, end_ts=end_dec27_2)
+    await core.db.execute(
+        "INSERT INTO lol_matches(match_id, data, queue_id, game_end, fetched_at) VALUES (?,?,?,?,?)",
+        ("EUW1_DEC27_2", json.dumps(m_dec27_2), 420, m_dec27_2["info"]["gameEndTimestamp"] / 1000.0, 1000.0),
+    )
+    await core.db.execute(
+        "INSERT INTO lol_matches_seen(match_id, user_id, seen_at, puuid) VALUES (?,?,?,?)",
+        ("EUW1_DEC27_2", uid, 1000.0, puuid),
+    )
+    assert await lol.auto_attach_pending_clips(uid, now=end_dec27_2 + 120) >= 1
+    row_early_after = await core.db.fetchone("SELECT * FROM lol_clips WHERE message_id = ?", ("9503",))
+    assert row_early_after["status"] == "attached"
+    assert row_early_after["match_id"] == "EUW1_DEC27_2"
+
+
+def test_clip_auto_attach_setting_form(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("DISCORDIABOT_CLIPS_DIR", str(tmp_path / "clips"))
+    with _make_client(tmp_path, names=["lol"]) as tc:
+        tc.portal.call(lambda: tc.core.db.set_module_enabled("lol", True))
+        r1 = tc.post(
+            "/modules/lol/tracking",
+            data={
+                "news_form": "1",
+                "recap_channel": "",
+                "live_channel": "",
+                "news_channel": "",
+                "status_channel": "",
+                "clips_channel": "555001",
+                "clips_enabled": "1",
+                "clips_max_mb": "100",
+                "clips_auto_attach": "1",
+            },
+            follow_redirects=False,
+        )
+        assert r1.status_code == 303
+        assert tc.portal.call(tc.core.modules["lol"].get_config)["clips_auto_attach"] is True
