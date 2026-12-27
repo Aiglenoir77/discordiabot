@@ -260,6 +260,7 @@
       {{ ui.toggle_row("rotation_enabled", cfg.rotation_enabled, _('Rotation gratuite'), _('Le mardi à %(h)s h', h=cfg.rotation_hour)) }}
       {{ ui.toggle_row("patch_enabled", cfg.patch_enabled, _('Nouveaux patchs'), _('Notes et résumé, contrôle toutes les 30 minutes')) }}
       {{ ui.toggle_row("clash_enabled", cfg.clash_enabled, _('Clash'), _('Nouveau week-end, rappels et équipes des membres')) }}
+      {{ ui.toggle_row("status_alerts_enabled", cfg.status_alerts_enabled, _('Incidents et maintenances Riot'), _('Publie les nouveaux incidents ou maintenances sur Discord avec le lien officiel Riot')) }}
     </section>
 
     <section class="card" id="roles">
@@ -288,6 +289,7 @@
         <div class="section-body">
           {{ ui.channel_select("live_channel", text_channels, cfg.live_channel, _('Salon des parties en cours (vide : salon des annonces)')) }}
           {{ ui.channel_select("duo_channel", text_channels, cfg.duo_channel, _('Salon des demandes de duo')) }}
+          {{ ui.channel_select("status_channel", text_channels, cfg.status_channel, _('Salon des incidents Riot (vide : salon des actus)')) }}
         </div>
       </div>
       <div class="section">
@@ -319,14 +321,16 @@
 
   <section class="card" id="actus">
     <div class="list-head"><div><h2>{{ _('Prochaines actus') }}</h2><p>{{ _('« Publier maintenant » envoie un message de test sans toucher à l\'anti-doublon : l\'annonce automatique partira quand même.') }}</p></div></div>
-    {% for kind, title, on in [('rotation', _('Rotation gratuite'), cfg.rotation_enabled), ('patch', _('Notes de patch'), cfg.patch_enabled), ('clash', _('Clash'), cfg.clash_enabled)] %}
+    {% for kind, title, on in [('rotation', _('Rotation gratuite'), cfg.rotation_enabled), ('patch', _('Notes de patch'), cfg.patch_enabled), ('clash', _('Clash'), cfg.clash_enabled), ('status', _('État des serveurs Riot'), cfg.status_alerts_enabled)] %}
     <div class="set-row"><span class="tx"><b>{{ title }}</b>
         <small>{% if not on %}{{ _('Annonce coupée') }} · {% endif %}
         {%- if kind == 'rotation' %}{{ news.rotation.next }}{% if news.rotation.published %} {{ _('(semaine %(week)s déjà publiée)', week=news.rotation.week) }}{% endif %}
         {%- elif kind == 'patch' %}{% if news.patch %}{{ _('Dernier patch : %(short)s', short=news.patch.short) }}{% if news.patch.announced %} {{ _('(annoncé)') }}{% endif %}{% else %}{{ _('Contrôle toutes les 30 min') }}{% endif %}{% if news.seen %} {{ _('· version suivie : %(seen)s', seen=news.seen) }}{% endif %}
-        {%- elif news.clash %}{{ _('%(name)s · début %(start)s', name=news.clash.name, start=news.clash.start) }} · {{ _('Prochain rappel : %(next)s', next=news.clash.next) }}
-        {%- else %}{{ _('Aucun tournoi connu') }}{% endif %}</small></span>
-      <div class="lol-acts"><a class="btn ghost small" href="/public/lol/{{ kind }}">{{ _('Voir la page') }}</a>
+        {%- elif kind == 'clash' and news.clash %}{{ _('%(name)s · début %(start)s', name=news.clash.name, start=news.clash.start) }} · {{ _('Prochain rappel : %(next)s', next=news.clash.next) }}
+        {%- elif kind == 'clash' %}{{ _('Aucun tournoi connu') }}
+        {%- elif news.status_notices %}{{ news.status_notices[0].label }} · {{ news.status_notices[0].title }}{% if news.status_notices[0].platforms %} ({{ news.status_notices[0].platforms }}){% endif %}
+        {%- else %}{{ _('Aucun incident signalé · contrôle toutes les 5 min') }}{% endif %}</small></span>
+      <div class="lol-acts">{% if kind == 'status' %}<a class="btn ghost small" href="{{ news.status_url }}" target="_blank" rel="noopener">{{ _('État Riot') }} ↗</a>{% else %}<a class="btn ghost small" href="/public/lol/{{ kind }}">{{ _('Voir la page') }}</a>{% endif %}
         <form method="post" action="/modules/lol/news/publish/{{ kind }}"><button class="btn small">{{ _('Publier maintenant') }}</button></form></div></div>
     {% endfor %}
   </section>

@@ -104,9 +104,7 @@
 </style>{% endblock %}
 {% set rail_left_title = _('Classement du serveur') %}{% set rail_right_title = _('Progressions, exploits et champions') %}
 {% block top %}{% set top = ranked[0] if ranked else none %}
-{% if riot_notices is defined and riot_notices %}
-{% for n in riot_notices %}<div class="lx-status {{ n.severity }}" role="status"><span class="lx-status-b"><i aria-hidden="true"></i>{{ n.label }}</span><span>{{ n.title }}</span></div>{% endfor %}
-{% endif %}
+{{ m.status_banners(riot_notices if riot_notices is defined else []) }}
 <header class="hm-hero">
   {% if hero %}<img class="bg" src="{{ hero }}" alt="" fetchpriority="high">{% endif %}
   <div class="hm-in">

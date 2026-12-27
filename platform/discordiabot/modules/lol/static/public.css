@@ -454,6 +454,14 @@ main.lx-fade { animation: lx-fi .22s ease both; } @keyframes lx-fi { from { opac
 /* --- bandeau d'état des serveurs Riot --- */
 .lx-status { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--ui-r-sm); border: 1px solid rgba(217, 187, 124, .38); background: rgba(217, 187, 124, .08); color: var(--hx-text); font-size: 13px; }
 .lx-status.critical { border-color: rgba(255, 93, 108, .48); background: rgba(255, 93, 108, .1); }
-.lx-status-b { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ui-gold); }
+.lx-status-b { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ui-gold); white-space: nowrap; }
 .lx-status.critical .lx-status-b { color: var(--hx-loss); }
 .lx-status-b i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.lx-status-m { display: grid; gap: 2px; flex: 1 1 220px; min-width: 0; }
+.lx-status-m b { font-weight: 600; color: var(--hx-text); }
+.lx-status-p { font-weight: 500; color: var(--hx-muted); }
+.lx-status-d { font-size: 12px; color: var(--hx-muted); line-height: 1.4; }
+.lx-status-a { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--ui-gold); text-decoration: none; white-space: nowrap; padding: 4px 10px; border: 1px solid rgba(217, 187, 124, .32); border-radius: 999px; transition: border-color .18s var(--ui-ease), color .18s var(--ui-ease); }
+.lx-status-a:hover { border-color: var(--hx-gold); color: #fff; }
+.lx-status.critical .lx-status-a { color: #ff9ba5; border-color: rgba(255, 93, 108, .4); }
+.lx-status.critical .lx-status-a:hover { border-color: var(--hx-loss); color: #fff; }

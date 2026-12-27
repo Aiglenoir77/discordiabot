@@ -1984,6 +1984,9 @@ msgstr "Add"
 msgid "Ajouter la clé API Riot"
 msgstr "Add the Riot API key"
 
+msgid "Alerte statut Riot publiée."
+msgstr "Riot status alert posted."
+
 msgid "All-in"
 msgstr "All-in"
 
@@ -2057,6 +2060,9 @@ msgstr "Elder"
 
 msgid "Anneau en pointillé : référence (50)"
 msgstr "Dotted ring: reference (50)"
+
+msgid "Annonce Riot"
+msgstr "Riot notice"
 
 msgid "Annonce coupée"
 msgstr "Announcement off"
@@ -2407,6 +2413,12 @@ msgstr "No feats yet. The next pentakill may be tonight."
 
 msgid "Aucun exploit sur la période."
 msgstr "No feats over the period."
+
+msgid "Aucun incident ni maintenance Riot en cours."
+msgstr "No Riot incident or maintenance currently active."
+
+msgid "Aucun incident signalé · contrôle toutes les 5 min"
+msgstr "No active incident reported · checked every 5 min"
 
 msgid "Aucun indicateur disponible : le défi apparaîtra quand des données seront en cache."
 msgstr "No indicator available: the challenge will appear once data is cached."
@@ -5149,6 +5161,9 @@ msgstr "Unstoppable"
 msgid "Incident majeur"
 msgstr "Major incident"
 
+msgid "Incidents et maintenances Riot"
+msgstr "Riot incidents & maintenance"
+
 msgid "Inclure objets spéciaux"
 msgstr "Include special items"
 
@@ -7687,6 +7702,9 @@ msgstr "Platform"
 msgid "Plateforme utilisée pour les nouvelles liaisons et les recherches par Riot ID."
 msgstr "Platform used for new links and Riot ID lookups."
 
+msgid "Plateformes"
+msgstr "Platforms"
+
 msgid "Platine"
 msgstr "Platinum"
 
@@ -8130,6 +8148,9 @@ msgstr "Server nickname"
 #, python-format
 msgid "Publication impossible : %(error_text)s"
 msgstr "Publishing impossible: %(error_text)s"
+
+msgid "Publie les nouveaux incidents ou maintenances sur Discord avec le lien officiel Riot"
+msgstr "Posts new Riot incidents or maintenance updates to Discord with the official Riot link"
 
 msgid "Publier maintenant"
 msgstr "Publish now"
@@ -8957,6 +8978,9 @@ msgstr "League announcements channel"
 
 msgid "Salon des demandes de duo"
 msgstr "Duo requests channel"
+
+msgid "Salon des incidents Riot (vide : salon des actus)"
+msgstr "Riot incidents channel (blank: news channel)"
 
 msgid "Salon des parties en cours (vide : salon des annonces)"
 msgstr "Live games channel (empty: announcements channel)"
@@ -10409,6 +10433,10 @@ msgstr "Main areas"
 #, python-format
 msgid "[Lire les notes officielles](%(url)s)"
 msgstr "[Read the official notes](%(url)s)"
+
+#, python-format
+msgid "[Voir l'annonce officielle Riot](%(url)s)"
+msgstr "[View official Riot status](%(url)s)"
 
 msgctxt "mesures"
 msgid "a"
@@ -12354,8 +12382,17 @@ msgstr "Suggested teams"
 msgid "Équipes équilibrées"
 msgstr "Balanced teams"
 
+msgid "État Riot"
+msgstr "Riot status"
+
 msgid "État de l'extension"
 msgstr "Extension status"
+
+msgid "État des serveurs Riot"
+msgstr "Riot server status"
+
+msgid "État des serveurs Riot indisponible."
+msgstr "Riot server status unavailable."
 
 msgid "Étiquette"
 msgstr "Label"

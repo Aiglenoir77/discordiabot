@@ -58,3 +58,8 @@
 {% if items %}<ol class="dl-l">{% for x in items %}<li><span class="who">{% if x.champ is defined %}{{ av(x.champ, 'sm round', true) }}{% elif x.p is defined %}{{ av(x.p, 'sm round') }}{% endif %}<span><b>{% if x.champ is defined %}{{ chlink(x.champ) }}{% else %}{{ x.p.name }}{% endif %}</b><small class="num">{{ _('%(games)s partie%(s)s', games=x.games, s='s' if x.games > 1) }}</small></span></span>{{ wrline(x.winrate) }}</li>{% endfor %}</ol>
 {% else %}<p class="muted" style="margin:0;font-size:13px">{{ empty }}</p>{% endif %}</div>
 {%- endmacro %}
+{% macro status_banners(riot_notices) -%}
+{% if riot_notices %}
+{% for n in riot_notices %}<div class="lx-status {{ n.severity }}" role="status"><span class="lx-status-b"><i aria-hidden="true"></i>{{ n.label }}</span><div class="lx-status-m"><b>{{ n.title }}{% if n.platforms %} <span class="lx-status-p">({{ n.platforms }})</span>{% endif %}</b>{% if n.detail %}<span class="lx-status-d">{{ n.detail }}</span>{% endif %}</div>{% if n.url %}<a class="lx-status-a" href="{{ n.url }}" target="_blank" rel="noopener">{{ _('Annonce Riot') }} ↗</a>{% endif %}</div>{% endfor %}
+{% endif %}
+{%- endmacro %}
