@@ -81,6 +81,10 @@ Voir aussi : [HTTPS et site public](reverse-proxy.md), avec les exemples Caddy e
 | `PUBLIC_ONLY` | `1` : ce processus ne sert que les pages publiques. | `0` |
 | `PUBLIC_SITE_URL` | Adresse publique de ce site. | vide |
 | `PUBLIC_SITE_HSTS_SUBDOMAINS` | `1` ajoute `includeSubDomains` à l'en-tête HSTS. | `0` |
+| `MATOMO_URL` | URL de votre instance Matomo (ex. `https://matomo.example.org`). Autorisée automatiquement dans la CSP. | vide |
+| `MATOMO_SITE_ID` | Identifiant numérique du site dans Matomo. | vide |
+| `MATOMO_COOKIES` | `1` active les cookies Matomo (`0` = mode sans cookies). | `0` |
+| `MATOMO_TRACK_DASHBOARD` | `1` suit aussi le tableau de bord (sinon pages publiques et portail LoL uniquement). | `0` |
 
 ## Données et modules
 

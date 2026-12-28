@@ -5,6 +5,7 @@ import os
 import secrets
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 
@@ -51,6 +52,11 @@ class Settings:
     extra_modules: tuple[str, ...] = ()
     allowed_modules: frozenset[str] | None = None
     allow_override: bool = False
+    # Suivi statistique Matomo facultatif (désactivé par défaut ; sans cookies par défaut).
+    matomo_url: str = ""
+    matomo_site_id: int | None = None
+    matomo_cookies: bool = False
+    matomo_track_dashboard: bool = False
 
     @property
     def oauth_enabled(self) -> bool:
@@ -73,6 +79,17 @@ class Settings:
     @property
     def oauth_redirect_uri(self) -> str:
         return self.public_url.rstrip("/") + "/auth/callback"
+
+    @property
+    def matomo_enabled(self) -> bool:
+        return bool(self.matomo_url and self.matomo_site_id and self.matomo_site_id > 0)
+
+    @property
+    def matomo_origin(self) -> str:
+        if not self.matomo_enabled:
+            return ""
+        parsed = urlparse(self.matomo_url)
+        return f"{parsed.scheme}://{parsed.netloc}"
 
 
 def _env_compat(primary: str, legacy: str | None = None) -> str:
@@ -98,6 +115,26 @@ def _resolve_db_path(data_dir: Path) -> Path:
     if not primary.exists() and legacy.exists():
         return legacy
     return primary
+
+
+def _clean_matomo_url(raw: str | None) -> str:
+    """Valide une URL Matomo (http/https sans identifiants, requête ni caractères d'injection CSP/HTML)."""
+    val = (raw or "").strip().rstrip("/")
+    if not val or any(c.isspace() or c in "\"'<>?;#" for c in val):
+        return ""
+    parsed = urlparse(val)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.username or parsed.password:
+        return ""
+    path = parsed.path.rstrip("/")
+    return f"{parsed.scheme}://{parsed.netloc}{path}"
+
+
+def _positive_int(raw: str | None) -> int | None:
+    val = (raw or "").strip()
+    if not val.isdigit():
+        return None
+    num = int(val)
+    return num if num > 0 else None
 
 
 def _name_set(raw: str | None) -> frozenset[str] | None:
@@ -161,4 +198,8 @@ def load_settings() -> Settings:
         extra_modules=tuple(p.strip() for p in _env_compat("DISCORDIABOT_EXTRA_MODULES", "RBOT_EXTRA_MODULES").split(":") if p.strip()),
         allowed_modules=_name_set(_env_compat("DISCORDIABOT_ALLOWED_MODULES", "RBOT_ALLOWED_MODULES")),
         allow_override=_flag("DISCORDIABOT_ALLOW_OVERRIDE", False, legacy="RBOT_ALLOW_OVERRIDE"),
+        matomo_url=_clean_matomo_url(os.getenv("MATOMO_URL")),
+        matomo_site_id=_positive_int(os.getenv("MATOMO_SITE_ID")),
+        matomo_cookies=_flag("MATOMO_COOKIES", False),
+        matomo_track_dashboard=_flag("MATOMO_TRACK_DASHBOARD", False),
     )

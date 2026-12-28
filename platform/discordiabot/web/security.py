@@ -21,11 +21,21 @@ _HEAVY_PATH = re.compile(r"/(card|carte|image|images|render|og)(/|\.|$)|\.(png|j
 _SAFE = {"GET", "HEAD", "OPTIONS"}
 
 
-def build_csp(img_hosts: tuple[str, ...] = ()) -> str:
+def _clean_origin(origin: str) -> str:
+    val = (origin or "").strip().rstrip("/")
+    if not val or any(c.isspace() or c in {'"', "'", '<', '>', ';'} for c in val):
+        return ""
+    p = urlparse(val)
+    return f"{p.scheme}://{p.netloc}" if p.scheme in ("http", "https") and p.netloc else ""
+
+
+def build_csp(img_hosts: tuple[str, ...] = (), matomo_origin: str = "") -> str:
     """Politique CSP stricte ; les hôtes d'images supplémentaires viennent de ``Module.csp_img_hosts`` (déjà validés)."""
+    matomo = _clean_origin(matomo_origin)
+    extra = f" {matomo}" if matomo else ""
     hosts = " ".join(("https://cdn.discordapp.com", *img_hosts))
-    return ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
-            f"img-src 'self' data: {hosts}; font-src 'self' data:; connect-src 'self'; "
+    return (f"default-src 'self'; script-src 'self' 'unsafe-inline'{extra}; style-src 'self' 'unsafe-inline'; "
+            f"img-src 'self' data: {hosts}{extra}; font-src 'self' data:; connect-src 'self'{extra}; "
             "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
 
 
@@ -182,9 +192,9 @@ class SecurityMiddleware:
 
     def __init__(self, app, limiter: Limiter, trusted: frozenset[str], public_url: str = "",
                  public_only: bool = False, site_url: str = "", site_hsts_subdomains: bool = False,
-                 img_hosts: tuple[str, ...] = ()):
+                 img_hosts: tuple[str, ...] = (), matomo_origin: str = ""):
         self.app = app
-        self.csp = build_csp(img_hosts).encode()
+        self.csp = build_csp(img_hosts, matomo_origin=matomo_origin).encode()
         self.limiter = limiter
         self.trusted = trusted
         self.public_only = public_only

@@ -175,5 +175,6 @@ window.addEventListener("popstate",function(e){if(e.state&&e.state.lx){go(locati
 try{history.replaceState({lx:1,y:window.scrollY},"")}catch(x){}
 var st=0;window.addEventListener("scroll",function(){var n=Date.now();if(n-st>400){st=n;try{history.replaceState(Object.assign({},history.state,{lx:1,y:window.scrollY}),"")}catch(x){}}},{passive:true});
 })()</script>
+{% with matomo_scope='public' %}{% include '_matomo.html' %}{% endwith %}
 </body>
 </html>

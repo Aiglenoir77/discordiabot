@@ -63,3 +63,34 @@ def test_legacy_rbot_db_and_env_fallback(monkeypatch, tmp_path):
     new_db = tmp_path / "discordiabot.db"
     new_db.write_bytes(b"")
     assert load_settings().db_path == new_db
+
+
+def test_matomo_settings_validation(monkeypatch, tmp_path):
+    monkeypatch.setattr("discordiabot.config.load_dotenv", lambda *a, **kw: None)
+    monkeypatch.setenv("GUILD_ID", "123456789012345678")
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    for var in ("MATOMO_URL", "MATOMO_SITE_ID", "MATOMO_COOKIES", "MATOMO_TRACK_DASHBOARD"):
+        monkeypatch.delenv(var, raising=False)
+
+    base = load_settings()
+    assert base.matomo_enabled is False
+    assert base.matomo_origin == ""
+    assert base.matomo_cookies is False
+    assert base.matomo_track_dashboard is False
+
+    monkeypatch.setenv("MATOMO_URL", "https://matomo.example.org/analytics/")
+    monkeypatch.setenv("MATOMO_SITE_ID", "3")
+    s = load_settings()
+    assert s.matomo_enabled is True
+    assert s.matomo_url == "https://matomo.example.org/analytics"
+    assert s.matomo_origin == "https://matomo.example.org"
+    assert s.matomo_site_id == 3
+
+    for bad_url in ("javascript:alert(1)", "https://user:pass@matomo.example.org", "https://bad host;"):
+        monkeypatch.setenv("MATOMO_URL", bad_url)
+        assert load_settings().matomo_enabled is False
+
+    monkeypatch.setenv("MATOMO_URL", "https://matomo.example.org")
+    for bad_id in ("0", "-1", "abc", ""):
+        monkeypatch.setenv("MATOMO_SITE_ID", bad_id)
+        assert load_settings().matomo_enabled is False
