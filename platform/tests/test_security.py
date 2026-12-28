@@ -307,3 +307,48 @@ def test_static_cache_control_and_gzip(tmp_path):
         r_plain = c.get("/static/fluid.js")
         assert r_plain.status_code == 200
         assert r_plain.headers.get("cache-control") == "public, max-age=86400"
+
+
+def test_matomo_desactive_par_defaut(tmp_path):
+    with make_client(tmp_path) as c:
+        for path in ("/", "/public/levels", "/public/lol", "/public/lol/stats"):
+            r = c.get(path)
+            assert r.status_code == 200
+            assert "matomo.js" not in r.text
+            assert "matomo.php" not in r.text
+
+
+def test_matomo_public_csp_et_navigation_fluide(tmp_path):
+    murl = "https://matomo.example.org/sub"
+    with make_client(tmp_path, matomo_url=murl, matomo_site_id=7) as c:
+        r_lol = c.get("/public/lol")
+        assert r_lol.status_code == 200
+        csp = r_lol.headers["content-security-policy"]
+        assert "script-src 'self' 'unsafe-inline' https://matomo.example.org" in csp
+        assert "connect-src 'self' https://matomo.example.org" in csp
+        assert "https://matomo.example.org" in csp.split("img-src ")[1].split(";")[0]
+        assert "matomo.example.org/sub" in r_lol.text
+        assert '["setSiteId", 7]' in r_lol.text
+        assert '["disableCookies"]' in r_lol.text
+        assert 'addEventListener("lx:swap"' in r_lol.text
+        # Le script Matomo doit être injecté après window.__lxRec=false pour survivre aux échanges fluides.
+        assert r_lol.text.index("window.__lxRec=false") < r_lol.text.index("__dbMatomo")
+
+        assert c.post("/community", data={"enabled": "on"}, follow_redirects=True).status_code == 200
+        for pub_path in ("/public/lol/stats", "/public/lol/champions", "/public/levels", "/public", "/public/nouveautes"):
+            rp = c.get(pub_path)
+            assert rp.status_code == 200
+            assert "__dbMatomo" in rp.text
+
+        # Le tableau de bord et /login restent hors suivi par défaut.
+        assert "__dbMatomo" not in c.get("/").text
+        assert "__dbMatomo" not in c.get("/login").text
+
+
+def test_matomo_options_cookies_et_tableau_de_bord(tmp_path):
+    with make_client(tmp_path, matomo_url="https://matomo.example.org", matomo_site_id=2,
+                     matomo_cookies=True, matomo_track_dashboard=True) as c:
+        r_home = c.get("/")
+        assert r_home.status_code == 200
+        assert "__dbMatomo" in r_home.text
+        assert '["disableCookies"]' not in r_home.text

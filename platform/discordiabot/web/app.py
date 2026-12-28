@@ -93,6 +93,11 @@ def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
     env.globals["brand_name"] = settings.brand_name
     env.globals["source_url"] = settings.source_url
     env.globals["app_version"] = discordiabot.__version__
+    env.globals["matomo"] = (
+        {"url": settings.matomo_url, "site_id": settings.matomo_site_id,
+         "cookies": settings.matomo_cookies, "dashboard": settings.matomo_track_dashboard}
+        if settings.matomo_enabled else None
+    )
     app.state.jinja = env
     app.mount("/static", CachedStaticFiles(directory=str(HERE / "static")), name="static")
 
@@ -192,7 +197,8 @@ def create_app(core: Core, public_only: bool | None = None) -> FastAPI:
     app.add_middleware(security.SecurityMiddleware, limiter=limiter, trusted=settings.trusted_proxy,
                        public_url=settings.public_url, public_only=public_only,
                        site_url=settings.public_site_url, site_hsts_subdomains=settings.public_site_hsts_subdomains,
-                       img_hosts=tuple(dict.fromkeys(h for m in core.modules.values() for h in m.csp_img_hosts)))
+                       img_hosts=tuple(dict.fromkeys(h for m in core.modules.values() for h in m.csp_img_hosts)),
+                       matomo_origin=settings.matomo_origin)
     return app
 
 

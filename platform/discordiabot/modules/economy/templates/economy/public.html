@@ -51,5 +51,6 @@
   <footer class="eco-foot"><span>{{ brand_name }}{% if source_url %} (<a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ _('Code source AGPL-3.0') }}</a>){% endif %} · {{ ngettext('%(num)s membre classé', '%(num)s membres classés', rows|length) }}</span>
     <button type="button" class="btn ghost small" onclick="discordiabotToggleTheme()" aria-label="{{ _('Changer de thème') }}" title="{{ _('Thème clair / sombre') }}">◐</button></footer>
 </main>
+{% with matomo_scope='public' %}{% include '_matomo.html' %}{% endwith %}
 </body>
 </html>
